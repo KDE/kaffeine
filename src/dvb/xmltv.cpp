@@ -23,6 +23,7 @@
 #include <QLocale>
 #include <QRegularExpression>
 #include <QStandardPaths>
+#include <QTimeZone>
 #include <QXmlStreamReader>
 
 #include "dvbchannel.h"
@@ -314,7 +315,7 @@ bool XmlTv::parseProgram(void)
 	QDateTime end = QDateTime::fromString(stop, Qt::ISODate);
 	epgEntry.duration = QTime(0, 0, 0).addSecs(epgEntry.begin.secsTo(end));
 
-	epgEntry.begin.setTimeSpec(Qt::UTC);
+	epgEntry.begin.setTimeZone(QTimeZone::utc());
 	epgEntry.channel = channel;
 
 	QString starRating, credits, date, language, origLanguage, country;

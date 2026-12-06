@@ -26,6 +26,7 @@
 #include <QFile>
 #include <QLoggingCategory>
 #include <QStandardPaths>
+#include <QTimeZone>
 
 #include "../ensurenopendingoperation.h"
 #include "../iso-codes.h"
@@ -1058,10 +1059,10 @@ void DvbEpgFilter::processSection(const char *data, int size)
 		 */
 		if (channel->transponder.getTransmissionType() == DvbTransponderBase::IsdbT)
 			epgEntry.begin = QDateTime(QDate::fromJulianDay(entry.startDate() + 2400001),
-						   bcdToTime(entry.startTime()), Qt::OffsetFromUTC, -10800).toUTC();
+						   bcdToTime(entry.startTime()), QTimeZone(-10800)).toUTC();
 		else
 			epgEntry.begin = QDateTime(QDate::fromJulianDay(entry.startDate() + 2400001),
-						   bcdToTime(entry.startTime()), Qt::UTC);
+						   bcdToTime(entry.startTime()), QTimeZone::utc());
 		epgEntry.duration = bcdToTime(entry.duration());
 
 		for (DvbDescriptor descriptor = entry.descriptors(); descriptor.isValid();
@@ -1279,7 +1280,7 @@ void AtscEpgFilter::processEitSection(const char *data, int size)
 
 	int entryCount = eitSection.entryCount();
 	// 1980-01-06T000000 minus 15 secs (= UTC - GPS in 2011)
-	QDateTime baseDateTime = QDateTime(QDate(1980, 1, 5), QTime(23, 59, 45), Qt::UTC);
+	QDateTime baseDateTime = QDateTime(QDate(1980, 1, 5), QTime(23, 59, 45), QTimeZone::utc());
 
 	AtscEitSectionEntry eitEntry = eitSection.entries();
 	for (int i = 0; i < entryCount; i++) {
