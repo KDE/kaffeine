@@ -311,23 +311,24 @@ QString DvbSiText::convertText(const char *data, int size)
 		size--;
 	}
 
-	QStringDecoder::Encoding enc;
+	QStringDecoder::Encoding enc = QStringDecoder::Latin1;
+	QString encStr;
 	switch (encoding) {
 	case Iso6937: enc = QStringDecoder::Latin1; break;
 	case Iso8859_1: enc = QStringDecoder::Latin1; break;
-	case Iso8859_2: enc = QStringDecoder::Latin1; break;
-	case Iso8859_3: enc = QStringDecoder::Latin1; break;
-	case Iso8859_4: enc = QStringDecoder::Latin1; break;
-	case Iso8859_5: enc = QStringDecoder::Latin1; break;
-	case Iso8859_6: enc = QStringDecoder::Latin1; break;
-	case Iso8859_7: enc = QStringDecoder::Latin1; break;
-	case Iso8859_8: enc = QStringDecoder::Latin1; break;
-	case Iso8859_9: enc = QStringDecoder::Latin1; break;
-	case Iso8859_10: enc = QStringDecoder::Latin1; break;
-	case Iso8859_11: enc = QStringDecoder::Latin1; break;
-	case Iso8859_13: enc = QStringDecoder::Latin1; break;
-	case Iso8859_14: enc = QStringDecoder::Latin1; break;
-	case Iso8859_15: enc = QStringDecoder::Latin1; break;
+	case Iso8859_2: encStr = QLatin1String("ISO-8859-2"); break;
+	case Iso8859_3: encStr = QLatin1String("ISO-8859-3"); break;
+	case Iso8859_4: encStr = QLatin1String("ISO-8859-4"); break;
+	case Iso8859_5: encStr = QLatin1String("ISO-8859-5"); break;
+	case Iso8859_6: encStr = QLatin1String("ISO-8859-6"); break;
+	case Iso8859_7: encStr = QLatin1String("ISO-8859-7"); break;
+	case Iso8859_8: encStr = QLatin1String("ISO-8859-8"); break;
+	case Iso8859_9: encStr = QLatin1String("ISO-8859-9"); break;
+	case Iso8859_10: encStr = QLatin1String("ISO-8859-10"); break;
+	case Iso8859_11: encStr = QLatin1String("ISO-8859-11"); break;
+	case Iso8859_13: encStr = QLatin1String("ISO-8859-13"); break;
+	case Iso8859_14: encStr = QLatin1String("ISO-8859-14"); break;
+	case Iso8859_15: encStr = QLatin1String("ISO-8859-15"); break;
 	case Iso10646_ucs2: enc = QStringDecoder::Utf16; break;
 	case Iso2022_kr: enc = QStringDecoder::Latin1; break;
 	case Gb2312: enc = QStringDecoder::Latin1; break;
@@ -336,11 +337,12 @@ QString DvbSiText::convertText(const char *data, int size)
 	}
 
 	QStringDecoder convert(enc);
+	if (!encStr.isEmpty()) {
+		convert = QStringDecoder(encStr);
+	}
 	QByteArray tmp;
 	if (encoding <= Iso8859_15) {
 		// only strip control codes for one-byte character tables
-
-		char *dest = new char[size];
 
 		for (const char *it = data; it != (data + size); ++it) {
 			unsigned char value = *it;
@@ -349,14 +351,10 @@ QString DvbSiText::convertText(const char *data, int size)
 				tmp += value;
 			}
 		}
-
-		QString result = convert(tmp);
-		delete[] dest;
-
-		return result;
+	} else {
+		tmp = QByteArray(data, size);
 	}
 
-	tmp = QByteArray(data, size);
 	return convert(tmp);
 }
 
