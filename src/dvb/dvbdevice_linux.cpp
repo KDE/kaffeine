@@ -62,8 +62,8 @@ extern "C" {
 struct dvbdev {
         time_t stctime;
         char checked;
-        char adapter_name[50];
-        char node_name[75];
+        char adapter_name[265];
+        char node_name[522];
         int adapternum;
         char lnode[20];
 };
@@ -78,7 +78,7 @@ public:
         ~DvbDeviceMonitor()
         {
         }
-        void run() {
+        void run() override {
                 DIR *dvbdir, *adapterdirp;
                 struct dirent *dp, *dp2;
                 struct stat stbuf;
@@ -87,8 +87,8 @@ public:
                 int rv;
                 int ifd;
                 int found=0;
-                char adapterdir[50];
-                char nodename[75];
+                char adapterdir[265];
+                char nodename[522];
                 char buffer[1024];
                 struct pollfd pfd;
                 char firstrun_complete=0;
@@ -134,7 +134,7 @@ public:
                                             strcmp(dp->d_name, "..") == 0)
                                                 continue;
                                         adapter = strtol(&dp->d_name[7], NULL, 10);
-                                        snprintf(adapterdir, 49, "/dev/dvb/%s", dp->d_name);
+                                        snprintf(adapterdir, sizeof(adapterdir), "/dev/dvb/%s", dp->d_name);
                                         adapterdirp = opendir(adapterdir);
                                         if (adapterdirp) {
                                                 while((dp2=readdir(adapterdirp))!=0) {
@@ -142,7 +142,7 @@ public:
                                                         if (strcmp(dp2->d_name, ".")==0 ||
                                                                 strcmp(dp2->d_name, "..")==0)
                                                                 continue;
-                                                        snprintf(nodename, 74, "/dev/dvb/%s/%s", dp->d_name, dp2->d_name);
+                                                        snprintf(nodename, sizeof(nodename), "/dev/dvb/%s/%s", dp->d_name, dp2->d_name);
                                                         rv = stat(nodename, &stbuf);
                                                         for (iter=adapterlist.begin();iter!=adapterlist.end();iter++) {
                                                                 if (strcmp((*iter)->node_name, nodename)==0 && (*iter)->stctime == stbuf.st_ctime) {
