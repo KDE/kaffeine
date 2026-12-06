@@ -89,7 +89,7 @@ private:
 
 	QSystemTrayIcon *trayIcon;
 
-	KShortcutsDialog *shortcuts;
+	KShortcutsDialog *shortcuts = nullptr;
 	KActionCollection *collection;
 	KRecentFilesAction *actionOpenRecent;
 	QToolBar *navigationBar;

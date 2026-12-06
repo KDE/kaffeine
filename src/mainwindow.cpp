@@ -792,8 +792,12 @@ void MainWindow::playDvb()
 
 void MainWindow::configureKeys()
 {
-	shortcuts = new KShortcutsDialog(this);
-	shortcuts->addCollection(collection);
+	if (!shortcuts) {
+		shortcuts = new KShortcutsDialog(this);
+		shortcuts->addCollection(collection);
+	}
+
+	shortcuts->show();
 }
 
 void MainWindow::configureKaffeine()
