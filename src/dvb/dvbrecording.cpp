@@ -576,7 +576,7 @@ void DvbRecordingModel::bindToSqlQuery(SqlKey sqlKey, QSqlQuery &query, int inde
 
 	query.bindValue(index++, recording->name);
 	query.bindValue(index++, recording->channel->name);
-	query.bindValue(index++, recording->begin.toString(Qt::ISODate) + QLatin1Char('Z'));
+	query.bindValue(index++, recording->begin.toString(Qt::ISODate));
 	query.bindValue(index++, recording->duration.toString(Qt::ISODate));
 	query.bindValue(index++, recording->repeat);
 	query.bindValue(index++, recording->subheading);
@@ -613,6 +613,8 @@ bool DvbRecordingModel::insertFromSqlQuery(SqlKey sqlKey, const QSqlQuery &query
 		recording->setSqlKey(sqlKey);
 		recordings.insert(*newRecording, newRecording);
 		return true;
+	} else {
+		qCWarning(logDvb, "Invalid recording");
 	}
 
 	return false;
