@@ -956,7 +956,7 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		}
 		audioStreamBox->setCurrentIndex(audioPids.indexOf(channel->audioPid));
 		gridLayout->addWidget(audioStreamBox, row++, 1);
-	} else {
+	} else if (!pmtParser.audioPids.isEmpty()) {
 		const QPair<int, QString> &it = pmtParser.audioPids.at(0);
 		QString text = QString::number(it.first);
 
