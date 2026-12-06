@@ -111,7 +111,7 @@ DvbEpgModel::DvbEpgModel(DvbManager *manager_, QObject *parent) : QObject(parent
 		stream >> entry.duration;
 
 		if (hasMultilang) {
-			int i, count;
+			qsizetype i, count;
 
 			stream >> count;
 
