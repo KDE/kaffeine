@@ -133,7 +133,8 @@ protected:
 		updatingRow = -1;
 
 		if (item.isValid()) {
-			updatingRow = binaryFind(item);
+			// -1 if the item is not part of this (filtered) model
+			updatingRow = findRow(item);
 		}
 	}
 
@@ -178,7 +179,17 @@ protected:
 	void remove(const ItemType &item)
 	{
 		if (item.isValid()) {
-			int row = binaryFind(item);
+			// The item may not be part of this model at all, e.g. an
+			// expired EPG entry of a channel that is currently filtered
+			// out. binaryFind() would then return the row of a different
+			// item or even items.size(), which leads to removing the
+			// wrong row or to an out of range removeAt() (heap corruption).
+			int row = findRow(item);
+
+			if (row < 0) {
+				return;
+			}
+
 			beginRemoveRows(QModelIndex(), row, row);
 			items.removeAt(row);
 			endRemoveRows();
@@ -196,6 +207,25 @@ protected:
 	}
 
 private:
+	// Returns the row which holds exactly this item, or -1.
+	int findRow(const ItemType &item) const
+	{
+		for (int row = binaryFind(item); row < items.size(); ++row) {
+			const ItemType &current = items.at(row);
+
+			if (current == item) {
+				return row;
+			}
+
+			if (lessThan(item, current)) {
+				break;
+			}
+		}
+
+		// Fallback, in case the sort keys of the item changed in-place
+		return items.indexOf(item);
+	}
+
 	int binaryFind(const ItemType &item) const
 	{
 		return (std::lower_bound(items.constBegin(), items.constEnd(), item, lessThan) -
