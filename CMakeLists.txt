@@ -122,7 +122,65 @@ ki18n_install(po)
 
 if(TARGET KF6::DocTools)
   add_subdirectory(doc)
-  kdoctools_install(po)
+
+  # kdoctools_install(po) creates handbook/manpage targets for every
+  # translation under po/, but some translations reference DocBook entity
+  # files that the installed kdoctools does not ship (e.g. missing language
+  # customization), which makes meinproc6 fail and breaks the whole build.
+  # Probe each language with meinproc6 --check and only feed the validated
+  # ones into the doc build, so unsupported translations are skipped with a
+  # STATUS message instead of failing the build.
+  find_program(KAFFEINE_MEINPROC6 meinproc6)
+  if(NOT KAFFEINE_MEINPROC6)
+    get_target_property(KAFFEINE_MEINPROC6 KF6::meinproc6 IMPORTED_LOCATION)
+  endif()
+
+  if(KAFFEINE_MEINPROC6)
+    set(_kaffeine_po_filtered "${CMAKE_CURRENT_BINARY_DIR}/po-docs-filtered")
+    file(REMOVE_RECURSE "${_kaffeine_po_filtered}")
+    file(MAKE_DIRECTORY "${_kaffeine_po_filtered}")
+
+    file(GLOB _kaffeine_lang_dirs RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/po"
+         "${CMAKE_CURRENT_SOURCE_DIR}/po/*")
+    foreach(_lang ${_kaffeine_lang_dirs})
+      if(NOT IS_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/po/${_lang}")
+        continue()
+      endif()
+
+      file(GLOB_RECURSE _lang_docbooks "${CMAKE_CURRENT_SOURCE_DIR}/po/${_lang}/docs/*.docbook")
+      if(NOT _lang_docbooks)
+        continue()
+      endif()
+
+      set(_lang_ok TRUE)
+      foreach(_docbook ${_lang_docbooks})
+        execute_process(
+          COMMAND "${KAFFEINE_MEINPROC6}" --check --stdout "${_docbook}"
+          OUTPUT_QUIET
+          ERROR_QUIET
+          RESULT_VARIABLE _probe_result
+        )
+        if(NOT _probe_result EQUAL 0)
+          set(_lang_ok FALSE)
+          break()
+        endif()
+      endforeach()
+
+      if(_lang_ok)
+        # Symlink supported languages into a filtered po dir; CMake 3.16 has
+        # no file(CREATE_LINK), but cmake -E create_symlink works everywhere.
+        execute_process(COMMAND "${CMAKE_COMMAND}" -E create_symlink
+          "${CMAKE_CURRENT_SOURCE_DIR}/po/${_lang}"
+          "${_kaffeine_po_filtered}/${_lang}")
+      else()
+        message(STATUS "Skipping doc translation with unsupported DocBook entities: ${_lang}")
+      endif()
+    endforeach()
+
+    kdoctools_install("${_kaffeine_po_filtered}")
+  else()
+    message(WARNING "meinproc6 not found; skipping translated documentation")
+  endif()
 endif()
 
 if(BUILD_TOOLS)
