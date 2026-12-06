@@ -73,14 +73,14 @@ QPixmap DvbOsd::paintOsd(QRect &rect, const QFont &font, Qt::LayoutDirection)
 	QFont osdFont = font;
 	osdFont.setPointSize(20);
 
-	QString timeString = QLocale().toString(QTime::currentTime());
+	QString timeString = QLocale().toString(QTime::currentTime(), QLocale::ShortFormat);
 	QString entryString;
 	QString lang(manager->currentEpgLanguage);
 	int elapsedTime = 0;
 	int totalTime = 0;
 
 	if (firstEntry.channel.isValid()) {
-		entryString = QLocale().toString(firstEntry.begin.toLocalTime().time())
+		entryString = QLocale().toString(firstEntry.begin.toLocalTime().time(), QLocale::ShortFormat)
 			+ QLatin1Char(' ') + firstEntry.title(lang);
 		elapsedTime = firstEntry.begin.secsTo(QDateTime::currentDateTime());
 		totalTime = QTime(0, 0, 0).secsTo(firstEntry.duration);
@@ -88,7 +88,7 @@ QPixmap DvbOsd::paintOsd(QRect &rect, const QFont &font, Qt::LayoutDirection)
 
 	if ((level == ShortOsd) && secondEntry.channel.isValid()) {
 		entryString = entryString + QLatin1Char('\n') +
-			QLocale().toString(secondEntry.begin.toLocalTime().time()) +
+			QLocale().toString(secondEntry.begin.toLocalTime().time(), QLocale::ShortFormat) +
 			QLatin1Char(' ') + secondEntry.title(lang);
 	}
 
