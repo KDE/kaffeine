@@ -108,6 +108,7 @@ private slots:
 	void appendUrls(const QList<QUrl> &urls);
 	void appendPlaylist(Playlist *playlist, bool playImmediately);
 	void updateTrackLength(int length);
+	void savePlaylistMode();
 	void updateTrackMetadata(const QMap<MediaWidget::MetadataType, QString> &metadata);
 
 private:

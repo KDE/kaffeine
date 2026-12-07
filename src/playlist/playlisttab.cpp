@@ -21,7 +21,9 @@
 #include "../log.h"
 
 #include <KActionCollection>
+#include <KConfigGroup>
 #include <KFileWidget>
+#include <KSharedConfig>
 #include <QAction>
 #include <QBoxLayout>
 #include <QFileDialog>
@@ -402,6 +404,14 @@ PlaylistTab::PlaylistTab(QMenu *menu, KActionCollection *collection, MediaWidget
 	randomAction->setCheckable(true);
 	menu->addAction(collection->addAction(QLatin1String("playlist_random"), randomAction));
 
+	KConfigGroup cfg = KSharedConfig::openConfig()->group("Playlist");
+	repeatAction->setChecked(cfg.readEntry("Repeat", false));
+	randomAction->setChecked(cfg.readEntry("Random", false));
+	connect(repeatAction, &QAction::toggled,
+		this, &PlaylistTab::savePlaylistMode);
+	connect(randomAction, &QAction::toggled,
+		this, &PlaylistTab::savePlaylistMode);
+
 	QAction *addSubtitleAction =
 		new QAction(QIcon::fromTheme(QLatin1String("application-x-subrip"), QIcon(":application-x-subrip")), i18n("Add Subtitle"), this);
 	collection->addAction(QLatin1String("playlist_add_subtitle"), addSubtitleAction);
@@ -575,6 +585,13 @@ void PlaylistTab::removeTrack(int row)
 	if ((row >= 0) && (row < currentPlaylist->tracks.size())) {
 		playlistModel->removeRows(currentPlaylist, row, 1);
 	}
+}
+
+void PlaylistTab::savePlaylistMode()
+{
+	KConfigGroup cfg = KSharedConfig::openConfig()->group("Playlist");
+	cfg.writeEntry("Repeat", repeatAction->isChecked());
+	cfg.writeEntry("Random", randomAction->isChecked());
 }
 
 void PlaylistTab::setRandom(bool random)
