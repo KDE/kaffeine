@@ -899,9 +899,15 @@ void PlaylistTab::savePlaylist(bool askName)
 		format = Playlist::XSPF;
 	}
 
-	if (format != Playlist::Invalid) {
-		playlist->save(format);
+	if (format == Playlist::Invalid) {
+		// No known extension in the name: save as XSPF instead of
+		// silently doing nothing (BUG: 457786).
+		url = url.resolved(QUrl(fileName + QStringLiteral(".xspf")));
+		format = Playlist::XSPF;
 	}
+
+	playlist->url = url;
+	playlist->save(format);
 }
 
 #include "moc_playlisttab.cpp"
