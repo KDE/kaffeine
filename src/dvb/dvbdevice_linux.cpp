@@ -1369,8 +1369,6 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 	    }
 	case DvbTransponderBase::IsdbT: {
 		IsdbTTransponder *isdbTTransponder = transponder.as<IsdbTTransponder>();
-		int i;
-		uint32_t layers = 0;
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_FREQUENCY, &value);
 		isdbTTransponder->frequency = (int)value;
@@ -1393,11 +1391,6 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 		isdbTTransponder->sbSegmentCount = (int)value;
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYER_ENABLED, &value);
-		layers = (int)value;
-		for (i = 0; i < 3; ++i) {
-			if (isdbTTransponder->layerEnabled[i])
-				layers |= 1 << i;
-		}
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERA_FEC, &value);
 		isdbTTransponder->fecRate[0] = DvbtoFecRate(value);
