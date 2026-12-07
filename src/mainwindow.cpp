@@ -844,9 +844,13 @@ void MainWindow::closeEvent(QCloseEvent *event)
 
 	if (!ok) {
 		event->ignore();
-	} else {
-		MainWindow::close();
+		return;
 	}
+
+	// mainWindow::close() would run the prompt check a second time
+	writeSettings();
+	mediaWidget->stop();
+	event->accept();
 }
 
 bool MainWindow::event(QEvent *event)
