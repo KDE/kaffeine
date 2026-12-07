@@ -730,6 +730,11 @@ void DvbLiveViewInternal::processData(const char data[188])
 
 	if (!timeShiftFile.isOpen()) {
 		if (writeFd >= 0) {
+			if (buffers.size() >= MaxPendingBuffers) {
+				// The pipe consumer is stalling; drop the oldest
+				// data to keep the queue bounded.
+				buffers.removeFirst();
+			}
 			buffers.append(buffer);
 			writeToPipe();
 			if (emptyBuffer) {

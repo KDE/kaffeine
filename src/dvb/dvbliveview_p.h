@@ -60,6 +60,11 @@ class DvbLiveViewInternal : public QObject, public DvbPidFilter, public MediaSou
 {
 	Q_OBJECT
 public:
+	// Maximum amount of data queued for the playback pipe. When the
+	// consumer stalls, the oldest data is dropped instead of the
+	// queue growing without bound.
+	static const int MaxPendingBuffers = 100;
+
 	explicit DvbLiveViewInternal(QObject *parent);
 	~DvbLiveViewInternal();
 
