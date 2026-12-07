@@ -32,6 +32,7 @@
 #include <QDBusInterface>
 #include <QEvent>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QLabel>
 #include <QMenu>
 #include <QMimeData>
@@ -1376,12 +1377,48 @@ void MediaWidget::dragEnterEvent(QDragEnterEvent *event)
 	}
 }
 
+static bool isSubtitleFile(const QUrl &url)
+{
+	static const char *extensions[] = {
+		"cdg", "idx", "srt", "sub", "utf", "ass", "ssa", "aqt",
+		"jss", "psb", "rt", "smi", "txt", "smil", "stl", "usf",
+		"dks", "pjs", "mpl2", "mks", "vtt", "ttml", "dfxp", nullptr
+	};
+	const QString suffix = QFileInfo(url.toLocalFile()).suffix().toLower();
+
+	for (const char **ext = extensions; *ext; ++ext) {
+		if (suffix == QLatin1String(*ext)) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 void MediaWidget::dropEvent(QDropEvent *event)
 {
 	const QMimeData *mimeData = event->mimeData();
 
 	if (mimeData->hasUrls()) {
-		emit playlistUrlsDropped(mimeData->urls());
+		QList<QUrl> mediaUrls;
+		QList<QUrl> subtitleUrls;
+
+		for (const QUrl &url : mimeData->urls()) {
+			if (isSubtitleFile(url)) {
+				subtitleUrls.append(url);
+			} else {
+				mediaUrls.append(url);
+			}
+		}
+
+		for (const QUrl &url : subtitleUrls) {
+			setSubtitle(url);
+		}
+
+		if (!mediaUrls.isEmpty()) {
+			emit playlistUrlsDropped(mediaUrls);
+		}
+
 		event->acceptProposedAction();
 	}
 }
