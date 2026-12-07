@@ -461,12 +461,16 @@ void MainWindow::readSettings()
     } else {
         restoreGeometry(geometry);
     }
+    const QByteArray state = settings.value("windowState", QByteArray()).toByteArray();
+    if (!state.isEmpty())
+        restoreState(state);
 }
 
 void MainWindow::writeSettings()
 {
     QSettings settings(QCoreApplication::organizationName(), QCoreApplication::applicationName());
     settings.setValue("geometry", saveGeometry());
+    settings.setValue("windowState", saveState());
 }
 
 MainWindow::MainWindow(KAboutData *aboutData, QCommandLineParser *parser)
