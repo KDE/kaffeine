@@ -38,6 +38,8 @@
 #include "dvbepgdialog.h"
 #include "dvbepgdialog_p.h"
 #include "dvbmanager.h"
+#include "dvbliveview.h"
+#include "mainwindow.h"
 #include "../iso-codes.h"
 
 DvbEpgDialog::DvbEpgDialog(DvbManager *manager_, QWidget *parent) : QDialog(parent),
@@ -64,6 +66,8 @@ DvbEpgDialog::DvbEpgDialog(DvbManager *manager_, QWidget *parent) : QDialog(pare
 	channelView->setRootIsDecorated(false);
 	connect(channelView->selectionModel(), SIGNAL(currentChanged(QModelIndex,QModelIndex)),
 		this, SLOT(channelActivated(QModelIndex)));
+	connect(channelView, SIGNAL(activated(QModelIndex)),
+		this, SLOT(channelTuned(QModelIndex)));
 	mainLayout->addWidget(channelView);
 
 	QBoxLayout *rightLayout = new QVBoxLayout();
@@ -190,6 +194,26 @@ void DvbEpgDialog::channelActivated(const QModelIndex &index)
 
 	epgTableModel->setChannelFilter(epgChannelTableModel->value(index));
 	epgView->setCurrentIndex(epgTableModel->index(0, 0));
+}
+
+void DvbEpgDialog::channelTuned(const QModelIndex &index)
+{
+	if (!index.isValid())
+		return;
+
+	const DvbSharedChannel &channel = epgChannelTableModel->value(index);
+
+	if (!channel.isValid())
+		return;
+
+	manager->getLiveView()->playChannel(channel);
+
+	/* The tuned channel is only visible on the Television tab. */
+	QWidget *w = parentWidget();
+	while (w && !qobject_cast<MainWindow *>(w))
+		w = w->parentWidget();
+	if (w)
+		qobject_cast<MainWindow *>(w)->activateTab(MainWindow::DvbTabId);
 }
 
 void DvbEpgDialog::languageChanged(const QString lang)

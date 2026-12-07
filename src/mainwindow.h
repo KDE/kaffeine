@@ -48,6 +48,16 @@ public:
 	void run();
 	void parseArgs(const QString workingDirectory = "");
 
+	enum TabIndex {
+		StartTabId = 0,
+		PlayerTabId = 1,
+		PlaylistTabId = 2,
+		DvbTabId = 3
+	};
+
+	public slots:
+	void activateTab(int tabIndex);
+
 signals:
 	void mayCloseApplication(bool *ok, QWidget *parent);
 
@@ -65,17 +75,10 @@ private slots:
 	void configureKeys();
 	void configureKaffeine();
 	void navigationBarOrientationChanged(Qt::Orientation orientation);
-	void activateTab(int tabIndex);
 	void hideCursor();
 	void trayShowHide(QSystemTrayIcon::ActivationReason reason);
 
 private:
-	enum TabIndex {
-		StartTabId = 0,
-		PlayerTabId = 1,
-		PlaylistTabId = 2,
-		DvbTabId = 3
-	};
 
 	void readSettings();
 	void writeSettings();
