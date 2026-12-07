@@ -264,6 +264,15 @@ void MainWindow::run()
 	action = KStandardAction::preferences(this, SLOT(configureKaffeine()), collection);
 	menu->addAction(collection->addAction(QLatin1String("settings_kaffeine"), action));
 
+	action = new QAction(this);
+	action->setText(i18n("Toggle Menu Bar"));
+	action->setShortcut(Qt::CTRL | Qt::Key_M);
+	connect(action, &QAction::triggered, this, [this, menuBar]() {
+		/* Toggle the menu bar visibility, like other Plasma apps. */
+		menuBar->setVisible(!menuBar->isVisible());
+	});
+	collection->addAction(QLatin1String("settings_toggle_menu_bar"), action);
+
 	menuBar->addSeparator();
 	KHelpMenu *helpMenu = new KHelpMenu(this, *aboutData);
 	menuBar->addMenu(helpMenu->menu());

@@ -1607,6 +1607,31 @@ In order to simplify the use of the &kaffeine;, this menu only contains two menu
 </sect1>
 </chapter>
 
+<chapter id="keyboard-shortcuts">
+<title>Keyboard Shortcuts</title>
+
+<para>
+  The following key combinations work in the &kaffeine; main window,
+  no matter which menu is focused.
+</para>
+
+<variablelist>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap>Ctrl</keycap> <keycap>M</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para>
+	Toggles the visibility of the menubar.
+      </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+</chapter>
+
 <chapter id="credits">
 <title>Copyright and License</title>
 
