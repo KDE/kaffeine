@@ -870,10 +870,10 @@ void MediaWidget::setVolume(int volume)
 
 void MediaWidget::setVolumeUnderMouse(int volume)
 {
+	setVolume(volume);
+
 	if (volume == 100 || !volume)
 		osdWidget->showText(i18nc("osd", "Volume: %1%", volume), 1500);
-	else
-		setVolume(volume);
 }
 
 void MediaWidget::toggleMuted()
