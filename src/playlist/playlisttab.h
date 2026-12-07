@@ -110,11 +110,13 @@ private slots:
 	void updateTrackLength(int length);
 	void savePlaylistMode();
 	void updateTrackMetadata(const QMap<MediaWidget::MetadataType, QString> &metadata);
+	void fileViewChanged(QAbstractItemView *view);
 
 private:
 	static QString subtitleExtensionFilter(); // usable for KFileDialog::setFilter()
 	void activate() override;
 	void savePlaylist(bool askName);
+	bool eventFilter(QObject *watched, QEvent *event) override;
 
 	MediaWidget *mediaWidget;
 	QLayout *mediaLayout;

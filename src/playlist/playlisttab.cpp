@@ -35,6 +35,10 @@
 #include <QTimer>
 #include <QToolButton>
 
+#include <KDirModel>
+#include <KDirOperator>
+#include <kdirsortfilterproxymodel.h>
+
 #if QT_VERSION >= 0x050a00
 #  include <QRandomGenerator>
 #endif
@@ -637,12 +641,59 @@ void PlaylistTab::createFileWidget()
 	fileWidget->setMode(KFile::Files | KFile::ExistingOnly);
 	fileWidgetSplitter->setStretchFactor(1, 1);
 
+	// let Enter in the file list play the selected file, while keeping the
+	// keyboard focus on the list so the user can move on to the next file
+	foreach (QAbstractItemView *view, fileWidget->findChildren<QAbstractItemView *>()) {
+		if (qobject_cast<KDirSortFilterProxyModel *>(view->model())) {
+			view->installEventFilter(this);
+		}
+	}
+
+	connect(fileWidget->dirOperator(), SIGNAL(viewChanged(QAbstractItemView*)),
+		this, SLOT(fileViewChanged(QAbstractItemView*)));
+
 	// KFileWidget creates a QUrlComboBox without layout (!), which steals the focus:
 	//     kDebug() << QApplication::focusWidget();
 	//     kDebug() << QApplication::focusWidget()->layout();
 	// Let's reclaim the focus (and give it back to the main window).
 	// FIXME report issue
 	window()->setFocus();
+}
+
+void PlaylistTab::fileViewChanged(QAbstractItemView *view)
+{
+	if (qobject_cast<KDirSortFilterProxyModel *>(view->model())) {
+		view->installEventFilter(this);
+	}
+}
+
+bool PlaylistTab::eventFilter(QObject *watched, QEvent *event)
+{
+	if (event->type() == QEvent::KeyPress) {
+		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
+
+		if ((keyEvent->key() == Qt::Key_Return) || (keyEvent->key() == Qt::Key_Enter)) {
+			QAbstractItemView *view = qobject_cast<QAbstractItemView *>(watched);
+			KDirSortFilterProxyModel *proxyModel =
+				qobject_cast<KDirSortFilterProxyModel *>(view ? view->model() : NULL);
+			QModelIndex index = view ? view->currentIndex() : QModelIndex();
+			QModelIndex sourceIndex = proxyModel ? proxyModel->mapToSource(index) : QModelIndex();
+			KDirModel *dirModel =
+				qobject_cast<KDirModel *>(proxyModel ? proxyModel->sourceModel() : NULL);
+
+			if (dirModel && sourceIndex.isValid()) {
+				KFileItem item = dirModel->itemForIndex(sourceIndex);
+
+				if (!item.isNull() && !item.isDir()) {
+					appendUrls(QList<QUrl>() << item.url());
+					keyEvent->accept();
+					return true;
+				}
+			}
+		}
+	}
+
+	return QWidget::eventFilter(watched, event);
 }
 
 void PlaylistTab::newPlaylist()
