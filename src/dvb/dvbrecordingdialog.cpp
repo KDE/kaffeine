@@ -257,7 +257,7 @@ QVariant DvbRecordingTableModel::headerData(int section, Qt::Orientation orienta
 		case 2:
 			return i18nc("@title:column tv show", "Start");
 		case 3:
-			return i18nc("@title:column tv show", "Duration");
+			return i18nc("@title:column tv show", "End");
 		case 4:
 			return i18nc("@title:column tv show", "Disabled");
 		}
@@ -301,7 +301,9 @@ QVariant DvbRecordingTableModel::data(const QModelIndex &index, int role) const
 			case 2:
 				return QLocale().toString((recording->begin.toLocalTime()), QLocale::ShortFormat);
 			case 3:
-				return recording->duration.toString("HH:mm");
+				return QLocale().toString(recording->begin.toLocalTime()
+						      .addSecs(QTime(0, 0, 0).secsTo(recording->duration)),
+					       QLocale::ShortFormat);
 			case 4:
 				if (recording->disabled) {
 					return i18n("Disabled");
