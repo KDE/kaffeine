@@ -21,6 +21,7 @@
 #include "../log.h"
 
 #include <QDir>
+#include <QDirIterator>
 #include <QDomDocument>
 #include <QLocale>
 #include <QMimeData>
@@ -691,15 +692,16 @@ void PlaylistModel::insertUrls(Playlist *playlist, int row, const QList<QUrl> &u
 		QString localFile = url.toLocalFile();
 
 		if (!localFile.isEmpty() && QFileInfo(localFile).isDir()) {
-			QDir dir(localFile);
 			QString extensionFilter = MediaWidget::extensionFilter();
 			extensionFilter.truncate(extensionFilter.indexOf(QLatin1Char('|')));
-			QStringList entries = dir.entryList(extensionFilter.split(QLatin1Char(' ')),
-				QDir::Files, QDir::Name | QDir::LocaleAware);
 
-			for (int i = 0; i < entries.size(); ++i) {
-				const QString &entry = entries.at(i);
-				processedUrls.append(QUrl::fromLocalFile(dir.filePath(entry)));
+			QDirIterator dirIt(localFile, extensionFilter.split(QLatin1Char(' ')),
+				QDir::Files | QDir::NoDotAndDotDot,
+				QDirIterator::Subdirectories);
+
+			while (dirIt.hasNext()) {
+				dirIt.next();
+				processedUrls.append(QUrl::fromLocalFile(dirIt.filePath()));
 			}
 		} else {
 			processedUrls.append(url);
