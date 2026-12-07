@@ -84,7 +84,7 @@ private slots:
 private:
 	void activate() override;
 	void playChannel(const DvbSharedChannel &channel, const QModelIndex &index);
-	DvbSharedRecording *getInstantRecording(DvbSharedChannel ch);
+	DvbSharedRecording getInstantRecording(DvbSharedChannel ch);
 
 	MediaWidget *mediaWidget;
 	DvbManager *manager;

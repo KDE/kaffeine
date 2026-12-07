@@ -566,7 +566,7 @@ void DvbTab::activate()
 void DvbTab::playChannel(const DvbSharedChannel &channel, const QModelIndex &index)
 {
 	QIcon *icon;
-	DvbSharedRecording *recording;
+	DvbSharedRecording recording;
 	bool isRecording;
 
 	if (!channel.isValid()) {
@@ -580,8 +580,8 @@ void DvbTab::playChannel(const DvbSharedChannel &channel, const QModelIndex &ind
 
 	recording = getInstantRecording(channel);
 
-	if (recording) {
-		instantRecording = *recording;
+	if (recording.isValid()) {
+		instantRecording = recording;
 		isRecording = true;
 		icon = &mediaRecordIcon;
 	} else {
@@ -601,13 +601,15 @@ void DvbTab::playChannel(const DvbSharedChannel &channel, const QModelIndex &ind
 	}
 }
 
-DvbSharedRecording *DvbTab::getInstantRecording(DvbSharedChannel ch) {
-	for (DvbSharedRecording &rec : instantRecordings) {
-		if (rec.constData()->channel == ch)
-			return &rec;
+DvbSharedRecording DvbTab::getInstantRecording(DvbSharedChannel ch) {
+	QListIterator<DvbSharedRecording> i(instantRecordings);
+	while (i.hasNext()) {
+		DvbSharedRecording r = i.next();
+		if (r.constData()->channel == ch)
+			return r;
 	}
 
-	return NULL;
+	return DvbSharedRecording();
 }
 
 #include "moc_dvbtab.cpp"
