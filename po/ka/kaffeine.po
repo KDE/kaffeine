@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 02:56+0000\n"
+"POT-Creation-Date: 2026-12-08 00:59+0000\n"
 "PO-Revision-Date: 2023-06-29 06:29+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
@@ -152,8 +152,8 @@ msgid "Edit"
 msgstr "ჩასწორება"
 
 #: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:728
-#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:410
-#: playlist/playlisttab.cpp:430
+#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:424
+#: playlist/playlisttab.cpp:444
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
@@ -862,512 +862,512 @@ msgstr "Bandstacked"
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "მაღალი დიაპაზონი: %1 მჰც-დან %2 მჰც-მდე"
 
-#: dvb/dvbepg.cpp:649
+#: dvb/dvbepg.cpp:650
 msgid "Detective"
 msgstr "დეტექტივი"
 
-#: dvb/dvbepg.cpp:650
+#: dvb/dvbepg.cpp:651
 msgid "Adventure"
 msgstr "თავგადასავალი"
 
-#: dvb/dvbepg.cpp:651
+#: dvb/dvbepg.cpp:652
 msgid "Science Fiction"
 msgstr "სამეცნიერო ფანტასტიკა"
 
-#: dvb/dvbepg.cpp:652
+#: dvb/dvbepg.cpp:653
 msgid "Comedy"
 msgstr "კომედია"
 
-#: dvb/dvbepg.cpp:653
+#: dvb/dvbepg.cpp:654
 msgid "Soap"
 msgstr "საპონი"
 
-#: dvb/dvbepg.cpp:654
+#: dvb/dvbepg.cpp:655
 msgid "Romance"
 msgstr "რომანტიკა"
 
-#: dvb/dvbepg.cpp:655 dvb/dvbepg.cpp:706
+#: dvb/dvbepg.cpp:656 dvb/dvbepg.cpp:707
 msgid "Classical"
 msgstr "კლასიკა"
 
-#: dvb/dvbepg.cpp:656
+#: dvb/dvbepg.cpp:657
 msgid "Adult"
 msgstr "ზრდასრულთა"
 
-#: dvb/dvbepg.cpp:657 dvb/dvbepg.cpp:792
+#: dvb/dvbepg.cpp:658 dvb/dvbepg.cpp:793
 msgid "User defined"
 msgstr "მომხმარებლის მიერ განსაზღვრული"
 
-#: dvb/dvbepg.cpp:662
+#: dvb/dvbepg.cpp:663
 msgid "Weather"
 msgstr "ამინდი"
 
-#: dvb/dvbepg.cpp:663 dvb/dvbepg.cpp:680 dvb/dvbepg.cpp:725 dvb/dvbepg.cpp:732
+#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:681 dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:733
 msgid "Magazine"
 msgstr "ჟურნალი"
 
-#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:824
+#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:825
 msgid "Documentary"
 msgstr "დოკუმენტური"
 
-#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:860
+#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:861
 msgid "Discussion"
 msgstr "კამათი"
 
-#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:674 dvb/dvbepg.cpp:690 dvb/dvbepg.cpp:700
-#: dvb/dvbepg.cpp:711 dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:735 dvb/dvbepg.cpp:747
-#: dvb/dvbepg.cpp:759 dvb/dvbepg.cpp:768
+#: dvb/dvbepg.cpp:667 dvb/dvbepg.cpp:675 dvb/dvbepg.cpp:691 dvb/dvbepg.cpp:701
+#: dvb/dvbepg.cpp:712 dvb/dvbepg.cpp:728 dvb/dvbepg.cpp:736 dvb/dvbepg.cpp:748
+#: dvb/dvbepg.cpp:760 dvb/dvbepg.cpp:769
 msgid "User Defined"
 msgstr "საწყისი სამომხმარებლო"
 
-#: dvb/dvbepg.cpp:671
+#: dvb/dvbepg.cpp:672
 msgid "Quiz"
 msgstr "ქვიზი"
 
-#: dvb/dvbepg.cpp:672 dvb/dvbepg.cpp:802
+#: dvb/dvbepg.cpp:673 dvb/dvbepg.cpp:803
 msgid "Variety"
 msgstr "სხვადასხვა"
 
-#: dvb/dvbepg.cpp:673
+#: dvb/dvbepg.cpp:674
 msgid "Talk"
 msgstr "საუბარი"
 
-#: dvb/dvbepg.cpp:679
+#: dvb/dvbepg.cpp:680
 msgid "Events"
 msgstr "მოვლენები"
 
-#: dvb/dvbepg.cpp:681
+#: dvb/dvbepg.cpp:682
 msgid "Football"
 msgstr "ფეხბურთი"
 
-#: dvb/dvbepg.cpp:682
+#: dvb/dvbepg.cpp:683
 msgid "Tennis"
 msgstr "ტენისი"
 
-#: dvb/dvbepg.cpp:683
+#: dvb/dvbepg.cpp:684
 msgid "Team"
 msgstr "გუნდი"
 
-#: dvb/dvbepg.cpp:684
+#: dvb/dvbepg.cpp:685
 msgid "Athletics"
 msgstr "ათლეტიკა"
 
-#: dvb/dvbepg.cpp:685
+#: dvb/dvbepg.cpp:686
 msgid "Motor"
 msgstr "მოტორი"
 
-#: dvb/dvbepg.cpp:686
+#: dvb/dvbepg.cpp:687
 msgid "Water"
 msgstr "წყალი"
 
-#: dvb/dvbepg.cpp:687
+#: dvb/dvbepg.cpp:688
 msgid "Winter"
 msgstr "ზამთარი"
 
-#: dvb/dvbepg.cpp:688
+#: dvb/dvbepg.cpp:689
 msgid "Equestrian"
 msgstr "საცხენოსნო"
 
-#: dvb/dvbepg.cpp:689
+#: dvb/dvbepg.cpp:690
 msgid "Martial"
 msgstr "საბრძოლო"
 
-#: dvb/dvbepg.cpp:695
+#: dvb/dvbepg.cpp:696
 msgid "Preschool"
 msgstr "ბაღი"
 
-#: dvb/dvbepg.cpp:696
+#: dvb/dvbepg.cpp:697
 msgid "06 to 14"
 msgstr "06-დან 14-მდე"
 
-#: dvb/dvbepg.cpp:697
+#: dvb/dvbepg.cpp:698
 msgid "10 to 16"
 msgstr "10-დან 16-მდე"
 
-#: dvb/dvbepg.cpp:698
+#: dvb/dvbepg.cpp:699
 msgid "Educational"
 msgstr "საგანმანათლებლო"
 
-#: dvb/dvbepg.cpp:699
+#: dvb/dvbepg.cpp:700
 msgid "Cartoons"
 msgstr "მულტფილმი"
 
-#: dvb/dvbepg.cpp:705
+#: dvb/dvbepg.cpp:706
 msgid "Poprock"
 msgstr "პოპროკი"
 
-#: dvb/dvbepg.cpp:707
+#: dvb/dvbepg.cpp:708
 msgid "Folk"
 msgstr "ფოლკი"
 
-#: dvb/dvbepg.cpp:708
+#: dvb/dvbepg.cpp:709
 msgid "Jazz"
 msgstr "ჯაზი"
 
-#: dvb/dvbepg.cpp:709
+#: dvb/dvbepg.cpp:710
 msgid "Opera"
 msgstr "Opera"
 
-#: dvb/dvbepg.cpp:710
+#: dvb/dvbepg.cpp:711
 msgid "Ballet"
 msgstr "ბალეტი"
 
-#: dvb/dvbepg.cpp:716
+#: dvb/dvbepg.cpp:717
 msgid "Performance"
 msgstr "წარმადობა"
 
-#: dvb/dvbepg.cpp:717
+#: dvb/dvbepg.cpp:718
 msgid "Fine Arts"
 msgstr "სახვითი ხელოვნება"
 
-#: dvb/dvbepg.cpp:718 dvb/dvbepg.cpp:867
+#: dvb/dvbepg.cpp:719 dvb/dvbepg.cpp:868
 msgid "Religion"
 msgstr "რელიგია"
 
-#: dvb/dvbepg.cpp:719
+#: dvb/dvbepg.cpp:720
 msgid "Traditional"
 msgstr "ტრადიციული"
 
-#: dvb/dvbepg.cpp:720
+#: dvb/dvbepg.cpp:721
 msgid "Literature"
 msgstr "ლიტერატურა"
 
-#: dvb/dvbepg.cpp:721
+#: dvb/dvbepg.cpp:722
 msgid "Cinema"
 msgstr "კინო"
 
-#: dvb/dvbepg.cpp:722
+#: dvb/dvbepg.cpp:723
 msgid "Experimental"
 msgstr "ექსპერიმენტალური"
 
-#: dvb/dvbepg.cpp:723
+#: dvb/dvbepg.cpp:724
 msgid "Press"
 msgstr "დააჭირე"
 
-#: dvb/dvbepg.cpp:724
+#: dvb/dvbepg.cpp:725
 msgid "New Media"
 msgstr "ახალი მედია"
 
-#: dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:845
+#: dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:846
 msgid "Fashion"
 msgstr "მოდა"
 
-#: dvb/dvbepg.cpp:733
+#: dvb/dvbepg.cpp:734
 msgid "Advisory"
 msgstr "საკონსულტაციო"
 
-#: dvb/dvbepg.cpp:734
+#: dvb/dvbepg.cpp:735
 msgid "People"
 msgstr "ხალხი"
 
-#: dvb/dvbepg.cpp:740
+#: dvb/dvbepg.cpp:741
 msgid "Nature"
 msgstr "ბუნება"
 
-#: dvb/dvbepg.cpp:741
+#: dvb/dvbepg.cpp:742
 msgid "Technology"
 msgstr "ტექნოლოგია"
 
-#: dvb/dvbepg.cpp:742
+#: dvb/dvbepg.cpp:743
 msgid "Medicine"
 msgstr "მედიცინა"
 
-#: dvb/dvbepg.cpp:743
+#: dvb/dvbepg.cpp:744
 msgid "Foreign"
 msgstr "უცხო"
 
-#: dvb/dvbepg.cpp:744 dvb/dvbepg.cpp:785
+#: dvb/dvbepg.cpp:745 dvb/dvbepg.cpp:786
 msgid "Social"
 msgstr "სოციალური"
 
-#: dvb/dvbepg.cpp:745
+#: dvb/dvbepg.cpp:746
 msgid "Further"
 msgstr "შემდეგ"
 
-#: dvb/dvbepg.cpp:746
+#: dvb/dvbepg.cpp:747
 msgid "Language"
 msgstr "ენა"
 
-#: dvb/dvbepg.cpp:752 dvb/dvbepg.cpp:848
+#: dvb/dvbepg.cpp:753 dvb/dvbepg.cpp:849
 msgid "Travel"
 msgstr "მოგზაურობა"
 
-#: dvb/dvbepg.cpp:753
+#: dvb/dvbepg.cpp:754
 msgid "Handicraft"
 msgstr "ხელნაკეთი"
 
-#: dvb/dvbepg.cpp:754
+#: dvb/dvbepg.cpp:755
 msgid "Motoring"
 msgstr "მანქანები"
 
-#: dvb/dvbepg.cpp:755
+#: dvb/dvbepg.cpp:756
 msgid "Fitness"
 msgstr "ფიტნესი"
 
-#: dvb/dvbepg.cpp:756 dvb/dvbepg.cpp:844
+#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:845
 msgid "Cooking"
 msgstr "კულინარია"
 
-#: dvb/dvbepg.cpp:757
+#: dvb/dvbepg.cpp:758
 msgid "Shopping"
 msgstr "შოპინგი"
 
-#: dvb/dvbepg.cpp:758
+#: dvb/dvbepg.cpp:759
 msgid "Gardening"
 msgstr "მებაღეობა"
 
-#: dvb/dvbepg.cpp:763 iso-codes.cpp:125 iso-codes.cpp:155
+#: dvb/dvbepg.cpp:764 iso-codes.cpp:125 iso-codes.cpp:155
 #, kde-format
 msgid "Original Language"
 msgstr "საწყისი ენა"
 
-#: dvb/dvbepg.cpp:764
+#: dvb/dvbepg.cpp:765
 msgid "Black and White "
 msgstr "შავთეთრი "
 
-#: dvb/dvbepg.cpp:765
+#: dvb/dvbepg.cpp:766
 msgid "Unpublished"
 msgstr "გამოუქვეყნებელი"
 
-#: dvb/dvbepg.cpp:766
+#: dvb/dvbepg.cpp:767
 msgid "Live"
 msgstr "მიმდინარე"
 
-#: dvb/dvbepg.cpp:767
+#: dvb/dvbepg.cpp:768
 msgid "Planostereoscopic"
 msgstr "3D"
 
-#: dvb/dvbepg.cpp:769
+#: dvb/dvbepg.cpp:770
 msgid "User Defined 1"
 msgstr "მომხმარებლის მიერ აღწერილი 1"
 
-#: dvb/dvbepg.cpp:770
+#: dvb/dvbepg.cpp:771
 msgid "User Defined 2"
 msgstr "მომხმარებლის მიერ აღწერილი 2"
 
-#: dvb/dvbepg.cpp:771
+#: dvb/dvbepg.cpp:772
 msgid "User Defined 3"
 msgstr "მომხმარებლის მიერ აღწერილი 3"
 
-#: dvb/dvbepg.cpp:772
+#: dvb/dvbepg.cpp:773
 msgid "User Defined 4"
 msgstr "მომხმარებლის მიერ აღწერილი 4"
 
-#: dvb/dvbepg.cpp:777
+#: dvb/dvbepg.cpp:778
 msgid "Undefined"
 msgstr "გაურკვეველი"
 
-#: dvb/dvbepg.cpp:778 dvb/dvbepg.cpp:808
+#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:809
 msgid "Movie"
 msgstr "ფილმი"
 
-#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:796 dvb/dvbepg.cpp:822
+#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:797 dvb/dvbepg.cpp:823
 msgid "News"
 msgstr "სიახლეები"
 
-#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:836
+#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:837
 msgid "Show"
 msgstr "ჩვენება"
 
-#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:797
+#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:798
 msgid "Sports"
 msgstr "სპორტი"
 
-#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:806
+#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:807
 msgid "Children"
 msgstr "ბავშვები"
 
-#: dvb/dvbepg.cpp:783
+#: dvb/dvbepg.cpp:784
 msgid "Music"
 msgstr "მუსიკა"
 
-#: dvb/dvbepg.cpp:784
+#: dvb/dvbepg.cpp:785
 msgid "Culture"
 msgstr "კულტურა"
 
-#: dvb/dvbepg.cpp:786 dvb/dvbepg.cpp:798
+#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:799
 msgid "Education"
 msgstr "განათლება"
 
-#: dvb/dvbepg.cpp:787
+#: dvb/dvbepg.cpp:788
 msgid "Leisure"
 msgstr "დასვენება"
 
-#: dvb/dvbepg.cpp:788
+#: dvb/dvbepg.cpp:789
 msgid "Special"
 msgstr "სპეციალური"
 
-#: dvb/dvbepg.cpp:789 dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791
+#: dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:792
 msgid "Reserved"
 msgstr "რეზერვირებული"
 
-#: dvb/dvbepg.cpp:799
+#: dvb/dvbepg.cpp:800
 msgid "Soap opera"
 msgstr "საპნის ოპერა"
 
-#: dvb/dvbepg.cpp:800
+#: dvb/dvbepg.cpp:801
 msgid "Mini-series"
 msgstr "მინი სერიალი"
 
-#: dvb/dvbepg.cpp:801
+#: dvb/dvbepg.cpp:802
 msgid "Series"
 msgstr "სერია"
 
-#: dvb/dvbepg.cpp:803
+#: dvb/dvbepg.cpp:804
 msgid "Reality show"
 msgstr "რეალითი-შოუ"
 
-#: dvb/dvbepg.cpp:804
+#: dvb/dvbepg.cpp:805
 msgid "Information"
 msgstr "ინფორმაცია"
 
-#: dvb/dvbepg.cpp:805
+#: dvb/dvbepg.cpp:806
 msgid "Comical"
 msgstr "კომიკური"
 
-#: dvb/dvbepg.cpp:807
+#: dvb/dvbepg.cpp:808
 msgid "Erotic"
 msgstr "ეროტიკა"
 
-#: dvb/dvbepg.cpp:809
+#: dvb/dvbepg.cpp:810
 msgid "Raffle, television sales, prizing"
 msgstr "გათამაშება, სატელევიზიო გაყიდვები, პრიზები"
 
-#: dvb/dvbepg.cpp:810
+#: dvb/dvbepg.cpp:811
 msgid "Debate/interview"
 msgstr "დებატები/ინტერვიუ"
 
-#: dvb/dvbepg.cpp:811
+#: dvb/dvbepg.cpp:812
 msgid "Other"
 msgstr "სხვა"
 
-#: dvb/dvbepg.cpp:823
+#: dvb/dvbepg.cpp:824
 msgid "Report"
 msgstr "ანგარიში"
 
-#: dvb/dvbepg.cpp:825
+#: dvb/dvbepg.cpp:826
 msgid "Biography"
 msgstr "ბიოგრაფია"
 
-#: dvb/dvbepg.cpp:829
+#: dvb/dvbepg.cpp:830
 msgid "Educative"
 msgstr "სასწავლო"
 
-#: dvb/dvbepg.cpp:835
+#: dvb/dvbepg.cpp:836
 msgid "Auditorium"
 msgstr "აუდიტორია"
 
-#: dvb/dvbepg.cpp:837
+#: dvb/dvbepg.cpp:838
 msgid "Musical"
 msgstr "მუსიკალური"
 
-#: dvb/dvbepg.cpp:838
+#: dvb/dvbepg.cpp:839
 msgid "Making of"
 msgstr "გადაღება"
 
-#: dvb/dvbepg.cpp:839
+#: dvb/dvbepg.cpp:840
 msgid "Feminine"
 msgstr "ქალური"
 
-#: dvb/dvbepg.cpp:840
+#: dvb/dvbepg.cpp:841
 msgid "Game show"
 msgstr "თამაშის შოუ"
 
-#: dvb/dvbepg.cpp:846
+#: dvb/dvbepg.cpp:847
 msgid "Country"
 msgstr "ქვეყანა"
 
-#: dvb/dvbepg.cpp:847
+#: dvb/dvbepg.cpp:848
 msgid "Health"
 msgstr "ჯანმრთელობა"
 
-#: dvb/dvbepg.cpp:855
+#: dvb/dvbepg.cpp:856
 msgid "Raffle"
 msgstr "გათამაშება"
 
-#: dvb/dvbepg.cpp:856
+#: dvb/dvbepg.cpp:857
 msgid "Television sales"
 msgstr "სატელევიზიო გაყიდვები"
 
-#: dvb/dvbepg.cpp:857
+#: dvb/dvbepg.cpp:858
 msgid "Prizing"
 msgstr "პრიზები"
 
-#: dvb/dvbepg.cpp:861
+#: dvb/dvbepg.cpp:862
 msgid "Interview"
 msgstr "ინტერვიუ"
 
-#: dvb/dvbepg.cpp:864
+#: dvb/dvbepg.cpp:865
 msgid "Adult cartoon"
 msgstr "არასაბავშვო მულტფილმი"
 
-#: dvb/dvbepg.cpp:865
+#: dvb/dvbepg.cpp:866
 msgid "Interactive"
 msgstr "ინტერაქტიური"
 
-#: dvb/dvbepg.cpp:866
+#: dvb/dvbepg.cpp:867
 msgid "Policy"
 msgstr "წესები"
 
-#: dvb/dvbepg.cpp:899
+#: dvb/dvbepg.cpp:900
 #, no-c-format, kde-format
 msgid "Genre: %1"
 msgstr "ჟანრი: %1"
 
-#: dvb/dvbepg.cpp:906
+#: dvb/dvbepg.cpp:907
 msgid "reserved"
 msgstr "რეზერვირებული"
 
-#: dvb/dvbepg.cpp:907
+#: dvb/dvbepg.cpp:908
 msgid "all audiences"
 msgstr "ნებისმიერი საზოგადოებისთვის"
 
-#: dvb/dvbepg.cpp:908
+#: dvb/dvbepg.cpp:909
 msgid "10 years"
 msgstr "10 წელი"
 
-#: dvb/dvbepg.cpp:909
+#: dvb/dvbepg.cpp:910
 msgid "12 years"
 msgstr "12 წელი"
 
-#: dvb/dvbepg.cpp:910
+#: dvb/dvbepg.cpp:911
 msgid "14 years"
 msgstr "14 წელი"
 
-#: dvb/dvbepg.cpp:911
+#: dvb/dvbepg.cpp:912
 msgid "16 years"
 msgstr "16 წელი"
 
-#: dvb/dvbepg.cpp:912
+#: dvb/dvbepg.cpp:913
 msgid "18 years"
 msgstr "18 წელი"
 
-#: dvb/dvbepg.cpp:935
+#: dvb/dvbepg.cpp:936
 #, no-c-format, kde-format
 msgid "Country %1: not rated\n"
 msgstr "ქვეყანა %1: შეფასების გარეშე\n"
 
-#: dvb/dvbepg.cpp:947
+#: dvb/dvbepg.cpp:948
 #, kde-format
 msgid "violence / "
 msgstr "ძალადობა / "
 
-#: dvb/dvbepg.cpp:949
+#: dvb/dvbepg.cpp:950
 #, kde-format
 msgid "sex / "
 msgstr "სექსი / "
 
-#: dvb/dvbepg.cpp:951
+#: dvb/dvbepg.cpp:952
 #, kde-format
 msgid "drugs / "
 msgstr "ნარკოტიკები / "
 
-#: dvb/dvbepg.cpp:959
+#: dvb/dvbepg.cpp:960
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2%3\n"
 msgstr "ქვეყანა %1: რეიტინგი: %2%3\n"
 
-#: dvb/dvbepg.cpp:962
+#: dvb/dvbepg.cpp:963
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2 years.\n"
 msgstr "ქვეყანა %1: შეფასება: %2 წელი.\n"
@@ -1411,7 +1411,7 @@ msgctxt "@title:column tv show"
 msgid "Start"
 msgstr "დაწყება"
 
-#: dvb/dvbepgdialog.cpp:479 dvb/dvbrecordingdialog.cpp:260
+#: dvb/dvbepgdialog.cpp:479
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Duration"
@@ -1465,71 +1465,79 @@ msgctxt "@title:column recording"
 msgid "Name"
 msgstr "სახელი"
 
+#: dvb/dvbrecordingdialog.cpp:260
+#, fuzzy, kde-format
+#| msgctxt "@label tv show"
+#| msgid "End:"
+msgctxt "@title:column tv show"
+msgid "End"
+msgstr "დასასრული:"
+
 #: dvb/dvbrecordingdialog.cpp:262
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Disabled"
 msgstr "გამორთულია"
 
-#: dvb/dvbrecordingdialog.cpp:307
+#: dvb/dvbrecordingdialog.cpp:309
 #, kde-format
 msgid "Disabled"
 msgstr "გამორთულია"
 
-#: dvb/dvbrecordingdialog.cpp:309
+#: dvb/dvbrecordingdialog.cpp:311
 #, kde-format
 msgid "Enabled"
 msgstr "ჩართულია"
 
-#: dvb/dvbrecordingdialog.cpp:384
+#: dvb/dvbrecordingdialog.cpp:386
 #, kde-format
 msgctxt "@title:window recording"
 msgid "Edit Schedule Entry"
 msgstr "გეგმის ჩანაწერის ჩასწორება"
 
-#: dvb/dvbrecordingdialog.cpp:394
+#: dvb/dvbrecordingdialog.cpp:396
 #, kde-format
 msgctxt "@label recording"
 msgid "Name:"
 msgstr "სახელი:"
 
-#: dvb/dvbrecordingdialog.cpp:408
+#: dvb/dvbrecordingdialog.cpp:410
 #, kde-format
 msgctxt "@label tv show"
 msgid "Channel:"
 msgstr "არხი:"
 
-#: dvb/dvbrecordingdialog.cpp:420
+#: dvb/dvbrecordingdialog.cpp:422
 #, kde-format
 msgctxt "@label tv show"
 msgid "Start:"
 msgstr "დასაწყისი:"
 
-#: dvb/dvbrecordingdialog.cpp:430
+#: dvb/dvbrecordingdialog.cpp:432
 #, kde-format
 msgctxt "@label tv show"
 msgid "Duration:"
 msgstr "ხანგრძლივობა:"
 
-#: dvb/dvbrecordingdialog.cpp:441
+#: dvb/dvbrecordingdialog.cpp:443
 #, kde-format
 msgctxt "@label tv show"
 msgid "End:"
 msgstr "დასასრული:"
 
-#: dvb/dvbrecordingdialog.cpp:446
+#: dvb/dvbrecordingdialog.cpp:448
 #, kde-format
 msgctxt "@label recording"
 msgid "Repeat:"
 msgstr "გამეორება:"
 
-#: dvb/dvbrecordingdialog.cpp:450
+#: dvb/dvbrecordingdialog.cpp:452
 #, kde-format
 msgctxt "@action next to 'Repeat:'"
 msgid "Never"
 msgstr "არასდროს"
 
-#: dvb/dvbrecordingdialog.cpp:454
+#: dvb/dvbrecordingdialog.cpp:456
 #, kde-format
 msgctxt "@action next to 'Repeat:'"
 msgid "Daily"
@@ -1555,7 +1563,7 @@ msgstr "SNR"
 msgid "Channels"
 msgstr "არხები"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:414
+#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:428
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
@@ -1726,150 +1734,150 @@ msgctxt "osd"
 msgid "Instant Record Stopped"
 msgstr "მყისი ჩაწერა დასრულდა"
 
-#: dvb/xmltv.cpp:212
+#: dvb/xmltv.cpp:213
 #, kde-format
 msgctxt "%1 is a person; %2 is their character"
 msgid "%1 as %2"
 msgstr "%1 როგორც %2"
 
-#: dvb/xmltv.cpp:222
+#: dvb/xmltv.cpp:223
 #, kde-format
 msgid "Director(s)"
 msgstr "რეჟისორ(ებ)ი"
 
-#: dvb/xmltv.cpp:224
+#: dvb/xmltv.cpp:225
 #, kde-format
 msgid "Actor(s)"
 msgstr "მსახიობ(ებ)ი"
 
-#: dvb/xmltv.cpp:226
+#: dvb/xmltv.cpp:227
 #, kde-format
 msgid "Writer(s)"
 msgstr "მწერალი(მწერლები)"
 
-#: dvb/xmltv.cpp:228
+#: dvb/xmltv.cpp:229
 #, kde-format
 msgid "Adapter(s)"
 msgstr "ადაპტაციის ავტორები"
 
-#: dvb/xmltv.cpp:230
+#: dvb/xmltv.cpp:231
 #, kde-format
 msgid "Producer(s)"
 msgstr "პროდიუსერ(ებ)ო"
 
-#: dvb/xmltv.cpp:232
+#: dvb/xmltv.cpp:233
 #, kde-format
 msgid "Composer(s)"
 msgstr "კომპოზიტორ(ებ)ი"
 
-#: dvb/xmltv.cpp:234
+#: dvb/xmltv.cpp:235
 #, kde-format
 msgid "Editor(s)"
 msgstr "რედაქტორ(ებ)ი"
 
-#: dvb/xmltv.cpp:236
+#: dvb/xmltv.cpp:237
 #, kde-format
 msgid "Presenter(s)"
 msgstr "წარმომდგენ(ებ)ი"
 
-#: dvb/xmltv.cpp:238
+#: dvb/xmltv.cpp:239
 #, kde-format
 msgid "Commentator(s)"
 msgstr "კომენტატორ(ებ)ი"
 
-#: dvb/xmltv.cpp:240
+#: dvb/xmltv.cpp:241
 #, kde-format
 msgid "Guest(s)"
 msgstr "სტუმარი(სტუმრები)"
 
-#: dvb/xmltv.cpp:244
+#: dvb/xmltv.cpp:245
 #, kde-format
 msgctxt "%1 is a role (actor, director, etc); %2 is one or more people"
 msgid "%1: %2\n"
 msgstr "%1: %2\n"
 
-#: dvb/xmltv.cpp:377
+#: dvb/xmltv.cpp:378
 #, kde-format
 msgid "rating: %1"
 msgstr "შეფასება: %1"
 
-#: dvb/xmltv.cpp:451
+#: dvb/xmltv.cpp:452
 #, kde-format
 msgid "Season %1"
 msgstr "სეზონი: %1"
 
-#: dvb/xmltv.cpp:454
+#: dvb/xmltv.cpp:455
 #, kde-format
 msgid " Episode %1"
 msgstr " ეპიზოდი: %1"
 
-#: dvb/xmltv.cpp:485
+#: dvb/xmltv.cpp:486
 #, kde-format
 msgid "Star rating: %1"
 msgstr "ვარსკვლავების რეიტინგი: %1"
 
-#: dvb/xmltv.cpp:491
+#: dvb/xmltv.cpp:492
 #, kde-format
 msgid "Date: %1"
 msgstr "თარიღი: %1"
 
-#: dvb/xmltv.cpp:495
+#: dvb/xmltv.cpp:496
 #, kde-format
 msgid "Category: %1"
 msgstr "კატეგორია: %1"
 
-#: dvb/xmltv.cpp:509
+#: dvb/xmltv.cpp:510
 #, kde-format
 msgid "Keyword: %1"
 msgstr "საკვანძო სიტყვა: %1"
 
-#: dvb/xmltv.cpp:526 dvb/xmltv.cpp:532
+#: dvb/xmltv.cpp:527 dvb/xmltv.cpp:533
 #, kde-format
 msgid "language: %1"
 msgstr "ენა: %1"
 
-#: dvb/xmltv.cpp:538
+#: dvb/xmltv.cpp:539
 #, kde-format
 msgid "Original language: %1"
 msgstr "საწყისი ენა: %1"
 
-#: dvb/xmltv.cpp:544
+#: dvb/xmltv.cpp:545
 #, kde-format
 msgid "Country: %1"
 msgstr "ქვეყანა: %1"
 
-#: main.cpp:135 mainwindow.cpp:345 mainwindow.cpp:377
+#: main.cpp:136 mainwindow.cpp:345 mainwindow.cpp:377
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
 
-#: main.cpp:139
+#: main.cpp:140
 #, kde-format
 msgid "A media player by KDE with digital TV support."
 msgstr "მედიის დამკვრელი KDE-სთვის ციფრული ტელევიზიის მხარდაჭერით."
 
-#: main.cpp:143
+#: main.cpp:144
 #, kde-format
 msgid "(C) 2007-2019 The Kaffeine Authors."
 msgstr "(C) 2007-2019 Kaffeine-ის ავტორები."
 
-#: main.cpp:161
+#: main.cpp:162
 #, kde-format
 msgid "Maintainer"
 msgstr "წამყვანი პროგრამისტი"
 
-#: main.cpp:166
+#: main.cpp:167
 #, kde-format
 msgid "Previous maintainer (for versions 1.x)"
 msgstr "პროექტის წინა ხელმძღვანელი (ვერსია 1.x)"
 
-#: main.cpp:170
+#: main.cpp:171
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Temuri Doghonadze"
 
-#: main.cpp:171
+#: main.cpp:172
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
@@ -1937,17 +1945,17 @@ msgctxt "@action:inmenu"
 msgid "Open URL..."
 msgstr "URL-ის გახსნა..."
 
-#: mainwindow.cpp:225 mainwindow.cpp:482
+#: mainwindow.cpp:225 mainwindow.cpp:486
 #, kde-format
 msgid "Play Audio CD"
 msgstr "აუდიო CD-ის დაკვრა"
 
-#: mainwindow.cpp:229 mainwindow.cpp:483
+#: mainwindow.cpp:229 mainwindow.cpp:487
 #, kde-format
 msgid "Play Video CD"
 msgstr "ვიდეო CD-ის დაკვრა"
 
-#: mainwindow.cpp:233 mainwindow.cpp:484
+#: mainwindow.cpp:233 mainwindow.cpp:488
 #, kde-format
 msgid "Play DVD"
 msgstr "DVD-ის დაკვრა"
@@ -2029,7 +2037,7 @@ msgstr "&ციფრული TV-ის ყურება"
 msgid "&Quit"
 msgstr "&გასვლა"
 
-#: mainwindow.cpp:477
+#: mainwindow.cpp:481
 #, kde-format
 msgid ""
 "Enable all debug messages. Please notice that Kaffeine also allows enabling "
@@ -2043,426 +2051,426 @@ msgstr ""
 "QT_LOGGING_RULES=caffeine.category.debug=true\n"
 "სადაც 'category' შეიძლება იყოს:\n"
 
-#: mainwindow.cpp:478
+#: mainwindow.cpp:482
 #, kde-format
 msgid "The files/URLs opened by the application will be deleted after use"
 msgstr "აპლიკაციის მიერ გახსნილი ფაილები/URL-ები წაიშლება გამოყენების შემდეგ"
 
-#: mainwindow.cpp:479
+#: mainwindow.cpp:483
 #, kde-format
 msgid "Start in full screen mode"
 msgstr "მთელ ეკრანზე გაშლილად გაშვება"
 
-#: mainwindow.cpp:480
+#: mainwindow.cpp:484
 #, kde-format
 msgid "Start in minimal mode"
 msgstr "მინიმალურ რეჟიმში გაშვება"
 
-#: mainwindow.cpp:481
+#: mainwindow.cpp:485
 #, kde-format
 msgid "Start with always on top"
 msgstr "ყველა ფანჯარაზე ზემოთ გაშვება"
 
-#: mainwindow.cpp:488
+#: mainwindow.cpp:492
 #, kde-format
 msgctxt "command line option"
 msgid "Dump dvb data (debug option)"
 msgstr "DVB-ის მონაცემების გამოტანა (გამართვის პარამეტრი)"
 
-#: mainwindow.cpp:489
+#: mainwindow.cpp:493
 #, kde-format
 msgctxt "command line option"
 msgid "Play TV channel"
 msgstr "TV არხის დაკვრა"
 
-#: mainwindow.cpp:490
+#: mainwindow.cpp:494
 #, kde-format
 msgctxt "command line option"
 msgid "(deprecated option)"
 msgstr "(მოძველებული პარამეტრი)"
 
-#: mainwindow.cpp:491
+#: mainwindow.cpp:495
 #, kde-format
 msgctxt "command line option"
 msgid "Play last tuned TV channel"
 msgstr "ბოლოს მორგებული სატელევიზიო არხის დაკვრა"
 
-#: mainwindow.cpp:493
+#: mainwindow.cpp:497
 #, kde-format
 msgid "Files or URLs to play"
 msgstr "საყურებელი ბმულები ან ფაილები"
 
-#: mainwindow.cpp:715
+#: mainwindow.cpp:719
 #, kde-format
 msgctxt "@title:window"
 msgid "Open files"
 msgstr "ფაილების გახსნა"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:732
 #, kde-format
 msgctxt "@title:window"
 msgid "Open URL"
 msgstr "URL-ის გახსნა"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:732
 #, kde-format
 msgid "Enter a URL:"
 msgstr "შეიყვანეთ URL:"
 
-#: mediawidget.cpp:89
+#: mediawidget.cpp:90
 #, kde-format
 msgid "Previous"
 msgstr "წინა"
 
-#: mediawidget.cpp:97
+#: mediawidget.cpp:98
 #, kde-format
 msgid "Play"
 msgstr "დაკვრა"
 
-#: mediawidget.cpp:98
+#: mediawidget.cpp:99
 #, kde-format
 msgid "Pause"
 msgstr "პაუზა"
 
-#: mediawidget.cpp:107
+#: mediawidget.cpp:108
 #, kde-format
 msgid "Stop"
 msgstr "შეჩერება"
 
-#: mediawidget.cpp:115
+#: mediawidget.cpp:116
 #, kde-format
 msgid "Next"
 msgstr "შემდეგი"
 
-#: mediawidget.cpp:124 mediawidget.cpp:668
+#: mediawidget.cpp:125 mediawidget.cpp:669
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Full Screen Mode"
 msgstr "მთელი ეკრანის რეჟიმი"
 
-#: mediawidget.cpp:131 mediawidget.cpp:683
+#: mediawidget.cpp:132 mediawidget.cpp:684
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Minimal Mode"
 msgstr "მინიმალური რეჟიმი"
 
-#: mediawidget.cpp:144
+#: mediawidget.cpp:145
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Subtitle"
 msgstr "სუბტიტრები"
 
-#: mediawidget.cpp:148
+#: mediawidget.cpp:149
 #, kde-format
 msgctxt "subtitle selection entry"
 msgid "off"
 msgstr "გამორთული"
 
-#: mediawidget.cpp:156
+#: mediawidget.cpp:157
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Add subtitle file"
 msgstr "სუბტიტრის ფაილის დამატება"
 
-#: mediawidget.cpp:163
+#: mediawidget.cpp:164
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio"
 msgstr "აუდიო"
 
-#: mediawidget.cpp:166
+#: mediawidget.cpp:167
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Audio Device"
 msgstr "აუდიო მოწყობილობა"
 
-#: mediawidget.cpp:168
+#: mediawidget.cpp:169
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio Device"
 msgstr "აუდიო მოწყობილობა"
 
-#: mediawidget.cpp:175
+#: mediawidget.cpp:176
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Increase Volume"
 msgstr "ხმის აწევა"
 
-#: mediawidget.cpp:182
+#: mediawidget.cpp:183
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Decrease Volume"
 msgstr "ხმის დაწევა"
 
-#: mediawidget.cpp:188
+#: mediawidget.cpp:189
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Mute Volume"
 msgstr "ხმის დადუმება"
 
-#: mediawidget.cpp:198
+#: mediawidget.cpp:199
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Video"
 msgstr "ვიდეო"
 
-#: mediawidget.cpp:202
+#: mediawidget.cpp:203
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Deinterlace"
 msgstr "დეინტერლეისი"
 
-#: mediawidget.cpp:210
+#: mediawidget.cpp:211
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "disabled"
 msgstr "გამორთულია"
 
-#: mediawidget.cpp:217
+#: mediawidget.cpp:218
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "discard"
 msgstr "discard"
 
-#: mediawidget.cpp:223
+#: mediawidget.cpp:224
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "bob"
 msgstr "bob"
 
-#: mediawidget.cpp:229
+#: mediawidget.cpp:230
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "linear"
 msgstr "ხაზოვანი"
 
-#: mediawidget.cpp:235
+#: mediawidget.cpp:236
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif"
 msgstr "yadif"
 
-#: mediawidget.cpp:242
+#: mediawidget.cpp:243
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif2x"
 msgstr "yadif2x"
 
-#: mediawidget.cpp:248
+#: mediawidget.cpp:249
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "phosphor"
 msgstr "phosphor"
 
-#: mediawidget.cpp:254
+#: mediawidget.cpp:255
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "x"
 msgstr "x"
 
-#: mediawidget.cpp:260
+#: mediawidget.cpp:261
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "mean"
 msgstr "მიშვნელობა"
 
-#: mediawidget.cpp:266
+#: mediawidget.cpp:267
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "blend"
 msgstr "blend"
 
-#: mediawidget.cpp:272
+#: mediawidget.cpp:273
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "Inverse telecine"
 msgstr "Inverse telecine"
 
-#: mediawidget.cpp:292
+#: mediawidget.cpp:293
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Aspect Ratio"
 msgstr "თანაფარდობა"
 
-#: mediawidget.cpp:299
+#: mediawidget.cpp:300
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "Automatic"
 msgstr "ავტომატური"
 
-#: mediawidget.cpp:305
+#: mediawidget.cpp:306
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "1:1"
 msgstr "1:1"
 
-#: mediawidget.cpp:311
+#: mediawidget.cpp:312
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "4:3"
 msgstr "4:3"
 
-#: mediawidget.cpp:317
+#: mediawidget.cpp:318
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "5:4"
 msgstr "5:4"
 
-#: mediawidget.cpp:323
+#: mediawidget.cpp:324
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:9"
 msgstr "16:9"
 
-#: mediawidget.cpp:329
+#: mediawidget.cpp:330
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:10"
 msgstr "16:10"
 
-#: mediawidget.cpp:335
+#: mediawidget.cpp:336
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.21:1"
 msgstr "2.21:1"
 
-#: mediawidget.cpp:341
+#: mediawidget.cpp:342
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.35:1"
 msgstr "2.35:1"
 
-#: mediawidget.cpp:347
+#: mediawidget.cpp:348
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.39:1"
 msgstr "2.39:1"
 
-#: mediawidget.cpp:352
+#: mediawidget.cpp:353
 #, kde-format
 msgid "Video size"
 msgstr "ვიდეოს ზომა"
 
-#: mediawidget.cpp:360
+#: mediawidget.cpp:361
 #, kde-format
 msgctxt "Video size"
 msgid "Automatic"
 msgstr "ავტომატური"
 
-#: mediawidget.cpp:366
+#: mediawidget.cpp:367
 #, kde-format
 msgctxt "Video size"
 msgid "25%"
 msgstr "25%"
 
-#: mediawidget.cpp:372
+#: mediawidget.cpp:373
 #, kde-format
 msgctxt "Video size"
 msgid "50%"
 msgstr "50%"
 
-#: mediawidget.cpp:379
+#: mediawidget.cpp:380
 #, kde-format
 msgctxt "Video size"
 msgid "75%"
 msgstr "75%"
 
-#: mediawidget.cpp:385
+#: mediawidget.cpp:386
 #, kde-format
 msgctxt "Video size"
 msgid "Original Size"
 msgstr "საწყისი ზომა"
 
-#: mediawidget.cpp:391
+#: mediawidget.cpp:392
 #, kde-format
 msgctxt "Video size"
 msgid "150%"
 msgstr "150%"
 
-#: mediawidget.cpp:397
+#: mediawidget.cpp:398
 #, kde-format
 msgctxt "Video size"
 msgid "200%"
 msgstr "200%"
 
-#: mediawidget.cpp:403
+#: mediawidget.cpp:404
 #, kde-format
 msgctxt "Video size"
 msgid "250%"
 msgstr "250%"
 
-#: mediawidget.cpp:409
+#: mediawidget.cpp:410
 #, kde-format
 msgctxt "Video size"
 msgid "300%"
 msgstr "300%"
 
-#: mediawidget.cpp:432
+#: mediawidget.cpp:433
 #, kde-format
 msgid "Volume Slider"
 msgstr "ხმის რეგულატორი"
 
-#: mediawidget.cpp:447
+#: mediawidget.cpp:448
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Jump to Position..."
 msgstr "პოზიციაზე გადასვლა..."
 
-#: mediawidget.cpp:452
+#: mediawidget.cpp:453
 #, kde-format
 msgctxt "playback menu"
 msgid "Skip"
 msgstr "გამოტოვება"
 
-#: mediawidget.cpp:466 mediawidget.cpp:475 mediawidget.cpp:1225
-#: mediawidget.cpp:1235
+#: mediawidget.cpp:467 mediawidget.cpp:476 mediawidget.cpp:1226
+#: mediawidget.cpp:1236
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Backward"
 msgstr "%1 წმ-ით უკან გადახვევა"
 
-#: mediawidget.cpp:484 mediawidget.cpp:493 mediawidget.cpp:1228
-#: mediawidget.cpp:1238
+#: mediawidget.cpp:485 mediawidget.cpp:494 mediawidget.cpp:1229
+#: mediawidget.cpp:1239
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Forward"
 msgstr "%1 წმ-ით წინ გადახვევა"
 
-#: mediawidget.cpp:499 mediawidget.cpp:502
+#: mediawidget.cpp:500 mediawidget.cpp:503
 #, kde-format
 msgid "Seek Slider"
 msgstr "გადახვევის ცოცია"
 
-#: mediawidget.cpp:513
+#: mediawidget.cpp:514
 #, kde-format
 msgctxt "dvd navigation"
 msgid "DVD Menu"
 msgstr "DVD მენიუ"
 
-#: mediawidget.cpp:517
+#: mediawidget.cpp:518
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Title"
 msgstr "სათაური"
 
-#: mediawidget.cpp:523
+#: mediawidget.cpp:524
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Chapter"
 msgstr "თავი"
 
-#: mediawidget.cpp:529
+#: mediawidget.cpp:530
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Angle"
 msgstr "კუთხე"
 
-#: mediawidget.cpp:536
+#: mediawidget.cpp:537
 #, kde-format
 msgid "Switch between elapsed and remaining time display"
 msgstr "დარჩენილსა და გასულ დროს შორის გადართვა"
 
-#: mediawidget.cpp:565
+#: mediawidget.cpp:566
 #, kde-format
 msgid ""
 "Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
@@ -2489,25 +2497,25 @@ msgstr ""
 "*.wax *.webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *."
 "iso);;ყველა ფაილი (*)"
 
-#: mediawidget.cpp:674
+#: mediawidget.cpp:675
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Full Screen Mode"
 msgstr "სრული ეკრანის რეჟიმიდან გასვლა"
 
-#: mediawidget.cpp:687
+#: mediawidget.cpp:688
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Minimal Mode"
 msgstr "მინიმალური რეჟიმიდან გასვლა"
 
-#: mediawidget.cpp:720
+#: mediawidget.cpp:721
 #, kde-format
 msgctxt "@title:window"
 msgid "Open subtitle"
 msgstr "სუბტიტრის გახსნა"
 
-#: mediawidget.cpp:721
+#: mediawidget.cpp:722
 #, kde-format
 msgid ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
@@ -2516,137 +2524,137 @@ msgstr ""
 "სუბტიტრები (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
 "*.smi *.txt *.smil *.stl *.usf *.dks *.pjs *.mpl2 *.mks *.vtt *.ttml *.dfxp"
 
-#: mediawidget.cpp:861 mediawidget.cpp:962
+#: mediawidget.cpp:862 mediawidget.cpp:963
 #, kde-format
 msgctxt "osd"
 msgid "Volume: %1%"
 msgstr "ხმა: %1"
 
-#: mediawidget.cpp:892
+#: mediawidget.cpp:893
 #, kde-format
 msgctxt "osd"
 msgid "Stopped"
 msgstr "გაჩერებული"
 
-#: mediawidget.cpp:952
+#: mediawidget.cpp:953
 #, kde-format
 msgctxt "osd"
 msgid "Mute On"
 msgstr "გაჩუმება"
 
-#: mediawidget.cpp:955
+#: mediawidget.cpp:956
 #, kde-format
 msgctxt "osd"
 msgid "Mute Off"
 msgstr "დადუმება: გამორთ"
 
-#: mediawidget.cpp:1051
+#: mediawidget.cpp:1052
 #, kde-format
 msgctxt "osd message"
 msgid "Deinterlace %1"
 msgstr "დეინტერლეისი: %1"
 
-#: mediawidget.cpp:1466
+#: mediawidget.cpp:1503
 #, kde-format
 msgctxt "osd"
 msgid "Playing"
 msgstr "მიმდინარეობს დაკვრა"
 
-#: mediawidget.cpp:1471
+#: mediawidget.cpp:1508
 #, kde-format
 msgctxt "osd"
 msgid "Paused"
 msgstr "შეჩერებულია"
 
-#: mediawidget.cpp:1649
+#: mediawidget.cpp:1686
 #, kde-format
 msgctxt "@title:window"
 msgid "Jump to Position"
 msgstr "პოზიციაზე გადასვლა"
 
-#: mediawidget.cpp:1654
+#: mediawidget.cpp:1691
 #, kde-format
 msgid "Enter a position:"
 msgstr "შეიყვანეთ მდებარეობა:"
 
-#: playlist/playlistmodel.cpp:796
+#: playlist/playlistmodel.cpp:798
 #, kde-format
 msgctxt "playlist track"
 msgid "Title"
 msgstr "სათაური"
 
-#: playlist/playlistmodel.cpp:798
+#: playlist/playlistmodel.cpp:800
 #, kde-format
 msgctxt "playlist track"
 msgid "Artist"
 msgstr "შემსრულებელი"
 
-#: playlist/playlistmodel.cpp:800
+#: playlist/playlistmodel.cpp:802
 #, kde-format
 msgctxt "playlist track"
 msgid "Album"
 msgstr "ალბომი"
 
-#: playlist/playlistmodel.cpp:802
+#: playlist/playlistmodel.cpp:804
 #, kde-format
 msgctxt "playlist track"
 msgid "Track Number"
 msgstr "აუდიობილიკის ნომერი"
 
-#: playlist/playlistmodel.cpp:804
+#: playlist/playlistmodel.cpp:806
 #, kde-format
 msgctxt "playlist track"
 msgid "Length"
 msgstr "ხანგრძლივობა"
 
-#: playlist/playlisttab.cpp:372
+#: playlist/playlisttab.cpp:378
 #, kde-format
 msgctxt "playlist browser"
 msgid "Temporary Playlist"
 msgstr "დროებითი დასაკრავი სია"
 
-#: playlist/playlisttab.cpp:396
+#: playlist/playlisttab.cpp:402
 #, kde-format
 msgctxt "playlist menu"
 msgid "Repeat"
 msgstr "გამეორება"
 
-#: playlist/playlisttab.cpp:401
+#: playlist/playlisttab.cpp:407
 #, kde-format
 msgctxt "playlist menu"
 msgid "Random"
 msgstr "შემთხვევითი"
 
-#: playlist/playlisttab.cpp:406
+#: playlist/playlisttab.cpp:420
 #, kde-format
 msgid "Add Subtitle"
 msgstr "სუბტიტრის დამატება"
 
-#: playlist/playlisttab.cpp:420
+#: playlist/playlisttab.cpp:434
 #, kde-format
 msgctxt "@action:inmenu playlist"
 msgid "New"
 msgstr "&ახალი"
 
-#: playlist/playlisttab.cpp:425
+#: playlist/playlisttab.cpp:439
 #, kde-format
 msgctxt "rename an entry in a list"
 msgid "Rename"
 msgstr "გადარქმევა"
 
-#: playlist/playlisttab.cpp:634
+#: playlist/playlisttab.cpp:702
 #, kde-format
 msgctxt "playlist browser"
 msgid "Unnamed Playlist"
 msgstr "უსახელო დასაკრავი სია"
 
-#: playlist/playlisttab.cpp:848
+#: playlist/playlisttab.cpp:916
 #, kde-format
 msgctxt "file filter"
 msgid "Subtitle Files"
 msgstr "სუბტიტრების ფაილები"
 
-#: playlist/playlisttab.cpp:865
+#: playlist/playlisttab.cpp:933
 #, kde-format
 msgctxt "file filter"
 msgid ""

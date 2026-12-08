@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-08 02:56+0000\n"
+"POT-Creation-Date: 2026-12-08 00:59+0000\n"
 "PO-Revision-Date: 2021-05-01 08:49+0300\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
@@ -154,8 +154,8 @@ msgid "Edit"
 msgstr "Змінити"
 
 #: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:728
-#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:410
-#: playlist/playlisttab.cpp:430
+#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:424
+#: playlist/playlisttab.cpp:444
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
@@ -867,512 +867,512 @@ msgstr "Створено стос діапазонів"
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "Верхній діапазон: від %1 МГц до %2 МГц"
 
-#: dvb/dvbepg.cpp:649
+#: dvb/dvbepg.cpp:650
 msgid "Detective"
 msgstr "Детектив"
 
-#: dvb/dvbepg.cpp:650
+#: dvb/dvbepg.cpp:651
 msgid "Adventure"
 msgstr "Пригоди"
 
-#: dvb/dvbepg.cpp:651
+#: dvb/dvbepg.cpp:652
 msgid "Science Fiction"
 msgstr "Наукова фантастика"
 
-#: dvb/dvbepg.cpp:652
+#: dvb/dvbepg.cpp:653
 msgid "Comedy"
 msgstr "Комедія"
 
-#: dvb/dvbepg.cpp:653
+#: dvb/dvbepg.cpp:654
 msgid "Soap"
 msgstr "Мильна опера"
 
-#: dvb/dvbepg.cpp:654
+#: dvb/dvbepg.cpp:655
 msgid "Romance"
 msgstr "Мелодрама"
 
-#: dvb/dvbepg.cpp:655 dvb/dvbepg.cpp:706
+#: dvb/dvbepg.cpp:656 dvb/dvbepg.cpp:707
 msgid "Classical"
 msgstr "Класика"
 
-#: dvb/dvbepg.cpp:656
+#: dvb/dvbepg.cpp:657
 msgid "Adult"
 msgstr "Для дорослих"
 
-#: dvb/dvbepg.cpp:657 dvb/dvbepg.cpp:792
+#: dvb/dvbepg.cpp:658 dvb/dvbepg.cpp:793
 msgid "User defined"
 msgstr "Визначене користувачем"
 
-#: dvb/dvbepg.cpp:662
+#: dvb/dvbepg.cpp:663
 msgid "Weather"
 msgstr "Погода"
 
-#: dvb/dvbepg.cpp:663 dvb/dvbepg.cpp:680 dvb/dvbepg.cpp:725 dvb/dvbepg.cpp:732
+#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:681 dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:733
 msgid "Magazine"
 msgstr "Журнал"
 
-#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:824
+#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:825
 msgid "Documentary"
 msgstr "Документалістика"
 
-#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:860
+#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:861
 msgid "Discussion"
 msgstr "Дискусія"
 
-#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:674 dvb/dvbepg.cpp:690 dvb/dvbepg.cpp:700
-#: dvb/dvbepg.cpp:711 dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:735 dvb/dvbepg.cpp:747
-#: dvb/dvbepg.cpp:759 dvb/dvbepg.cpp:768
+#: dvb/dvbepg.cpp:667 dvb/dvbepg.cpp:675 dvb/dvbepg.cpp:691 dvb/dvbepg.cpp:701
+#: dvb/dvbepg.cpp:712 dvb/dvbepg.cpp:728 dvb/dvbepg.cpp:736 dvb/dvbepg.cpp:748
+#: dvb/dvbepg.cpp:760 dvb/dvbepg.cpp:769
 msgid "User Defined"
 msgstr "Визначений користувачем"
 
-#: dvb/dvbepg.cpp:671
+#: dvb/dvbepg.cpp:672
 msgid "Quiz"
 msgstr "Вікторина"
 
-#: dvb/dvbepg.cpp:672 dvb/dvbepg.cpp:802
+#: dvb/dvbepg.cpp:673 dvb/dvbepg.cpp:803
 msgid "Variety"
 msgstr "Різноманітність"
 
-#: dvb/dvbepg.cpp:673
+#: dvb/dvbepg.cpp:674
 msgid "Talk"
 msgstr "Розмовне шоу"
 
-#: dvb/dvbepg.cpp:679
+#: dvb/dvbepg.cpp:680
 msgid "Events"
 msgstr "Події"
 
-#: dvb/dvbepg.cpp:681
+#: dvb/dvbepg.cpp:682
 msgid "Football"
 msgstr "Футбол"
 
-#: dvb/dvbepg.cpp:682
+#: dvb/dvbepg.cpp:683
 msgid "Tennis"
 msgstr "Теніс"
 
-#: dvb/dvbepg.cpp:683
+#: dvb/dvbepg.cpp:684
 msgid "Team"
 msgstr "Командний спорт"
 
-#: dvb/dvbepg.cpp:684
+#: dvb/dvbepg.cpp:685
 msgid "Athletics"
 msgstr "Атлетика"
 
-#: dvb/dvbepg.cpp:685
+#: dvb/dvbepg.cpp:686
 msgid "Motor"
 msgstr "Автомотоспорт"
 
-#: dvb/dvbepg.cpp:686
+#: dvb/dvbepg.cpp:687
 msgid "Water"
 msgstr "Водний спорт"
 
-#: dvb/dvbepg.cpp:687
+#: dvb/dvbepg.cpp:688
 msgid "Winter"
 msgstr "Зимовий спорт"
 
-#: dvb/dvbepg.cpp:688
+#: dvb/dvbepg.cpp:689
 msgid "Equestrian"
 msgstr "Кінні змагання"
 
-#: dvb/dvbepg.cpp:689
+#: dvb/dvbepg.cpp:690
 msgid "Martial"
 msgstr "Військова програма"
 
-#: dvb/dvbepg.cpp:695
+#: dvb/dvbepg.cpp:696
 msgid "Preschool"
 msgstr "Програма для дошкільнят"
 
-#: dvb/dvbepg.cpp:696
+#: dvb/dvbepg.cpp:697
 msgid "06 to 14"
 msgstr "Від 6 до 14"
 
-#: dvb/dvbepg.cpp:697
+#: dvb/dvbepg.cpp:698
 msgid "10 to 16"
 msgstr "Від 10 до 16"
 
-#: dvb/dvbepg.cpp:698
+#: dvb/dvbepg.cpp:699
 msgid "Educational"
 msgstr "Освітні програми"
 
-#: dvb/dvbepg.cpp:699
+#: dvb/dvbepg.cpp:700
 msgid "Cartoons"
 msgstr "Мультфільми"
 
-#: dvb/dvbepg.cpp:705
+#: dvb/dvbepg.cpp:706
 msgid "Poprock"
 msgstr "Поп-рок"
 
-#: dvb/dvbepg.cpp:707
+#: dvb/dvbepg.cpp:708
 msgid "Folk"
 msgstr "Фольк"
 
-#: dvb/dvbepg.cpp:708
+#: dvb/dvbepg.cpp:709
 msgid "Jazz"
 msgstr "Джаз"
 
-#: dvb/dvbepg.cpp:709
+#: dvb/dvbepg.cpp:710
 msgid "Opera"
 msgstr "Опера"
 
-#: dvb/dvbepg.cpp:710
+#: dvb/dvbepg.cpp:711
 msgid "Ballet"
 msgstr "Балет"
 
-#: dvb/dvbepg.cpp:716
+#: dvb/dvbepg.cpp:717
 msgid "Performance"
 msgstr "Вистава"
 
-#: dvb/dvbepg.cpp:717
+#: dvb/dvbepg.cpp:718
 msgid "Fine Arts"
 msgstr "Художнє мистецтво"
 
-#: dvb/dvbepg.cpp:718 dvb/dvbepg.cpp:867
+#: dvb/dvbepg.cpp:719 dvb/dvbepg.cpp:868
 msgid "Religion"
 msgstr "Релігія"
 
-#: dvb/dvbepg.cpp:719
+#: dvb/dvbepg.cpp:720
 msgid "Traditional"
 msgstr "Традиції"
 
-#: dvb/dvbepg.cpp:720
+#: dvb/dvbepg.cpp:721
 msgid "Literature"
 msgstr "Література"
 
-#: dvb/dvbepg.cpp:721
+#: dvb/dvbepg.cpp:722
 msgid "Cinema"
 msgstr "Кінотеатр"
 
-#: dvb/dvbepg.cpp:722
+#: dvb/dvbepg.cpp:723
 msgid "Experimental"
 msgstr "Експериментальне"
 
-#: dvb/dvbepg.cpp:723
+#: dvb/dvbepg.cpp:724
 msgid "Press"
 msgstr "Преса"
 
-#: dvb/dvbepg.cpp:724
+#: dvb/dvbepg.cpp:725
 msgid "New Media"
 msgstr "Нові медіа"
 
-#: dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:845
+#: dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:846
 msgid "Fashion"
 msgstr "Мода"
 
-#: dvb/dvbepg.cpp:733
+#: dvb/dvbepg.cpp:734
 msgid "Advisory"
 msgstr "Поради"
 
-#: dvb/dvbepg.cpp:734
+#: dvb/dvbepg.cpp:735
 msgid "People"
 msgstr "Люди"
 
-#: dvb/dvbepg.cpp:740
+#: dvb/dvbepg.cpp:741
 msgid "Nature"
 msgstr "Природа"
 
-#: dvb/dvbepg.cpp:741
+#: dvb/dvbepg.cpp:742
 msgid "Technology"
 msgstr "Технологія"
 
-#: dvb/dvbepg.cpp:742
+#: dvb/dvbepg.cpp:743
 msgid "Medicine"
 msgstr "Медицина"
 
-#: dvb/dvbepg.cpp:743
+#: dvb/dvbepg.cpp:744
 msgid "Foreign"
 msgstr "Іноземна"
 
-#: dvb/dvbepg.cpp:744 dvb/dvbepg.cpp:785
+#: dvb/dvbepg.cpp:745 dvb/dvbepg.cpp:786
 msgid "Social"
 msgstr "Соціальна"
 
-#: dvb/dvbepg.cpp:745
+#: dvb/dvbepg.cpp:746
 msgid "Further"
 msgstr "Додаткове навчання"
 
-#: dvb/dvbepg.cpp:746
+#: dvb/dvbepg.cpp:747
 msgid "Language"
 msgstr "Мова"
 
-#: dvb/dvbepg.cpp:752 dvb/dvbepg.cpp:848
+#: dvb/dvbepg.cpp:753 dvb/dvbepg.cpp:849
 msgid "Travel"
 msgstr "Подорожі"
 
-#: dvb/dvbepg.cpp:753
+#: dvb/dvbepg.cpp:754
 msgid "Handicraft"
 msgstr "Рукоділля"
 
-#: dvb/dvbepg.cpp:754
+#: dvb/dvbepg.cpp:755
 msgid "Motoring"
 msgstr "Автомобільна справа"
 
-#: dvb/dvbepg.cpp:755
+#: dvb/dvbepg.cpp:756
 msgid "Fitness"
 msgstr "Фітнес"
 
-#: dvb/dvbepg.cpp:756 dvb/dvbepg.cpp:844
+#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:845
 msgid "Cooking"
 msgstr "Приготування їжі"
 
-#: dvb/dvbepg.cpp:757
+#: dvb/dvbepg.cpp:758
 msgid "Shopping"
 msgstr "Крамниця"
 
-#: dvb/dvbepg.cpp:758
+#: dvb/dvbepg.cpp:759
 msgid "Gardening"
 msgstr "Садівництво"
 
-#: dvb/dvbepg.cpp:763 iso-codes.cpp:125 iso-codes.cpp:155
+#: dvb/dvbepg.cpp:764 iso-codes.cpp:125 iso-codes.cpp:155
 #, kde-format
 msgid "Original Language"
 msgstr "Початкова мова"
 
-#: dvb/dvbepg.cpp:764
+#: dvb/dvbepg.cpp:765
 msgid "Black and White "
 msgstr "Чорно-білий "
 
-#: dvb/dvbepg.cpp:765
+#: dvb/dvbepg.cpp:766
 msgid "Unpublished"
 msgstr "Неоприлюднений"
 
-#: dvb/dvbepg.cpp:766
+#: dvb/dvbepg.cpp:767
 msgid "Live"
 msgstr "Наживо"
 
-#: dvb/dvbepg.cpp:767
+#: dvb/dvbepg.cpp:768
 msgid "Planostereoscopic"
 msgstr "Планостереоскопічна програма"
 
-#: dvb/dvbepg.cpp:769
+#: dvb/dvbepg.cpp:770
 msgid "User Defined 1"
 msgstr "Визначений користувачем 1"
 
-#: dvb/dvbepg.cpp:770
+#: dvb/dvbepg.cpp:771
 msgid "User Defined 2"
 msgstr "Визначений користувачем 2"
 
-#: dvb/dvbepg.cpp:771
+#: dvb/dvbepg.cpp:772
 msgid "User Defined 3"
 msgstr "Визначений користувачем 3"
 
-#: dvb/dvbepg.cpp:772
+#: dvb/dvbepg.cpp:773
 msgid "User Defined 4"
 msgstr "Визначений користувачем 4"
 
-#: dvb/dvbepg.cpp:777
+#: dvb/dvbepg.cpp:778
 msgid "Undefined"
 msgstr "Не визначено"
 
-#: dvb/dvbepg.cpp:778 dvb/dvbepg.cpp:808
+#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:809
 msgid "Movie"
 msgstr "Кіно"
 
-#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:796 dvb/dvbepg.cpp:822
+#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:797 dvb/dvbepg.cpp:823
 msgid "News"
 msgstr "Новини"
 
-#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:836
+#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:837
 msgid "Show"
 msgstr "Шоу"
 
-#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:797
+#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:798
 msgid "Sports"
 msgstr "Спорт"
 
-#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:806
+#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:807
 msgid "Children"
 msgstr "Дитяча програма"
 
-#: dvb/dvbepg.cpp:783
+#: dvb/dvbepg.cpp:784
 msgid "Music"
 msgstr "Музика"
 
-#: dvb/dvbepg.cpp:784
+#: dvb/dvbepg.cpp:785
 msgid "Culture"
 msgstr "Культура"
 
-#: dvb/dvbepg.cpp:786 dvb/dvbepg.cpp:798
+#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:799
 msgid "Education"
 msgstr "Освіта"
 
-#: dvb/dvbepg.cpp:787
+#: dvb/dvbepg.cpp:788
 msgid "Leisure"
 msgstr "Дозвілля"
 
-#: dvb/dvbepg.cpp:788
+#: dvb/dvbepg.cpp:789
 msgid "Special"
 msgstr "Спеціальний"
 
-#: dvb/dvbepg.cpp:789 dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791
+#: dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:792
 msgid "Reserved"
 msgstr "Зарезервовано"
 
-#: dvb/dvbepg.cpp:799
+#: dvb/dvbepg.cpp:800
 msgid "Soap opera"
 msgstr "Мильна опера"
 
-#: dvb/dvbepg.cpp:800
+#: dvb/dvbepg.cpp:801
 msgid "Mini-series"
 msgstr "Мінісеріал"
 
-#: dvb/dvbepg.cpp:801
+#: dvb/dvbepg.cpp:802
 msgid "Series"
 msgstr "Серіал"
 
-#: dvb/dvbepg.cpp:803
+#: dvb/dvbepg.cpp:804
 msgid "Reality show"
 msgstr "Реаліті-шоу"
 
-#: dvb/dvbepg.cpp:804
+#: dvb/dvbepg.cpp:805
 msgid "Information"
 msgstr "Інформація"
 
-#: dvb/dvbepg.cpp:805
+#: dvb/dvbepg.cpp:806
 msgid "Comical"
 msgstr "Гумор"
 
-#: dvb/dvbepg.cpp:807
+#: dvb/dvbepg.cpp:808
 msgid "Erotic"
 msgstr "Еротика"
 
-#: dvb/dvbepg.cpp:809
+#: dvb/dvbepg.cpp:810
 msgid "Raffle, television sales, prizing"
 msgstr "Лотерея, телевізійні продажі, призи"
 
-#: dvb/dvbepg.cpp:810
+#: dvb/dvbepg.cpp:811
 msgid "Debate/interview"
 msgstr "Дебати/Інтерв’ю"
 
-#: dvb/dvbepg.cpp:811
+#: dvb/dvbepg.cpp:812
 msgid "Other"
 msgstr "Інше"
 
-#: dvb/dvbepg.cpp:823
+#: dvb/dvbepg.cpp:824
 msgid "Report"
 msgstr "Репортаж"
 
-#: dvb/dvbepg.cpp:825
+#: dvb/dvbepg.cpp:826
 msgid "Biography"
 msgstr "Біографія"
 
-#: dvb/dvbepg.cpp:829
+#: dvb/dvbepg.cpp:830
 msgid "Educative"
 msgstr "Освіта"
 
-#: dvb/dvbepg.cpp:835
+#: dvb/dvbepg.cpp:836
 msgid "Auditorium"
 msgstr "Концертна зала"
 
-#: dvb/dvbepg.cpp:837
+#: dvb/dvbepg.cpp:838
 msgid "Musical"
 msgstr "Музика"
 
-#: dvb/dvbepg.cpp:838
+#: dvb/dvbepg.cpp:839
 msgid "Making of"
 msgstr "За лаштунками"
 
-#: dvb/dvbepg.cpp:839
+#: dvb/dvbepg.cpp:840
 msgid "Feminine"
 msgstr "Для жінок"
 
-#: dvb/dvbepg.cpp:840
+#: dvb/dvbepg.cpp:841
 msgid "Game show"
 msgstr "Ігрове шоу"
 
-#: dvb/dvbepg.cpp:846
+#: dvb/dvbepg.cpp:847
 msgid "Country"
 msgstr "Село"
 
-#: dvb/dvbepg.cpp:847
+#: dvb/dvbepg.cpp:848
 msgid "Health"
 msgstr "Здоров’я"
 
-#: dvb/dvbepg.cpp:855
+#: dvb/dvbepg.cpp:856
 msgid "Raffle"
 msgstr "Речова лотерея"
 
-#: dvb/dvbepg.cpp:856
+#: dvb/dvbepg.cpp:857
 msgid "Television sales"
 msgstr "Телепродажі"
 
-#: dvb/dvbepg.cpp:857
+#: dvb/dvbepg.cpp:858
 msgid "Prizing"
 msgstr "Вручення призів"
 
-#: dvb/dvbepg.cpp:861
+#: dvb/dvbepg.cpp:862
 msgid "Interview"
 msgstr "Інтерв’ю"
 
-#: dvb/dvbepg.cpp:864
+#: dvb/dvbepg.cpp:865
 msgid "Adult cartoon"
 msgstr "Мультфільм для дорослих"
 
-#: dvb/dvbepg.cpp:865
+#: dvb/dvbepg.cpp:866
 msgid "Interactive"
 msgstr "Інтерактивне шоу"
 
-#: dvb/dvbepg.cpp:866
+#: dvb/dvbepg.cpp:867
 msgid "Policy"
 msgstr "Політика"
 
-#: dvb/dvbepg.cpp:899
+#: dvb/dvbepg.cpp:900
 #, no-c-format, kde-format
 msgid "Genre: %1"
 msgstr "Жанр: %1"
 
-#: dvb/dvbepg.cpp:906
+#: dvb/dvbepg.cpp:907
 msgid "reserved"
 msgstr "зарезервовано"
 
-#: dvb/dvbepg.cpp:907
+#: dvb/dvbepg.cpp:908
 msgid "all audiences"
 msgstr "усі аудиторії"
 
-#: dvb/dvbepg.cpp:908
+#: dvb/dvbepg.cpp:909
 msgid "10 years"
 msgstr "10 років"
 
-#: dvb/dvbepg.cpp:909
+#: dvb/dvbepg.cpp:910
 msgid "12 years"
 msgstr "12 років"
 
-#: dvb/dvbepg.cpp:910
+#: dvb/dvbepg.cpp:911
 msgid "14 years"
 msgstr "14 років"
 
-#: dvb/dvbepg.cpp:911
+#: dvb/dvbepg.cpp:912
 msgid "16 years"
 msgstr "16 років"
 
-#: dvb/dvbepg.cpp:912
+#: dvb/dvbepg.cpp:913
 msgid "18 years"
 msgstr "18 років"
 
-#: dvb/dvbepg.cpp:935
+#: dvb/dvbepg.cpp:936
 #, no-c-format, kde-format
 msgid "Country %1: not rated\n"
 msgstr "Країна %1: без рейтингу.\n"
 
-#: dvb/dvbepg.cpp:947
+#: dvb/dvbepg.cpp:948
 #, kde-format
 msgid "violence / "
 msgstr "насильство / "
 
-#: dvb/dvbepg.cpp:949
+#: dvb/dvbepg.cpp:950
 #, kde-format
 msgid "sex / "
 msgstr "секс / "
 
-#: dvb/dvbepg.cpp:951
+#: dvb/dvbepg.cpp:952
 #, kde-format
 msgid "drugs / "
 msgstr "наркотики / "
 
-#: dvb/dvbepg.cpp:959
+#: dvb/dvbepg.cpp:960
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2%3\n"
 msgstr "Країна %1: рейтинг: %2%3\n"
 
-#: dvb/dvbepg.cpp:962
+#: dvb/dvbepg.cpp:963
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2 years.\n"
 msgstr "Країна %1: рейтинг: %2 років\n"
@@ -1416,7 +1416,7 @@ msgctxt "@title:column tv show"
 msgid "Start"
 msgstr "Початок"
 
-#: dvb/dvbepgdialog.cpp:479 dvb/dvbrecordingdialog.cpp:260
+#: dvb/dvbepgdialog.cpp:479
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Duration"
@@ -1471,71 +1471,79 @@ msgctxt "@title:column recording"
 msgid "Name"
 msgstr "Назва"
 
+#: dvb/dvbrecordingdialog.cpp:260
+#, fuzzy, kde-format
+#| msgctxt "@label tv show"
+#| msgid "End:"
+msgctxt "@title:column tv show"
+msgid "End"
+msgstr "Завершення:"
+
 #: dvb/dvbrecordingdialog.cpp:262
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Disabled"
 msgstr "Вимкнено"
 
-#: dvb/dvbrecordingdialog.cpp:307
+#: dvb/dvbrecordingdialog.cpp:309
 #, kde-format
 msgid "Disabled"
 msgstr "Вимкнено"
 
-#: dvb/dvbrecordingdialog.cpp:309
+#: dvb/dvbrecordingdialog.cpp:311
 #, kde-format
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: dvb/dvbrecordingdialog.cpp:384
+#: dvb/dvbrecordingdialog.cpp:386
 #, kde-format
 msgctxt "@title:window recording"
 msgid "Edit Schedule Entry"
 msgstr "Зміна запису розкладу"
 
-#: dvb/dvbrecordingdialog.cpp:394
+#: dvb/dvbrecordingdialog.cpp:396
 #, kde-format
 msgctxt "@label recording"
 msgid "Name:"
 msgstr "Назва:"
 
-#: dvb/dvbrecordingdialog.cpp:408
+#: dvb/dvbrecordingdialog.cpp:410
 #, kde-format
 msgctxt "@label tv show"
 msgid "Channel:"
 msgstr "Канал:"
 
-#: dvb/dvbrecordingdialog.cpp:420
+#: dvb/dvbrecordingdialog.cpp:422
 #, kde-format
 msgctxt "@label tv show"
 msgid "Start:"
 msgstr "Початок:"
 
-#: dvb/dvbrecordingdialog.cpp:430
+#: dvb/dvbrecordingdialog.cpp:432
 #, kde-format
 msgctxt "@label tv show"
 msgid "Duration:"
 msgstr "Тривалість:"
 
-#: dvb/dvbrecordingdialog.cpp:441
+#: dvb/dvbrecordingdialog.cpp:443
 #, kde-format
 msgctxt "@label tv show"
 msgid "End:"
 msgstr "Завершення:"
 
-#: dvb/dvbrecordingdialog.cpp:446
+#: dvb/dvbrecordingdialog.cpp:448
 #, kde-format
 msgctxt "@label recording"
 msgid "Repeat:"
 msgstr "Повторення:"
 
-#: dvb/dvbrecordingdialog.cpp:450
+#: dvb/dvbrecordingdialog.cpp:452
 #, kde-format
 msgctxt "@action next to 'Repeat:'"
 msgid "Never"
 msgstr "Ніколи"
 
-#: dvb/dvbrecordingdialog.cpp:454
+#: dvb/dvbrecordingdialog.cpp:456
 #, kde-format
 msgctxt "@action next to 'Repeat:'"
 msgid "Daily"
@@ -1561,7 +1569,7 @@ msgstr "Відношення сигнал/шум"
 msgid "Channels"
 msgstr "Канали"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:414
+#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:428
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
@@ -1732,151 +1740,151 @@ msgctxt "osd"
 msgid "Instant Record Stopped"
 msgstr "Негайний запис зупинено"
 
-#: dvb/xmltv.cpp:212
+#: dvb/xmltv.cpp:213
 #, kde-format
 msgctxt "%1 is a person; %2 is their character"
 msgid "%1 as %2"
 msgstr "%1 як %2"
 
-#: dvb/xmltv.cpp:222
+#: dvb/xmltv.cpp:223
 #, kde-format
 msgid "Director(s)"
 msgstr "Режисер(и)"
 
-#: dvb/xmltv.cpp:224
+#: dvb/xmltv.cpp:225
 #, kde-format
 msgid "Actor(s)"
 msgstr "Актор(и)"
 
-#: dvb/xmltv.cpp:226
+#: dvb/xmltv.cpp:227
 #, kde-format
 msgid "Writer(s)"
 msgstr "Сценарист(и)"
 
-#: dvb/xmltv.cpp:228
+#: dvb/xmltv.cpp:229
 #, kde-format
 msgid "Adapter(s)"
 msgstr "Автор(и) адаптації"
 
-#: dvb/xmltv.cpp:230
+#: dvb/xmltv.cpp:231
 #, kde-format
 msgid "Producer(s)"
 msgstr "Продюсер(и)"
 
-#: dvb/xmltv.cpp:232
+#: dvb/xmltv.cpp:233
 #, kde-format
 msgid "Composer(s)"
 msgstr "Композитор(и)"
 
-#: dvb/xmltv.cpp:234
+#: dvb/xmltv.cpp:235
 #, kde-format
 msgid "Editor(s)"
 msgstr "Редактор(и)"
 
-#: dvb/xmltv.cpp:236
+#: dvb/xmltv.cpp:237
 #, kde-format
 msgid "Presenter(s)"
 msgstr "Ведучі"
 
-#: dvb/xmltv.cpp:238
+#: dvb/xmltv.cpp:239
 #, kde-format
 msgid "Commentator(s)"
 msgstr "Коментатор(и)"
 
-#: dvb/xmltv.cpp:240
+#: dvb/xmltv.cpp:241
 #, kde-format
 msgid "Guest(s)"
 msgstr "Гості"
 
-#: dvb/xmltv.cpp:244
+#: dvb/xmltv.cpp:245
 #, kde-format
 msgctxt "%1 is a role (actor, director, etc); %2 is one or more people"
 msgid "%1: %2\n"
 msgstr "%1: %2\n"
 
-#: dvb/xmltv.cpp:377
+#: dvb/xmltv.cpp:378
 #, kde-format
 msgid "rating: %1"
 msgstr "оцінка: %1"
 
-#: dvb/xmltv.cpp:451
+#: dvb/xmltv.cpp:452
 #, kde-format
 msgid "Season %1"
 msgstr "Сезон %1"
 
-#: dvb/xmltv.cpp:454
+#: dvb/xmltv.cpp:455
 #, kde-format
 msgid " Episode %1"
 msgstr " Серія %1"
 
-#: dvb/xmltv.cpp:485
+#: dvb/xmltv.cpp:486
 #, kde-format
 msgid "Star rating: %1"
 msgstr "Оцінка у зірках: %1"
 
-#: dvb/xmltv.cpp:491
+#: dvb/xmltv.cpp:492
 #, kde-format
 msgid "Date: %1"
 msgstr "Дата: %1"
 
-#: dvb/xmltv.cpp:495
+#: dvb/xmltv.cpp:496
 #, kde-format
 msgid "Category: %1"
 msgstr "Категорія: %1"
 
-#: dvb/xmltv.cpp:509
+#: dvb/xmltv.cpp:510
 #, kde-format
 msgid "Keyword: %1"
 msgstr "Ключове слово: %1"
 
-#: dvb/xmltv.cpp:526 dvb/xmltv.cpp:532
+#: dvb/xmltv.cpp:527 dvb/xmltv.cpp:533
 #, kde-format
 msgid "language: %1"
 msgstr "мова: %1"
 
-#: dvb/xmltv.cpp:538
+#: dvb/xmltv.cpp:539
 #, kde-format
 msgid "Original language: %1"
 msgstr "Початкова мова: %1"
 
-#: dvb/xmltv.cpp:544
+#: dvb/xmltv.cpp:545
 #, kde-format
 msgid "Country: %1"
 msgstr "Країна: %1"
 
-#: main.cpp:135 mainwindow.cpp:345 mainwindow.cpp:377
+#: main.cpp:136 mainwindow.cpp:345 mainwindow.cpp:377
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
 
-#: main.cpp:139
+#: main.cpp:140
 #, kde-format
 msgid "A media player by KDE with digital TV support."
 msgstr ""
 "Програвач мультимедійних файлів для KDE з підтримкою цифрового телебачення."
 
-#: main.cpp:143
+#: main.cpp:144
 #, kde-format
 msgid "(C) 2007-2019 The Kaffeine Authors."
 msgstr "© Автори Kaffeine, 2007–2019."
 
-#: main.cpp:161
+#: main.cpp:162
 #, kde-format
 msgid "Maintainer"
 msgstr "Супровідник"
 
-#: main.cpp:166
+#: main.cpp:167
 #, kde-format
 msgid "Previous maintainer (for versions 1.x)"
 msgstr "Колишній супровідник (для версій 1.x)"
 
-#: main.cpp:170
+#: main.cpp:171
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Іван Петрущак,Сергій Якимчук"
 
-#: main.cpp:171
+#: main.cpp:172
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
@@ -1950,17 +1958,17 @@ msgctxt "@action:inmenu"
 msgid "Open URL..."
 msgstr "Відкрити адресу…"
 
-#: mainwindow.cpp:225 mainwindow.cpp:482
+#: mainwindow.cpp:225 mainwindow.cpp:486
 #, kde-format
 msgid "Play Audio CD"
 msgstr "Відтворити аудіо-КД"
 
-#: mainwindow.cpp:229 mainwindow.cpp:483
+#: mainwindow.cpp:229 mainwindow.cpp:487
 #, kde-format
 msgid "Play Video CD"
 msgstr "Відтворити відео-КД"
 
-#: mainwindow.cpp:233 mainwindow.cpp:484
+#: mainwindow.cpp:233 mainwindow.cpp:488
 #, kde-format
 msgid "Play DVD"
 msgstr "Відтворити DVD"
@@ -2042,7 +2050,7 @@ msgstr "&Дивитися цифрове ТБ"
 msgid "&Quit"
 msgstr "Ви&йти"
 
-#: mainwindow.cpp:477
+#: mainwindow.cpp:481
 #, kde-format
 msgid ""
 "Enable all debug messages. Please notice that Kaffeine also allows enabling "
@@ -2056,428 +2064,428 @@ msgstr ""
 "QT_LOGGING_RULES=kaffeine.категорія.debug=true\n"
 "де значенням параметра «категорія» можуть бути такі рядки:\n"
 
-#: mainwindow.cpp:478
+#: mainwindow.cpp:482
 #, kde-format
 msgid "The files/URLs opened by the application will be deleted after use"
 msgstr ""
 "Файли або адреси, відкриті за допомогою програми, буде вилучено після "
 "використання"
 
-#: mainwindow.cpp:479
+#: mainwindow.cpp:483
 #, kde-format
 msgid "Start in full screen mode"
 msgstr "Запускати в повноекранному режимі"
 
-#: mainwindow.cpp:480
+#: mainwindow.cpp:484
 #, kde-format
 msgid "Start in minimal mode"
 msgstr "Запускати у мінімальному режимі"
 
-#: mainwindow.cpp:481
+#: mainwindow.cpp:485
 #, kde-format
 msgid "Start with always on top"
 msgstr "Запускати, утримуючи над іншими вікнами"
 
-#: mainwindow.cpp:488
+#: mainwindow.cpp:492
 #, kde-format
 msgctxt "command line option"
 msgid "Dump dvb data (debug option)"
 msgstr "Створити знімок даних dvb (параметр для усування вад)"
 
-#: mainwindow.cpp:489
+#: mainwindow.cpp:493
 #, kde-format
 msgctxt "command line option"
 msgid "Play TV channel"
 msgstr "Відтворити канал ТБ"
 
-#: mainwindow.cpp:490
+#: mainwindow.cpp:494
 #, kde-format
 msgctxt "command line option"
 msgid "(deprecated option)"
 msgstr "(застарілий параметр)"
 
-#: mainwindow.cpp:491
+#: mainwindow.cpp:495
 #, kde-format
 msgctxt "command line option"
 msgid "Play last tuned TV channel"
 msgstr "Розпочати відтворення останнього налаштованого каналу ТБ"
 
-#: mainwindow.cpp:493
+#: mainwindow.cpp:497
 #, kde-format
 msgid "Files or URLs to play"
 msgstr "Файли або адреси url, які слід відтворити"
 
-#: mainwindow.cpp:715
+#: mainwindow.cpp:719
 #, kde-format
 msgctxt "@title:window"
 msgid "Open files"
 msgstr "Відкриття файлів"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:732
 #, kde-format
 msgctxt "@title:window"
 msgid "Open URL"
 msgstr "Відкриття адреси URL"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:732
 #, kde-format
 msgid "Enter a URL:"
 msgstr "Введіть URL:"
 
-#: mediawidget.cpp:89
+#: mediawidget.cpp:90
 #, kde-format
 msgid "Previous"
 msgstr "Попередній"
 
-#: mediawidget.cpp:97
+#: mediawidget.cpp:98
 #, kde-format
 msgid "Play"
 msgstr "Пуск"
 
-#: mediawidget.cpp:98
+#: mediawidget.cpp:99
 #, kde-format
 msgid "Pause"
 msgstr "Пауза"
 
-#: mediawidget.cpp:107
+#: mediawidget.cpp:108
 #, kde-format
 msgid "Stop"
 msgstr "Зупинити"
 
-#: mediawidget.cpp:115
+#: mediawidget.cpp:116
 #, kde-format
 msgid "Next"
 msgstr "Далі"
 
-#: mediawidget.cpp:124 mediawidget.cpp:668
+#: mediawidget.cpp:125 mediawidget.cpp:669
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Full Screen Mode"
 msgstr "Повноекранний режим"
 
-#: mediawidget.cpp:131 mediawidget.cpp:683
+#: mediawidget.cpp:132 mediawidget.cpp:684
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Minimal Mode"
 msgstr "Мінімальний режим"
 
-#: mediawidget.cpp:144
+#: mediawidget.cpp:145
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Subtitle"
 msgstr "Субтитри"
 
-#: mediawidget.cpp:148
+#: mediawidget.cpp:149
 #, kde-format
 msgctxt "subtitle selection entry"
 msgid "off"
 msgstr "вимкнено"
 
-#: mediawidget.cpp:156
+#: mediawidget.cpp:157
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Add subtitle file"
 msgstr "Додати файл субтитрів"
 
-#: mediawidget.cpp:163
+#: mediawidget.cpp:164
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio"
 msgstr "Звук"
 
-#: mediawidget.cpp:166
+#: mediawidget.cpp:167
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Audio Device"
 msgstr "Звуковий пристрій"
 
-#: mediawidget.cpp:168
+#: mediawidget.cpp:169
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio Device"
 msgstr "Звуковий пристрій"
 
-#: mediawidget.cpp:175
+#: mediawidget.cpp:176
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Increase Volume"
 msgstr "Збільшити гучність"
 
-#: mediawidget.cpp:182
+#: mediawidget.cpp:183
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Decrease Volume"
 msgstr "Зменшити гучність"
 
-#: mediawidget.cpp:188
+#: mediawidget.cpp:189
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Mute Volume"
 msgstr "Вимкнути звук"
 
-#: mediawidget.cpp:198
+#: mediawidget.cpp:199
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Video"
 msgstr "Відео"
 
-#: mediawidget.cpp:202
+#: mediawidget.cpp:203
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Deinterlace"
 msgstr "Усунути черезрядковість"
 
-#: mediawidget.cpp:210
+#: mediawidget.cpp:211
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "disabled"
 msgstr "вимкнено"
 
-#: mediawidget.cpp:217
+#: mediawidget.cpp:218
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "discard"
 msgstr "відкинути"
 
-#: mediawidget.cpp:223
+#: mediawidget.cpp:224
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "bob"
 msgstr "розкачування"
 
-#: mediawidget.cpp:229
+#: mediawidget.cpp:230
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "linear"
 msgstr "лінійне"
 
-#: mediawidget.cpp:235
+#: mediawidget.cpp:236
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif"
 msgstr "yadif"
 
-#: mediawidget.cpp:242
+#: mediawidget.cpp:243
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif2x"
 msgstr "yadif2x"
 
-#: mediawidget.cpp:248
+#: mediawidget.cpp:249
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "phosphor"
 msgstr "phosphor"
 
-#: mediawidget.cpp:254
+#: mediawidget.cpp:255
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "x"
 msgstr "x"
 
-#: mediawidget.cpp:260
+#: mediawidget.cpp:261
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "mean"
 msgstr "середнє"
 
-#: mediawidget.cpp:266
+#: mediawidget.cpp:267
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "blend"
 msgstr "змішування"
 
-#: mediawidget.cpp:272
+#: mediawidget.cpp:273
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "Inverse telecine"
 msgstr "Обернене телебачення"
 
-#: mediawidget.cpp:292
+#: mediawidget.cpp:293
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Aspect Ratio"
 msgstr "Співвідношення розмірів"
 
-#: mediawidget.cpp:299
+#: mediawidget.cpp:300
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: mediawidget.cpp:305
+#: mediawidget.cpp:306
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "1:1"
 msgstr "1:1"
 
-#: mediawidget.cpp:311
+#: mediawidget.cpp:312
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "4:3"
 msgstr "4:3"
 
-#: mediawidget.cpp:317
+#: mediawidget.cpp:318
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "5:4"
 msgstr "5:4"
 
-#: mediawidget.cpp:323
+#: mediawidget.cpp:324
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:9"
 msgstr "16:9"
 
-#: mediawidget.cpp:329
+#: mediawidget.cpp:330
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:10"
 msgstr "16:10"
 
-#: mediawidget.cpp:335
+#: mediawidget.cpp:336
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.21:1"
 msgstr "2,21:1"
 
-#: mediawidget.cpp:341
+#: mediawidget.cpp:342
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.35:1"
 msgstr "2,35:1"
 
-#: mediawidget.cpp:347
+#: mediawidget.cpp:348
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.39:1"
 msgstr "2,39:1"
 
-#: mediawidget.cpp:352
+#: mediawidget.cpp:353
 #, kde-format
 msgid "Video size"
 msgstr "Розмір зображення"
 
-#: mediawidget.cpp:360
+#: mediawidget.cpp:361
 #, kde-format
 msgctxt "Video size"
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: mediawidget.cpp:366
+#: mediawidget.cpp:367
 #, kde-format
 msgctxt "Video size"
 msgid "25%"
 msgstr "25%"
 
-#: mediawidget.cpp:372
+#: mediawidget.cpp:373
 #, kde-format
 msgctxt "Video size"
 msgid "50%"
 msgstr "50%"
 
-#: mediawidget.cpp:379
+#: mediawidget.cpp:380
 #, kde-format
 msgctxt "Video size"
 msgid "75%"
 msgstr "75%"
 
-#: mediawidget.cpp:385
+#: mediawidget.cpp:386
 #, kde-format
 msgctxt "Video size"
 msgid "Original Size"
 msgstr "Початковий розмір"
 
-#: mediawidget.cpp:391
+#: mediawidget.cpp:392
 #, kde-format
 msgctxt "Video size"
 msgid "150%"
 msgstr "150%"
 
-#: mediawidget.cpp:397
+#: mediawidget.cpp:398
 #, kde-format
 msgctxt "Video size"
 msgid "200%"
 msgstr "200%"
 
-#: mediawidget.cpp:403
+#: mediawidget.cpp:404
 #, kde-format
 msgctxt "Video size"
 msgid "250%"
 msgstr "250%"
 
-#: mediawidget.cpp:409
+#: mediawidget.cpp:410
 #, kde-format
 msgctxt "Video size"
 msgid "300%"
 msgstr "300%"
 
-#: mediawidget.cpp:432
+#: mediawidget.cpp:433
 #, kde-format
 msgid "Volume Slider"
 msgstr "Повзунок гучності"
 
-#: mediawidget.cpp:447
+#: mediawidget.cpp:448
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Jump to Position..."
 msgstr "Перейти до позиції…"
 
-#: mediawidget.cpp:452
+#: mediawidget.cpp:453
 #, kde-format
 msgctxt "playback menu"
 msgid "Skip"
 msgstr "Перемотування"
 
-#: mediawidget.cpp:466 mediawidget.cpp:475 mediawidget.cpp:1225
-#: mediawidget.cpp:1235
+#: mediawidget.cpp:467 mediawidget.cpp:476 mediawidget.cpp:1226
+#: mediawidget.cpp:1236
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Backward"
 msgstr "Повернутися на %1 сек."
 
-#: mediawidget.cpp:484 mediawidget.cpp:493 mediawidget.cpp:1228
-#: mediawidget.cpp:1238
+#: mediawidget.cpp:485 mediawidget.cpp:494 mediawidget.cpp:1229
+#: mediawidget.cpp:1239
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Forward"
 msgstr "Перейти на %1 сек. вперед"
 
-#: mediawidget.cpp:499 mediawidget.cpp:502
+#: mediawidget.cpp:500 mediawidget.cpp:503
 #, kde-format
 msgid "Seek Slider"
 msgstr "Повзунок позиції"
 
-#: mediawidget.cpp:513
+#: mediawidget.cpp:514
 #, kde-format
 msgctxt "dvd navigation"
 msgid "DVD Menu"
 msgstr "Меню DVD"
 
-#: mediawidget.cpp:517
+#: mediawidget.cpp:518
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Title"
 msgstr "Назва"
 
-#: mediawidget.cpp:523
+#: mediawidget.cpp:524
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Chapter"
 msgstr "Частина"
 
-#: mediawidget.cpp:529
+#: mediawidget.cpp:530
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Angle"
 msgstr "Кут"
 
-#: mediawidget.cpp:536
+#: mediawidget.cpp:537
 #, kde-format
 msgid "Switch between elapsed and remaining time display"
 msgstr "Перемкнутися між показом часу, що минув, і часу, що залишився"
 
-#: mediawidget.cpp:565
+#: mediawidget.cpp:566
 #, kde-format
 msgid ""
 "Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
@@ -2504,25 +2512,25 @@ msgstr ""
 "*.wax *.webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *."
 "iso);;усі файли (*)"
 
-#: mediawidget.cpp:674
+#: mediawidget.cpp:675
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Full Screen Mode"
 msgstr "Вийти з повноекранного режиму"
 
-#: mediawidget.cpp:687
+#: mediawidget.cpp:688
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Minimal Mode"
 msgstr "Вийти з мінімального режиму"
 
-#: mediawidget.cpp:720
+#: mediawidget.cpp:721
 #, kde-format
 msgctxt "@title:window"
 msgid "Open subtitle"
 msgstr "Відкриття субтитрів"
 
-#: mediawidget.cpp:721
+#: mediawidget.cpp:722
 #, kde-format
 msgid ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
@@ -2531,137 +2539,137 @@ msgstr ""
 "субтитри (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt *."
 "smi *.txt *.smil *.stl *.usf *.dks *.pjs *.mpl2 *.mks *.vtt *.ttml *.dfxp"
 
-#: mediawidget.cpp:861 mediawidget.cpp:962
+#: mediawidget.cpp:862 mediawidget.cpp:963
 #, kde-format
 msgctxt "osd"
 msgid "Volume: %1%"
 msgstr "Гучність: %1"
 
-#: mediawidget.cpp:892
+#: mediawidget.cpp:893
 #, kde-format
 msgctxt "osd"
 msgid "Stopped"
 msgstr "Зупинено"
 
-#: mediawidget.cpp:952
+#: mediawidget.cpp:953
 #, kde-format
 msgctxt "osd"
 msgid "Mute On"
 msgstr "Звук вимкнено"
 
-#: mediawidget.cpp:955
+#: mediawidget.cpp:956
 #, kde-format
 msgctxt "osd"
 msgid "Mute Off"
 msgstr "Звук увімкнено"
 
-#: mediawidget.cpp:1051
+#: mediawidget.cpp:1052
 #, kde-format
 msgctxt "osd message"
 msgid "Deinterlace %1"
 msgstr "Усунути черезрядковість %1"
 
-#: mediawidget.cpp:1466
+#: mediawidget.cpp:1503
 #, kde-format
 msgctxt "osd"
 msgid "Playing"
 msgstr "Відтворення"
 
-#: mediawidget.cpp:1471
+#: mediawidget.cpp:1508
 #, kde-format
 msgctxt "osd"
 msgid "Paused"
 msgstr "Призупинено"
 
-#: mediawidget.cpp:1649
+#: mediawidget.cpp:1686
 #, kde-format
 msgctxt "@title:window"
 msgid "Jump to Position"
 msgstr "Перехід до позиції"
 
-#: mediawidget.cpp:1654
+#: mediawidget.cpp:1691
 #, kde-format
 msgid "Enter a position:"
 msgstr "Введіть позицію:"
 
-#: playlist/playlistmodel.cpp:796
+#: playlist/playlistmodel.cpp:798
 #, kde-format
 msgctxt "playlist track"
 msgid "Title"
 msgstr "Назва"
 
-#: playlist/playlistmodel.cpp:798
+#: playlist/playlistmodel.cpp:800
 #, kde-format
 msgctxt "playlist track"
 msgid "Artist"
 msgstr "Виконавець"
 
-#: playlist/playlistmodel.cpp:800
+#: playlist/playlistmodel.cpp:802
 #, kde-format
 msgctxt "playlist track"
 msgid "Album"
 msgstr "Альбом"
 
-#: playlist/playlistmodel.cpp:802
+#: playlist/playlistmodel.cpp:804
 #, kde-format
 msgctxt "playlist track"
 msgid "Track Number"
 msgstr "Номер доріжки"
 
-#: playlist/playlistmodel.cpp:804
+#: playlist/playlistmodel.cpp:806
 #, kde-format
 msgctxt "playlist track"
 msgid "Length"
 msgstr "Тривалість"
 
-#: playlist/playlisttab.cpp:372
+#: playlist/playlisttab.cpp:378
 #, kde-format
 msgctxt "playlist browser"
 msgid "Temporary Playlist"
 msgstr "Тимчасовий список відтворення"
 
-#: playlist/playlisttab.cpp:396
+#: playlist/playlisttab.cpp:402
 #, kde-format
 msgctxt "playlist menu"
 msgid "Repeat"
 msgstr "Повторити"
 
-#: playlist/playlisttab.cpp:401
+#: playlist/playlisttab.cpp:407
 #, kde-format
 msgctxt "playlist menu"
 msgid "Random"
 msgstr "Випадковий порядок"
 
-#: playlist/playlisttab.cpp:406
+#: playlist/playlisttab.cpp:420
 #, kde-format
 msgid "Add Subtitle"
 msgstr "Додати субтитри"
 
-#: playlist/playlisttab.cpp:420
+#: playlist/playlisttab.cpp:434
 #, kde-format
 msgctxt "@action:inmenu playlist"
 msgid "New"
 msgstr "Створити"
 
-#: playlist/playlisttab.cpp:425
+#: playlist/playlisttab.cpp:439
 #, kde-format
 msgctxt "rename an entry in a list"
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: playlist/playlisttab.cpp:634
+#: playlist/playlisttab.cpp:702
 #, kde-format
 msgctxt "playlist browser"
 msgid "Unnamed Playlist"
 msgstr "Список відтворення без назви"
 
-#: playlist/playlisttab.cpp:848
+#: playlist/playlisttab.cpp:916
 #, kde-format
 msgctxt "file filter"
 msgid "Subtitle Files"
 msgstr "Файли субтитрів"
 
-#: playlist/playlisttab.cpp:865
+#: playlist/playlisttab.cpp:933
 #, kde-format
 msgctxt "file filter"
 msgid ""
