@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-08 00:59+0000\n"
-"PO-Revision-Date: 2026-11-11 22:59+0200\n"
+"PO-Revision-Date: 2026-12-08 07:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -1480,12 +1480,10 @@ msgid "Name"
 msgstr "Название"
 
 #: dvb/dvbrecordingdialog.cpp:260
-#, fuzzy, kde-format
-#| msgctxt "@label tv show"
-#| msgid "End:"
+#, kde-format
 msgctxt "@title:column tv show"
 msgid "End"
-msgstr "Окончание:"
+msgstr "Окончание"
 
 #: dvb/dvbrecordingdialog.cpp:262
 #, kde-format

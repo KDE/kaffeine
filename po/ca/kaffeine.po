@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-08 00:59+0000\n"
-"PO-Revision-Date: 2026-01-07 18:04+0100\n"
+"PO-Revision-Date: 2026-12-08 09:47+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -1470,12 +1470,10 @@ msgid "Name"
 msgstr "Nom"
 
 #: dvb/dvbrecordingdialog.cpp:260
-#, fuzzy, kde-format
-#| msgctxt "@label tv show"
-#| msgid "End:"
+#, kde-format
 msgctxt "@title:column tv show"
 msgid "End"
-msgstr "Final:"
+msgstr "Final"
 
 #: dvb/dvbrecordingdialog.cpp:262
 #, kde-format
