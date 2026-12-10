@@ -1,13 +1,13 @@
 # translation of kaffeine.po to Italian
 # Copyright (C) 2008 Free Software Foundation, Inc.
-# Vincenzo Reale <smart2128vr@gmail.com>, 2008, 2009, 2010, 2011, 2015, 2017, 2018, 2019, 2021.
+# SPDX-FileCopyrightText: 2008-2011, 2015, 2017-2019, 2021, 2026 Vincenzo Reale <smart2128vr@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-08 00:59+0000\n"
-"PO-Revision-Date: 2021-05-02 15:35+0200\n"
+"PO-Revision-Date: 2026-12-09 07:11+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 21.04.0\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: backend-mplayer/mplayermediawidget.cpp:260
 #, kde-format
@@ -1471,12 +1471,10 @@ msgid "Name"
 msgstr "Nome"
 
 #: dvb/dvbrecordingdialog.cpp:260
-#, fuzzy, kde-format
-#| msgctxt "@label tv show"
-#| msgid "End:"
+#, kde-format
 msgctxt "@title:column tv show"
 msgid "End"
-msgstr "Fine:"
+msgstr "Fine"
 
 #: dvb/dvbrecordingdialog.cpp:262
 #, kde-format
