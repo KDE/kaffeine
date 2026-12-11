@@ -23,12 +23,14 @@
 #include <QApplication>
 #include <QCursor>
 #include <QMouseEvent>
+#include <QPainter>
 #include <QTimer>
 #include <QMap>
 #include <vlc/libvlc_version.h>
 
 #include "../configuration.h"
 #include "vlcmediawidget.h"
+#include "vlcvideooutput.h"
 
 const char *vlcEventName(int event)
 {
@@ -165,6 +167,8 @@ const char *vlcEventName(int event)
 
 VlcMediaWidget::VlcMediaWidget(QWidget *parent) : AbstractMediaWidget(parent),
     timer(NULL), vlcInstance(NULL), vlcMedia(NULL), vlcMediaPlayer(NULL),
+    eventManager(NULL), videoOutput(NULL), pixelAspectRatio(1.0), forcedAspectRatio(0.0),
+    videoScale(0.0),
     isPaused(false), playingDvd(false), urlIsAudioCd(false),
     typeOfDevice(""), trackNumber(1), numTracks(1)
 {
@@ -241,6 +245,14 @@ VlcMediaWidget::VlcMediaWidget(QWidget *parent) : AbstractMediaWidget(parent),
 
 bool VlcMediaWidget::init()
 {
+	const QString platform = QGuiApplication::platformName();
+	const bool wayland = platform == QLatin1String("wayland") ||
+			     platform.startsWith(QLatin1String("wayland-"));
+	if (!wayland && platform != QLatin1String("xcb")) {
+		qCWarning(logMediaWidget, "Unsupported Qt platform for video output: %s", qPrintable(platform));
+		return false;
+	}
+
 	QString args = Configuration::instance()->getLibVlcArguments();
 	QStringList argList;
 	int argc = 0, size;
@@ -299,8 +311,21 @@ bool VlcMediaWidget::init()
 	timer = new QTimer();
 	connect(timer, SIGNAL(timeout()), this, SLOT(hideMouse()));
 
-	libvlc_media_player_set_xwindow(vlcMediaPlayer, quint32(winId()));
-	setAttribute(Qt::WA_NativeWindow);
+	if (wayland) {
+		videoOutput = new VlcVideoOutput(this);
+		connect(videoOutput, &VlcVideoOutput::frameReady, this, [this]() {
+			updatePixelAspectRatio();
+			update();
+		});
+		libvlc_video_set_callbacks(vlcMediaPlayer, VlcVideoOutput::lock, NULL,
+					   VlcVideoOutput::display, videoOutput);
+		libvlc_video_set_format_callbacks(vlcMediaPlayer, VlcVideoOutput::setup,
+						  VlcVideoOutput::cleanup);
+		qCInfo(logVlc, "Using software video output for native Wayland");
+	} else {
+		libvlc_media_player_set_xwindow(vlcMediaPlayer, quint32(winId()));
+		setAttribute(Qt::WA_NativeWindow);
+	}
 
 	libvlc_audio_set_mute(vlcMediaPlayer, false);
 
@@ -323,16 +348,19 @@ VlcMediaWidget::~VlcMediaWidget()
 		delete timer;
 	}
 
-	unregisterEvents();
+	if (eventManager != NULL)
+		unregisterEvents();
+
+	if (vlcMediaPlayer != NULL) {
+		libvlc_media_player_stop(vlcMediaPlayer);
+		libvlc_media_player_release(vlcMediaPlayer);
+	}
 
 	if (vlcMedia != NULL)
 		libvlc_media_release(vlcMedia);
 
 	if (vlcInstance != NULL)
 		libvlc_release(vlcInstance);
-
-	if (vlcMediaPlayer != NULL)
-		libvlc_media_player_release(vlcMediaPlayer);
 }
 
 VlcMediaWidget *VlcMediaWidget::createVlcMediaWidget(QWidget *parent)
@@ -430,12 +458,21 @@ void VlcMediaWidget::setAspectRatio(MediaWidget::AspectRatio aspectRatio)
 	}
 
 	libvlc_video_set_aspect_ratio(vlcMediaPlayer, vlcAspectRatio);
+	if (videoOutput != NULL) {
+		const QStringList parts = QString::fromLatin1(vlcAspectRatio).split(QLatin1Char(':'));
+		forcedAspectRatio = parts.size() == 2 ? parts.at(0).toDouble() / parts.at(1).toDouble() : 0.0;
+		update();
+	}
 }
 
 void VlcMediaWidget::resizeToVideo(float resizeFactor)
 {
 	qCDebug(logMediaWidget, "video resized to %.1f", resizeFactor);
 	libvlc_video_set_scale(vlcMediaPlayer, resizeFactor);
+	if (videoOutput != NULL) {
+		videoScale = resizeFactor;
+		update();
+	}
 }
 
 void VlcMediaWidget::setDeinterlacing(MediaWidget::DeinterlaceMode deinterlacing)
@@ -535,6 +572,13 @@ void VlcMediaWidget::play(const MediaSource &source)
 		libvlc_media_player_stop(vlcMediaPlayer);
 		libvlc_media_release(vlcMedia);
 	}
+	if (videoOutput != NULL) {
+		videoOutput->clear();
+		sourceVideoSize = QSize();
+		pixelAspectRatio = 1.0;
+		pixelAspectTimer.invalidate();
+		update();
+	}
 
 	vlcMedia = libvlc_media_new_location(vlcInstance, typeOfDevice);
 	if (urlIsAudioCd)
@@ -632,6 +676,10 @@ void VlcMediaWidget::playDirection(int direction)
 void VlcMediaWidget::stop()
 {
 	libvlc_media_player_stop(vlcMediaPlayer);
+	if (videoOutput != NULL) {
+		videoOutput->clear();
+		update();
+	}
 
 	if (vlcMedia != NULL) {
 		libvlc_media_release(vlcMedia);
@@ -716,7 +764,7 @@ void VlcMediaWidget::setExternalSubtitle(const QUrl &url)
 	if (libvlc_media_player_add_slave(vlcMediaPlayer,
 					  libvlc_media_slave_type_subtitle,
 					  url.toEncoded().constData(),
-					  true) == 0)
+					  true) != 0)
 		qCWarning(logMediaWidget, "Cannot set subtitle file %s", qPrintable(fname));
 }
 
@@ -813,6 +861,7 @@ int VlcMediaWidget::updatePlaybackStatus()
 	if (playbackStatus == MediaWidget::Idle) {
 		addPendingUpdates(DvdMenu);
 		playingDvd = false;
+		setMouseTracking(false);
 	}
 
 	// Report if the status has changed
@@ -1015,6 +1064,68 @@ void VlcMediaWidget::mousePressEvent(QMouseEvent *event)
 	AbstractMediaWidget::mousePressEvent(event);
 }
 
+void VlcMediaWidget::updatePixelAspectRatio()
+{
+	if (vlcMedia == NULL || (pixelAspectTimer.isValid() && pixelAspectTimer.elapsed() < 1000))
+		return;
+
+	pixelAspectTimer.start();
+	libvlc_media_track_t **tracks = NULL;
+	const unsigned count = libvlc_media_tracks_get(vlcMedia, &tracks);
+	const int selected = libvlc_video_get_track(vlcMediaPlayer);
+	const QSize previousSize = sourceVideoSize;
+	const qreal previousPixelAspectRatio = pixelAspectRatio;
+	sourceVideoSize = QSize();
+	pixelAspectRatio = 1.0;
+	const libvlc_video_track_t *selectedTrack = NULL;
+	const libvlc_video_track_t *onlyTrack = NULL;
+	unsigned videoTracks = 0;
+	for (unsigned i = 0; i < count; ++i) {
+		const libvlc_media_track_t *track = tracks[i];
+		if (track->i_type == libvlc_track_video && track->video != NULL) {
+			onlyTrack = track->video;
+			++videoTracks;
+			if (track->i_id == selected)
+				selectedTrack = track->video;
+		}
+	}
+	// Some demuxers report stream indices here but PIDs from libvlc_video_get_track().
+	if (selectedTrack == NULL && videoTracks == 1)
+		selectedTrack = onlyTrack;
+	if (selectedTrack != NULL && selectedTrack->i_width != 0 && selectedTrack->i_height != 0) {
+		sourceVideoSize = QSize(int(selectedTrack->i_width), int(selectedTrack->i_height));
+		if (selectedTrack->i_sar_num != 0 && selectedTrack->i_sar_den != 0)
+			pixelAspectRatio = qreal(selectedTrack->i_sar_num) / selectedTrack->i_sar_den;
+		if (selectedTrack->i_orientation >= libvlc_video_orient_left_top) {
+			sourceVideoSize.transpose();
+			pixelAspectRatio = 1.0 / pixelAspectRatio;
+		}
+	}
+	libvlc_media_tracks_release(tracks, count);
+	if (sourceVideoSize != previousSize || pixelAspectRatio != previousPixelAspectRatio)
+		qCDebug(logVlc, "Wayland source video: %dx%d, pixel aspect %.4f",
+			sourceVideoSize.width(), sourceVideoSize.height(), double(pixelAspectRatio));
+}
+
+void VlcMediaWidget::paintEvent(QPaintEvent *event)
+{
+	if (videoOutput == NULL) {
+		AbstractMediaWidget::paintEvent(event);
+		return;
+	}
+
+	QPainter painter(this);
+	painter.fillRect(rect(), Qt::black);
+	const QImage frame = videoOutput->frame();
+	if (frame.isNull())
+		return;
+
+	const QRectF target = VlcVideoOutput::targetRect(size(), frame.size(), sourceVideoSize,
+							pixelAspectRatio, forcedAspectRatio, videoScale);
+	painter.setRenderHint(QPainter::SmoothPixmapTransform);
+	painter.drawImage(target, frame);
+}
+
 void VlcMediaWidget::hideMouse()
 {
 	timer->stop();
@@ -1061,7 +1172,6 @@ void VlcMediaWidget::vlcEvent(const libvlc_event_t *event)
 		break;
 	case libvlc_MediaPlayerStopped:
 		pendingUpdatesToBeAdded = PlaybackStatus;
-		setMouseTracking(false);
 		break;
 	case libvlc_MediaPlayerTimeChanged:
 		pendingUpdatesToBeAdded = CurrentTotalTime;

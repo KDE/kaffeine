@@ -23,9 +23,12 @@
 
 #include <vlc/vlc.h>
 
+#include <QElapsedTimer>
+
 #include "../abstractmediawidget.h"
 
 class QTimer;
+class VlcVideoOutput;
 
 class VlcMediaWidget : public AbstractMediaWidget
 {
@@ -85,6 +88,8 @@ public:
 private:
 	void mousePressEvent(QMouseEvent *event) override;
 	void mouseMoveEvent(QMouseEvent *event) override;
+	void paintEvent(QPaintEvent *event) override;
+	void updatePixelAspectRatio();
 
 	void vlcEvent(const libvlc_event_t *event);
 
@@ -95,6 +100,12 @@ private:
 	libvlc_media_t *vlcMedia;
 	libvlc_media_player_t *vlcMediaPlayer;
 	libvlc_event_manager_t *eventManager;
+	VlcVideoOutput *videoOutput;
+	QElapsedTimer pixelAspectTimer;
+	QSize sourceVideoSize;
+	qreal pixelAspectRatio;
+	qreal forcedAspectRatio;
+	float videoScale;
 	bool isPaused;
 	bool playingDvd;
 	bool urlIsAudioCd;

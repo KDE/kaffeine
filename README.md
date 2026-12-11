@@ -49,6 +49,24 @@ Known video output issues
 There are a few known issues related to video output that may require
 some special setup for Kaffeine to work on certain environments.
 
+Native Wayland
+-------------
+
+On a native Qt Wayland session Kaffeine embeds libVLC video using software
+frame callbacks; the Qt 6 Wayland platform plugin must be installed. This
+can use substantially more CPU than the X11 output,
+especially for HD interlaced live TV: libVLC 3 disables its normal hardware
+decoding path for these callbacks. Video output options such as `-V xcb_glx`
+are overridden on Wayland; audio and DVB recording still use their existing
+paths. Video, subtitle and deinterlacing behavior depends on the installed
+libVLC plugins. DVD menu keyboard navigation remains available, but mouse
+interaction with DVD menus is not currently supported on this output.
+
+If playback is too slow or a feature does not work on native Wayland, an
+XWayland session remains available as a workaround:
+
+    QT_QPA_PLATFORM=xcb kaffeine
+
 Remote Access and Kaffeine
 --------------------------
 

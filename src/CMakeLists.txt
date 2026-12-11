@@ -7,6 +7,7 @@ qt6_add_resources(RESOURCE_ADDED kaffeine.qrc)
 set(kaffeine_SRCS
     kaffeine.qrc
     backend-vlc/vlcmediawidget.cpp
+    backend-vlc/vlcvideooutput.cpp
     playlist/playlistmodel.cpp
     playlist/playlisttab.cpp
     abstractmediawidget.cpp

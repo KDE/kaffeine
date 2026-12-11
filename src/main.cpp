@@ -40,7 +40,6 @@
 extern "C" {
   #include <unistd.h>
   #include <string.h>
-  #include <vlc/libvlc_version.h>
 }
 
 #include "configurationdialog.h"
@@ -200,12 +199,6 @@ KaffeineApplication::~KaffeineApplication()
 int main(int argc, char *argv[])
 {
 	qInstallMessageHandler(verboseMessageHandler);
-
-// VLC 3 lacks Wayland video output, so force X11 to use XWayland
-// FIXME: isn't out there a better alternative?
-#if LIBVLC_VERSION_MAJOR <= 3
-	qputenv("QT_QPA_PLATFORM", "xcb");
-#endif
 
 	KLocalizedString::setApplicationDomain("kaffeine");
 

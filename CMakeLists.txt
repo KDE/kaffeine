@@ -28,6 +28,7 @@ include(KDECompilerSettings)
 include(FeatureSummary)
 include(ECMInstallIcons)
 include(CheckIncludeFiles)
+include(CTest)
 
 # Instruct CMake to run moc automatically when needed.
 set(CMAKE_AUTOMOC ON)
@@ -117,6 +118,10 @@ endif(HAVE_DVB)
 add_subdirectory(deviceactions)
 add_subdirectory(icons)
 add_subdirectory(src)
+
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+endif()
 
 ki18n_install(po)
 
