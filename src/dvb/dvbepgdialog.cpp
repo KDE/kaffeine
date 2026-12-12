@@ -168,6 +168,12 @@ DvbEpgDialog::DvbEpgDialog(DvbManager *manager_, QWidget *parent) : QDialog(pare
 
 DvbEpgDialog::~DvbEpgDialog()
 {
+	// The layouts reparent the views to the dialog *after* the models were
+	// created, so QObject would delete the models first and the views (with
+	// their selection models holding QPersistentModelIndex objects) later.
+	// Delete the views explicitly while the models are still alive.
+	delete epgView;
+	delete channelView;
 }
 
 void DvbEpgDialog::setCurrentChannel(const DvbSharedChannel &channel)
