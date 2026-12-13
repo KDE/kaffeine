@@ -1467,9 +1467,7 @@ msgid "Name"
 msgstr "Názov"
 
 #: dvb/dvbrecordingdialog.cpp:260
-#, fuzzy, kde-format
-#| msgctxt "@label tv show"
-#| msgid "End:"
+#, kde-format
 msgctxt "@title:column tv show"
 msgid "End"
 msgstr "Koniec:"
