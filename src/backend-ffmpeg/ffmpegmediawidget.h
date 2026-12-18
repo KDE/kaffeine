@@ -23,12 +23,61 @@
 
 #include "../abstractmediawidget.h"
 
+#include <QElapsedTimer>
+#include <QImage>
+#include <QTimer>
+
+#include <atomic>
+
+class FfmpegPlayback;
+
 class FfmpegMediaWidget : public DummyMediaWidget
 {
+	Q_OBJECT
 public:
 	explicit FfmpegMediaWidget(QWidget *parent);
+	~FfmpegMediaWidget() override;
 
 	static AbstractMediaWidget *createFfmpegMediaWidget(QWidget *parent);
+
+	void play(const MediaSource &source) override;
+	void stop() override;
+	void setPaused(bool paused) override;
+
+protected:
+	void paintEvent(QPaintEvent *event) override;
+	void resizeEvent(QResizeEvent *event) override;
+
+	int updatePlaybackStatus() override;
+	void updateCurrentTotalTime() override;
+	void updateSeekable() override;
+	void updateVideoSize() override;
+
+private slots:
+	void onFrameAvailable(quint64 generation);
+	void onVideoSizeChanged(quint64 generation);
+	void onSessionFinished(quint64 generation, int status);
+	void updateTimeDisplay();
+
+private:
+	void startSession(const QString &path, bool live);
+	void stopSession();
+
+	static constexpr int kOpenDeadlineMs = 5000;
+	static constexpr int kMaxRetries = 2;
+	static constexpr int kRetryDelayMs = 1000;
+
+	FfmpegPlayback *m_playback = nullptr;
+	QImage m_currentFrame;
+	QTimer *m_updateTimer = nullptr;
+	QElapsedTimer m_sessionTimer;
+	quint64 m_generation = 0;
+	QString m_sessionPath;
+	bool m_sessionLive = false;
+	int m_retries = 0;
+	bool m_firstFrameLogged = false;
+	std::atomic<bool> m_sessionActive{false};
+	std::atomic<bool> m_paused{false};
 };
 
 #endif /* FFMPEG_MEDIA_WIDGET_H */

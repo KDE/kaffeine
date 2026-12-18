@@ -50,7 +50,10 @@ if(ENABLE_VLC_BACKEND)
 endif()
 
 if(ENABLE_FFMPEG_BACKEND)
-  set(kaffeine_SRCS ${kaffeine_SRCS} backend-ffmpeg/ffmpegmediawidget.cpp)
+  set(kaffeine_SRCS ${kaffeine_SRCS}
+    backend-ffmpeg/ffmpegmediawidget.cpp
+    backend-ffmpeg/ffmpeginput.cpp
+    backend-ffmpeg/ffmpegplayback.cpp)
 endif()
 
 configure_file(config-kaffeine.h.cmake ${CMAKE_BINARY_DIR}/config-kaffeine.h)

@@ -1,0 +1,117 @@
+/*
+ * ffmpegplayback.h - one playback session of the FFmpeg backend.
+ *
+ * Copyright (C) 2026 Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program; if not, write to the Free Software Foundation, Inc.,
+ * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+ */
+
+#ifndef FFMPEGPLAYBACK_H
+#define FFMPEGPLAYBACK_H
+
+#include "ffmpeginput.h"
+
+#include <QImage>
+#include <QObject>
+#include <QSize>
+#include <QString>
+
+#include <atomic>
+#include <chrono>
+#include <cstdint>
+#include <deque>
+#include <mutex>
+#include <thread>
+
+class FfmpegPlayback : public QObject
+{
+	Q_OBJECT
+public:
+	enum FinishStatus {
+		Cancelled = 0, /* cancel()/stop() was requested */
+		EndOfStream,   /* the source terminated cleanly */
+		Error          /* open, probe or decode failure */
+	};
+
+	explicit FfmpegPlayback(QObject *parent = nullptr);
+	~FfmpegPlayback() override;
+
+	FfmpegPlayback(const FfmpegPlayback &) = delete;
+	FfmpegPlayback &operator=(const FfmpegPlayback &) = delete;
+
+	/*
+	 * Starts a session on `path`.  `generation` tags every
+	 * notification of this session.  `openDeadlineMs` bounds the
+	 * probe/open phase only; it is disarmed once the input is open.
+	 * Must not be called while a previous session is still running
+	 * (stop() first).
+	 */
+	void start(const QString &path, quint64 generation, int openDeadlineMs);
+
+	/* Cancels the worker and waits for it to finish.  Thread-safe. */
+	void stop();
+
+	/*
+	 * Picks the most recent decoded frame and drops the older ones
+	 * (live presentation keeps the newest picture).  Returns false
+	 * when no frame is queued.  Thread-safe.
+	 */
+	bool takeLatestFrame(QImage &frame);
+
+	QSize videoSize() const;
+	qint64 currentTimeMs() const
+	{
+		return m_currentTimeMs.load(std::memory_order_relaxed);
+	}
+	qint64 totalTimeMs() const
+	{
+		return m_totalTimeMs.load(std::memory_order_relaxed);
+	}
+
+signals:
+	void frameAvailable(quint64 generation);
+	void videoSizeChanged(quint64 generation, QSize size);
+	void sessionFinished(quint64 generation, int status);
+
+private:
+	void run();
+	void pushFrame(QImage &&frame);
+
+	FfmpegInput m_input;
+	std::thread m_thread;
+
+	QString m_path;
+	quint64 m_generation = 0;
+	int m_openDeadlineMs = 0;
+
+	std::atomic<bool> m_cancelRequested{false};
+
+	std::atomic<int> m_videoWidth{0};
+	std::atomic<int> m_videoHeight{0};
+	std::atomic<qint64> m_currentTimeMs{0};
+	std::atomic<qint64> m_totalTimeMs{0};
+
+	/* Set by run() before decoding starts; read by the same thread. */
+	std::chrono::steady_clock::time_point m_wallStart;
+
+	std::mutex m_frameMutex;
+	std::deque<QImage> m_frames;
+	bool m_notificationPending = false; /* guarded by m_frameMutex */
+
+	static constexpr std::size_t kMaxQueuedFrames = 4;
+	static constexpr uint64_t kAnalyzeBytes = 2u << 20;
+};
+
+#endif /* FFMPEGPLAYBACK_H */
