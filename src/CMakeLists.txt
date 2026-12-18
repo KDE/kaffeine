@@ -49,6 +49,10 @@ if(ENABLE_VLC_BACKEND)
   set(kaffeine_SRCS ${kaffeine_SRCS} backend-vlc/vlcmediawidget.cpp)
 endif()
 
+if(ENABLE_FFMPEG_BACKEND)
+  set(kaffeine_SRCS ${kaffeine_SRCS} backend-ffmpeg/ffmpegmediawidget.cpp)
+endif()
+
 configure_file(config-kaffeine.h.cmake ${CMAKE_BINARY_DIR}/config-kaffeine.h)
 
 add_executable(kaffeine ${kaffeinedvb_SRCS} ${kaffeine_SRCS})
