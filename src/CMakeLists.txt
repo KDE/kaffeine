@@ -6,7 +6,7 @@ qt6_add_resources(RESOURCE_ADDED kaffeine.qrc)
 
 set(kaffeine_SRCS
     kaffeine.qrc
-    backend-vlc/vlcmediawidget.cpp
+    backendregistry.cpp
     playlist/playlistmodel.cpp
     playlist/playlisttab.cpp
     abstractmediawidget.cpp
@@ -45,13 +45,24 @@ if(HAVE_DVB)
       dvb/xmltv.cpp)
 endif(HAVE_DVB)
 
+if(ENABLE_VLC_BACKEND)
+  set(kaffeine_SRCS ${kaffeine_SRCS} backend-vlc/vlcmediawidget.cpp)
+endif()
 
 configure_file(config-kaffeine.h.cmake ${CMAKE_BINARY_DIR}/config-kaffeine.h)
 
 add_executable(kaffeine ${kaffeinedvb_SRCS} ${kaffeine_SRCS})
 target_link_libraries(kaffeine Qt6::Sql KF6::XmlGui KF6::I18n KF6::Solid
 		      KF6::KIOCore KF6::KIOFileWidgets KF6::WindowSystem
-		      KF6::DBusAddons ${VLC_LIBRARY})
+		      KF6::DBusAddons)
+
+if(ENABLE_VLC_BACKEND)
+  target_link_libraries(kaffeine ${VLC_LIBRARY})
+endif()
+
+if (HAVE_FFMPEG_BACKEND)
+  target_link_libraries(kaffeine PkgConfig::FFMPEG)
+endif(HAVE_FFMPEG_BACKEND)
 
 if(HAVE_DVB)
     target_link_libraries(kaffeine ${Libdvbv5_LIBRARIES})

@@ -27,8 +27,21 @@
 #include <QMap>
 #include <vlc/libvlc_version.h>
 
+#include "../backendregistry.h"
 #include "../configuration.h"
 #include "vlcmediawidget.h"
+
+static struct VlcBackendRegistrar
+{
+	VlcBackendRegistrar()
+	{
+		registerMediaBackend(QStringLiteral("vlc"),
+				   [](QWidget *parent) -> AbstractMediaWidget *
+				   {
+					return VlcMediaWidget::createVlcMediaWidget(parent);
+				   });
+	}
+} vlcBackendRegistrar;
 
 const char *vlcEventName(int event)
 {

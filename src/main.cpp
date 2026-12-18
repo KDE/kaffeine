@@ -18,6 +18,8 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
+#include "backendregistry.h"
+
 #include "log.h"
 
 #include <KAboutData>
@@ -201,10 +203,17 @@ int main(int argc, char *argv[])
 {
 	qInstallMessageHandler(verboseMessageHandler);
 
-// VLC 3 lacks Wayland video output, so force X11 to use XWayland
-// FIXME: isn't out there a better alternative?
 #if LIBVLC_VERSION_MAJOR <= 3
-	qputenv("QT_QPA_PLATFORM", "xcb");
+	/*
+	 * VLC 3 doesn't support Wayland natively, which makes the
+	 * video window a separate floating window there.
+	 * To address that, if backend is libVLC, force X11 mode.
+	 *
+	 * Now, with ffmpeg backend, we're using QPaint to fill the
+	 * display area. So, this hack can be disabled.
+	 */
+	if (effectiveMediaBackendName() == QLatin1String("vlc"))
+		qputenv("QT_QPA_PLATFORM", "xcb");
 #endif
 
 	KLocalizedString::setApplicationDomain("kaffeine");

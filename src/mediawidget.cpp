@@ -47,7 +47,8 @@
 #include <Solid/Device>
 #include <KWindowSystem>
 
-#include "backend-vlc/vlcmediawidget.h"
+#include "abstractmediawidget.h"
+#include "backendregistry.h"
 #include "configuration.h"
 #include "mediawidget.h"
 #include "mediawidget_p.h"
@@ -75,11 +76,22 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	setAcceptDrops(true);
 	setFocusPolicy(Qt::StrongFocus);
 
-	backend = VlcMediaWidget::createVlcMediaWidget(this);
+	const QString requestedBackend = requestedMediaBackendName();
+	const QString backendName = effectiveMediaBackendName();
+
+	if (backendName != requestedBackend) {
+		qCWarning(logMediaWidget) << "Media backend" << requestedBackend
+		                          << "is unknown or unavailable, using"
+		                          << backendName;
+	}
+
+	backend = createMediaBackend(backendName, this);
 
 	if (backend == NULL) {
-		backend = new DummyMediaWidget(this);
+		qFatal("No media backend is built into this build.");
 	}
+
+	qCInfo(logMediaWidget) << "Using media backend" << backendName;
 
 	backend->connectToMediaWidget(this);
 	layout->addWidget(backend);

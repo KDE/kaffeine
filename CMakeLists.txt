@@ -13,6 +13,13 @@ set(KAFFEINE_VERSION
   ${KAFFEINE_MAJOR_VERSION}.${KAFFEINE_MINOR_VERSION}.${KAFFEINE_PATCH_VERSION}${KAFFEINE_EXTRA_VERSION})
 
 option(BUILD_TOOLS "Build the helper tools" OFF)
+option(ENABLE_VLC_BACKEND "Build the libVLC media backend" ON)
+option(ENABLE_FFMPEG_BACKEND "Build the FFmpeg media backend (EXPERIMENTAL!)" OFF)
+
+if(NOT ENABLE_VLC_BACKEND AND NOT ENABLE_FFMPEG_BACKEND)
+  message(FATAL_ERROR "Enable at least one media backend: "
+    "ENABLE_VLC_BACKEND and/or ENABLE_FFMPEG_BACKEND")
+endif()
 
 set(QT_MIN_VERSION "6.6.0")
 set(KF6_MIN_VERSION "6.0.0")
@@ -66,11 +73,28 @@ if (CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
     link_directories(/usr/local/lib)
 endif()
 
-find_package(VLC 3.0)
-set_package_properties(VLC PROPERTIES
-    TYPE REQUIRED
-    PURPOSE "Required application components for video playback"
-)
+if(ENABLE_VLC_BACKEND)
+  find_package(VLC 3.0 REQUIRED)
+  add_feature_info(VLCBackend ENABLE_VLC_BACKEND
+    "libVLC media backend for video playback")
+endif()
+
+if(ENABLE_FFMPEG_BACKEND)
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
+    libavformat>=61.1
+    libavcodec>=61.3
+    libavutil>=59.8
+    libswscale>=8.1
+    libswresample>=5.1)
+  add_feature_info(FFmpegBackend ENABLE_FFMPEG_BACKEND
+    "FFmpeg media backend for video playback")
+
+  include_directories(${FFMPEG_INCLUDE_DIRS})
+  set(HAVE_FFMPEG_BACKEND TRUE)
+else()
+  set(HAVE_FFMPEG_BACKEND FALSE)
+endif()
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)
 
