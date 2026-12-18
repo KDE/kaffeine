@@ -317,32 +317,32 @@ QList<DvbTransponder> DvbManager::getTransponders(DvbDevice *device, const QStri
 	return scanData.value(scanSource);
 }
 
-bool DvbManager::updateScanData(const QByteArray &data)
+DvbManager::ScanDataUpdateResult DvbManager::updateScanData(const QByteArray &data)
 {
 	QByteArray uncompressed = qUncompress(data);
 
 	if (uncompressed.isEmpty()) {
 		qCWarning(logDvb, "Failed to uncompress the scan data file");
-		return false;
+		return UncompressFailed;
 	}
 
 	if (!DvbScanData(uncompressed).readDate().isValid()) {
 		qCWarning(logDvb, "Invalid format at the scan data file");
-		return false;
+		return InvalidFormat;
 	}
 
 	QFile file(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QLatin1String("/scanfile.dvb"));
 
 	if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
 		qCWarning(logDvb, "Cannot open %s", qPrintable(file.fileName()));
-		return false;
+		return CannotOpenFile;
 	}
 
 	file.write(uncompressed);
 	file.close();
 
 	readScanData();
-	return true;
+	return Success;
 }
 
 QString DvbManager::getRecordingFolder() const

@@ -62,6 +62,13 @@ public:
 		IsdbT
 	};
 
+	enum ScanDataUpdateResult {
+		Success,
+		UncompressFailed,
+		InvalidFormat,
+		CannotOpenFile
+	};
+
 	DvbManager(MediaWidget *mediaWidget_, QWidget *parent_);
 	~DvbManager();
 
@@ -124,7 +131,7 @@ public:
 	QList<DvbTransponder> getTransponders(DvbDevice *device, const QString &source);
 	QHash<QString, bool> languageCodes;
 	QString currentEpgLanguage;
-	bool updateScanData(const QByteArray &data);
+	ScanDataUpdateResult updateScanData(const QByteArray &data);
 
 	QString getRecordingFolder() const;
 	QString getTimeShiftFolder() const;

@@ -696,14 +696,25 @@ void DvbScanFileDownloadDialog::jobFinished()
 		return;
 	}
 
-	if (manager->updateScanData(scanData)) {
+	DvbManager::ScanDataUpdateResult result = manager->updateScanData(scanData);
+
+	switch (result) {
+	case DvbManager::Success:
 		buttonBox->button(QDialogButtonBox::Ok)->setEnabled(true);
 		label->setText(i18n("Scan data successfully updated. %1 KB received.\n"
 				    "Changes take effect after you have closed\n"
 				    "the configuration dialog.",
 			            QString::number(scanData.size() / 1024., 'f', 2)));
-	} else {
-		label->setText(i18n("Scan data update failed."));
+		break;
+	case DvbManager::UncompressFailed:
+		label->setText(i18n("Failed to uncompress the scan data file."));
+		break;
+	case DvbManager::InvalidFormat:
+		label->setText(i18n("The scan data file has an invalid format."));
+		break;
+	case DvbManager::CannotOpenFile:
+		label->setText(i18n("Cannot open the scan data file for writing."));
+		break;
 	}
 }
 
