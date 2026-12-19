@@ -20,6 +20,7 @@
 
 #include "ffmpegmediawidget.h"
 #include "ffmpegplayback.h"
+#include "ffmpegaudio.h"
 
 #include "../backendregistry.h"
 #include "../log.h"
@@ -42,6 +43,11 @@ FfmpegMediaWidget::FfmpegMediaWidget(QWidget *parent)
 	m_updateTimer->setInterval(500);
 	connect(m_updateTimer, &QTimer::timeout, this,
 	       &FfmpegMediaWidget::updateTimeDisplay);
+
+	m_frameTimer = new QTimer(this);
+	m_frameTimer->setInterval(16);
+	connect(m_frameTimer, &QTimer::timeout, this,
+		&FfmpegMediaWidget::presentDueFrame);
 }
 
 FfmpegMediaWidget::~FfmpegMediaWidget()
@@ -89,6 +95,8 @@ void FfmpegMediaWidget::stop()
 void FfmpegMediaWidget::setPaused(bool paused)
 {
 	m_paused.store(paused, std::memory_order_release);
+	if (m_playback)
+		m_playback->setPaused(paused);
 	addPendingUpdates(PlaybackStatus);
 }
 
@@ -146,6 +154,34 @@ bool FfmpegMediaWidget::jumpToNextChapter()
 	return false;
 }
 
+QStringList FfmpegMediaWidget::getAudioDevices()
+{
+	return FfmpegAudio::deviceNames();
+}
+
+void FfmpegMediaWidget::setAudioDevice(QString device)
+{
+	if (device.isEmpty())
+		device = QStringLiteral("default");
+	m_audioDevice = device;
+	if (m_playback)
+		m_playback->setAudioDevice(device);
+}
+
+void FfmpegMediaWidget::setMuted(bool muted)
+{
+	m_muted = muted;
+	if (m_playback)
+		m_playback->setMuted(muted);
+}
+
+void FfmpegMediaWidget::setVolume(int volume)
+{
+	m_volume = volume;
+	if (m_playback)
+		m_playback->setVolume(volume);
+}
+
 void FfmpegMediaWidget::startSession(const QString &path, bool live)
 {
 	m_sessionPath = path;
@@ -156,6 +192,7 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 	m_sessionActive.store(true, std::memory_order_release);
 	m_paused.store(false, std::memory_order_release);
 	m_currentFrame = QImage();
+	m_currentFramePtsUs = INT64_MIN;
 
 	qCInfo(logMediaWidget) << "FFmpeg backend: starting"
 			   << (live ? "live DVB" : "file")
@@ -175,8 +212,14 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 		&FfmpegMediaWidget::onSubtitlesChanged, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::sessionFinished, this,
 		&FfmpegMediaWidget::onSessionFinished, Qt::QueuedConnection);
+	/* Apply the stored audio preferences to the new session. */
+	m_playback->setAudioDevice(m_audioDevice);
+	m_playback->setVolume(m_volume);
+	m_playback->setMuted(m_muted);
+
 	m_playback->start(path, m_generation, kOpenDeadlineMs);
 	m_updateTimer->start();
+	m_frameTimer->start();
 
 	addPendingUpdates(PlaybackStatus);
 }
@@ -185,6 +228,7 @@ void FfmpegMediaWidget::stopSession()
 {
 	m_sessionActive.store(false, std::memory_order_release);
 	m_updateTimer->stop();
+	m_frameTimer->stop();
 	if (m_playback) {
 		m_playback->stop();
 		delete m_playback;
@@ -194,14 +238,29 @@ void FfmpegMediaWidget::stopSession()
 
 void FfmpegMediaWidget::onFrameAvailable(quint64 generation)
 {
-	if (generation != m_generation || m_paused.load(std::memory_order_acquire))
+	if (generation != m_generation)
+		return;
+
+	presentDueFrame();
+}
+
+void FfmpegMediaWidget::presentDueFrame()
+{
+	if (!m_playback || m_paused.load(std::memory_order_acquire))
 		return;
 
 	QImage frame;
-	if (!m_playback || !m_playback->takeLatestFrame(frame))
+	qint64 framePtsUs = INT64_MIN;
+	const qint64 audioClockPtsUs = m_playback->audioClockPtsUs();
+	const bool haveFrame = audioClockPtsUs == INT64_MIN
+		? m_playback->takeLatestFrame(frame, &framePtsUs)
+		: m_playback->takeFrameForPresentation(audioClockPtsUs, frame,
+						       &framePtsUs);
+	if (!haveFrame)
 		return;
 
 	m_currentFrame = std::move(frame);
+	m_currentFramePtsUs = framePtsUs;
 	if (!m_firstFrameLogged) {
 		m_firstFrameLogged = true;
 		qCInfo(logMediaWidget) << "FFmpeg backend: first frame"
@@ -232,6 +291,7 @@ void FfmpegMediaWidget::onSessionFinished(quint64 generation, int status)
 
 	m_sessionActive.store(false, std::memory_order_release);
 	m_updateTimer->stop();
+	m_frameTimer->stop();
 	addPendingUpdates(PlaybackStatus | CurrentTotalTime);
 	if (status == FfmpegPlayback::EndOfStream && !m_sessionLive)
 		addPendingUpdates(PlaybackFinished);
@@ -347,6 +407,9 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 			painter.drawImage(subtitleTarget, cue.image);
 		}
 	}
+
+	if (m_playback)
+		m_playback->markFramePresented(m_currentFramePtsUs);
 }
 
 void FfmpegMediaWidget::resizeEvent(QResizeEvent *event)

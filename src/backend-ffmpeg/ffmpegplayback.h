@@ -22,6 +22,7 @@
 #define FFMPEGPLAYBACK_H
 
 #include "ffmpeginput.h"
+#include "ffmpegaudio.h"
 
 #include <QImage>
 #include <QObject>
@@ -88,9 +89,19 @@ public:
 	/*
 	 * Picks the most recent decoded frame and drops the older ones
 	 * (live presentation keeps the newest picture).  Returns false
-	 * when no frame is queued.  Thread-safe.
+	 * when no frame is queued.  If `ptsUs` is non-null, it receives the
+	 * selected frame's PTS, or AV_NOPTS_VALUE.  Thread-safe.
 	 */
-	bool takeLatestFrame(QImage &frame);
+	bool takeLatestFrame(QImage &frame, qint64 *ptsUs = nullptr);
+	bool takeFrameForPresentation(qint64 masterPtsUs, QImage &frame,
+				      qint64 *ptsUs = nullptr);
+	static bool isFrameDue(qint64 framePtsUs, qint64 masterPtsUs,
+			       qint64 toleranceUs = 40000);
+	void markFramePresented(qint64 ptsUs);
+	qint64 audioClockPtsUs() const
+	{
+		return m_audioClockPtsUs.load(std::memory_order_relaxed);
+	}
 
 	QSize videoSize() const;
 	qint64 currentTimeMs() const
@@ -115,6 +126,16 @@ public:
 	}
 	void setCurrentSubtitle(int index);
 
+	/*
+	 * Audio sink configuration.  Volume and mute apply to a running
+	 * session immediately; the device name is picked up when the next
+	 * session opens.  All of them are thread-safe.
+	 */
+	void setAudioDevice(const QString &device);
+	void setVolume(int volume);
+	void setMuted(bool muted);
+	void setPaused(bool paused);
+
 signals:
 	void frameAvailable(quint64 generation);
 	void videoSizeChanged(quint64 generation, QSize size);
@@ -125,7 +146,7 @@ signals:
 
 private:
 	void run();
-	void pushFrame(QImage &&frame);
+	void pushFrame(QImage &&frame, qint64 ptsUs);
 
 	FfmpegInput m_input;
 	std::thread m_thread;
@@ -135,6 +156,7 @@ private:
 	int m_openDeadlineMs = 0;
 
 	std::atomic<bool> m_cancelRequested{false};
+	std::atomic<bool> m_paused{false};
 	std::atomic<qint64> m_seekRequestMs{-1};
 	std::atomic<bool> m_seekable{false};
 	mutable std::mutex m_chapterMutex;
@@ -145,6 +167,13 @@ private:
 	QVector<SubtitleCue> m_subtitleCues;
 	std::atomic<int> m_selectedSubtitle{-1};
 
+	/* Audio sink configuration; guarded by m_audioSettingsMutex for
+	 * the device name.  Volume and mute are atomic inside FfmpegAudio,
+	 * so they reach a running session without this lock. */
+	std::mutex m_audioSettingsMutex;
+	QString m_audioDevice = QStringLiteral("default");
+	FfmpegAudio m_audio;
+
 	std::atomic<int> m_videoWidth{0};
 	std::atomic<int> m_videoHeight{0};
 	std::atomic<qint64> m_currentTimeMs{0};
@@ -152,12 +181,29 @@ private:
 
 	/* Set by run() before decoding starts; read by the same thread. */
 	std::chrono::steady_clock::time_point m_wallStart;
+	std::chrono::steady_clock::time_point m_lastSyncLog;
+
+	std::atomic<qint64> m_displayedVideoPtsUs{INT64_MIN};
+	std::atomic<qint64> m_audioClockPtsUs{INT64_MIN};
+	std::atomic<qint64> m_lastDecodedVideoPtsUs{INT64_MIN};
+	std::atomic<quint64> m_frameQueueDrops{0};
 
 	std::mutex m_frameMutex;
-	std::deque<QImage> m_frames;
+	struct QueuedFrame {
+		QImage image;
+		qint64 ptsUs;
+	};
+	std::deque<QueuedFrame> m_frames;
+	qint64 m_queuedFrameBytes = 0;
 	bool m_notificationPending = false; /* guarded by m_frameMutex */
 
-	static constexpr std::size_t kMaxQueuedFrames = 4;
+	/* Consecutive undecodable audio packets tolerated before the audio
+	 * path gives up: a noisy live stream must not be silenced by a
+	 * single corrupt packet. */
+	static constexpr int kMaxAudioSendErrors = 5;
+
+	static constexpr std::size_t kMaxQueuedFrames = 48;
+	static constexpr qint64 kMaxQueuedFrameBytes = 256ll * 1024 * 1024;
 	static constexpr uint64_t kAnalyzeBytes = 2u << 20;
 };
 

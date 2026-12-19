@@ -28,6 +28,7 @@
 #include <QTimer>
 
 #include <atomic>
+#include <cstdint>
 
 class FfmpegPlayback;
 
@@ -49,6 +50,11 @@ public:
 	bool jumpToPreviousChapter() override;
 	bool jumpToNextChapter() override;
 
+	QStringList getAudioDevices() override;
+	void setAudioDevice(QString device) override;
+	void setMuted(bool muted) override;
+	void setVolume(int volume) override;
+
 protected:
 	void paintEvent(QPaintEvent *event) override;
 	void resizeEvent(QResizeEvent *event) override;
@@ -62,6 +68,7 @@ protected:
 
 private slots:
 	void onFrameAvailable(quint64 generation);
+	void presentDueFrame();
 	void onVideoSizeChanged(quint64 generation);
 	void onSubtitlesChanged(quint64 generation);
 	void onSessionFinished(quint64 generation, int status);
@@ -76,7 +83,13 @@ private:
 	static constexpr int kRetryDelayMs = 1000;
 
 	FfmpegPlayback *m_playback = nullptr;
+	QTimer *m_frameTimer = nullptr;
 	QImage m_currentFrame;
+	qint64 m_currentFramePtsUs = INT64_MIN;
+	/* Audio sink preferences; applied to each new playback session. */
+	QString m_audioDevice = QStringLiteral("default");
+	int m_volume = 100;
+	bool m_muted = false;
 	QTimer *m_updateTimer = nullptr;
 	QElapsedTimer m_sessionTimer;
 	quint64 m_generation = 0;

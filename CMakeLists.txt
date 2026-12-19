@@ -86,10 +86,10 @@ if(ENABLE_FFMPEG_BACKEND)
     libavcodec>=61.3
     libavutil>=59.8
     libswscale>=8.1
-    libswresample>=5.1)
+    libswresample>=5.1,
+    alsa)
   add_feature_info(FFmpegBackend ENABLE_FFMPEG_BACKEND
     "FFmpeg media backend for video playback")
-
   include_directories(${FFMPEG_INCLUDE_DIRS})
   set(HAVE_FFMPEG_BACKEND TRUE)
 else()
