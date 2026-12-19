@@ -86,7 +86,8 @@ if(ENABLE_FFMPEG_BACKEND)
     libavcodec>=61.3
     libavutil>=59.8
     libswscale>=8.1
-    libswresample>=5.1,
+    libswresample>=5.1
+    libavfilter>=9
     alsa)
   add_feature_info(FFmpegBackend ENABLE_FFMPEG_BACKEND
     "FFmpeg media backend for video playback")

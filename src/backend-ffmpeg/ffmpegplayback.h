@@ -213,6 +213,15 @@ public:
 	void setAudioStream(int streamIndex);
 
 	/*
+	 * Deinterlace mode for video frames; applies to the running
+	 * session and to the next one.  Values match
+	 * MediaWidget::DeinterlaceMode: 0 disables deinterlacing, 1 is
+	 * "discard" (no FFmpeg equivalent, reported once), 2 is bob
+	 * (field doubling), and every other active value selects yadif.
+	 */
+	void setDeinterlacing(int mode);
+
+	/*
 	 * Audio sink configuration.  Volume and mute apply to a running
 	 * session immediately; the device name is picked up when the next
 	 * session opens.  All of them are thread-safe.
@@ -282,6 +291,7 @@ private:
 	QVector<int> m_subtitleStreamIndexes;
 	QVector<SubtitleCue> m_subtitleCues;
 	std::atomic<int> m_selectedSubtitle{-1};
+	std::atomic<int> m_deinterlaceMode{0};
 
 	mutable std::mutex m_audioStreamsMutex;
 	QStringList m_audioStreamNames;

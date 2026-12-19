@@ -169,6 +169,15 @@ void FfmpegMediaWidget::resizeToVideo(float scale)
 	update();
 }
 
+void FfmpegMediaWidget::setDeinterlacing(MediaWidget::DeinterlaceMode mode)
+{
+	if (mode == m_deinterlaceMode)
+		return;
+	m_deinterlaceMode = mode;
+	if (m_playback)
+		m_playback->setDeinterlacing(static_cast<int>(mode));
+}
+
 bool FfmpegMediaWidget::jumpToPreviousChapter()
 {
 	const QVector<qint64> starts = m_playback
@@ -271,6 +280,8 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 	m_playback->setAudioDevice(m_audioDevice);
 	m_playback->setVolume(m_volume);
 	m_playback->setMuted(m_muted);
+	/* The deinterlace mode applies to the new session as well. */
+	m_playback->setDeinterlacing(static_cast<int>(m_deinterlaceMode));
 
 	m_playback->start(path, m_generation, kOpenDeadlineMs);
 	m_updateTimer->start();

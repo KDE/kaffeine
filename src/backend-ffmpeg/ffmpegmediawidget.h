@@ -53,6 +53,7 @@ public:
 	void setCurrentChapter(int chapter) override;
 	void setAspectRatio(MediaWidget::AspectRatio aspectRatio) override;
 	void resizeToVideo(float scale) override;
+	void setDeinterlacing(MediaWidget::DeinterlaceMode mode) override;
 	bool jumpToPreviousChapter() override;
 	bool jumpToNextChapter() override;
 
@@ -103,6 +104,8 @@ private:
 	float m_cachedResizeFactor = 0;
 	MediaWidget::AspectRatio m_aspectRatio = MediaWidget::AspectRatioAuto;
 	float m_resizeFactor = 0;
+	MediaWidget::DeinterlaceMode m_deinterlaceMode =
+		MediaWidget::DeinterlaceDisabled;
 	qint64 m_syncFirstFramePtsUs = INT64_MIN;
 	qint64 m_lastSyncSamplePtsUs = INT64_MIN;
 	quint64 m_syncFrameCount = 0;

@@ -36,6 +36,10 @@
 
 extern "C" {
 #include <libavcodec/avcodec.h>
+#include <libavfilter/avfilter.h>
+#include <libavfilter/buffersink.h>
+#include <libavfilter/buffersrc.h>
+#include <libavutil/pixdesc.h>
 #include <libswscale/swscale.h>
 }
 
@@ -766,9 +770,28 @@ void FfmpegPlayback::run()
 	 * presentation time is relative to the first decoded frame, with
 	 * a wall-clock fallback for streams without timestamps.
 	 */
+	/*
+	 * Returns a system-memory frame for `decodedFrame`: the frame
+	 * itself when it is already in system memory, or a transferred
+	 * copy otherwise.  Returns null on failure and sets `failed`.
+	 */
+	auto toSystemFrame = [&](AVFrame *decodedFrame) -> AVFrame * {
+		if (!decodedFrame->hw_frames_ctx)
+			return decodedFrame;
+		AVFrame *transferFrame = av_frame_alloc();
+		if (!transferFrame ||
+		    av_hwframe_transfer_data(transferFrame, decodedFrame, 0) < 0 ||
+		    av_frame_copy_props(transferFrame, decodedFrame) < 0) {
+			qWarning() << "FFmpeg backend: failed to transfer a hardware-decoded frame";
+			failed = true;
+			av_frame_free(&transferFrame);
+			return nullptr;
+		}
+		return transferFrame;
+	};
+
 	bool loggedDecodeMode = false;
 	auto convert = [&](AVFrame *decodedFrame) {
-		AVFrame *transferFrame = nullptr;
 		if (!loggedDecodeMode) {
 			if (decodedFrame->hw_frames_ctx) {
 				const auto *frames = reinterpret_cast<const AVHWFramesContext *>(
@@ -782,17 +805,12 @@ void FfmpegPlayback::run()
 			}
 			loggedDecodeMode = true;
 		}
-		if (decodedFrame->hw_frames_ctx) {
-			transferFrame = av_frame_alloc();
-			if (!transferFrame ||
-			    av_hwframe_transfer_data(transferFrame, decodedFrame, 0) < 0 ||
-			    av_frame_copy_props(transferFrame, decodedFrame) < 0) {
-				qWarning() << "FFmpeg backend: failed to transfer a hardware-decoded frame";
-				failed.store(true, std::memory_order_release);
-				av_frame_free(&transferFrame);
+		const bool frameTransferred = decodedFrame->hw_frames_ctx;
+		if (frameTransferred) {
+			AVFrame *systemFrame = toSystemFrame(decodedFrame);
+			if (!systemFrame)
 				return;
-			}
-			decodedFrame = transferFrame;
+			decodedFrame = systemFrame;
 		}
 		/* sws_getCachedContext() reuses the context while the frame
 		 * geometry/format do not change and reconfigures it when they
@@ -807,8 +825,9 @@ void FfmpegPlayback::run()
 					nullptr, nullptr, nullptr);
 		if (!swscaleContext) {
 			qWarning() << "FFmpeg backend: cannot create the swscale context";
-			failed.store(true, std::memory_order_release);
-			av_frame_free(&transferFrame);
+			failed = true;
+			if (frameTransferred)
+				av_frame_free(&decodedFrame);
 			return;
 		}
 
@@ -849,14 +868,20 @@ void FfmpegPlayback::run()
 		qint64 framePtsUs = AV_NOPTS_VALUE;
 		const int64_t pts = decodedFrame->best_effort_timestamp;
 		if (pts != AV_NOPTS_VALUE) {
+			/* Filter-graph frames carry their own time base;
+			 * fall back to the stream's when it is unset. */
+			const AVRational ptsTimeBase =
+			    decodedFrame->time_base.num > 0 &&
+				    decodedFrame->time_base.den > 0
+				? decodedFrame->time_base
+				: videoStream->time_base;
 			if (firstPts == AV_NOPTS_VALUE) {
 				firstPts = pts;
-				firstPtsUs.store(av_rescale_q(pts, videoStream->time_base, AV_TIME_BASE_Q), std::memory_order_relaxed);
+				firstPtsUs.store(av_rescale_q(pts, ptsTimeBase, AV_TIME_BASE_Q), std::memory_order_relaxed);
 			}
-			framePtsUs = av_rescale_q(pts, videoStream->time_base,
-						 AV_TIME_BASE_Q);
+			framePtsUs = av_rescale_q(pts, ptsTimeBase, AV_TIME_BASE_Q);
 			const int64_t microseconds =
-			    av_rescale_q(pts - firstPts, videoStream->time_base,
+			    av_rescale_q(pts - firstPts, ptsTimeBase,
 					 AV_TIME_BASE_Q);
 			m_currentTimeMs.store(seekOffsetMs.load(std::memory_order_relaxed) + microseconds / 1000,
 					      std::memory_order_relaxed);
@@ -904,7 +929,156 @@ void FfmpegPlayback::run()
 			}
 		}
 
-		av_frame_free(&transferFrame);
+		if (frameTransferred)
+			av_frame_free(&decodedFrame);
+	};
+
+	/*
+	 * Deinterlacing runs as an avfilter graph between the decoder and
+	 * the colour conversion.  The mode can change at any time; the
+	 * graph is rebuilt when it does, which is rare enough to be
+	 * cheap.  Mode 2 (bob) emits both fields as separate frames,
+	 * which doubles the frame rate and keeps field-accurate
+	 * presentation times; every other active mode uses yadif's
+	 * frame mode.  Mode 1 (discard) has no FFmpeg equivalent.
+	 */
+	AVFilterGraph *deinterlaceGraph = nullptr;
+	AVFilterContext *deinterlaceSource = nullptr;
+	AVFilterContext *deinterlaceFilterContext = nullptr;
+	AVFilterContext *deinterlaceSink = nullptr;
+	int appliedDeinterlaceMode = -1;
+	bool deinterlaceBuildFailed = false;
+	bool discardDeinterlaceWarned = false;
+
+	auto destroyDeinterlaceGraph = [&]() {
+		avfilter_graph_free(&deinterlaceGraph);
+		deinterlaceSource = nullptr;
+		deinterlaceFilterContext = nullptr;
+		deinterlaceSink = nullptr;
+	};
+
+	auto buildDeinterlaceGraph = [&](const AVFrame &sourceFrame) -> bool {
+		/* 2 is MediaWidget::DeinterlaceBob: emit both fields as
+		 * separate frames. */
+		const bool fieldMode =
+		    m_deinterlaceMode.load(std::memory_order_relaxed) == 2;
+		const char *args = fieldMode ? "mode=send_field" : nullptr;
+		/* The buffer source needs the source geometry and time base
+		 * at creation time; take them from the first decoded
+		 * frame. */
+		const AVPixFmtDescriptor *sourceFormat = av_pix_fmt_desc_get(
+		    static_cast<AVPixelFormat>(sourceFrame.format));
+		if (!sourceFormat) {
+			qWarning() << "FFmpeg backend: cannot deinterlace an unknown pixel format";
+			deinterlaceBuildFailed = true;
+			return false;
+		}
+		AVRational sourceTimeBase = sourceFrame.time_base;
+		if (sourceTimeBase.num <= 0 || sourceTimeBase.den <= 0)
+			sourceTimeBase = videoStream->time_base;
+		const QString sourceArgs =
+		    QString("pix_fmt=%1:width=%2:height=%3:time_base=%4/%5")
+			.arg(QString::fromLatin1(sourceFormat->name))
+			.arg(sourceFrame.width)
+			.arg(sourceFrame.height)
+			.arg(sourceTimeBase.num)
+			.arg(sourceTimeBase.den);
+		const QByteArray sourceArgsUtf8 = sourceArgs.toUtf8();
+		deinterlaceBuildFailed = false;
+		deinterlaceGraph = avfilter_graph_alloc();
+		if (!deinterlaceGraph) {
+			qWarning() << "FFmpeg backend: cannot allocate the deinterlace filter graph";
+			deinterlaceBuildFailed = true;
+			return false;
+		}
+		const AVFilter *sourceFilter = avfilter_get_by_name("buffer");
+		const AVFilter *yadifFilter = avfilter_get_by_name("yadif");
+		const AVFilter *sinkFilter = avfilter_get_by_name("buffersink");
+		int ret = avfilter_graph_create_filter(
+		    &deinterlaceSource, sourceFilter, "deint_source",
+		    sourceArgsUtf8.constData(), nullptr, deinterlaceGraph);
+		if (ret >= 0)
+			ret = avfilter_graph_create_filter(
+			    &deinterlaceFilterContext, yadifFilter, "yadif",
+			    args, nullptr, deinterlaceGraph);
+		if (ret >= 0)
+			ret = avfilter_graph_create_filter(&deinterlaceSink,
+							       sinkFilter, "deint_sink",
+							       nullptr, nullptr,
+							       deinterlaceGraph);
+		if (ret < 0 ||
+		    avfilter_link(deinterlaceSource, 0, deinterlaceFilterContext,
+				 0) < 0 ||
+		    avfilter_link(deinterlaceFilterContext, 0, deinterlaceSink,
+				 0) < 0 ||
+		    avfilter_graph_config(deinterlaceGraph, nullptr) < 0) {
+			qWarning() << "FFmpeg backend: cannot set up the yadif deinterlace filter";
+			deinterlaceBuildFailed = true;
+			destroyDeinterlaceGraph();
+			return false;
+		}
+		qInfo() << "FFmpeg backend: deinterlacing with"
+			<< (fieldMode ? "yadif=mode=send_field" : "yadif");
+		return true;
+	};
+
+	auto deliverVideoFrame = [&](AVFrame *decodedFrame) {
+		const int mode = m_deinterlaceMode.load(std::memory_order_relaxed);
+		if (mode != appliedDeinterlaceMode) {
+			appliedDeinterlaceMode = mode;
+			destroyDeinterlaceGraph();
+			if (mode == 1) {
+				/* No FFmpeg equivalent: passthrough, warn once. */
+				if (!discardDeinterlaceWarned) {
+					discardDeinterlaceWarned = true;
+					qWarning() << "FFmpeg backend: deinterlace mode"
+							 " \"discard\" has no FFmpeg equivalent;"
+							 " showing progressive frames";
+				}
+			}
+			deinterlaceBuildFailed = false;
+		}
+		if (mode < 2 || deinterlaceBuildFailed) {
+			convert(decodedFrame);
+			return;
+		}
+		const bool systemFrameOwned = decodedFrame->hw_frames_ctx;
+		AVFrame *systemFrame = toSystemFrame(decodedFrame);
+		if (!systemFrame)
+			return;
+		if (!deinterlaceGraph && !buildDeinterlaceGraph(*systemFrame)) {
+			/* buildDeinterlaceGraph() has warned. */
+			convert(systemFrame);
+			if (systemFrameOwned)
+				av_frame_free(&systemFrame);
+			return;
+		}
+		AVFrame *graphFrame = av_frame_clone(systemFrame);
+		const int addRet = graphFrame
+					  ? av_buffersrc_add_frame(deinterlaceSource, graphFrame)
+					  : AVERROR(EINVAL);
+		/* On success the graph took ownership of the reference and
+		 * reset the frame; on failure the frame is untouched. */
+		av_frame_free(&graphFrame);
+		if (addRet < 0) {
+			qWarning() << "FFmpeg backend: cannot feed the deinterlace filter";
+			failed = true;
+			if (systemFrameOwned)
+				av_frame_free(&systemFrame);
+			return;
+		}
+		AVFrame *sinkFrame = av_frame_alloc();
+		while (!m_cancelRequested.load(std::memory_order_acquire) &&
+		       av_buffersink_get_frame(deinterlaceSink, sinkFrame) >= 0) {
+			/* Filter-graph frames carry no best-effort
+			 * timestamp; present them at their own pts. */
+			sinkFrame->best_effort_timestamp = sinkFrame->pts;
+			convert(sinkFrame);
+			av_frame_unref(sinkFrame);
+		}
+		av_frame_free(&sinkFrame);
+		if (systemFrameOwned)
+			av_frame_free(&systemFrame);
 	};
 
 	/* Resamples one decoded audio frame into the negotiated PCM and
@@ -996,14 +1170,14 @@ void FfmpegPlayback::run()
 						break;
 					}
 					if (!m_cancelRequested.load(std::memory_order_acquire))
-						convert(frame);
+						deliverVideoFrame(frame);
 					av_frame_unref(frame);
 				}
 
 				while (!failed.load(std::memory_order_acquire) &&
 				       !m_cancelRequested.load(std::memory_order_acquire) &&
 				       avcodec_receive_frame(codecContext, frame) == 0) {
-					convert(frame);
+					deliverVideoFrame(frame);
 					av_frame_unref(frame);
 				}
 			}
@@ -1021,8 +1195,20 @@ void FfmpegPlayback::run()
 			avcodec_send_packet(codecContext, nullptr);
 			while (!m_cancelRequested.load(std::memory_order_acquire) &&
 			       avcodec_receive_frame(codecContext, frame) == 0) {
-				convert(frame);
+				deliverVideoFrame(frame);
 				av_frame_unref(frame);
+			}
+			if (deinterlaceGraph &&
+			    !m_cancelRequested.load(std::memory_order_acquire)) {
+				/* Flush the frames the filter still holds. */
+				if (av_buffersrc_add_frame(deinterlaceSource, nullptr) < 0)
+					qWarning() << "FFmpeg backend: cannot flush the deinterlace filter";
+				while (!m_cancelRequested.load(std::memory_order_acquire) &&
+				       av_buffersink_get_frame(deinterlaceSink, frame) >= 0) {
+					frame->best_effort_timestamp = frame->pts;
+					convert(frame);
+					av_frame_unref(frame);
+				}
 			}
 		}
 	};
@@ -1822,6 +2008,7 @@ void FfmpegPlayback::run()
 	avcodec_free_context(&candidateAudioCodecContext);
 	av_frame_free(&frame);
 	av_packet_free(&packet);
+	avfilter_graph_free(&deinterlaceGraph);
 	sws_freeContext(swscaleContext);
 	avcodec_free_context(&codecContext);
 	freeSubtitleDecoders();
@@ -1927,6 +2114,11 @@ FfmpegPlayback::subtitlesAt(qint64 ptsUs) const
 			active.append(cue);
 	}
 	return active;
+}
+
+void FfmpegPlayback::setDeinterlacing(int mode)
+{
+	m_deinterlaceMode.store(mode, std::memory_order_relaxed);
 }
 
 void FfmpegPlayback::setCurrentSubtitle(int index)
