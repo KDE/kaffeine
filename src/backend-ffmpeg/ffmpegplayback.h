@@ -203,6 +203,13 @@ public:
 	}
 	void setCurrentSubtitle(int index);
 
+	QStringList audioStreamNames() const;
+	int currentAudioStream() const
+	{
+		return m_selectedAudioStream.load(std::memory_order_relaxed);
+	}
+	void setAudioStream(int streamIndex);
+
 	/*
 	 * Audio sink configuration.  Volume and mute apply to a running
 	 * session immediately; the device name is picked up when the next
@@ -219,6 +226,7 @@ signals:
 	void sessionFinished(quint64 generation, int status);
 	void chaptersChanged(quint64 generation);
 	void subtitlesChanged(quint64 generation);
+	void audioStreamsChanged(quint64 generation);
 	void seekCompleted(quint64 generation, qint64 timeMs, bool success);
 
 private:
@@ -271,6 +279,12 @@ private:
 	QVector<int> m_subtitleStreamIndexes;
 	QVector<SubtitleCue> m_subtitleCues;
 	std::atomic<int> m_selectedSubtitle{-1};
+
+	mutable std::mutex m_audioStreamsMutex;
+	QStringList m_audioStreamNames;
+	QVector<int> m_audioStreamIndexes;
+	std::atomic<int> m_selectedAudioStream{-1};
+	std::atomic<int> m_requestedAudioStream{-1};
 
 	/* Audio sink configuration; guarded by m_audioSettingsMutex for
 	 * the device name.  Volume and mute are atomic inside FfmpegAudio,

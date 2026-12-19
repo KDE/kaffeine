@@ -618,6 +618,43 @@ void FfmpegPlayback::run()
 		}
 	}
 
+	/*
+	 * Enumerate every audio stream for track selection.  The names
+	 * come from the stream metadata, like the subtitle listing below.
+	 */
+	{
+		QStringList audioNames;
+		QVector<int> audioIndexes;
+		for (unsigned int i = 0; i < format->nb_streams; ++i) {
+			AVStream *stream = format->streams[i];
+			if (stream->codecpar->codec_type != AVMEDIA_TYPE_AUDIO)
+				continue;
+			if (!avcodec_find_decoder(stream->codecpar->codec_id))
+				continue;
+			AVDictionaryEntry *title = av_dict_get(
+				stream->metadata, "title", nullptr, 0);
+			AVDictionaryEntry *language = av_dict_get(
+				stream->metadata, "language", nullptr, 0);
+			QString name = title ? QString::fromUtf8(title->value)
+						      : QString();
+			if (name.isEmpty() && language)
+				name = QString::fromUtf8(language->value);
+			if (name.isEmpty())
+				name = QStringLiteral("Audio %1").arg(audioNames.size() + 1);
+			audioNames.append(name);
+			audioIndexes.append(static_cast<int>(i));
+		}
+		{
+			std::lock_guard<std::mutex> lock(m_audioStreamsMutex);
+			m_audioStreamNames = audioNames;
+			m_audioStreamIndexes = audioIndexes;
+			m_selectedAudioStream.store(
+				audioIndex >= 0 ? audioIndexes.indexOf(audioIndex) : -1,
+				std::memory_order_relaxed);
+		}
+		emit audioStreamsChanged(m_generation);
+	}
+
 	if (format->duration > 0)
 		m_totalTimeMs.store(format->duration / 1000, std::memory_order_relaxed);
 
@@ -1056,14 +1093,18 @@ void FfmpegPlayback::run()
 					}
 				}
 				bool audioPacketHandled = false;
-				if (liveInput &&
+				const int requestedAudio =
+				    m_requestedAudioStream.load(std::memory_order_relaxed);
+				if ((liveInput || requestedAudio >= 0) &&
 				    packet->stream_index >= 0 &&
 				    packet->stream_index <
 					static_cast<int>(format->nb_streams) &&
 				    format->streams[packet->stream_index]->codecpar->
 					codec_type == AVMEDIA_TYPE_AUDIO &&
 				    packet->stream_index != audioIndex &&
-				    packet->stream_index != rejectedAudioIndex) {
+				    packet->stream_index != rejectedAudioIndex &&
+				    (requestedAudio < 0 ||
+					     packet->stream_index == requestedAudio)) {
 					if (packet->stream_index != candidateAudioIndex) {
 						avcodec_free_context(&candidateAudioCodecContext);
 						candidateAudioIndex = packet->stream_index;
@@ -1089,6 +1130,11 @@ void FfmpegPlayback::run()
 								   << "PID" << candidateStream->id
 								   << "codec" << candidateStream->codecpar->codec_id
 								   << "; keeping stream" << audioIndex;
+							if (m_requestedAudioStream.load(std::memory_order_relaxed)
+								== candidateAudioIndex) {
+								m_requestedAudioStream.store(-1, std::memory_order_relaxed);
+								emit audioStreamsChanged(m_generation);
+							}
 							rejectedAudioIndex = candidateAudioIndex;
 							avcodec_free_context(&candidateAudioCodecContext);
 							candidateAudioIndex = -1;
@@ -1204,13 +1250,21 @@ void FfmpegPlayback::run()
 									av_frame_unref(audioFrame);
 								}
 								avcodec_free_context(&previousAudioCodec);
-								qInfo() << "FFmpeg backend: switched live audio to stream"
+								{
+									std::lock_guard<std::mutex> lock(m_audioStreamsMutex);
+									const int position = m_audioStreamIndexes.indexOf(audioIndex);
+									m_selectedAudioStream.store(position >= 0 ? position : -1,
+												    std::memory_order_relaxed);
+								}
+								m_requestedAudioStream.store(-1, std::memory_order_relaxed);
+								qInfo() << "FFmpeg backend: switched audio to stream"
 									<< audioIndex
 									<< "PID" << audioStream->id
 									<< "codec" << audioStream->codecpar->
 										codec_id
 									<< "input" << sampleRate << "Hz"
 									<< channelCount << "channel(s)";
+								emit audioStreamsChanged(m_generation);
 							} else {
 								bool restored = previousAudioActive;
 								if (parametersReady && previousAudioActive &&
@@ -1237,6 +1291,11 @@ void FfmpegPlayback::run()
 							}
 							avcodec_parameters_free(&candidateParameters);
 							av_frame_unref(audioFrame);
+							if (m_requestedAudioStream.load(std::memory_order_relaxed)
+								== candidateAudioIndex) {
+								m_requestedAudioStream.store(-1, std::memory_order_relaxed);
+								emit audioStreamsChanged(m_generation);
+							}
 							rejectedAudioIndex = candidateAudioIndex;
 							avcodec_free_context(&candidateAudioCodecContext);
 							candidateAudioIndex = -1;
@@ -1247,6 +1306,11 @@ void FfmpegPlayback::run()
 								   << candidateAudioIndex << "PID"
 								   << format->streams[candidateAudioIndex]->id
 								   << "did not decode a frame; keeping stream" << audioIndex;
+							if (m_requestedAudioStream.load(std::memory_order_relaxed)
+								== candidateAudioIndex) {
+								m_requestedAudioStream.store(-1, std::memory_order_relaxed);
+								emit audioStreamsChanged(m_generation);
+							}
 							rejectedAudioIndex = candidateAudioIndex;
 							avcodec_free_context(&candidateAudioCodecContext);
 							candidateAudioIndex = -1;
@@ -1864,6 +1928,21 @@ FfmpegPlayback::subtitlesAt(qint64 ptsUs) const
 void FfmpegPlayback::setCurrentSubtitle(int index)
 {
 	m_selectedSubtitle.store(index, std::memory_order_relaxed);
+}
+
+QStringList FfmpegPlayback::audioStreamNames() const
+{
+	std::lock_guard<std::mutex> lock(m_audioStreamsMutex);
+	return m_audioStreamNames;
+}
+
+void FfmpegPlayback::setAudioStream(int streamIndex)
+{
+	std::lock_guard<std::mutex> lock(m_audioStreamsMutex);
+	if (streamIndex < 0 || streamIndex >= m_audioStreamNames.size())
+		return;
+	m_requestedAudioStream.store(m_audioStreamIndexes.at(streamIndex),
+				    std::memory_order_release);
 }
 
 void FfmpegPlayback::setAudioDevice(const QString &device)

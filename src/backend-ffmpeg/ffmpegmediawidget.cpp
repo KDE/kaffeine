@@ -69,7 +69,7 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 {
 	stopSession();
 	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Seekable | Chapters |
-			  Subtitles);
+			  AudioStreams | Subtitles);
 
 	const MediaSource::Type sourceType = source.getType();
 	if (sourceType != MediaSource::Url && sourceType != MediaSource::Dvb) {
@@ -100,7 +100,8 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 void FfmpegMediaWidget::stop()
 {
 	stopSession();
-	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Subtitles);
+	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Subtitles |
+			  AudioStreams);
 }
 
 void FfmpegMediaWidget::setPaused(bool paused)
@@ -115,6 +116,14 @@ void FfmpegMediaWidget::seek(int time)
 {
 	if (!m_sessionLive && m_playback)
 		m_playback->seek(time);
+}
+
+void FfmpegMediaWidget::setCurrentAudioStream(int currentAudioStream)
+{
+	if (!m_playback)
+		return;
+	m_playback->setAudioStream(currentAudioStream);
+	this->currentAudioStream = currentAudioStream;
 }
 
 void FfmpegMediaWidget::setCurrentSubtitle(int selected)
@@ -247,6 +256,8 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 		}, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::subtitlesChanged, this,
 		&FfmpegMediaWidget::onSubtitlesChanged, Qt::QueuedConnection);
+	connect(m_playback, &FfmpegPlayback::audioStreamsChanged, this,
+		&FfmpegMediaWidget::onAudioStreamsChanged, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::sessionFinished, this,
 		&FfmpegMediaWidget::onSessionFinished, Qt::QueuedConnection);
 	/* Apply the stored audio preferences to the new session. */
@@ -319,6 +330,12 @@ void FfmpegMediaWidget::onSubtitlesChanged(quint64 generation)
 {
 	if (generation == m_generation)
 		addPendingUpdates(Subtitles);
+}
+
+void FfmpegMediaWidget::onAudioStreamsChanged(quint64 generation)
+{
+	if (generation == m_generation)
+		addPendingUpdates(AudioStreams);
 }
 
 void FfmpegMediaWidget::onSessionFinished(quint64 generation, int status)
@@ -405,6 +422,16 @@ void FfmpegMediaWidget::updateChapters()
 		else
 			break;
 	}
+}
+
+void FfmpegMediaWidget::updateAudioStreams()
+{
+	audioStreams =
+	    m_playback ? m_playback->audioStreamNames() : QStringList();
+	const int selected = m_playback ? m_playback->currentAudioStream() : -1;
+	currentAudioStream = selected >= 0 && selected < audioStreams.size()
+			      ? selected
+			      : -1;
 }
 
 void FfmpegMediaWidget::updateSubtitles()

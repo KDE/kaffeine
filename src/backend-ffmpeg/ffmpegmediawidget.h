@@ -46,6 +46,7 @@ public:
 	void stop() override;
 	void setPaused(bool paused) override;
 	void seek(int time) override;
+	void setCurrentAudioStream(int currentAudioStream) override;
 	void setCurrentSubtitle(int currentSubtitle) override;
 	void setCurrentChapter(int chapter) override;
 	void setAspectRatio(MediaWidget::AspectRatio aspectRatio) override;
@@ -67,6 +68,7 @@ protected:
 	void updateSeekable() override;
 	void updateVideoSize() override;
 	void updateChapters() override;
+	void updateAudioStreams() override;
 	void updateSubtitles() override;
 
 private slots:
@@ -75,6 +77,7 @@ private slots:
 	void recordSyncSample();
 	void onVideoSizeChanged(quint64 generation);
 	void onSubtitlesChanged(quint64 generation);
+	void onAudioStreamsChanged(quint64 generation);
 	void onSessionFinished(quint64 generation, int status);
 	void updateTimeDisplay();
 
