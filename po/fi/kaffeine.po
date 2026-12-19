@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-08 00:59+0000\n"
+"POT-Creation-Date: 2026-12-19 00:59+0000\n"
 "PO-Revision-Date: 2024-05-09 09:47+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -154,7 +154,7 @@ msgctxt "@action"
 msgid "Edit"
 msgstr "Muokkaa"
 
-#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:728
+#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:739
 #: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:424
 #: playlist/playlisttab.cpp:444
 #, kde-format
@@ -591,7 +591,7 @@ msgstr ""
 "Hakutiedoston koko on kasvamassa yli %1 kilotavuun.\n"
 "Keskeytetään, koska jotakin voi olla vialla…\n"
 
-#: dvb/dvbconfigdialog.cpp:701
+#: dvb/dvbconfigdialog.cpp:704
 #, kde-format
 msgid ""
 "Scan data successfully updated. %1 KB received.\n"
@@ -602,142 +602,154 @@ msgstr ""
 "%1 kt. Muutokset tulevat voimaan suljettuasi\n"
 "asetusikkunan."
 
-#: dvb/dvbconfigdialog.cpp:706
+#: dvb/dvbconfigdialog.cpp:710
 #, kde-format
-msgid "Scan data update failed."
-msgstr "Viritysasetusten haku epäonnistui."
+msgid "Failed to uncompress the scan data file."
+msgstr ""
 
-#: dvb/dvbconfigdialog.cpp:715
+#: dvb/dvbconfigdialog.cpp:713
+#, kde-format
+msgid "The scan data file has an invalid format."
+msgstr ""
+
+#: dvb/dvbconfigdialog.cpp:716
+#, fuzzy, kde-format
+#| msgctxt "message box"
+#| msgid "Cannot open the SQLite database."
+msgid "Cannot open the scan data file for writing."
+msgstr "SQLite-tietokantaa ei voi avata."
+
+#: dvb/dvbconfigdialog.cpp:726
 #, kde-format
 msgid "Name: %1"
 msgstr "Nimi: %1"
 
-#: dvb/dvbconfigdialog.cpp:718
+#: dvb/dvbconfigdialog.cpp:729
 #, kde-format
 msgid "Move Left"
 msgstr "Siirrä vasemmalle"
 
-#: dvb/dvbconfigdialog.cpp:723
+#: dvb/dvbconfigdialog.cpp:734
 #, kde-format
 msgid "Reset"
 msgstr "Alusta"
 
-#: dvb/dvbconfigdialog.cpp:733
+#: dvb/dvbconfigdialog.cpp:744
 #, kde-format
 msgid "Move Right"
 msgstr "Siirrä oikealle"
 
-#: dvb/dvbconfigdialog.cpp:739
+#: dvb/dvbconfigdialog.cpp:750
 #, kde-format
 msgid "Device not connected."
 msgstr "Laitetta ei ole kytketty."
 
-#: dvb/dvbconfigdialog.cpp:775
+#: dvb/dvbconfigdialog.cpp:786
 #, kde-format
 msgid "DVB-C"
 msgstr "DVB-C"
 
-#: dvb/dvbconfigdialog.cpp:791
+#: dvb/dvbconfigdialog.cpp:802
 #, kde-format
 msgid "DVB-S2"
 msgstr "DVB-S2"
 
-#: dvb/dvbconfigdialog.cpp:793
+#: dvb/dvbconfigdialog.cpp:804
 #, kde-format
 msgid "DVB-S"
 msgstr "DVB-S"
 
-#: dvb/dvbconfigdialog.cpp:803
+#: dvb/dvbconfigdialog.cpp:814
 #, kde-format
 msgid "DVB-T2"
 msgstr "DVB-T2"
 
-#: dvb/dvbconfigdialog.cpp:805
+#: dvb/dvbconfigdialog.cpp:816
 #, kde-format
 msgid "DVB-T"
 msgstr "DVB-T"
 
-#: dvb/dvbconfigdialog.cpp:819
+#: dvb/dvbconfigdialog.cpp:830
 #, kde-format
 msgid "ATSC"
 msgstr "ATSC"
 
-#: dvb/dvbconfigdialog.cpp:832 dvb/dvbconfigdialog.cpp:955
+#: dvb/dvbconfigdialog.cpp:843 dvb/dvbconfigdialog.cpp:966
 #, kde-format
 msgid "ISDB-T"
 msgstr "ISDB-T"
 
-#: dvb/dvbconfigdialog.cpp:917
+#: dvb/dvbconfigdialog.cpp:928
 #, kde-format
 msgid "Cable"
 msgstr "Kaapeli"
 
-#: dvb/dvbconfigdialog.cpp:926
+#: dvb/dvbconfigdialog.cpp:937
 #, kde-format
 msgid "Terrestrial (T2)"
 msgstr "Antenni (T2)"
 
-#: dvb/dvbconfigdialog.cpp:934
+#: dvb/dvbconfigdialog.cpp:945
 #, kde-format
 msgid "Terrestrial"
 msgstr "Antenni"
 
-#: dvb/dvbconfigdialog.cpp:943 dvb/dvbconfigdialog.cpp:957
+#: dvb/dvbconfigdialog.cpp:954 dvb/dvbconfigdialog.cpp:968
 #, kde-format
 msgid "Autoscan"
 msgstr "Automaattinen haku"
 
-#: dvb/dvbconfigdialog.cpp:944
+#: dvb/dvbconfigdialog.cpp:955
 #, kde-format
 msgid "Autoscan with 167 kHz Offsets"
 msgstr "Automaattihaku 167 kHz siirtymin"
 
-#: dvb/dvbconfigdialog.cpp:945
+#: dvb/dvbconfigdialog.cpp:956
 #, kde-format
 msgid "Autoscan Australia"
 msgstr "Automaattihaku, Australia"
 
-#: dvb/dvbconfigdialog.cpp:946
+#: dvb/dvbconfigdialog.cpp:957
 #, kde-format
 msgid "Autoscan Italy"
 msgstr "Automaattihaku, Italia"
 
-#: dvb/dvbconfigdialog.cpp:947
+#: dvb/dvbconfigdialog.cpp:958
 #, kde-format
 msgid "Autoscan Taiwan"
 msgstr "Automaattihaku, Taiwan"
 
-#: dvb/dvbconfigdialog.cpp:950
+#: dvb/dvbconfigdialog.cpp:961
 #, kde-format
 msgid "Atsc"
 msgstr "ATSC"
 
-#: dvb/dvbconfigdialog.cpp:966 dvb/dvbconfigdialog.cpp:1095
+#: dvb/dvbconfigdialog.cpp:977 dvb/dvbconfigdialog.cpp:1106
 #, kde-format
 msgid "Tuner timeout (ms):"
 msgstr "Virittimen aikakatkaisu (ms):"
 
-#: dvb/dvbconfigdialog.cpp:975 dvb/dvbscandialog.cpp:301
+#: dvb/dvbconfigdialog.cpp:986 dvb/dvbscandialog.cpp:301
 #, kde-format
 msgid "Source:"
 msgstr "Lähde:"
 
-#: dvb/dvbconfigdialog.cpp:978 dvb/dvbconfigdialog.cpp:1152
+#: dvb/dvbconfigdialog.cpp:989 dvb/dvbconfigdialog.cpp:1163
 #, kde-format
 msgid "No Source"
 msgstr "Ei lähdettä"
 
-#: dvb/dvbconfigdialog.cpp:984
+#: dvb/dvbconfigdialog.cpp:995
 #, kde-format
 msgid "Name:"
 msgstr "Nimi:"
 
-#: dvb/dvbconfigdialog.cpp:1103
+#: dvb/dvbconfigdialog.cpp:1114
 #, kde-format
 msgid "Use Higher LNBf voltage:"
 msgstr "Käytä suurempaa LNBf-jännitettä:"
 
-#: dvb/dvbconfigdialog.cpp:1109
+#: dvb/dvbconfigdialog.cpp:1120
 #, kde-format
 msgid ""
 "On some DVB devices, there's an extra control that allows to increase the \n"
@@ -757,113 +769,113 @@ msgstr ""
 "– suurempi jännite (valittu)\n"
 "– älä lähetä asetusta (välinen tila)."
 
-#: dvb/dvbconfigdialog.cpp:1117
+#: dvb/dvbconfigdialog.cpp:1128
 #, kde-format
 msgid "Configuration:"
 msgstr "Asetukset:"
 
-#: dvb/dvbconfigdialog.cpp:1120
+#: dvb/dvbconfigdialog.cpp:1131
 #, kde-format
 msgid "DiSEqC Switch"
 msgstr "DiSEqC-vaihto"
 
-#: dvb/dvbconfigdialog.cpp:1121
+#: dvb/dvbconfigdialog.cpp:1132
 #, kde-format
 msgid "USALS Rotor"
 msgstr "USALS Rotor"
 
-#: dvb/dvbconfigdialog.cpp:1122
+#: dvb/dvbconfigdialog.cpp:1133
 #, kde-format
 msgid "Positions Rotor"
 msgstr "Paikantaa roottorin"
 
-#: dvb/dvbconfigdialog.cpp:1123
+#: dvb/dvbconfigdialog.cpp:1134
 #, kde-format
 msgid "Disable DiSEqC"
 msgstr "Poista DiSeqC käytöstä"
 
-#: dvb/dvbconfigdialog.cpp:1141
+#: dvb/dvbconfigdialog.cpp:1152
 #, kde-format
 msgid "LNB %1 Settings"
 msgstr "Mikropään (LNB) %1 asetukset"
 
-#: dvb/dvbconfigdialog.cpp:1170 dvb/dvbconfigdialog.cpp:1578
+#: dvb/dvbconfigdialog.cpp:1181 dvb/dvbconfigdialog.cpp:1589
 #, kde-format
 msgid "LNB Settings"
 msgstr "Mikropään (LNB) asetukset"
 
-#: dvb/dvbconfigdialog.cpp:1188 dvb/dvbconfigdialog.cpp:1202
+#: dvb/dvbconfigdialog.cpp:1199 dvb/dvbconfigdialog.cpp:1213
 #, kde-format
 msgid "Add Satellite"
 msgstr "Lisää satelliitti"
 
-#: dvb/dvbconfigdialog.cpp:1211
+#: dvb/dvbconfigdialog.cpp:1222
 #, kde-format
 msgid "Satellite"
 msgstr "Satelliitti"
 
-#: dvb/dvbconfigdialog.cpp:1211
+#: dvb/dvbconfigdialog.cpp:1222
 #, kde-format
 msgid "Position"
 msgstr "Sijainti"
 
-#: dvb/dvbconfigdialog.cpp:1228
+#: dvb/dvbconfigdialog.cpp:1239
 #, kde-format
 msgid "Remove Satellite"
 msgstr "Poista satelliitti"
 
-#: dvb/dvbconfigdialog.cpp:1241
+#: dvb/dvbconfigdialog.cpp:1252
 #, kde-format
 msgid "Your position:"
 msgstr "Sijaintisi:"
 
-#: dvb/dvbconfigdialog.cpp:1246
+#: dvb/dvbconfigdialog.cpp:1257
 #, kde-format
 msgid "Latitude:"
 msgstr "Leveysaste:"
 
-#: dvb/dvbconfigdialog.cpp:1251
+#: dvb/dvbconfigdialog.cpp:1262
 #, kde-format
 msgid "[S -90 ... 90 N]"
 msgstr "[E −90…90 P]"
 
-#: dvb/dvbconfigdialog.cpp:1269
+#: dvb/dvbconfigdialog.cpp:1280
 #, kde-format
 msgid "Longitude:"
 msgstr "Pituusaste:"
 
-#: dvb/dvbconfigdialog.cpp:1274
+#: dvb/dvbconfigdialog.cpp:1285
 #, kde-format
 msgid "[W -180 ... 180 E]"
 msgstr "[L −180…180 I]"
 
-#: dvb/dvbconfigdialog.cpp:1623
+#: dvb/dvbconfigdialog.cpp:1634
 #, kde-format
 msgid "Low frequency (KHz)"
 msgstr "Pientaajuus (kHz)"
 
-#: dvb/dvbconfigdialog.cpp:1631
+#: dvb/dvbconfigdialog.cpp:1642
 #, kde-format
 msgid "High frequency (MHz)"
 msgstr "Suurtaajuus (MHz)"
 
-#: dvb/dvbconfigdialog.cpp:1639
+#: dvb/dvbconfigdialog.cpp:1650
 #, kde-format
 msgid "Switch frequency (MHz)"
 msgstr "Vaihda taajuutta (MHz)"
 
-#: dvb/dvbconfigdialog.cpp:1647 dvb/dvbconfigdialog.cpp:1694
+#: dvb/dvbconfigdialog.cpp:1658 dvb/dvbconfigdialog.cpp:1705
 #, kde-format
 msgid "Low range: %1 MHz to %2 MHz"
 msgstr "Alempi alue: %1–%2 MHz"
 
 # Tällekään ei taida olla olemassa virallista käännöstä? ”Band” on tässä (taajuus)kaista, mutta ”stacked” jää avoimeksi.
-#: dvb/dvbconfigdialog.cpp:1700
+#: dvb/dvbconfigdialog.cpp:1711
 #, kde-format
 msgid "Bandstacked"
 msgstr "Kaistaniputettu"
 
-#: dvb/dvbconfigdialog.cpp:1704
+#: dvb/dvbconfigdialog.cpp:1715
 #, kde-format
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "Ylempi alue: %1–%2 MHz"
@@ -2690,6 +2702,9 @@ msgstr "Asenna Qt:n SQLite-liitännäinen."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "SQLite-tietokantaa ei voi avata."
+
+#~ msgid "Scan data update failed."
+#~ msgstr "Viritysasetusten haku epäonnistui."
 
 #~ msgid "KF5 port"
 #~ msgstr "KF5-sovitus"
