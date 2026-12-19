@@ -58,7 +58,8 @@ FfmpegMediaWidget::createFfmpegMediaWidget(QWidget *parent)
 void FfmpegMediaWidget::play(const MediaSource &source)
 {
 	stopSession();
-	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Seekable | Chapters);
+	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Seekable | Chapters |
+			  Subtitles);
 
 	const MediaSource::Type sourceType = source.getType();
 	if (sourceType != MediaSource::Url && sourceType != MediaSource::Dvb) {
@@ -82,7 +83,7 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 void FfmpegMediaWidget::stop()
 {
 	stopSession();
-	addPendingUpdates(PlaybackStatus | CurrentTotalTime);
+	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Subtitles);
 }
 
 void FfmpegMediaWidget::setPaused(bool paused)
@@ -95,6 +96,15 @@ void FfmpegMediaWidget::seek(int time)
 {
 	if (!m_sessionLive && m_playback)
 		m_playback->seek(time);
+}
+
+void FfmpegMediaWidget::setCurrentSubtitle(int selected)
+{
+	if (!m_playback)
+		return;
+	m_playback->setCurrentSubtitle(selected > 0 ? selected - 1 : -1);
+	currentSubtitle = selected;
+	update();
 }
 
 void FfmpegMediaWidget::setCurrentChapter(int chapter)
@@ -161,6 +171,8 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 			if (generation == m_generation)
 				addPendingUpdates(Seekable | Chapters);
 		}, Qt::QueuedConnection);
+	connect(m_playback, &FfmpegPlayback::subtitlesChanged, this,
+		&FfmpegMediaWidget::onSubtitlesChanged, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::sessionFinished, this,
 		&FfmpegMediaWidget::onSessionFinished, Qt::QueuedConnection);
 	m_playback->start(path, m_generation, kOpenDeadlineMs);
@@ -205,6 +217,12 @@ void FfmpegMediaWidget::onVideoSizeChanged(quint64 generation)
 		return;
 
 	addPendingUpdates(VideoSize);
+}
+
+void FfmpegMediaWidget::onSubtitlesChanged(quint64 generation)
+{
+	if (generation == m_generation)
+		addPendingUpdates(Subtitles);
 }
 
 void FfmpegMediaWidget::onSessionFinished(quint64 generation, int status)
@@ -292,6 +310,15 @@ void FfmpegMediaWidget::updateChapters()
 	}
 }
 
+void FfmpegMediaWidget::updateSubtitles()
+{
+	subtitles = m_playback ? m_playback->subtitleNames() : QStringList();
+	const int selected = m_playback ? m_playback->selectedSubtitle() : -1;
+	currentSubtitle = selected >= 0 && selected < subtitles.size()
+			  ? selected + 1
+			  : 0;
+}
+
 void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 {
 	QPainter painter(this);
@@ -301,9 +328,25 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 
 	const QSize scaled = m_currentFrame.size().scaled(size(),
 						    Qt::KeepAspectRatio);
-	painter.drawImage(QPoint((width() - scaled.width()) / 2,
-				 (height() - scaled.height()) / 2),
-			  m_currentFrame);
+	const QRect target((width() - scaled.width()) / 2,
+			   (height() - scaled.height()) / 2,
+			   scaled.width(), scaled.height());
+	painter.drawImage(target, m_currentFrame);
+	if (m_playback && m_currentFrame.width() > 0 && m_currentFrame.height() > 0) {
+		const qreal scaleX = static_cast<qreal>(target.width()) /
+				     m_currentFrame.width();
+		const qreal scaleY = static_cast<qreal>(target.height()) /
+				     m_currentFrame.height();
+		for (const FfmpegPlayback::SubtitleCue &cue :
+		     m_playback->subtitlesAt(m_playback->currentTimeMs() * 1000)) {
+			const QRectF subtitleTarget(
+				target.x() + cue.sourceRect.x() * scaleX,
+				target.y() + cue.sourceRect.y() * scaleY,
+				cue.sourceRect.width() * scaleX,
+				cue.sourceRect.height() * scaleY);
+			painter.drawImage(subtitleTarget, cue.image);
+		}
+	}
 }
 
 void FfmpegMediaWidget::resizeEvent(QResizeEvent *event)

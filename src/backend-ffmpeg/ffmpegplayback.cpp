@@ -21,6 +21,11 @@
 #include "ffmpegplayback.h"
 
 #include <QDebug>
+#include <QPainter>
+#include <QRegularExpression>
+
+#include <algorithm>
+#include <vector>
 
 extern "C" {
 #include <libavcodec/avcodec.h>
@@ -53,6 +58,13 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 		std::lock_guard<std::mutex> lock(m_chapterMutex);
 		m_chapterStartsMs.clear();
 	}
+	{
+		std::lock_guard<std::mutex> lock(m_subtitleMutex);
+		m_subtitleNames.clear();
+		m_subtitleStreamIndexes.clear();
+		m_subtitleCues.clear();
+	}
+	m_selectedSubtitle.store(-1, std::memory_order_relaxed);
 	{
 		std::lock_guard<std::mutex> lock(m_frameMutex);
 		m_frames.clear();
@@ -219,12 +231,59 @@ void FfmpegPlayback::run()
 	if (format->duration > 0)
 		m_totalTimeMs.store(format->duration / 1000, std::memory_order_relaxed);
 
+	std::vector<std::pair<int, AVCodecContext *>> subtitleDecoders;
+	QStringList subtitleNames;
+	QVector<int> subtitleStreamIndexes;
+	for (unsigned int i = 0; i < format->nb_streams; ++i) {
+		AVStream *stream = format->streams[i];
+		if (stream->codecpar->codec_type != AVMEDIA_TYPE_SUBTITLE)
+			continue;
+
+		const AVCodec *decoder = avcodec_find_decoder(stream->codecpar->codec_id);
+		if (!decoder)
+			continue;
+		AVCodecContext *context = avcodec_alloc_context3(decoder);
+		if (!context ||
+		    avcodec_parameters_to_context(context, stream->codecpar) < 0 ||
+		    avcodec_open2(context, decoder, nullptr) < 0) {
+			avcodec_free_context(&context);
+			continue;
+		}
+
+		AVDictionaryEntry *title = av_dict_get(
+			stream->metadata, "title", nullptr, 0);
+		AVDictionaryEntry *language = av_dict_get(
+			stream->metadata, "language", nullptr, 0);
+		QString name = title ? QString::fromUtf8(title->value) : QString();
+		if (name.isEmpty() && language)
+			name = QString::fromUtf8(language->value);
+		if (name.isEmpty())
+			name = QStringLiteral("Subtitle %1").arg(subtitleNames.size() + 1);
+
+		subtitleNames.append(name);
+		subtitleStreamIndexes.append(static_cast<int>(i));
+		subtitleDecoders.emplace_back(static_cast<int>(i), context);
+	}
+	{
+		std::lock_guard<std::mutex> lock(m_subtitleMutex);
+		m_subtitleNames = subtitleNames;
+		m_subtitleStreamIndexes = subtitleStreamIndexes;
+		m_subtitleCues.clear();
+	}
+	m_selectedSubtitle.store(-1, std::memory_order_relaxed);
+	emit subtitlesChanged(m_generation);
+	auto freeSubtitleDecoders = [&] {
+		for (auto &decoder : subtitleDecoders)
+			avcodec_free_context(&decoder.second);
+	};
+
 	AVPacket *packet = av_packet_alloc();
 	AVFrame *frame = av_frame_alloc();
 	if (!packet || !frame) {
 		av_packet_free(&packet);
 		av_frame_free(&frame);
 		avcodec_free_context(&codecContext);
+		freeSubtitleDecoders();
 		emit sessionFinished(m_generation, Error);
 		return;
 	}
@@ -258,6 +317,24 @@ void FfmpegPlayback::run()
 			qWarning() << "FFmpeg backend: cannot create the swscale context";
 			failed = true;
 			return;
+		}
+
+		/*
+		 * Apply the stream's color matrix and range.
+		 * Swscale defaults assume BT.601 limited range.
+		 * DVB HD services are usually BT.709.
+		 */
+		{
+			const int swsSpace =
+			    swsColorspaceId(static_cast<int>(decodedFrame->colorspace));
+			const int *coefficients = sws_getCoefficients(swsSpace);
+			if (coefficients)
+			    sws_setColorspaceDetails(
+				swscaleContext, coefficients,
+				swsSrcRange(static_cast<int>(decodedFrame->color_range)),
+				coefficients, 1,
+				/* brightness, contrast, saturation in 16.16 fixed point */
+				0, 1 << 16, 1 << 16);
 		}
 
 		QImage image(decodedFrame->width, decodedFrame->height,
@@ -314,6 +391,12 @@ void FfmpegPlayback::run()
 			if (seekSucceeded) {
 				if (codecContext)
 					avcodec_flush_buffers(codecContext);
+				for (auto &decoder : subtitleDecoders)
+					avcodec_flush_buffers(decoder.second);
+				{
+					std::lock_guard<std::mutex> lock(m_subtitleMutex);
+					m_subtitleCues.clear();
+				}
 				av_packet_unref(packet);
 				av_frame_unref(frame);
 				{
@@ -341,6 +424,115 @@ void FfmpegPlayback::run()
 			qWarning() << "FFmpeg backend: read failure on" << m_path;
 			failed = true;
 			break;
+		}
+
+		const int subtitleTrack = [&] {
+			for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
+				if (subtitleDecoders[i].first == packet->stream_index)
+					return static_cast<int>(i);
+			}
+			return -1;
+		}();
+		if (subtitleTrack >= 0) {
+			AVSubtitle subtitle{};
+			int gotSubtitle = 0;
+			AVCodecContext *context = subtitleDecoders[subtitleTrack].second;
+			if (avcodec_decode_subtitle2(context, &subtitle, &gotSubtitle,
+						     packet) >= 0 && gotSubtitle) {
+				AVStream *stream = format->streams[packet->stream_index];
+				qint64 packetPtsUs = AV_NOPTS_VALUE;
+				if (packet->pts != AV_NOPTS_VALUE)
+					packetPtsUs = av_rescale_q(packet->pts, stream->time_base,
+								      AV_TIME_BASE_Q);
+				else if (subtitle.pts != AV_NOPTS_VALUE)
+					packetPtsUs = subtitle.pts;
+				QVector<SubtitleCue> cues;
+				if (packetPtsUs != AV_NOPTS_VALUE) {
+					const qint64 startUs = packetPtsUs +
+						static_cast<qint64>(subtitle.start_display_time) * 1000;
+					qint64 endUs = packetPtsUs +
+						static_cast<qint64>(subtitle.end_display_time) * 1000;
+					if (endUs <= startUs)
+						endUs = startUs + 5000000;
+					for (unsigned int i = 0; i < subtitle.num_rects; ++i) {
+						const AVSubtitleRect *rect = subtitle.rects[i];
+						if (rect->type == SUBTITLE_BITMAP) {
+							QImage image = renderBitmapSubtitle(*rect);
+							if (image.isNull())
+								continue;
+							cues.append({std::move(image), QRect(rect->x, rect->y,
+												  rect->w, rect->h),
+									     startUs, endUs, subtitleTrack});
+						} else {
+							QString text = rect->text ? QString::fromUtf8(rect->text) : QString();
+							if (text.isEmpty() && rect->ass) {
+								text = QString::fromUtf8(rect->ass);
+								int textStart = -1;
+								int fieldSeparators = 0;
+								for (int i = 0; i < text.size(); ++i) {
+									if (text.at(i) == QLatin1Char(',') &&
+										    ++fieldSeparators == 8) {
+										textStart = i + 1;
+										break;
+									}
+								}
+								if (textStart >= 0)
+									text = text.mid(textStart);
+								text.remove(QRegularExpression(QStringLiteral("\\\\{[^}]*\\\\}")));
+								text.replace(QStringLiteral("\\\\N"), QStringLiteral("\\n"));
+								text.replace(QStringLiteral("\\\\n"), QStringLiteral("\\n"));
+								text.replace(QStringLiteral("\\\\h"), QStringLiteral(" "));
+							}
+							if (text.isEmpty())
+								continue;
+							const int canvasWidth = std::max(
+								1, m_videoWidth.load(std::memory_order_relaxed));
+							const int canvasHeight = std::max(
+								1, m_videoHeight.load(std::memory_order_relaxed));
+							const int width = std::clamp(canvasWidth, 320, 3840);
+							const int height = std::clamp(canvasHeight, 180, 2160);
+							QImage image(width, height, QImage::Format_ARGB32_Premultiplied);
+							image.fill(Qt::transparent);
+							QPainter painter(&image);
+							painter.setRenderHint(QPainter::TextAntialiasing);
+							QFont font = painter.font();
+							font.setPixelSize(std::max(18, height / 24));
+							font.setBold(true);
+							painter.setFont(font);
+							const QRect textRect(30, height * 3 / 4, width - 60, height / 4 - 20);
+							painter.setPen(QPen(Qt::black, 4));
+							painter.drawText(textRect.translated(1, 1), Qt::AlignHCenter |
+									Qt::AlignBottom | Qt::TextWordWrap, text);
+							painter.setPen(Qt::white);
+							painter.drawText(textRect, Qt::AlignHCenter | Qt::AlignBottom |
+									Qt::TextWordWrap, text);
+							cues.append({std::move(image),
+								     QRect(0, 0, canvasWidth, canvasHeight),
+								     startUs, endUs, subtitleTrack});
+						}
+					}
+					if (!cues.isEmpty()) {
+						std::lock_guard<std::mutex> lock(m_subtitleMutex);
+						m_subtitleCues.erase(std::remove_if(m_subtitleCues.begin(),
+										  m_subtitleCues.end(),
+							[packetPtsUs](const SubtitleCue &cue) {
+							return cue.endUs <= packetPtsUs - 10000000;
+						}), m_subtitleCues.end());
+						m_subtitleCues += cues;
+						auto cueBytes = [this] {
+							qint64 bytes = 0;
+							for (const SubtitleCue &cue : m_subtitleCues)
+								bytes += cue.image.sizeInBytes();
+							return bytes;
+						};
+						while (!m_subtitleCues.isEmpty() &&
+						       (m_subtitleCues.size() > 128 ||
+							cueBytes() > 32 * 1024 * 1024))
+							m_subtitleCues.removeFirst();
+					}
+				}
+			}
+			avsubtitle_free(&subtitle);
 		}
 
 		if (packet->stream_index == videoIndex) {
@@ -404,6 +596,7 @@ void FfmpegPlayback::run()
 	av_packet_free(&packet);
 	sws_freeContext(swscaleContext);
 	avcodec_free_context(&codecContext);
+	freeSubtitleDecoders();
 
 	const int finishStatus = m_cancelRequested.load(std::memory_order_acquire)
 				     ? Cancelled
@@ -421,4 +614,94 @@ QVector<qint64> FfmpegPlayback::chapterStartsMs() const
 {
 	std::lock_guard<std::mutex> lock(m_chapterMutex);
 	return m_chapterStartsMs;
+}
+
+QStringList FfmpegPlayback::subtitleNames() const
+{
+	std::lock_guard<std::mutex> lock(m_subtitleMutex);
+	return m_subtitleNames;
+}
+
+QImage FfmpegPlayback::renderBitmapSubtitle(const AVSubtitleRect &rect)
+{
+	if (rect.type != SUBTITLE_BITMAP || !rect.data[0] || !rect.data[1] ||
+	    rect.w <= 0 || rect.h <= 0 || rect.linesize[0] < rect.w ||
+	    rect.nb_colors <= 0)
+		return QImage();
+
+	const auto *palette = reinterpret_cast<const QRgb *>(rect.data[1]);
+	const int paletteSize = std::min(rect.nb_colors, 256);
+	QImage image(rect.w, rect.h, QImage::Format_ARGB32);
+	for (int y = 0; y < rect.h; ++y) {
+		const uint8_t *row = rect.data[0] + y * rect.linesize[0];
+		QRgb *dest = reinterpret_cast<QRgb *>(image.scanLine(y));
+		for (int x = 0; x < rect.w; ++x)
+			dest[x] = row[x] < paletteSize ? palette[row[x]] : qRgba(0, 0, 0, 0);
+	}
+	return image;
+}
+
+bool FfmpegPlayback::isSubtitleCueVisible(qint64 ptsUs, qint64 startUs,
+					     qint64 endUs)
+{
+	return ptsUs != AV_NOPTS_VALUE && startUs <= ptsUs && ptsUs < endUs;
+}
+
+int FfmpegPlayback::swsColorspaceId(int colorspace)
+{
+	switch (colorspace) {
+	case AVCOL_SPC_BT709:
+		return SWS_CS_ITU709;
+
+	case AVCOL_SPC_FCC:
+		return SWS_CS_FCC;
+
+	case AVCOL_SPC_BT470BG:
+		return SWS_CS_ITU601;
+
+	case AVCOL_SPC_SMPTE170M:
+		return SWS_CS_SMPTE170M;
+
+	case AVCOL_SPC_SMPTE240M:
+		return SWS_CS_SMPTE240M;
+
+	case AVCOL_SPC_BT2020_NCL:
+		return SWS_CS_BT2020;
+
+	/* Unespecified and everything else: map as default */
+	default:
+		return SWS_CS_DEFAULT;
+	}
+}
+
+int FfmpegPlayback::swsSrcRange(int colorRange)
+{
+	/*
+	 * swscale's srcRange flag: 1 = full range (JPEG), 0 = limited
+	 * (MPEG).  Unspecified is treated as limited, matching the
+	 * broadcast convention.
+	 */
+	return colorRange == AVCOL_RANGE_JPEG ? 1 : 0;
+}
+
+QVector<FfmpegPlayback::SubtitleCue>
+FfmpegPlayback::subtitlesAt(qint64 ptsUs) const
+{
+	const int selected = m_selectedSubtitle.load(std::memory_order_relaxed);
+	QVector<SubtitleCue> active;
+	if (selected < 0 || ptsUs == AV_NOPTS_VALUE)
+		return active;
+
+	std::lock_guard<std::mutex> lock(m_subtitleMutex);
+	for (const SubtitleCue &cue : m_subtitleCues) {
+		if (cue.trackIndex == selected &&
+		    isSubtitleCueVisible(ptsUs, cue.startUs, cue.endUs))
+			active.append(cue);
+	}
+	return active;
+}
+
+void FfmpegPlayback::setCurrentSubtitle(int index)
+{
+	m_selectedSubtitle.store(index, std::memory_order_relaxed);
 }

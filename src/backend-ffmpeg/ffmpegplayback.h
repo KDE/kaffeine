@@ -25,8 +25,10 @@
 
 #include <QImage>
 #include <QObject>
+#include <QRect>
 #include <QSize>
 #include <QString>
+#include <QStringList>
 #include <QVector>
 
 #include <atomic>
@@ -36,10 +38,29 @@
 #include <mutex>
 #include <thread>
 
+struct AVSubtitleRect;
+
 class FfmpegPlayback : public QObject
 {
 	Q_OBJECT
 public:
+	static QImage renderBitmapSubtitle(const AVSubtitleRect &rect);
+	static bool isSubtitleCueVisible(qint64 ptsUs, qint64 startUs, qint64 endUs);
+	/* Maps an AVColorSpace / AVColorRange value onto the
+	 * sws_setColorspaceDetails() parameters so the YUV->RGB conversion
+	 * honors the stream's color matrix and range instead of the
+	 * BT.601/limited-range swscale defaults. */
+	static int swsColorspaceId(int colorspace);
+	static int swsSrcRange(int colorRange);
+
+	struct SubtitleCue {
+		QImage image;
+		QRect sourceRect;
+		qint64 startUs;
+		qint64 endUs;
+		int trackIndex;
+	};
+
 	enum FinishStatus {
 		Cancelled = 0, /* cancel()/stop() was requested */
 		EndOfStream,   /* the source terminated cleanly */
@@ -86,12 +107,20 @@ public:
 		return m_seekable.load(std::memory_order_relaxed);
 	}
 	QVector<qint64> chapterStartsMs() const;
+	QStringList subtitleNames() const;
+	QVector<SubtitleCue> subtitlesAt(qint64 ptsUs) const;
+	int selectedSubtitle() const
+	{
+		return m_selectedSubtitle.load(std::memory_order_relaxed);
+	}
+	void setCurrentSubtitle(int index);
 
 signals:
 	void frameAvailable(quint64 generation);
 	void videoSizeChanged(quint64 generation, QSize size);
 	void sessionFinished(quint64 generation, int status);
 	void chaptersChanged(quint64 generation);
+	void subtitlesChanged(quint64 generation);
 	void seekCompleted(quint64 generation, qint64 timeMs, bool success);
 
 private:
@@ -110,6 +139,11 @@ private:
 	std::atomic<bool> m_seekable{false};
 	mutable std::mutex m_chapterMutex;
 	QVector<qint64> m_chapterStartsMs;
+	mutable std::mutex m_subtitleMutex;
+	QStringList m_subtitleNames;
+	QVector<int> m_subtitleStreamIndexes;
+	QVector<SubtitleCue> m_subtitleCues;
+	std::atomic<int> m_selectedSubtitle{-1};
 
 	std::atomic<int> m_videoWidth{0};
 	std::atomic<int> m_videoHeight{0};

@@ -44,6 +44,7 @@ public:
 	void stop() override;
 	void setPaused(bool paused) override;
 	void seek(int time) override;
+	void setCurrentSubtitle(int currentSubtitle) override;
 	void setCurrentChapter(int chapter) override;
 	bool jumpToPreviousChapter() override;
 	bool jumpToNextChapter() override;
@@ -57,10 +58,12 @@ protected:
 	void updateSeekable() override;
 	void updateVideoSize() override;
 	void updateChapters() override;
+	void updateSubtitles() override;
 
 private slots:
 	void onFrameAvailable(quint64 generation);
 	void onVideoSizeChanged(quint64 generation);
+	void onSubtitlesChanged(quint64 generation);
 	void onSessionFinished(quint64 generation, int status);
 	void updateTimeDisplay();
 
