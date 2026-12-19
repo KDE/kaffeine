@@ -73,6 +73,7 @@ protected:
 	void updateChapters() override;
 	void updateAudioStreams() override;
 	void updateSubtitles() override;
+	void updateMetadata() override;
 
 private slots:
 	void onFrameAvailable(quint64 generation);

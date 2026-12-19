@@ -270,6 +270,11 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 			if (generation == m_generation)
 				addPendingUpdates(Seekable | Chapters);
 		}, Qt::QueuedConnection);
+	connect(m_playback, &FfmpegPlayback::metadataChanged, this,
+		[this](quint64 generation) {
+			if (generation == m_generation)
+				addPendingUpdates(Metadata);
+		}, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::subtitlesChanged, this,
 		&FfmpegMediaWidget::onSubtitlesChanged, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::audioStreamsChanged, this,
@@ -459,6 +464,28 @@ void FfmpegMediaWidget::updateSubtitles()
 	currentSubtitle = selected >= 0 && selected < subtitles.size()
 			  ? selected + 1
 			  : 0;
+}
+
+void FfmpegMediaWidget::updateMetadata()
+{
+	metadata.clear();
+	if (!m_playback)
+		return;
+	const QMap<QString, QString> sourceMetadata =
+	    m_playback->metadata();
+	for (auto it = sourceMetadata.constBegin();
+	     it != sourceMetadata.constEnd(); ++it) {
+		const QString key = it.key().toLower();
+		if (key == QStringLiteral("title"))
+			metadata.insert(MediaWidget::Title, it.value());
+		else if (key == QStringLiteral("artist"))
+			metadata.insert(MediaWidget::Artist, it.value());
+		else if (key == QStringLiteral("album"))
+			metadata.insert(MediaWidget::Album, it.value());
+		else if (key == QStringLiteral("track"))
+			metadata.insert(MediaWidget::TrackNumber,
+				       it.value());
+	}
 }
 
 static qreal forcedAspectRatio(MediaWidget::AspectRatio aspectRatio)

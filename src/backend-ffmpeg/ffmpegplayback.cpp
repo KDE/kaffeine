@@ -454,6 +454,41 @@ void FfmpegPlayback::run()
 	}
 
 	/*
+	 * Container and stream metadata (title, artist, album, track
+	 * number, ...) become available once the demuxer has analyzed
+	 * the input; hand it to the widget so the caption and the
+	 * window title mirror what the libVLC backend shows.
+	 */
+	{
+		QMap<QString, QString> extracted;
+		AVDictionaryEntry *entry = nullptr;
+		while ((entry = av_dict_get(format->metadata, "", entry,
+					   AV_DICT_IGNORE_SUFFIX))) {
+			const QString key = QString::fromUtf8(entry->key);
+			if (!extracted.contains(key))
+				extracted.insert(key,
+					       QString::fromUtf8(entry->value));
+		}
+		for (unsigned int i = 0; i < format->nb_streams; ++i) {
+			AVDictionaryEntry *streamEntry = nullptr;
+			while ((streamEntry = av_dict_get(
+					format->streams[i]->metadata, "",
+					streamEntry, AV_DICT_IGNORE_SUFFIX))) {
+				const QString key =
+				    QString::fromUtf8(streamEntry->key);
+				if (!extracted.contains(key))
+					extracted.insert(key,
+						QString::fromUtf8(streamEntry->value));
+			}
+		}
+		{
+			std::lock_guard<std::mutex> lock(m_metadataMutex);
+			m_metadata = extracted;
+		}
+		emit metadataChanged(m_generation);
+	}
+
+	/*
 	 * Audio-only services are legitimate (radio channels, for example).
 	 * A source without a video stream runs an audio-only session; only
 	 * a source with neither video nor audio is an error.
@@ -2029,6 +2064,12 @@ QVector<qint64> FfmpegPlayback::chapterStartsMs() const
 {
 	std::lock_guard<std::mutex> lock(m_chapterMutex);
 	return m_chapterStartsMs;
+}
+
+QMap<QString, QString> FfmpegPlayback::metadata() const
+{
+	std::lock_guard<std::mutex> lock(m_metadataMutex);
+	return m_metadata;
 }
 
 QStringList FfmpegPlayback::subtitleNames() const

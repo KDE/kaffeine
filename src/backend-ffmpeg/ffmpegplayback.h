@@ -25,6 +25,7 @@
 #include "ffmpegaudio.h"
 
 #include <QImage>
+#include <QMap>
 #include <QObject>
 #include <QRect>
 #include <QSize>
@@ -196,6 +197,7 @@ public:
 		return m_seekable.load(std::memory_order_relaxed);
 	}
 	QVector<qint64> chapterStartsMs() const;
+	QMap<QString, QString> metadata() const;
 	QStringList subtitleNames() const;
 	QVector<SubtitleCue> subtitlesAt(qint64 ptsUs) const;
 	int selectedSubtitle() const
@@ -236,6 +238,7 @@ signals:
 	void videoSizeChanged(quint64 generation, QSize size);
 	void sessionFinished(quint64 generation, int status);
 	void chaptersChanged(quint64 generation);
+	void metadataChanged(quint64 generation);
 	void subtitlesChanged(quint64 generation);
 	void audioStreamsChanged(quint64 generation);
 	void seekCompleted(quint64 generation, qint64 timeMs, bool success);
@@ -286,6 +289,8 @@ private:
 	std::atomic<bool> m_seekable{false};
 	mutable std::mutex m_chapterMutex;
 	QVector<qint64> m_chapterStartsMs;
+	mutable std::mutex m_metadataMutex;
+	QMap<QString, QString> m_metadata;
 	mutable std::mutex m_subtitleMutex;
 	QStringList m_subtitleNames;
 	QVector<int> m_subtitleStreamIndexes;
