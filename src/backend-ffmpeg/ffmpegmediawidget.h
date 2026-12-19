@@ -26,6 +26,7 @@
 #include <QElapsedTimer>
 #include <QImage>
 #include <QTimer>
+#include <QUrl>
 
 #include <atomic>
 #include <cstdint>
@@ -48,6 +49,7 @@ public:
 	void seek(int time) override;
 	void setCurrentAudioStream(int currentAudioStream) override;
 	void setCurrentSubtitle(int currentSubtitle) override;
+	void setExternalSubtitle(const QUrl &subtitleUrl) override;
 	void setCurrentChapter(int chapter) override;
 	void setAspectRatio(MediaWidget::AspectRatio aspectRatio) override;
 	void resizeToVideo(float scale) override;

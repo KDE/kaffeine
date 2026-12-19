@@ -30,6 +30,7 @@
 #include <QSize>
 #include <QString>
 #include <QStringList>
+#include <QUrl>
 #include <QVector>
 
 #include <atomic>
@@ -202,6 +203,7 @@ public:
 		return m_selectedSubtitle.load(std::memory_order_relaxed);
 	}
 	void setCurrentSubtitle(int index);
+	bool addExternalSubtitle(const QUrl &url);
 
 	QStringList audioStreamNames() const;
 	int currentAudioStream() const
@@ -232,6 +234,7 @@ signals:
 private:
 	void run();
 	void pushFrame(QImage &&frame, qint64 ptsUs);
+	QImage renderSubtitleCueText(const QString &text) const;
 
 	FfmpegInput m_input;
 	std::thread m_thread;

@@ -135,6 +135,13 @@ void FfmpegMediaWidget::setCurrentSubtitle(int selected)
 	update();
 }
 
+void FfmpegMediaWidget::setExternalSubtitle(const QUrl &subtitleUrl)
+{
+	if (!m_playback)
+		return;
+	m_playback->addExternalSubtitle(subtitleUrl);
+}
+
 void FfmpegMediaWidget::setCurrentChapter(int chapter)
 {
 	const QVector<qint64> starts = m_playback

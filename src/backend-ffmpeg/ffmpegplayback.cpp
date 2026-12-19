@@ -22,7 +22,11 @@
 #include "ffmpegaccelerator.h"
 
 #include <QDebug>
+#include <QColor>
+#include <QFile>
 #include <QLocale>
+#include <QFont>
+#include <QFontMetrics>
 #include <QPainter>
 #include <QRegularExpression>
 
@@ -1928,6 +1932,209 @@ FfmpegPlayback::subtitlesAt(qint64 ptsUs) const
 void FfmpegPlayback::setCurrentSubtitle(int index)
 {
 	m_selectedSubtitle.store(index, std::memory_order_relaxed);
+}
+
+struct SrtCue {
+	qint64 startMs;
+	qint64 endMs;
+	QString text;
+};
+
+static bool parseSrtTimestamp(const QString &field, qint64 *msOut)
+{
+	QString time = field;
+	int fractionMs = 0;
+	const int separator =
+	    qMax(time.lastIndexOf(u','), time.lastIndexOf(u'.'));
+	if (separator >= 0) {
+		QString fraction = time.mid(separator + 1);
+		while (fraction.size() < 3)
+			fraction += u'0';
+		bool ok = false;
+		fractionMs = fraction.left(3).toInt(&ok);
+		if (!ok)
+			return false;
+		time = time.left(separator);
+	}
+	const QStringList parts = time.split(u':');
+	qint64 hours = 0;
+	qint64 minutes = 0;
+	qint64 seconds = 0;
+	if (parts.size() == 3) {
+		hours = parts.at(0).toLongLong();
+		minutes = parts.at(1).toLongLong();
+		seconds = parts.at(2).toLongLong();
+	} else if (parts.size() == 2) {
+		minutes = parts.at(0).toLongLong();
+		seconds = parts.at(1).toLongLong();
+	} else {
+		return false;
+	}
+	*msOut = hours * 3600000 + minutes * 60000 + seconds * 1000 +
+		 fractionMs;
+	return true;
+}
+
+static QVector<SrtCue> parseSrtData(const QByteArray &data)
+{
+	QByteArray bytes = data;
+	if (bytes.startsWith("\xEF\xBB\xBF"))
+		bytes.remove(0, 3);
+	QString text = QString::fromUtf8(bytes);
+	if (text.contains(QChar(0xFFFD)))
+		text = QString::fromLatin1(bytes);
+
+	QVector<SrtCue> cues;
+	const QStringList lines = text.split(u'\n');
+	for (int i = 0; i < lines.size(); ++i) {
+		const QString line = lines.at(i).trimmed();
+		const int arrow = line.indexOf("-->");
+		if (arrow < 0)
+			continue;
+		qint64 startMs = 0;
+		qint64 endMs = 0;
+		if (!parseSrtTimestamp(line.left(arrow).trimmed(), &startMs) ||
+		    !parseSrtTimestamp(line.mid(arrow + 3).trimmed(), &endMs))
+			continue;
+		QString cueText;
+		int j = i + 1;
+		while (j < lines.size()) {
+			const QString next = lines.at(j).trimmed();
+			if (next.isEmpty())
+				break;
+			if (!cueText.isEmpty())
+				cueText += u'\n';
+			cueText += next;
+			++j;
+		}
+		if (cueText.isEmpty())
+			continue;
+		if (endMs <= startMs)
+			endMs = startMs + 5000;
+		cues.append({startMs, endMs, cueText});
+		i = j - 1;
+	}
+	return cues;
+}
+
+bool FfmpegPlayback::addExternalSubtitle(const QUrl &url)
+{
+	const QString path = url.toLocalFile();
+	QFile file(path);
+	if (path.isEmpty() || !file.open(QIODevice::ReadOnly)) {
+		qWarning() << "FFmpeg backend: cannot open external subtitle file"
+			   << path;
+		return false;
+	}
+	const QVector<SrtCue> srtCues = parseSrtData(file.readAll());
+	if (srtCues.isEmpty()) {
+		qWarning() << "FFmpeg backend: no subtitle cues found in" << path;
+		return false;
+	}
+
+	const qint64 anchorUs = currentTimeMs() * 1000;
+	const int videoWidth = m_videoWidth.load(std::memory_order_relaxed);
+	const int videoHeight = m_videoHeight.load(std::memory_order_relaxed);
+	const int refWidth = videoWidth > 0 ? videoWidth : 1280;
+	const int refHeight = videoHeight > 0 ? videoHeight : 720;
+	const int margin = qMax(8, refHeight * 3 / 100);
+
+	QVector<SubtitleCue> cues;
+	for (const SrtCue &srt : srtCues) {
+		const QImage image = renderSubtitleCueText(srt.text);
+		if (image.isNull())
+			continue;
+		const int x = qMax(0, (refWidth - image.width()) / 2);
+		const int y = qMax(0, refHeight - image.height() - margin);
+		cues.append({image, QRect(x, y, image.width(), image.height()),
+			     anchorUs + srt.startMs * 1000,
+			     anchorUs + srt.endMs * 1000, -1});
+	}
+	if (cues.isEmpty()) {
+		qWarning() << "FFmpeg backend: no renderable subtitle cues in"
+			   << path;
+		return false;
+	}
+
+	{
+		std::lock_guard<std::mutex> lock(m_subtitleMutex);
+		const int trackIndex = m_subtitleNames.size();
+		for (SubtitleCue &cue : cues)
+			cue.trackIndex = trackIndex;
+		m_subtitleCues.append(cues);
+		m_subtitleNames.append(QStringLiteral("External: ") +
+				       url.fileName());
+	}
+	emit subtitlesChanged(m_generation);
+	return true;
+}
+
+QImage FfmpegPlayback::renderSubtitleCueText(const QString &text) const
+{
+	const int videoWidth = m_videoWidth.load(std::memory_order_relaxed);
+	const int videoHeight = m_videoHeight.load(std::memory_order_relaxed);
+	const int refWidth = videoWidth > 0 ? videoWidth : 1280;
+	const int refHeight = videoHeight > 0 ? videoHeight : 720;
+	const int pixelSize = qMax(14, refHeight / 25);
+
+	QFont font;
+	font.setPixelSize(pixelSize);
+	QFontMetrics metrics(font);
+	const int maxWidth = refWidth * 9 / 10;
+
+	const QStringList words = text.split(u' ', Qt::SkipEmptyParts);
+	QStringList lines;
+	QString current;
+	for (const QString &word : words) {
+		const QString candidate =
+		    current.isEmpty() ? word : current + u' ' + word;
+		if (!current.isEmpty() &&
+		    metrics.horizontalAdvance(candidate) > maxWidth) {
+			lines.append(current);
+			current = word;
+		} else {
+			current = candidate;
+		}
+	}
+	if (!current.isEmpty())
+		lines.append(current);
+	if (lines.isEmpty())
+		return QImage();
+
+	const int lineHeight = metrics.height();
+	const int margin = pixelSize / 2;
+	int textWidth = 0;
+	for (const QString &line : lines)
+		textWidth = qMax(textWidth, metrics.horizontalAdvance(line));
+
+	QImage image(textWidth + margin * 2,
+		     lineHeight * lines.size() + margin * 2,
+		     QImage::Format_ARGB32_Premultiplied);
+	image.fill(Qt::transparent);
+
+	QPainter painter(&image);
+	painter.setFont(font);
+	const int originX = margin;
+	const int originY = margin + metrics.ascent();
+	auto drawLines = [&painter, &lines, originX, originY, lineHeight](
+			const QColor &color, int offsetX, int offsetY) {
+		painter.setPen(color);
+		int y = originY + offsetY;
+		for (const QString &line : lines) {
+			painter.drawText(originX + offsetX, y, line);
+			y += lineHeight;
+		}
+	};
+	for (int dx = -2; dx <= 2; ++dx) {
+		for (int dy = -2; dy <= 2; ++dy) {
+			if (dx == 0 && dy == 0)
+				continue;
+			drawLines(Qt::black, dx, dy);
+		}
+	}
+	drawLines(Qt::white, 0, 0);
+	painter.end();
+	return image;
 }
 
 QStringList FfmpegPlayback::audioStreamNames() const
