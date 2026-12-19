@@ -48,6 +48,8 @@ public:
 	void seek(int time) override;
 	void setCurrentSubtitle(int currentSubtitle) override;
 	void setCurrentChapter(int chapter) override;
+	void setAspectRatio(MediaWidget::AspectRatio aspectRatio) override;
+	void resizeToVideo(float scale) override;
 	bool jumpToPreviousChapter() override;
 	bool jumpToNextChapter() override;
 
@@ -79,6 +81,7 @@ private slots:
 private:
 	void startSession(const QString &path, bool live);
 	void stopSession();
+	QSize displaySize() const;
 
 	static constexpr int kOpenDeadlineMs = 5000;
 	static constexpr int kMaxRetries = 2;
@@ -88,22 +91,34 @@ private:
 	QTimer *m_frameTimer = nullptr;
 	QImage m_currentFrame;
 	qint64 m_currentFramePtsUs = INT64_MIN;
-	/* Cached smooth-scaled copy of m_currentFrame, so repaints
-	 * triggered by unrelated UI activity never re-run the (expensive)
-	 * full-resolution scale on the GUI thread. */
 	QImage m_scaledFrame;
 	qint64 m_scaledFramePtsUs = INT64_MIN;
 	QSize m_scaledFrameTargetSize;
+	MediaWidget::AspectRatio m_cachedAspectRatio = MediaWidget::AspectRatioAuto;
+	float m_cachedResizeFactor = 0;
+	MediaWidget::AspectRatio m_aspectRatio = MediaWidget::AspectRatioAuto;
+	float m_resizeFactor = 0;
 	qint64 m_syncFirstFramePtsUs = INT64_MIN;
 	qint64 m_lastSyncSamplePtsUs = INT64_MIN;
 	quint64 m_syncFrameCount = 0;
 	quint64 m_syncFramesInRange = 0;
 	qint64 m_syncMinOffsetUs = INT64_MAX;
 	qint64 m_syncMaxOffsetUs = INT64_MIN;
-	/* Sliding window of recent presentation offsets (video PTS minus
-	 * audio clock); its mean drives the adaptive lead target. */
 	std::deque<qint64> m_syncOffsetWindow;
 	static constexpr std::size_t kSyncOffsetWindowSamples = 250;
+	QTimer *m_diagTimer = nullptr;
+	qint64 m_lastPresentNs = 0;
+	qint64 m_lastPaintPtsUs = INT64_MIN;
+	quint64 m_ivCount = 0;
+	double m_ivMeanNs = 0.0;
+	double m_ivM2Ns = 0.0;
+	qint64 m_ivMinNs = INT64_MAX;
+	qint64 m_ivMaxNs = INT64_MIN;
+	quint64 m_pdCount = 0;
+	double m_pdMeanNs = 0.0;
+	double m_pdM2Ns = 0.0;
+	qint64 m_pdMinNs = INT64_MAX;
+	qint64 m_pdMaxNs = INT64_MIN;
 	QString m_audioDevice = QStringLiteral("default");
 	int m_volume = 100;
 	bool m_muted = false;

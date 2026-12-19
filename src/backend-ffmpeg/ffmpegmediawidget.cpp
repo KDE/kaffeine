@@ -135,6 +135,24 @@ void FfmpegMediaWidget::setCurrentChapter(int chapter)
 		seek(static_cast<int>(starts.at(chapter - 1)));
 }
 
+void FfmpegMediaWidget::setAspectRatio(MediaWidget::AspectRatio aspectRatio)
+{
+	if (aspectRatio == m_aspectRatio)
+		return;
+	m_aspectRatio = aspectRatio;
+	update();
+}
+
+void FfmpegMediaWidget::resizeToVideo(float scale)
+{
+	if (scale <= 0)
+		scale = 0;
+	if (scale == m_resizeFactor)
+		return;
+	m_resizeFactor = scale;
+	update();
+}
+
 bool FfmpegMediaWidget::jumpToPreviousChapter()
 {
 	const QVector<qint64> starts = m_playback
@@ -398,6 +416,61 @@ void FfmpegMediaWidget::updateSubtitles()
 			  : 0;
 }
 
+static qreal forcedAspectRatio(MediaWidget::AspectRatio aspectRatio)
+{
+	switch (aspectRatio) {
+	case MediaWidget::AspectRatio1_1:
+		return 1.0;
+	case MediaWidget::AspectRatio4_3:
+		return 4.0 / 3.0;
+	case MediaWidget::AspectRatio5_4:
+		return 5.0 / 4.0;
+	case MediaWidget::AspectRatio16_9:
+		return 16.0 / 9.0;
+	case MediaWidget::AspectRatio16_10:
+		return 16.0 / 10.0;
+	case MediaWidget::AspectRatio221_100:
+		return 221.0 / 100.0;
+	case MediaWidget::AspectRatio235_100:
+		return 235.0 / 100.0;
+	case MediaWidget::AspectRatio239_100:
+		return 239.0 / 100.0;
+	case MediaWidget::AspectRatioAuto:
+		break;
+	}
+	return 0;
+}
+
+/* Size the frame must be scaled to for display: the source aspect
+ * ratio fitted into the widget, the source ratio distorted to a
+ * user-selected one, or a multiple of the decoded size. */
+QSize FfmpegMediaWidget::displaySize() const
+{
+	const QSize frameSize = m_currentFrame.size();
+	qreal aspect = forcedAspectRatio(m_aspectRatio);
+	if (aspect <= 0 && frameSize.height() > 0)
+		aspect = static_cast<qreal>(frameSize.width()) /
+			 frameSize.height();
+
+	if (m_resizeFactor > 0) {
+		const int width = qRound(frameSize.width() * m_resizeFactor);
+		if (aspect > 0)
+			return QSize(width, qRound(width / aspect));
+		return QSize(width, qRound(frameSize.height() * m_resizeFactor));
+	}
+
+	const QSize widgetSize = size();
+	if (widgetSize.isEmpty() || aspect <= 0)
+		return frameSize.scaled(widgetSize, Qt::KeepAspectRatio);
+
+	QSize scaled = widgetSize;
+	if (static_cast<qreal>(scaled.width()) / scaled.height() > aspect)
+		scaled.setWidth(qRound(scaled.height() * aspect));
+	else
+		scaled.setHeight(qRound(scaled.width() / aspect));
+	return scaled;
+}
+
 void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 {
 	QPainter painter(this);
@@ -411,15 +484,22 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 	 * the frame timer and let the displayed picture drift from the
 	 * audio master during decoder bursts. */
 	if (m_scaledFramePtsUs != m_currentFramePtsUs ||
-	    m_scaledFrameTargetSize != size()) {
-		const QSize scaled = m_currentFrame.size().scaled(size(),
-								    Qt::KeepAspectRatio);
+	    m_scaledFrameTargetSize != size() ||
+	    m_cachedAspectRatio != m_aspectRatio ||
+	    m_cachedResizeFactor != m_resizeFactor) {
+		const QSize scaled = displaySize();
 		const Qt::TransformationMode scaleMode = m_sessionLive
 			? Qt::FastTransformation : Qt::SmoothTransformation;
+		const Qt::AspectRatioMode aspectMode =
+			m_aspectRatio == MediaWidget::AspectRatioAuto &&
+			    m_resizeFactor <= 0
+			? Qt::KeepAspectRatio : Qt::IgnoreAspectRatio;
 		m_scaledFrame =
-			m_currentFrame.scaled(scaled, Qt::KeepAspectRatio, scaleMode);
+			m_currentFrame.scaled(scaled, aspectMode, scaleMode);
 		m_scaledFramePtsUs = m_currentFramePtsUs;
 		m_scaledFrameTargetSize = size();
+		m_cachedAspectRatio = m_aspectRatio;
+		m_cachedResizeFactor = m_resizeFactor;
 	}
 
 	const QSize scaled = m_scaledFrame.size();
