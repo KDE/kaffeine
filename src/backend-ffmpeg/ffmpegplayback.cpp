@@ -307,6 +307,16 @@ void FfmpegPlayback::run()
 	AVStream *audioStream = nullptr;
 	bool audioActive = false;
 	int audioSendErrors = 0;
+	/*
+	 * A retune can move audio to another PID.  Validate that PID by
+	 * decoding one frame from it before committing the switch, so a
+	 * stream that cannot be decoded never replaces the working one.
+	 */
+	AVCodecContext *candidateAudioCodecContext = nullptr;
+	int candidateAudioIndex = -1;
+	int candidateAudioPackets = 0;
+	int candidateAudioSendErrors = 0;
+	int rejectedAudioIndex = -1;
 	if (audioIndex >= 0) {
 		audioStream = format->streams[audioIndex];
 		const AVCodec *audioDecoder =
@@ -747,68 +757,208 @@ void FfmpegPlayback::run()
 				av_frame_unref(frame);
 			}
 		} else {
+			bool audioPacketHandled = false;
 			if (liveInput &&
 			    packet->stream_index >= 0 &&
 			    packet->stream_index <
 				static_cast<int>(format->nb_streams) &&
 			    format->streams[packet->stream_index]->codecpar->
 				codec_type == AVMEDIA_TYPE_AUDIO &&
-			    packet->stream_index != audioIndex) {
-				/*
-				 * A DVB PID change may also change codec or
-				 * channel layout, so re-open the decoder and
-				 * the sink for the new stream.  Selection is
-				 * one-shot: do not retry an open failure for
-				 * every packet from this PID.
-				 */
-				m_audio.close(false);
-				avcodec_free_context(&audioCodecContext);
-				audioIndex = packet->stream_index;
-				audioStream = format->streams[audioIndex];
-				audioActive = false;
-				audioSendErrors = 0;
-				m_audioClockPtsUs.store(AV_NOPTS_VALUE,
-							std::memory_order_relaxed);
-				const AVCodec *decoder =
-				    avcodec_find_decoder(audioStream->codecpar->codec_id);
-				if (decoder) {
-					audioCodecContext = avcodec_alloc_context3(decoder);
-					if (!audioCodecContext ||
-					    avcodec_parameters_to_context(audioCodecContext,
-										   audioStream->codecpar) < 0 ||
-					    avcodec_open2(audioCodecContext, decoder,
+			    packet->stream_index != audioIndex &&
+			    packet->stream_index != rejectedAudioIndex) {
+				if (packet->stream_index != candidateAudioIndex) {
+					avcodec_free_context(&candidateAudioCodecContext);
+					candidateAudioIndex = packet->stream_index;
+					candidateAudioPackets = 0;
+					candidateAudioSendErrors = 0;
+					AVStream *candidateStream =
+					    format->streams[candidateAudioIndex];
+					const AVCodec *decoder =
+					    avcodec_find_decoder(candidateStream->codecpar->
+									   codec_id);
+					candidateAudioCodecContext =
+					    decoder
+						? avcodec_alloc_context3(decoder)
+						: nullptr;
+					if (!candidateAudioCodecContext ||
+					    avcodec_parameters_to_context(
+							candidateAudioCodecContext,
+							candidateStream->codecpar) < 0 ||
+					    avcodec_open2(candidateAudioCodecContext, decoder,
 							    nullptr) < 0) {
-						avcodec_free_context(&audioCodecContext);
+						qWarning() << "FFmpeg backend: cannot open candidate live audio stream"
+							   << candidateAudioIndex
+							   << "PID" << candidateStream->id
+							   << "codec" << candidateStream->codecpar->codec_id
+							   << "; keeping stream" << audioIndex;
+						rejectedAudioIndex = candidateAudioIndex;
+						avcodec_free_context(&candidateAudioCodecContext);
+						candidateAudioIndex = -1;
 					} else {
+						qInfo() << "FFmpeg backend: validating candidate live audio stream"
+							<< candidateAudioIndex
+							<< "PID" << candidateStream->id
+							<< "codec" << candidateStream->codecpar->codec_id;
+					}
+				}
+
+				if (candidateAudioCodecContext &&
+				    candidateAudioIndex == packet->stream_index) {
+					++candidateAudioPackets;
+					av_frame_unref(audioFrame);
+					int sendResult = avcodec_send_packet(
+						candidateAudioCodecContext, packet);
+					bool packetSent = sendResult == 0;
+					bool candidateFrameReady = false;
+					if (sendResult == AVERROR(EAGAIN)) {
+						candidateFrameReady = avcodec_receive_frame(
+							candidateAudioCodecContext,
+							audioFrame) == 0;
+						if (!candidateFrameReady) {
+							sendResult = avcodec_send_packet(
+								candidateAudioCodecContext,
+								packet);
+							packetSent = sendResult == 0;
+						}
+					}
+					if (!candidateFrameReady && packetSent)
+						candidateFrameReady = avcodec_receive_frame(
+							candidateAudioCodecContext,
+							audioFrame) == 0;
+					if (sendResult < 0 && sendResult != AVERROR(EAGAIN))
+						++candidateAudioSendErrors;
+
+					if (candidateFrameReady) {
+						AVStream *candidateStream =
+							format->streams[candidateAudioIndex];
+						AVCodecParameters *candidateParameters =
+							avcodec_parameters_alloc();
+						bool parametersReady =
+						    candidateParameters &&
+						    avcodec_parameters_copy(candidateParameters,
+									    candidateStream->
+										codecpar) >= 0;
+						const int sampleRate =
+							audioFrame->sample_rate > 0
+								? audioFrame->sample_rate
+								: candidateAudioCodecContext->
+									  sample_rate;
+						const AVSampleFormat sampleFormat =
+							audioFrame->format >= 0
+								? static_cast<AVSampleFormat>(
+									    audioFrame->format)
+								: candidateAudioCodecContext->
+									  sample_fmt;
+						const AVChannelLayout *channelLayout =
+							audioFrame->ch_layout.nb_channels > 0
+								? &audioFrame->ch_layout
+								: &candidateAudioCodecContext->
+									  ch_layout;
+						const int channelCount = channelLayout->nb_channels;
+						parametersReady = parametersReady &&
+							sampleRate > 0 &&
+							sampleFormat != AV_SAMPLE_FMT_NONE &&
+							channelLayout->nb_channels > 0;
+						if (parametersReady) {
+							candidateParameters->sample_rate =
+								sampleRate;
+							candidateParameters->format =
+								sampleFormat;
+							av_channel_layout_uninit(
+								&candidateParameters->ch_layout);
+							parametersReady =
+							    av_channel_layout_copy(
+									&candidateParameters->ch_layout,
+									channelLayout) >= 0;
+						}
+
+						const bool previousAudioActive = audioActive;
+						AVStream *previousAudioStream = audioStream;
 						QString device;
 						{
 							std::lock_guard<std::mutex>
 							    lock(m_audioSettingsMutex);
 							device = m_audioDevice;
 						}
-						audioActive =
-						    m_audio.open(device, audioStream->codecpar) ==
+						const bool sinkOpened = parametersReady &&
+						    m_audio.open(device, candidateParameters) ==
 						    FfmpegAudio::OpenResult::Ok;
-						if (audioActive)
+						if (sinkOpened) {
+							AVCodecContext *previousAudioCodec =
+								audioCodecContext;
+							audioCodecContext =
+								candidateAudioCodecContext;
+							candidateAudioCodecContext = nullptr;
+							audioIndex = candidateAudioIndex;
+							audioStream = candidateStream;
+							audioActive = true;
+							audioSendErrors = 0;
+							m_audioClockPtsUs.store(AV_NOPTS_VALUE,
+									std::memory_order_relaxed);
 							m_audio.setPaused(m_paused.load(
 								std::memory_order_acquire));
-						else
-							avcodec_free_context(&audioCodecContext);
+							writeAudio(audioFrame);
+							av_frame_unref(audioFrame);
+							audioPacketHandled = packetSent;
+							while (avcodec_receive_frame(audioCodecContext,
+									audioFrame) == 0) {
+								writeAudio(audioFrame);
+								av_frame_unref(audioFrame);
+							}
+							avcodec_free_context(&previousAudioCodec);
+							qInfo() << "FFmpeg backend: switched live audio to stream"
+								<< audioIndex
+								<< "PID" << audioStream->id
+								<< "codec" << audioStream->codecpar->
+									codec_id
+								<< "input" << sampleRate << "Hz"
+								<< channelCount << "channel(s)";
+						} else {
+							bool restored = previousAudioActive;
+							if (parametersReady && previousAudioActive &&
+							    previousAudioStream) {
+								restored =
+								    m_audio.open(device,
+										previousAudioStream->
+										codecpar) ==
+									FfmpegAudio::OpenResult::Ok;
+								if (restored)
+									m_audio.setPaused(m_paused.load(
+										std::memory_order_acquire));
+							}
+							audioActive = restored;
+							qWarning() << "FFmpeg backend: selected live audio stream"
+								   << candidateAudioIndex
+								   << "PID" << candidateStream->id
+								   << (parametersReady
+									   ? "could not open a sink after decoding;"
+									   : "decoded frame has incomplete audio parameters;")
+								   << (restored
+									   ? "retained the previous audio stream"
+									   : "no active audio path could be restored");
+						}
+						avcodec_parameters_free(&candidateParameters);
+						av_frame_unref(audioFrame);
+						rejectedAudioIndex = candidateAudioIndex;
+						avcodec_free_context(&candidateAudioCodecContext);
+						candidateAudioIndex = -1;
+						candidateAudioPackets = 0;
+					} else if (candidateAudioSendErrors >= kMaxAudioSendErrors ||
+						   candidateAudioPackets >= 32) {
+						qWarning() << "FFmpeg backend: live audio candidate stream"
+							   << candidateAudioIndex << "PID"
+							   << format->streams[candidateAudioIndex]->id
+							   << "did not decode a frame; keeping stream" << audioIndex;
+						rejectedAudioIndex = candidateAudioIndex;
+						avcodec_free_context(&candidateAudioCodecContext);
+						candidateAudioIndex = -1;
+						candidateAudioPackets = 0;
 					}
 				}
-				if (audioActive)
-					qInfo() << "FFmpeg backend: switched live audio to stream"
-					       << audioIndex
-					       << "channels"
-					       << audioStream->codecpar->ch_layout.nb_channels
-					       << "codec" << audioStream->codecpar->codec_id;
-				else
-					qWarning() << "FFmpeg backend: selected live audio stream"
-						   << audioIndex
-						   << "could not be opened; audio remains disabled";
 			}
 
-			if (audioActive && packet->stream_index == audioIndex) {
+			if (audioActive && packet->stream_index == audioIndex &&
+			    !audioPacketHandled) {
 				/*
 				 * Same send/drain pattern as the video decoder, but a
 				 * single bad packet must not silence a noisy stream:
@@ -936,6 +1086,7 @@ void FfmpegPlayback::run()
 	m_audio.close();
 	av_frame_free(&audioFrame);
 	avcodec_free_context(&audioCodecContext);
+	avcodec_free_context(&candidateAudioCodecContext);
 	av_frame_free(&frame);
 	av_packet_free(&packet);
 	sws_freeContext(swscaleContext);
