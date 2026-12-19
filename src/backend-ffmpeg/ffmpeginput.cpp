@@ -258,8 +258,15 @@ FfmpegInput::Status FfmpegInput::open(const std::string &path,
 	release();
 
 	struct stat st;
-	if (::stat(path.c_str(), &st) != 0)
+	if (::stat(path.c_str(), &st) != 0) {
+		/*
+		 * Remote URLs (http://, rtp://, …) have no local inode;
+		 * libavformat opens them with the matching protocol handler.
+		 */
+		if (path.find("://") != std::string::npos)
+			return openFile(path, analyzeBytes, deadlineMs);
 		return Status::NotFound;
+	}
 
 	if (!S_ISFIFO(st.st_mode) && !S_ISREG(st.st_mode))
 		return Status::NotFifo;

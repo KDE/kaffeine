@@ -78,7 +78,14 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 		return;
 	}
 
-	const QString path = source.getUrl().toLocalFile();
+	/*
+	 * Local files are opened by path; remote sources (http, rtp, mms,
+	 * …) are passed to libavformat as URL strings and opened with the
+	 * matching protocol handler.
+	 */
+	QString path = source.getUrl().toLocalFile();
+	if (path.isEmpty())
+		path = source.getUrl().toString();
 	if (path.isEmpty()) {
 		qCWarning(logMediaWidget) << "FFmpeg backend: unsupported source"
 					  << source.getUrl().toString();
