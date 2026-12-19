@@ -19,6 +19,7 @@
  */
 
 #include "ffmpegplayback.h"
+#include "ffmpegaccelerator.h"
 
 #include <QDebug>
 #include <QLocale>
@@ -26,6 +27,7 @@
 #include <QRegularExpression>
 
 #include <algorithm>
+#include <memory>
 #include <vector>
 
 extern "C" {
@@ -76,6 +78,7 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 		m_frames.clear();
 		m_queuedFrameBytes = 0;
 		m_notificationPending = false;
+		m_firstFramePresented = false;
 	}
 
 	/*
@@ -105,6 +108,8 @@ bool FfmpegPlayback::takeLatestFrame(QImage &frame, qint64 *ptsUs)
 	 */
 	frame = std::move(m_frames.back().image);
 	const qint64 framePtsUs = m_frames.back().ptsUs;
+	++m_qualityDisplayed;
+	m_firstFramePresented = true;
 	m_queuedFrameBytes = 0;
 	if (ptsUs)
 		*ptsUs = framePtsUs;
@@ -135,6 +140,7 @@ bool FfmpegPlayback::takeFrameForPresentation(qint64 masterPtsUs,
 	for (size_t i = 0; i < dueIndex; ++i) {
 		m_queuedFrameBytes -= m_frames.front().image.sizeInBytes();
 		m_frames.pop_front();
+		m_frameQueueDrops.fetch_add(1, std::memory_order_relaxed);
 	}
 	const qint64 framePtsUs = m_frames.front().ptsUs;
 	m_queuedFrameBytes -= m_frames.front().image.sizeInBytes();
@@ -143,7 +149,26 @@ bool FfmpegPlayback::takeFrameForPresentation(qint64 masterPtsUs,
 	if (ptsUs)
 		*ptsUs = framePtsUs;
 	m_notificationPending = false;
+
+	/*
+	 * BT.1359-1 quality telemetry: classify the offset of the frame
+	 * that is about to be presented.  A positive offset means the
+	 * video leads the audio.
+	 */
+	++m_qualityDisplayed;
+	m_firstFramePresented = true;
+	const qint64 offsetUs = framePtsUs - masterPtsUs;
+	if (offsetUs >= -kVideoLagDetectUs && offsetUs <= kVideoLeadDetectUs)
+		++m_qualityInSyncDetect;
+	if (offsetUs >= -kVideoLagAcceptUs && offsetUs <= kVideoLeadAcceptUs)
+		++m_qualityInSyncAccept;
 	return true;
+}
+
+bool FfmpegPlayback::isLiveAudioStale(bool liveInput, bool audioActive,
+				      bool audioSeen, qint64 silenceMs)
+{
+	return liveInput && audioActive && audioSeen && silenceMs >= 2000;
 }
 
 void FfmpegPlayback::markFramePresented(qint64 ptsUs)
@@ -164,14 +189,19 @@ void FfmpegPlayback::pushFrame(QImage &&frame, qint64 ptsUs)
 		std::lock_guard<std::mutex> lock(m_frameMutex);
 		const qint64 frameBytes = frame.sizeInBytes();
 		m_lastDecodedVideoPtsUs.store(ptsUs, std::memory_order_relaxed);
-		if (!m_frames.empty() &&
-		    (m_frames.size() >= kMaxQueuedFrames ||
-		     m_queuedFrameBytes + frameBytes > kMaxQueuedFrameBytes)) {
-			/*
-			 * The GUI cannot keep up: count the drop and keep
-			 * the queue bounded instead of growing without
-			 * limit.
-			 */
+
+		/*
+		 * Temporary experiment: identical to the proposed_patches
+		 * queue policy.  When the queue is full or over budget the
+		 * incoming frame is rejected and the frames already queued
+		 * are kept, instead of dropping the oldest.  The startup
+		 * grace and the too-late purge are removed so the policy
+		 * matches proposed_patches exactly; they will be folded
+		 * back in once this behaviour is confirmed.
+		 */
+		if (frameBytes > kMaxQueuedFrameBytes ||
+		    m_frames.size() >= kMaxQueuedFrames ||
+		    m_queuedFrameBytes + frameBytes > kMaxQueuedFrameBytes) {
 			m_frameQueueDrops.fetch_add(1, std::memory_order_relaxed);
 			return;
 		}
@@ -250,6 +280,7 @@ void FfmpegPlayback::run()
 	    av_find_best_stream(format, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
 	AVStream *videoStream = nullptr;
 	AVCodecContext *codecContext = nullptr;
+	FfmpegAcceleratorList accelerators;
 	if (videoIndex >= 0) {
 		videoStream = format->streams[videoIndex];
 		const AVCodecParameters *parameters = videoStream->codecpar;
@@ -257,6 +288,10 @@ void FfmpegPlayback::run()
 		m_videoHeight.store(parameters->height, std::memory_order_relaxed);
 		emit videoSizeChanged(m_generation,
 				      QSize(parameters->width, parameters->height));
+		qInfo() << "FFmpeg backend: video" << parameters->width << "x"
+			   << parameters->height << ", avg frame rate"
+			   << av_q2d(videoStream->avg_frame_rate) << "fps, r frame rate"
+			   << av_q2d(videoStream->r_frame_rate) << "fps";
 
 		const AVCodec *decoder =
 		    avcodec_find_decoder(parameters->codec_id);
@@ -267,15 +302,66 @@ void FfmpegPlayback::run()
 			return;
 		}
 
-		codecContext = avcodec_alloc_context3(decoder);
-		if (!codecContext ||
-		    avcodec_parameters_to_context(codecContext, parameters) < 0 ||
-		    avcodec_open2(codecContext, decoder, nullptr) < 0) {
-			qWarning() << "FFmpeg backend: cannot open decoder for stream"
-				   << videoIndex;
-			avcodec_free_context(&codecContext);
-			emit sessionFinished(m_generation, Error);
-			return;
+		QStringList acceleratorFailures;
+		const QString gpuSelector =
+			QString::fromLocal8Bit(qgetenv("KAFFEINE_FFMPEG_GPU"));
+		accelerators = ffmpegHardwareAcceleratorCandidates(gpuSelector);
+		for (const auto &candidate : accelerators) {
+			QString error;
+			if (!candidate->initialize(error)) {
+				acceleratorFailures.append(
+					QStringLiteral("%1 device: %2").arg(candidate->name(), error));
+				continue;
+			}
+			if (!candidate->supports(decoder)) {
+				acceleratorFailures.append(
+					QStringLiteral("%1: codec has no matching hardware config")
+						.arg(candidate->name()));
+				continue;
+			}
+			qInfo() << "FFmpeg backend: detected" << candidate->name()
+				<< "device for" << decoder->name;
+		}
+
+		AVCodecContext *hardwareContext = avcodec_alloc_context3(decoder);
+		if (hardwareContext &&
+		    avcodec_parameters_to_context(hardwareContext, parameters) >= 0 &&
+		    configureFfmpegHardwareContext(hardwareContext, accelerators)) {
+			const int openResult = avcodec_open2(hardwareContext, decoder, nullptr);
+			if (openResult >= 0) {
+				codecContext = hardwareContext;
+			} else {
+				char message[AV_ERROR_MAX_STRING_SIZE] = {};
+				av_strerror(openResult, message, sizeof(message));
+				acceleratorFailures.append(
+					QStringLiteral("hardware decoder open: %1")
+						.arg(QString::fromLocal8Bit(message)));
+			}
+		}
+		if (codecContext) {
+			hardwareContext = nullptr;
+		} else {
+			avcodec_free_context(&hardwareContext);
+			if (gpuSelector == QLatin1String("none")) {
+				qInfo() << "FFmpeg backend: using software video decoder";
+			} else {
+				qInfo() << "FFmpeg backend: no hardware decoder opened;"
+					   << " using software. Candidates:"
+					   << acceleratorFailures.join(", ");
+			}
+		}
+
+		if (!codecContext) {
+			codecContext = avcodec_alloc_context3(decoder);
+			if (!codecContext ||
+			    avcodec_parameters_to_context(codecContext, parameters) < 0 ||
+			    avcodec_open2(codecContext, decoder, nullptr) < 0) {
+				qWarning() << "FFmpeg backend: cannot open decoder for stream"
+					   << videoIndex;
+				avcodec_free_context(&codecContext);
+				emit sessionFinished(m_generation, Error);
+				return;
+			}
 		}
 	}
 
@@ -306,7 +392,10 @@ void FfmpegPlayback::run()
 	AVCodecContext *audioCodecContext = nullptr;
 	AVStream *audioStream = nullptr;
 	bool audioActive = false;
+	bool audioSeen = false;
+	bool audioSilenceFallback = false;
 	int audioSendErrors = 0;
+	auto lastAudioPacketAt = std::chrono::steady_clock::now();
 	/*
 	 * A retune can move audio to another PID.  Validate that PID by
 	 * decoding one frame from it before committing the switch, so a
@@ -359,6 +448,11 @@ void FfmpegPlayback::run()
 		m_totalTimeMs.store(format->duration / 1000, std::memory_order_relaxed);
 
 	std::vector<std::pair<int, AVCodecContext *>> subtitleDecoders;
+	std::vector<quint64> subtitlePacketCounts;
+	std::vector<quint64> subtitleDecodedCounts;
+	std::vector<quint64> subtitleRectCounts;
+	std::vector<quint64> subtitleTimestampCounts;
+	std::vector<quint64> subtitleCueCounts;
 	QStringList subtitleNames;
 	QVector<int> subtitleStreamIndexes;
 	for (unsigned int i = 0; i < format->nb_streams; ++i) {
@@ -403,6 +497,11 @@ void FfmpegPlayback::run()
 		subtitleNames.append(name);
 		subtitleStreamIndexes.append(static_cast<int>(i));
 		subtitleDecoders.emplace_back(static_cast<int>(i), context);
+		subtitlePacketCounts.push_back(0);
+		subtitleDecodedCounts.push_back(0);
+		subtitleRectCounts.push_back(0);
+		subtitleTimestampCounts.push_back(0);
+		subtitleCueCounts.push_back(0);
 	}
 	{
 		std::lock_guard<std::mutex> lock(m_subtitleMutex);
@@ -436,6 +535,9 @@ void FfmpegPlayback::run()
 	int64_t firstPts = AV_NOPTS_VALUE;
 	qint64 firstPtsUs = AV_NOPTS_VALUE;
 	qint64 seekOffsetMs = 0;
+	qint64 firstAudioPtsUs = AV_NOPTS_VALUE;
+	bool firstCueLogged = false;
+	auto lastSubtitleReport = std::chrono::steady_clock::now();
 	bool endOfStream = false;
 	bool failed = false;
 
@@ -444,12 +546,37 @@ void FfmpegPlayback::run()
 	 * presentation time is relative to the first decoded frame, with
 	 * a wall-clock fallback for streams without timestamps.
 	 */
+	bool loggedDecodeMode = false;
 	auto convert = [&](AVFrame *decodedFrame) {
-		/*
-		 * sws_getCachedContext() reuses the context while the frame
+		AVFrame *transferFrame = nullptr;
+		if (!loggedDecodeMode) {
+			if (decodedFrame->hw_frames_ctx) {
+				const auto *frames = reinterpret_cast<const AVHWFramesContext *>(
+					decodedFrame->hw_frames_ctx->data);
+				const auto *device = frames ? frames->device_ctx : nullptr;
+				if (device)
+					qInfo() << "FFmpeg backend: decoding with"
+						<< av_hwdevice_get_type_name(device->type);
+			} else {
+				qInfo() << "FFmpeg backend: decoding with software pixel format";
+			}
+			loggedDecodeMode = true;
+		}
+		if (decodedFrame->hw_frames_ctx) {
+			transferFrame = av_frame_alloc();
+			if (!transferFrame ||
+			    av_hwframe_transfer_data(transferFrame, decodedFrame, 0) < 0 ||
+			    av_frame_copy_props(transferFrame, decodedFrame) < 0) {
+				qWarning() << "FFmpeg backend: failed to transfer a hardware-decoded frame";
+				failed = true;
+				av_frame_free(&transferFrame);
+				return;
+			}
+			decodedFrame = transferFrame;
+		}
+		/* sws_getCachedContext() reuses the context while the frame
 		 * geometry/format do not change and reconfigures it when they
-		 * do, so a mid-stream format change cannot leak or crash.
-		 */
+		 * do, so a mid-stream format change cannot leak or crash. */
 		swscaleContext =
 		    sws_getCachedContext(swscaleContext, decodedFrame->width,
 					decodedFrame->height,
@@ -461,6 +588,7 @@ void FfmpegPlayback::run()
 		if (!swscaleContext) {
 			qWarning() << "FFmpeg backend: cannot create the swscale context";
 			failed = true;
+			av_frame_free(&transferFrame);
 			return;
 		}
 
@@ -523,6 +651,7 @@ void FfmpegPlayback::run()
 		}
 
 		pushFrame(std::move(image), framePtsUs);
+		av_frame_free(&transferFrame);
 	};
 
 	/* Resamples one decoded audio frame into the negotiated PCM and
@@ -606,6 +735,11 @@ void FfmpegPlayback::run()
 			break;
 		}
 
+		if (audioActive && packet->stream_index == audioIndex) {
+			audioSeen = true;
+			lastAudioPacketAt = std::chrono::steady_clock::now();
+		}
+
 		const int subtitleTrack = [&] {
 			for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
 				if (subtitleDecoders[i].first == packet->stream_index)
@@ -614,11 +748,15 @@ void FfmpegPlayback::run()
 			return -1;
 		}();
 		if (subtitleTrack >= 0) {
+			++subtitlePacketCounts[subtitleTrack];
 			AVSubtitle subtitle{};
 			int gotSubtitle = 0;
 			AVCodecContext *context = subtitleDecoders[subtitleTrack].second;
-			if (avcodec_decode_subtitle2(context, &subtitle, &gotSubtitle,
-						     packet) >= 0 && gotSubtitle) {
+			const int subtitleResult = avcodec_decode_subtitle2(
+				context, &subtitle, &gotSubtitle, packet);
+			if (subtitleResult >= 0 && gotSubtitle) {
+				++subtitleDecodedCounts[subtitleTrack];
+				subtitleRectCounts[subtitleTrack] += subtitle.num_rects;
 				AVStream *stream = format->streams[packet->stream_index];
 				qint64 packetPtsUs = AV_NOPTS_VALUE;
 				if (packet->pts != AV_NOPTS_VALUE)
@@ -626,6 +764,8 @@ void FfmpegPlayback::run()
 								      AV_TIME_BASE_Q);
 				else if (subtitle.pts != AV_NOPTS_VALUE)
 					packetPtsUs = subtitle.pts;
+				if (packetPtsUs != AV_NOPTS_VALUE)
+					++subtitleTimestampCounts[subtitleTrack];
 				QVector<SubtitleCue> cues;
 				if (packetPtsUs != AV_NOPTS_VALUE) {
 					const qint64 startUs = packetPtsUs +
@@ -692,12 +832,20 @@ void FfmpegPlayback::run()
 						}
 					}
 					if (!cues.isEmpty()) {
+						++subtitleCueCounts[subtitleTrack];
+						if (!firstCueLogged) {
+							firstCueLogged = true;
+							qInfo() << "FFmpeg backend: decoded first subtitle cue ("
+							       << cues.size() << "rect(s), track" << subtitleTrack
+							       << ") for" << m_path;
+						}
 						std::lock_guard<std::mutex> lock(m_subtitleMutex);
-						m_subtitleCues.erase(std::remove_if(m_subtitleCues.begin(),
-										  m_subtitleCues.end(),
-							[packetPtsUs](const SubtitleCue &cue) {
-							return cue.endUs <= packetPtsUs - 10000000;
-						}), m_subtitleCues.end());
+						m_subtitleCues.erase(
+							std::remove_if(m_subtitleCues.begin(), m_subtitleCues.end(),
+							       [packetPtsUs](const SubtitleCue &cue) {
+								return cue.endUs <= packetPtsUs - 10000000;
+							       }),
+							m_subtitleCues.end());
 						m_subtitleCues += cues;
 						auto cueBytes = [this] {
 							qint64 bytes = 0;
@@ -757,6 +905,38 @@ void FfmpegPlayback::run()
 				av_frame_unref(frame);
 			}
 		} else {
+			if (!audioActive && packet->stream_index == audioIndex &&
+			    packet->pts != AV_NOPTS_VALUE) {
+				const qint64 ptsUs = av_rescale_q(packet->pts,
+							  audioStream->time_base,
+							  AV_TIME_BASE_Q);
+				if (firstAudioPtsUs == AV_NOPTS_VALUE)
+					firstAudioPtsUs = ptsUs;
+				m_currentTimeMs.store(seekOffsetMs +
+						      (ptsUs - firstAudioPtsUs) / 1000,
+						      std::memory_order_relaxed);
+			}
+			if (liveInput && audioSilenceFallback && !audioActive &&
+			    packet->stream_index == audioIndex) {
+				QString device;
+				{
+					std::lock_guard<std::mutex> lock(m_audioSettingsMutex);
+					device = m_audioDevice;
+				}
+				audioActive = audioCodecContext &&
+					m_audio.open(device, audioStream->codecpar) ==
+						FfmpegAudio::OpenResult::Ok;
+				audioSilenceFallback = false;
+				if (audioActive) {
+					lastAudioPacketAt = std::chrono::steady_clock::now();
+					audioSeen = true;
+					m_audio.setPaused(m_paused.load(std::memory_order_acquire));
+					qInfo() << "FFmpeg backend: live audio packets resumed on stream"
+						<< audioIndex;
+				} else {
+					qWarning() << "FFmpeg backend: cannot reopen live audio after packet resumption";
+				}
+			}
 			bool audioPacketHandled = false;
 			if (liveInput &&
 			    packet->stream_index >= 0 &&
@@ -998,10 +1178,39 @@ void FfmpegPlayback::run()
 			}
 		}
 
+		if (isLiveAudioStale(
+			    liveInput, audioActive, audioSeen,
+			    std::chrono::duration_cast<std::chrono::milliseconds>(
+				    std::chrono::steady_clock::now() - lastAudioPacketAt)
+					.count())) {
+			qWarning() << "FFmpeg backend: live audio packets stopped, continuing video-only";
+			m_audio.close(false);
+			audioActive = false;
+			audioSilenceFallback = true;
+			m_audioClockPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
+		}
+
+		/* Periodic subtitle decode telemetry for live service verification. */
+		const auto subtitleReportNow = std::chrono::steady_clock::now();
+		if (subtitleReportNow - lastSubtitleReport >= std::chrono::seconds(10)) {
+			lastSubtitleReport = subtitleReportNow;
+			for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
+				qInfo() << "FFmpeg backend: subtitle track"
+					   << subtitleNames[static_cast<int>(i)]
+					   << "packets" << subtitlePacketCounts[i]
+					   << "decoded" << subtitleDecodedCounts[i]
+					   << "rects" << subtitleRectCounts[i]
+					   << "timestamped" << subtitleTimestampCounts[i]
+					   << "renderable cues" << subtitleCueCounts[i];
+			}
+		}
+
 		/* Periodic A/V clock report for live sync measurements. */
 		if (audioActive && !m_cancelRequested.load(std::memory_order_acquire)) {
 			const auto now = std::chrono::steady_clock::now();
 			if (now - m_lastSyncLog >= std::chrono::seconds(5)) {
+				const double reportSecs =
+				    std::chrono::duration<double>(now - m_lastSyncLog).count();
 				m_lastSyncLog = now;
 				/* ffplay-style A/V offset: one snapshot of every clock,
 				 * all in absolute stream time, audio master corrected
@@ -1056,6 +1265,58 @@ void FfmpegPlayback::run()
 				       << "us, queued" << queueDepth << "frames ["
 				       << oldestQueuedPtsUs << "," << newestQueuedPtsUs
 				       << "us], queue drops" << queueDrops;
+
+				/*
+				 * BT.1359-1 quality for the report window: the
+				 * share of presented frames whose video/audio
+				 * offset stays inside the detectability and
+				 * acceptability windows, the share of decoded
+				 * frames dropped instead of presented, and the
+				 * presentation rate actually achieved.
+				 */
+				qint64 qualityDisplayed = 0;
+				qint64 qualityDetect = 0;
+				qint64 qualityAccept = 0;
+				quint64 droppedDelta = 0;
+				{
+					std::lock_guard<std::mutex> lock(m_frameMutex);
+					const quint64 dropsNow =
+					    m_frameQueueDrops.load(std::memory_order_relaxed);
+					droppedDelta = dropsNow - m_qualityDropsBase;
+					m_qualityDropsBase = dropsNow;
+					qualityDisplayed = m_qualityDisplayed;
+					qualityDetect = m_qualityInSyncDetect;
+					qualityAccept = m_qualityInSyncAccept;
+					m_qualityDisplayed = 0;
+					m_qualityInSyncDetect = 0;
+					m_qualityInSyncAccept = 0;
+				}
+				const auto percent = [](qint64 numerator, qint64 denominator) {
+					if (denominator <= 0)
+						return QStringLiteral("n/a");
+					return QString::number(100.0 * numerator / denominator, 'f', 1)
+					       + QStringLiteral("%");
+				};
+				/*
+				 * Dropped frames belong to the denominator as well: they
+				 * were never presented, so they count against the in-sync
+				 * percentages instead of staying invisible next to a
+				 * 100 % report.
+				 */
+				const qint64 qualityTotal =
+				    qualityDisplayed +
+				    static_cast<qint64>(droppedDelta);
+				qInfo() << QStringLiteral(
+					"FFmpeg backend: BT.1359-1 A/V sync quality (last 5 s): "
+					"detectability: %1, acceptability: %2, "
+					"frames dropped %3, displayed %4 fps")
+					.arg(percent(qualityDetect, qualityTotal))
+					.arg(percent(qualityAccept, qualityTotal))
+					.arg(percent(static_cast<qint64>(droppedDelta),
+						     qualityTotal))
+					.arg(qualityDisplayed /
+						    (reportSecs > 0 ? reportSecs : 1.0),
+					      0, 'f', 1);
 			}
 		}
 
@@ -1081,6 +1342,15 @@ void FfmpegPlayback::run()
 				av_frame_unref(audioFrame);
 			}
 		}
+	}
+
+	for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
+		qInfo() << "FFmpeg backend: subtitle track" << subtitleNames[static_cast<int>(i)]
+			   << "packets" << subtitlePacketCounts[i]
+			   << "decoded" << subtitleDecodedCounts[i]
+			   << "rects" << subtitleRectCounts[i]
+			   << "timestamped" << subtitleTimestampCounts[i]
+			   << "renderable cues" << subtitleCueCounts[i];
 	}
 
 	m_audio.close();

@@ -30,6 +30,9 @@
 
 #include <QDebug>
 
+#include <algorithm>
+#include <cmath>
+
 extern "C" {
 #include <libavutil/avutil.h>
 }
@@ -48,6 +51,7 @@ FfmpegMediaWidget::FfmpegMediaWidget(QWidget *parent)
 	m_frameTimer->setInterval(16);
 	connect(m_frameTimer, &QTimer::timeout, this,
 		&FfmpegMediaWidget::presentDueFrame);
+
 }
 
 FfmpegMediaWidget::~FfmpegMediaWidget()
@@ -193,6 +197,13 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 	m_paused.store(false, std::memory_order_release);
 	m_currentFrame = QImage();
 	m_currentFramePtsUs = INT64_MIN;
+	m_syncFirstFramePtsUs = INT64_MIN;
+	m_lastSyncSamplePtsUs = INT64_MIN;
+	m_syncFrameCount = 0;
+	m_syncFramesInRange = 0;
+	m_syncMinOffsetUs = INT64_MAX;
+	m_syncMaxOffsetUs = INT64_MIN;
+
 
 	qCInfo(logMediaWidget) << "FFmpeg backend: starting"
 			   << (live ? "live DVB" : "file")
@@ -386,12 +397,28 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 	if (m_currentFrame.isNull())
 		return;
 
-	const QSize scaled = m_currentFrame.size().scaled(size(),
-						    Qt::KeepAspectRatio);
+	/* Scale the frame once per presented picture and cache it: a paint
+	 * triggered by unrelated UI activity must not re-run the
+	 * full-resolution smooth scale on the GUI thread, which would starve
+	 * the frame timer and let the displayed picture drift from the
+	 * audio master during decoder bursts. */
+	if (m_scaledFramePtsUs != m_currentFramePtsUs ||
+	    m_scaledFrameTargetSize != size()) {
+		const QSize scaled = m_currentFrame.size().scaled(size(),
+								    Qt::KeepAspectRatio);
+		const Qt::TransformationMode scaleMode = m_sessionLive
+			? Qt::FastTransformation : Qt::SmoothTransformation;
+		m_scaledFrame =
+			m_currentFrame.scaled(scaled, Qt::KeepAspectRatio, scaleMode);
+		m_scaledFramePtsUs = m_currentFramePtsUs;
+		m_scaledFrameTargetSize = size();
+	}
+
+	const QSize scaled = m_scaledFrame.size();
 	const QRect target((width() - scaled.width()) / 2,
 			   (height() - scaled.height()) / 2,
 			   scaled.width(), scaled.height());
-	painter.drawImage(target, m_currentFrame);
+	painter.drawImage(target, m_scaledFrame);
 	if (m_playback && m_currentFrame.width() > 0 && m_currentFrame.height() > 0) {
 		const qreal scaleX = static_cast<qreal>(target.width()) /
 				     m_currentFrame.width();
@@ -408,8 +435,48 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 		}
 	}
 
-	if (m_playback)
+	if (m_playback) {
 		m_playback->markFramePresented(m_currentFramePtsUs);
+		recordSyncSample();
+	}
+}
+
+void FfmpegMediaWidget::recordSyncSample()
+{
+	if (!m_sessionLive || !m_playback ||
+	    m_currentFramePtsUs == INT64_MIN)
+		return;
+	if (m_syncFirstFramePtsUs == INT64_MIN) {
+		m_syncFirstFramePtsUs = m_currentFramePtsUs;
+		return;
+	}
+	if (m_currentFramePtsUs < m_syncFirstFramePtsUs + 10000000 ||
+	    m_currentFramePtsUs == m_lastSyncSamplePtsUs)
+		return;
+
+	const qint64 audioPtsUs = m_playback->audioClockPtsUs();
+	if (audioPtsUs == INT64_MIN)
+		return;
+
+	m_lastSyncSamplePtsUs = m_currentFramePtsUs;
+	const qint64 offsetUs = m_currentFramePtsUs - audioPtsUs;
+	++m_syncFrameCount;
+	if (offsetUs >= -90000 && offsetUs <= 185000)
+		++m_syncFramesInRange;
+	m_syncMinOffsetUs = std::min(m_syncMinOffsetUs, offsetUs);
+	m_syncMaxOffsetUs = std::max(m_syncMaxOffsetUs, offsetUs);
+
+	if (m_syncFrameCount % 250 == 0) {
+		const double inRangePercent =
+			100.0 * m_syncFramesInRange / m_syncFrameCount;
+		qCInfo(logMediaWidget) << "FFmpeg backend: ITU-R BT.1359 frame sync"
+				       << "frames" << m_syncFrameCount
+				       << "in range [-90,+185] ms" << m_syncFramesInRange
+				       << "(" << QString::number(inRangePercent, 'f', 2) << "%),"
+				       << "observed offset range"
+				       << m_syncMinOffsetUs / 1000 << "to"
+				       << m_syncMaxOffsetUs / 1000 << "ms";
+	}
 }
 
 void FfmpegMediaWidget::resizeEvent(QResizeEvent *event)

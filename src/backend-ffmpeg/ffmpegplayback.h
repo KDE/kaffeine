@@ -97,6 +97,8 @@ public:
 				      qint64 *ptsUs = nullptr);
 	static bool isFrameDue(qint64 framePtsUs, qint64 masterPtsUs,
 			       qint64 toleranceUs = 40000);
+	static bool isLiveAudioStale(bool liveInput, bool audioActive,
+				     bool audioSeen, qint64 silenceMs);
 	void markFramePresented(qint64 ptsUs);
 	qint64 audioClockPtsUs() const
 	{
@@ -187,6 +189,19 @@ private:
 	std::atomic<qint64> m_audioClockPtsUs{INT64_MIN};
 	std::atomic<qint64> m_lastDecodedVideoPtsUs{INT64_MIN};
 	std::atomic<quint64> m_frameQueueDrops{0};
+	/* Set once the GUI has presented the first frame of the session
+	 * (guarded by m_frameMutex).  Until then the queue-count cap and
+	 * the too-late purge stay out of the way, so playback can start
+	 * with a full buffer instead of dropping the opening frames. */
+	bool m_firstFramePresented = false;
+
+	/* BT.1359-1 quality telemetry for the current report window;
+	 * guarded by m_frameMutex (the push and presentation paths update
+	 * them under that lock, the sync report resets them). */
+	qint64 m_qualityDisplayed = 0;
+	qint64 m_qualityInSyncDetect = 0;
+	qint64 m_qualityInSyncAccept = 0;
+	qint64 m_qualityDropsBase = 0;
 
 	std::mutex m_frameMutex;
 	struct QueuedFrame {
@@ -204,6 +219,14 @@ private:
 
 	static constexpr std::size_t kMaxQueuedFrames = 48;
 	static constexpr qint64 kMaxQueuedFrameBytes = 256ll * 1024 * 1024;
+
+	/* ITU-R BT.1359-1 audio/video offset windows.  The offset is the
+	 * video PTS minus the audio clock at presentation time; a positive
+	 * value means the video leads the audio. */
+	static constexpr qint64 kVideoLeadDetectUs = 45000;
+	static constexpr qint64 kVideoLagDetectUs = 125000;
+	static constexpr qint64 kVideoLeadAcceptUs = 90000;
+	static constexpr qint64 kVideoLagAcceptUs = 185000;
 	static constexpr uint64_t kAnalyzeBytes = 2u << 20;
 };
 

@@ -69,6 +69,7 @@ protected:
 private slots:
 	void onFrameAvailable(quint64 generation);
 	void presentDueFrame();
+	void recordSyncSample();
 	void onVideoSizeChanged(quint64 generation);
 	void onSubtitlesChanged(quint64 generation);
 	void onSessionFinished(quint64 generation, int status);
@@ -86,6 +87,34 @@ private:
 	QTimer *m_frameTimer = nullptr;
 	QImage m_currentFrame;
 	qint64 m_currentFramePtsUs = INT64_MIN;
+	/* Cached smooth-scaled copy of m_currentFrame, so repaints
+	 * triggered by unrelated UI activity never re-run the (expensive)
+	 * full-resolution scale on the GUI thread. */
+	QImage m_scaledFrame;
+	qint64 m_scaledFramePtsUs = INT64_MIN;
+	QSize m_scaledFrameTargetSize;
+	qint64 m_syncFirstFramePtsUs = INT64_MIN;
+	qint64 m_lastSyncSamplePtsUs = INT64_MIN;
+	quint64 m_syncFrameCount = 0;
+	quint64 m_syncFramesInRange = 0;
+	qint64 m_syncMinOffsetUs = INT64_MAX;
+	qint64 m_syncMaxOffsetUs = INT64_MIN;
+	/* Temporary presentation-timing diagnostics (drop once the
+	 * presentation bottleneck is resolved): inter-frame interval and
+	 * paintEvent duration, reported every 5 s. */
+	QTimer *m_diagTimer = nullptr;
+	qint64 m_lastPresentNs = 0;
+	qint64 m_lastPaintPtsUs = INT64_MIN;
+	quint64 m_ivCount = 0;
+	double m_ivMeanNs = 0.0;
+	double m_ivM2Ns = 0.0;
+	qint64 m_ivMinNs = INT64_MAX;
+	qint64 m_ivMaxNs = INT64_MIN;
+	quint64 m_pdCount = 0;
+	double m_pdMeanNs = 0.0;
+	double m_pdM2Ns = 0.0;
+	qint64 m_pdMinNs = INT64_MAX;
+	qint64 m_pdMaxNs = INT64_MIN;
 	/* Audio sink preferences; applied to each new playback session. */
 	QString m_audioDevice = QStringLiteral("default");
 	int m_volume = 100;

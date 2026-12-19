@@ -52,6 +52,7 @@ endif()
 if(ENABLE_FFMPEG_BACKEND)
   set(kaffeine_SRCS ${kaffeine_SRCS}
     backend-ffmpeg/ffmpegmediawidget.cpp
+    backend-ffmpeg/ffmpegaccelerator.cpp
     backend-ffmpeg/ffmpeginput.cpp
     backend-ffmpeg/ffmpegplayback.cpp
     backend-ffmpeg/ffmpegaudio.cpp)
