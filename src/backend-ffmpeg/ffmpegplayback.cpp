@@ -47,6 +47,12 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 	m_videoHeight.store(0, std::memory_order_relaxed);
 	m_currentTimeMs.store(0, std::memory_order_relaxed);
 	m_totalTimeMs.store(0, std::memory_order_relaxed);
+	m_seekRequestMs.store(-1, std::memory_order_relaxed);
+	m_seekable.store(false, std::memory_order_relaxed);
+	{
+		std::lock_guard<std::mutex> lock(m_chapterMutex);
+		m_chapterStartsMs.clear();
+	}
 	{
 		std::lock_guard<std::mutex> lock(m_frameMutex);
 		m_frames.clear();
@@ -137,6 +143,22 @@ void FfmpegPlayback::run()
 	}
 
 	AVFormatContext *format = m_input.format();
+	const bool liveInput = FfmpegInput::isFifo(m_path.toStdString());
+	m_seekable.store(!liveInput && format->pb &&
+			 (format->pb->seekable & AVIO_SEEKABLE_NORMAL),
+			 std::memory_order_relaxed);
+	{
+		QVector<qint64> starts;
+		starts.reserve(static_cast<int>(format->nb_chapters));
+		for (unsigned int i = 0; i < format->nb_chapters; ++i) {
+			const AVChapter *chapter = format->chapters[i];
+			starts.append(av_rescale_q(chapter->start, chapter->time_base,
+						   AVRational{1, 1000}));
+		}
+		std::lock_guard<std::mutex> lock(m_chapterMutex);
+		m_chapterStartsMs = starts;
+	}
+	emit chaptersChanged(m_generation);
 
 	/*
 	 * The demuxer may open an input without streams: a recording that
@@ -209,6 +231,7 @@ void FfmpegPlayback::run()
 
 	SwsContext *swscaleContext = nullptr;
 	int64_t firstPts = AV_NOPTS_VALUE;
+	qint64 seekOffsetMs = 0;
 	bool endOfStream = false;
 	bool failed = false;
 
@@ -260,7 +283,7 @@ void FfmpegPlayback::run()
 			const int64_t microseconds =
 			    av_rescale_q(pts - firstPts, videoStream->time_base,
 					 AV_TIME_BASE_Q);
-			m_currentTimeMs.store(microseconds / 1000,
+			m_currentTimeMs.store(seekOffsetMs + microseconds / 1000,
 					      std::memory_order_relaxed);
 		} else {
 			const auto milliseconds =
@@ -276,6 +299,36 @@ void FfmpegPlayback::run()
 
 	while (!m_cancelRequested.load(std::memory_order_acquire) &&
 	       !endOfStream && !failed) {
+		const qint64 seekMs =
+		    m_seekRequestMs.exchange(-1, std::memory_order_acq_rel);
+		if (seekMs >= 0) {
+			bool seekSucceeded = false;
+			if (m_seekable.load(std::memory_order_relaxed)) {
+				const int64_t target =
+				    av_rescale_q(seekMs, AVRational{1, 1000},
+						  AV_TIME_BASE_Q);
+				seekSucceeded =
+				    avformat_seek_file(format, -1, INT64_MIN, target,
+						       INT64_MAX, AVSEEK_FLAG_BACKWARD) >= 0;
+			}
+			if (seekSucceeded) {
+				if (codecContext)
+					avcodec_flush_buffers(codecContext);
+				av_packet_unref(packet);
+				av_frame_unref(frame);
+				{
+					std::lock_guard<std::mutex> lock(m_frameMutex);
+					m_frames.clear();
+					m_notificationPending = false;
+				}
+				m_currentTimeMs.store(seekMs,
+						      std::memory_order_relaxed);
+				seekOffsetMs = seekMs;
+				firstPts = AV_NOPTS_VALUE;
+			}
+			emit seekCompleted(m_generation, seekMs, seekSucceeded);
+		}
+
 		const int ret = m_input.readPacket(packet);
 		if (ret == AVERROR_EOF) {
 			endOfStream = true;
@@ -356,4 +409,16 @@ void FfmpegPlayback::run()
 				     ? Cancelled
 				     : (endOfStream && !failed ? EndOfStream : Error);
 	emit sessionFinished(m_generation, finishStatus);
+}
+
+void FfmpegPlayback::seek(qint64 timeMs)
+{
+	if (timeMs >= 0)
+		m_seekRequestMs.store(timeMs, std::memory_order_release);
+}
+
+QVector<qint64> FfmpegPlayback::chapterStartsMs() const
+{
+	std::lock_guard<std::mutex> lock(m_chapterMutex);
+	return m_chapterStartsMs;
 }

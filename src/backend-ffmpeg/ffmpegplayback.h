@@ -27,6 +27,7 @@
 #include <QObject>
 #include <QSize>
 #include <QString>
+#include <QVector>
 
 #include <atomic>
 #include <chrono>
@@ -79,11 +80,19 @@ public:
 	{
 		return m_totalTimeMs.load(std::memory_order_relaxed);
 	}
+	void seek(qint64 timeMs);
+	bool isSeekable() const
+	{
+		return m_seekable.load(std::memory_order_relaxed);
+	}
+	QVector<qint64> chapterStartsMs() const;
 
 signals:
 	void frameAvailable(quint64 generation);
 	void videoSizeChanged(quint64 generation, QSize size);
 	void sessionFinished(quint64 generation, int status);
+	void chaptersChanged(quint64 generation);
+	void seekCompleted(quint64 generation, qint64 timeMs, bool success);
 
 private:
 	void run();
@@ -97,6 +106,10 @@ private:
 	int m_openDeadlineMs = 0;
 
 	std::atomic<bool> m_cancelRequested{false};
+	std::atomic<qint64> m_seekRequestMs{-1};
+	std::atomic<bool> m_seekable{false};
+	mutable std::mutex m_chapterMutex;
+	QVector<qint64> m_chapterStartsMs;
 
 	std::atomic<int> m_videoWidth{0};
 	std::atomic<int> m_videoHeight{0};

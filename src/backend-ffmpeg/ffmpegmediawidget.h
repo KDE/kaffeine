@@ -43,6 +43,10 @@ public:
 	void play(const MediaSource &source) override;
 	void stop() override;
 	void setPaused(bool paused) override;
+	void seek(int time) override;
+	void setCurrentChapter(int chapter) override;
+	bool jumpToPreviousChapter() override;
+	bool jumpToNextChapter() override;
 
 protected:
 	void paintEvent(QPaintEvent *event) override;
@@ -52,6 +56,7 @@ protected:
 	void updateCurrentTotalTime() override;
 	void updateSeekable() override;
 	void updateVideoSize() override;
+	void updateChapters() override;
 
 private slots:
 	void onFrameAvailable(quint64 generation);

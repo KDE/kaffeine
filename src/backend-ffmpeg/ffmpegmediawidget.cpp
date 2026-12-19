@@ -58,6 +58,14 @@ FfmpegMediaWidget::createFfmpegMediaWidget(QWidget *parent)
 void FfmpegMediaWidget::play(const MediaSource &source)
 {
 	stopSession();
+	addPendingUpdates(PlaybackStatus | CurrentTotalTime | Seekable | Chapters);
+
+	const MediaSource::Type sourceType = source.getType();
+	if (sourceType != MediaSource::Url && sourceType != MediaSource::Dvb) {
+		qCWarning(logMediaWidget)
+		    << "FFmpeg backend: optical media are unsupported; select VLC";
+		return;
+	}
 
 	const QString path = source.getUrl().toLocalFile();
 	if (path.isEmpty()) {
@@ -68,7 +76,6 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 
 	m_retries = 0;
 
-	const MediaSource::Type sourceType = source.getType();
 	startSession(path, sourceType == MediaSource::Dvb);
 }
 
@@ -82,6 +89,51 @@ void FfmpegMediaWidget::setPaused(bool paused)
 {
 	m_paused.store(paused, std::memory_order_release);
 	addPendingUpdates(PlaybackStatus);
+}
+
+void FfmpegMediaWidget::seek(int time)
+{
+	if (!m_sessionLive && m_playback)
+		m_playback->seek(time);
+}
+
+void FfmpegMediaWidget::setCurrentChapter(int chapter)
+{
+	const QVector<qint64> starts = m_playback
+					    ? m_playback->chapterStartsMs()
+					    : QVector<qint64>();
+	if (chapter >= 1 && chapter <= starts.size())
+		seek(static_cast<int>(starts.at(chapter - 1)));
+}
+
+bool FfmpegMediaWidget::jumpToPreviousChapter()
+{
+	const QVector<qint64> starts = m_playback
+					    ? m_playback->chapterStartsMs()
+					    : QVector<qint64>();
+	const qint64 now = m_playback ? m_playback->currentTimeMs() : 0;
+	for (int i = starts.size() - 1; i >= 0; --i) {
+		if (starts.at(i) < now - 1000) {
+			seek(static_cast<int>(starts.at(i)));
+			return true;
+		}
+	}
+	return false;
+}
+
+bool FfmpegMediaWidget::jumpToNextChapter()
+{
+	const QVector<qint64> starts = m_playback
+					    ? m_playback->chapterStartsMs()
+					    : QVector<qint64>();
+	const qint64 now = m_playback ? m_playback->currentTimeMs() : 0;
+	for (qint64 start : starts) {
+		if (start > now + 1000) {
+			seek(static_cast<int>(start));
+			return true;
+		}
+	}
+	return false;
 }
 
 void FfmpegMediaWidget::startSession(const QString &path, bool live)
@@ -104,6 +156,11 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 		&FfmpegMediaWidget::onFrameAvailable, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::videoSizeChanged, this,
 		&FfmpegMediaWidget::onVideoSizeChanged, Qt::QueuedConnection);
+	connect(m_playback, &FfmpegPlayback::chaptersChanged, this,
+		[this](quint64 generation) {
+			if (generation == m_generation)
+				addPendingUpdates(Seekable | Chapters);
+		}, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::sessionFinished, this,
 		&FfmpegMediaWidget::onSessionFinished, Qt::QueuedConnection);
 	m_playback->start(path, m_generation, kOpenDeadlineMs);
@@ -158,6 +215,8 @@ void FfmpegMediaWidget::onSessionFinished(quint64 generation, int status)
 	m_sessionActive.store(false, std::memory_order_release);
 	m_updateTimer->stop();
 	addPendingUpdates(PlaybackStatus | CurrentTotalTime);
+	if (status == FfmpegPlayback::EndOfStream && !m_sessionLive)
+		addPendingUpdates(PlaybackFinished);
 
 	/*
 	 * A live pipe may not produce data yet while the tuner is still
@@ -178,7 +237,7 @@ void FfmpegMediaWidget::onSessionFinished(quint64 generation, int status)
 void FfmpegMediaWidget::updateTimeDisplay()
 {
 	if (m_sessionActive.load(std::memory_order_acquire))
-		addPendingUpdates(CurrentTotalTime);
+		addPendingUpdates(CurrentTotalTime | Chapters);
 }
 
 int FfmpegMediaWidget::updatePlaybackStatus()
@@ -209,13 +268,28 @@ void FfmpegMediaWidget::updateCurrentTotalTime()
 
 void FfmpegMediaWidget::updateSeekable()
 {
-	/* Seeking is not supported by this backend yet */
-	seekable = false;
+	seekable = !m_sessionLive && m_playback && m_playback->isSeekable();
 }
 
 void FfmpegMediaWidget::updateVideoSize()
 {
 	videoSize = m_playback ? m_playback->videoSize() : QSize();
+}
+
+void FfmpegMediaWidget::updateChapters()
+{
+	const QVector<qint64> starts = m_playback
+					    ? m_playback->chapterStartsMs()
+					    : QVector<qint64>();
+	chapterCount = starts.size();
+	currentChapter = 0;
+	const qint64 now = m_playback ? m_playback->currentTimeMs() : 0;
+	for (int i = 0; i < starts.size(); ++i) {
+		if (starts.at(i) <= now)
+			currentChapter = i + 1;
+		else
+			break;
+	}
 }
 
 void FfmpegMediaWidget::paintEvent(QPaintEvent *)
