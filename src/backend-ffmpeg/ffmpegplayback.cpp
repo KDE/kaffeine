@@ -874,9 +874,15 @@ void FfmpegPlayback::run()
 			return;
 		qint64 ptsUs = AV_NOPTS_VALUE;
 		const int64_t pts = decodedFrame->best_effort_timestamp;
-		if (pts != AV_NOPTS_VALUE)
+		if (pts != AV_NOPTS_VALUE) {
 			ptsUs = av_rescale_q(pts, audioStream->time_base,
 					     AV_TIME_BASE_Q);
+			if (firstAudioPtsUs == AV_NOPTS_VALUE)
+				firstAudioPtsUs = ptsUs;
+			m_currentTimeMs.store(seekOffsetMs +
+					      (ptsUs - firstAudioPtsUs) / 1000,
+					      std::memory_order_relaxed);
+		}
 		if (!m_audio.writeFrame(decodedFrame, ptsUs) &&
 		    m_audio.sinkDisabled())
 			audioActive = false;
