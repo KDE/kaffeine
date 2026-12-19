@@ -21,6 +21,7 @@
 #include "ffmpegplayback.h"
 
 #include <QDebug>
+#include <QLocale>
 #include <QPainter>
 #include <QRegularExpression>
 
@@ -255,8 +256,21 @@ void FfmpegPlayback::run()
 		AVDictionaryEntry *language = av_dict_get(
 			stream->metadata, "language", nullptr, 0);
 		QString name = title ? QString::fromUtf8(title->value) : QString();
-		if (name.isEmpty() && language)
+		if (name.isEmpty() &&
+		    stream->codecpar->codec_id == AV_CODEC_ID_DVB_TELETEXT) {
+			name = QStringLiteral("Teletext");
+			if (language) {
+				const QLocale::Language languageCode = QLocale::codeToLanguage(
+					QString::fromLatin1(language->value), QLocale::ISO639);
+				if (languageCode != QLocale::C &&
+				    languageCode != QLocale::AnyLanguage) {
+					name = QStringLiteral("Teletext - (%1)").arg(
+						QLocale::languageToString(languageCode));
+				}
+			}
+		} else if (name.isEmpty() && language) {
 			name = QString::fromUtf8(language->value);
+		}
 		if (name.isEmpty())
 			name = QStringLiteral("Subtitle %1").arg(subtitleNames.size() + 1);
 
