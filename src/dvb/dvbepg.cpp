@@ -38,8 +38,12 @@
 
 bool DvbEpgEntry::validate() const
 {
-	if (channel.isValid() && begin.isValid() && (begin.timeSpec() == Qt::UTC) &&
-	    duration.isValid()) {
+	/*
+	 * A QTimeZone-based QDateTime is as unambiguous as a UTC one,
+	 * so both time representations are accepted.
+	 */
+	if (channel.isValid() && begin.isValid() && duration.isValid() &&
+	    (begin.timeSpec() == Qt::UTC || begin.timeSpec() == Qt::TimeZone)) {
 		return true;
 	}
 
@@ -287,7 +291,7 @@ void DvbEpgModel::Debug(QString text, const DvbSharedEpgEntry &entry)
 DvbSharedEpgEntry DvbEpgModel::addEntry(const DvbEpgEntry &entry)
 {
 	if (!entry.validate()) {
-		qCWarning(logEpg, "Invalid entry: channel is %s, begin is %s, duration is %s", entry.channel.isValid() ? "valid" : "invalid", entry.begin.isValid() ? "valid" : "invalid", entry.duration.isValid() ? "valid" : "invalid");
+		qCWarning(logEpg, "Invalid entry: channel is %s, begin is %s (time spec %d), duration is %s", entry.channel.isValid() ? "valid" : "invalid", entry.begin.isValid() ? "valid" : "invalid", int(entry.begin.timeSpec()), entry.duration.isValid() ? "valid" : "invalid");
 		return DvbSharedEpgEntry();
 	}
 

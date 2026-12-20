@@ -44,8 +44,8 @@
 
 bool DvbRecording::validate()
 {
-	if (!name.isEmpty() && channel.isValid() && begin.isValid() &&
-	    (begin.timeSpec() == Qt::UTC) && duration.isValid()) {
+	if (!name.isEmpty() && channel.isValid() && begin.isValid() && duration.isValid() &&
+	    (begin.timeSpec() == Qt::UTC || begin.timeSpec() == Qt::TimeZone)) {
 		// the seconds and milliseconds aren't visible --> set them to zero
 		begin = begin.addMSecs(-(QTime(0, 0, 0).msecsTo(begin.time()) % 60000));
 		end = begin.addSecs(QTime(0, 0, 0).secsTo(duration));
