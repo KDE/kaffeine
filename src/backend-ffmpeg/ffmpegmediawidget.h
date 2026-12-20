@@ -86,7 +86,8 @@ private slots:
 	void updateTimeDisplay();
 
 private:
-	void startSession(const QString &path, bool live);
+	void startSession(const QString &path, bool live,
+			   const QString &forcedFormat = QString());
 	void stopSession();
 	QSize displaySize() const;
 
@@ -136,6 +137,7 @@ private:
 	quint64 m_generation = 0;
 	QString m_sessionPath;
 	bool m_sessionLive = false;
+	QString m_sessionFormat;
 	int m_retries = 0;
 	bool m_firstFrameLogged = false;
 	std::atomic<bool> m_sessionActive{false};

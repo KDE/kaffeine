@@ -165,9 +165,10 @@ std::size_t PacketQueue::size() const
 }
 
 void FfmpegPlayback::start(const QString &path, quint64 generation,
-			       int openDeadlineMs)
+			       int openDeadlineMs, const QString &forcedFormat)
 {
 	m_path = path;
+	m_forcedFormat = forcedFormat;
 	m_generation = generation;
 	m_openDeadlineMs = openDeadlineMs;
 	m_cancelRequested.store(false, std::memory_order_release);
@@ -409,8 +410,10 @@ void FfmpegPlayback::run()
 {
 	m_wallStart = std::chrono::steady_clock::now();
 
-	const FfmpegInput::Status status =
-	    m_input.open(m_path.toStdString(), kAnalyzeBytes, m_openDeadlineMs);
+	const QByteArray forcedFormat = m_forcedFormat.toUtf8();
+	const FfmpegInput::Status status = m_input.open(
+	    m_path.toStdString(), kAnalyzeBytes, m_openDeadlineMs,
+	    forcedFormat.isEmpty() ? nullptr : forcedFormat.constData());
 	if (m_cancelRequested.load(std::memory_order_acquire)) {
 		emit sessionFinished(m_generation, Cancelled);
 		return;

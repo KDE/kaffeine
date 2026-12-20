@@ -23,6 +23,12 @@
 #include <cerrno>
 #include <chrono>
 #include <cstring>
+#include <mutex>
+
+/* The libcdio indev (audio CD) lives in libavdevice, not libavformat. */
+extern "C" {
+#include <libavdevice/avdevice.h>
+}
 
 #include <fcntl.h>
 #include <poll.h>
@@ -213,7 +219,8 @@ FfmpegInput::Status FfmpegInput::openFifo(const std::string &path,
 }
 
 FfmpegInput::Status FfmpegInput::openFile(const std::string &path,
-					  uint64_t analyzeBytes, int deadlineMs)
+					  uint64_t analyzeBytes, int deadlineMs,
+					  const char *forcedFormat)
 {
 	m_startMs.store(steadyMs(), std::memory_order_relaxed);
 	m_deadlineMs.store(deadlineMs, std::memory_order_relaxed);
@@ -230,7 +237,15 @@ FfmpegInput::Status FfmpegInput::openFile(const std::string &path,
 	format->interrupt_callback.callback = &FfmpegInput::interruptCallback;
 	format->interrupt_callback.opaque = this;
 
-	const int ret = avformat_open_input(&format, path.c_str(), nullptr, nullptr);
+	const AVInputFormat *demuxer = nullptr;
+	if (forcedFormat) {
+		demuxer = av_find_input_format(forcedFormat);
+		if (!demuxer)
+			return Status::Error;
+	}
+
+	const int ret = avformat_open_input(&format, path.c_str(), demuxer,
+									    nullptr);
 	if (m_deadlineExpired.load(std::memory_order_relaxed)) {
 		/*
 		 * The open budget expired. libavformat may still report
@@ -253,9 +268,20 @@ FfmpegInput::Status FfmpegInput::openFile(const std::string &path,
 }
 
 FfmpegInput::Status FfmpegInput::open(const std::string &path,
-				      uint64_t analyzeBytes, int deadlineMs)
+				      uint64_t analyzeBytes, int deadlineMs,
+				      const char *forcedFormat)
 {
 	release();
+
+	if (forcedFormat) {
+		/*
+		 * The libcdio indev (audio CD) is registered by
+		 * libavdevice, not by libavformat: register all device
+		 * formats once, lazily, before looking the name up.
+		 */
+		static std::once_flag s_devicesRegistered;
+		std::call_once(s_devicesRegistered, avdevice_register_all);
+	}
 
 	struct stat st;
 	if (::stat(path.c_str(), &st) != 0) {
@@ -264,16 +290,25 @@ FfmpegInput::Status FfmpegInput::open(const std::string &path,
 		 * libavformat opens them with the matching protocol handler.
 		 */
 		if (path.find("://") != std::string::npos)
-			return openFile(path, analyzeBytes, deadlineMs);
+			return openFile(path, analyzeBytes, deadlineMs,
+					    forcedFormat);
 		return Status::NotFound;
 	}
+
+	/*
+	 * A pinned demuxer means the source is known up front: optical
+	 * media arrive as block devices or VIDEO_TS directories, which
+	 * the FIFO/file type gate below would reject.
+	 */
+	if (forcedFormat)
+		return openFile(path, analyzeBytes, deadlineMs, forcedFormat);
 
 	if (!S_ISFIFO(st.st_mode) && !S_ISREG(st.st_mode))
 		return Status::NotFifo;
 
 	if (S_ISFIFO(st.st_mode))
 		return openFifo(path, analyzeBytes, deadlineMs);
-	return openFile(path, analyzeBytes, deadlineMs);
+	return openFile(path, analyzeBytes, deadlineMs, nullptr);
 }
 
 int FfmpegInput::readPacket(AVPacket *packet)

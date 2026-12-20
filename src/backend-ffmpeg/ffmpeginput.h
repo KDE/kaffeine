@@ -52,12 +52,16 @@ public:
 	FfmpegInput &operator=(const FfmpegInput &) = delete;
 
 	/*
-	 * Opens `path` with the mpegts demuxer. `analyzeBytes` caps the
-	 * probe size and `deadlineMs` the wall-clock time spent probing;
-	 * pass a deadline well below the 15 s first-paint budget when
-	 * opening from a worker thread.
+	 * Opens `path`. `analyzeBytes` caps the probe size and
+	 * `deadlineMs` the wall-clock time spent probing; pass a
+	 * deadline well below the 15 s first-paint budget when opening
+	 * from a worker thread. Without `forcedFormat` the demuxer is
+	 * autodetected; with one it is pinned to that demuxer's short
+	 * name (e.g. "dvdvideo") and block devices and directories are
+	 * accepted as well, as optical media arrive on those.
 	 */
-	Status open(const std::string &path, uint64_t analyzeBytes, int deadlineMs);
+	Status open(const std::string &path, uint64_t analyzeBytes,
+		    int deadlineMs, const char *forcedFormat = nullptr);
 
 	/*
 	 * Reads one packet. Returns AVERROR_EOF once the source terminated
@@ -79,7 +83,8 @@ private:
 	static int interruptCallback(void *opaque);
 
 	Status openFifo(const std::string &path, uint64_t analyzeBytes, int deadlineMs);
-	Status openFile(const std::string &path, uint64_t analyzeBytes, int deadlineMs);
+	Status openFile(const std::string &path, uint64_t analyzeBytes,
+		    int deadlineMs, const char *forcedFormat = nullptr);
 	void release();
 
 	static int64_t steadyMs();

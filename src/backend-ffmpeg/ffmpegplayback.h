@@ -142,7 +142,8 @@ public:
 	 * Must not be called while a previous session is still running
 	 * (stop() first).
 	 */
-	void start(const QString &path, quint64 generation, int openDeadlineMs);
+	void start(const QString &path, quint64 generation, int openDeadlineMs,
+		   const QString &forcedFormat = QString());
 
 	/* Cancels the worker and waits for it to finish.  Thread-safe. */
 	void stop();
@@ -280,6 +281,7 @@ private:
 	std::atomic<qint64> m_leadTargetUs{kVideoLeadAcceptUs};
 
 	QString m_path;
+	QString m_forcedFormat;
 	quint64 m_generation = 0;
 	int m_openDeadlineMs = 0;
 

@@ -72,11 +72,6 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 			  AudioStreams | Subtitles);
 
 	const MediaSource::Type sourceType = source.getType();
-	if (sourceType != MediaSource::Url && sourceType != MediaSource::Dvb) {
-		qCWarning(logMediaWidget)
-		    << "FFmpeg backend: optical media are unsupported; select VLC";
-		return;
-	}
 
 	/*
 	 * Local files are opened by path; remote sources (http, rtp, mms,
@@ -92,9 +87,27 @@ void FfmpegMediaWidget::play(const MediaSource &source)
 		return;
 	}
 
+	/*
+	 * Optical media cannot be autodetected from a block device or a
+	 * DVD folder, so pin the demuxer: audio CDs go through the
+	 * libcdio indev, VideoCD and SVCD are MPEG program stream, and
+	 * DVD-Video (also .iso images, as the VLC backend treats them)
+	 * through dvdvideo.
+	 */
+	QString forcedFormat;
+	if (sourceType == MediaSource::AudioCd)
+		forcedFormat = QStringLiteral("libcdio");
+	else if (sourceType == MediaSource::VideoCd)
+		forcedFormat = QStringLiteral("mpeg");
+	else if (sourceType == MediaSource::Dvd)
+		forcedFormat = QStringLiteral("dvdvideo");
+	else if (sourceType == MediaSource::Url &&
+		 path.endsWith(QLatin1String(".iso"), Qt::CaseInsensitive))
+		forcedFormat = QStringLiteral("dvdvideo");
+
 	m_retries = 0;
 
-	startSession(path, sourceType == MediaSource::Dvb);
+	startSession(path, sourceType == MediaSource::Dvb, forcedFormat);
 }
 
 void FfmpegMediaWidget::stop()
@@ -236,10 +249,12 @@ void FfmpegMediaWidget::setVolume(int volume)
 		m_playback->setVolume(volume);
 }
 
-void FfmpegMediaWidget::startSession(const QString &path, bool live)
+void FfmpegMediaWidget::startSession(const QString &path, bool live,
+					     const QString &forcedFormat)
 {
 	m_sessionPath = path;
 	m_sessionLive = live;
+	m_sessionFormat = forcedFormat;
 	m_sessionTimer.start();
 	m_firstFrameLogged = false;
 	++m_generation;
@@ -288,7 +303,7 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 	/* The deinterlace mode applies to the new session as well. */
 	m_playback->setDeinterlacing(static_cast<int>(m_deinterlaceMode));
 
-	m_playback->start(path, m_generation, kOpenDeadlineMs);
+	m_playback->start(path, m_generation, kOpenDeadlineMs, forcedFormat);
 	m_updateTimer->start();
 	m_frameTimer->start();
 
@@ -384,7 +399,8 @@ void FfmpegMediaWidget::onSessionFinished(quint64 generation, int status)
 		QTimer::singleShot(kRetryDelayMs, this, [this, retryGeneration]() {
 			if (retryGeneration == m_generation &&
 			    !m_sessionActive.load(std::memory_order_relaxed))
-				startSession(m_sessionPath, m_sessionLive);
+				startSession(m_sessionPath, m_sessionLive,
+					      m_sessionFormat);
 		});
 	}
 }
