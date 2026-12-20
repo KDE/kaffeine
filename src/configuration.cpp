@@ -45,6 +45,11 @@ Configuration::Configuration()
 
 	libVlcArguments =
 		KSharedConfig::openConfig()->group("libVlc").readEntry("Arguments", "--no-video-title-show");
+
+	ffmpegGpuSelector =
+		KSharedConfig::openConfig()->group("FFmpeg").readEntry("Gpu", QString());
+	subtitleMaxDisplaySec =
+		KSharedConfig::openConfig()->group("FFmpeg").readEntry("SubtitleMaxDisplaySec", 7);
 }
 
 Configuration::~Configuration()
@@ -98,6 +103,18 @@ void Configuration::setLibVlcArguments(QString newArguments)
 	libVlcArguments = newArguments;
 	KSharedConfig::openConfig()->group("libVlc").writeEntry("Arguments", libVlcArguments);
 	// FIXME: allow changing it on runtime - maybe restarting kaffeine
+}
+
+void Configuration::setFfmpegGpuSelector(QString newSelector)
+{
+	ffmpegGpuSelector = newSelector;
+	KSharedConfig::openConfig()->group("FFmpeg").writeEntry("Gpu", ffmpegGpuSelector);
+}
+
+void Configuration::setSubtitleMaxDisplaySec(int newSubtitleMaxDisplaySec)
+{
+	subtitleMaxDisplaySec = newSubtitleMaxDisplaySec;
+	KSharedConfig::openConfig()->group("FFmpeg").writeEntry("SubtitleMaxDisplaySec", subtitleMaxDisplaySec);
 }
 
 Configuration *Configuration::globalInstance = NULL;

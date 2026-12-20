@@ -20,10 +20,13 @@
 
 #include <KConfigGroup>
 #include <KLocalizedString>
+#include <KMessageBox>
+#include <KSharedConfig>
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QGridLayout>
 #include <QLabel>
+#include <QList>
 #include <QLineEdit>
 #include <QPlainTextEdit>
 #include <QProcess>
@@ -31,6 +34,8 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include "backend-ffmpeg/ffmpegaccelerator.h"
+#include "backendregistry.h"
 #include "configuration.h"
 #include "configurationdialog.h"
 #include "configurationdialog_p.h"
@@ -77,7 +82,36 @@ ConfigurationDialog::ConfigurationDialog(QWidget *parent) : KPageDialog(parent)
 	label = new QLabel(i18nc("@label:spinbox", "Long skip duration:"), widget);
 	label->setBuddy(longSkipBox);
 	gridLayout->addWidget(label, 2, 0);
-	gridLayout->setRowStretch(3, 1);
+
+	backendBox = new QComboBox(widget);
+	foreach (const QString &backend, availableMediaBackends()) {
+		QString display = backend;
+		if (backend == QLatin1String("ffmpeg"))
+			display = i18nc("@item:inlistbox", "ffmpeg (EXPERIMENTAL)");
+		backendBox->addItem(display, backend);
+	}
+
+	label = new QLabel(i18nc("@label:listbox", "Media backend:"), widget);
+	label->setBuddy(backendBox);
+	gridLayout->addWidget(backendBox, 3, 1);
+	gridLayout->addWidget(label, 3, 0);
+
+	// The environment variable wins over the config file, as at startup.
+	QString currentBackend = qEnvironmentVariable("KAFFEINE_BACKEND");
+
+	if (currentBackend.isEmpty())
+		currentBackend = KSharedConfig::openConfig()->group("MediaObject")
+			          .readEntry("Backend", QStringLiteral("vlc"));
+
+	int backendIndex = backendBox->findData(currentBackend);
+
+	if (backendIndex < 0)
+		backendIndex = backendBox->findData(QStringLiteral("vlc"));
+
+	if (backendIndex >= 0)
+		backendBox->setCurrentIndex(backendIndex);
+
+	gridLayout->setRowStretch(4, 1);
 
 	KPageWidgetItem *page = new KPageWidgetItem(widget, i18nc("@title:group", "General"));
 	page->setIcon(QIcon::fromTheme(QLatin1String("configure"), QIcon(":configure")));
@@ -127,6 +161,47 @@ ConfigurationDialog::ConfigurationDialog(QWidget *parent) : KPageDialog(parent)
 	page->setIcon(QIcon::fromTheme(QLatin1String("video-television"), QIcon(":video-television")));
 	addPage(page);
 
+	// FFmpeg backend options
+	widget = new QWidget(this);
+	gridLayout = new QGridLayout(widget);
+
+	label = new QLabel(i18nc("@label:listbox", "GPU acceleration:"), widget);
+	ffmpegGpuBox = new QComboBox(widget);
+	ffmpegGpuBox->addItem(i18nc("@item:inlistbox", "Auto (all video devices)"), QString());
+	ffmpegGpuBox->addItem(i18nc("@item:inlistbox", "Disabled"), QStringLiteral("none"));
+	const QList<FfmpegGpuInfo> gpus = ffmpegVideoGpus();
+	for (int i = 0; i < gpus.size(); ++i) {
+		QString text = i18nc("@item:inlistbox", "GPU %1: %2", i, gpus.at(i).renderNode);
+		if (gpus.at(i).displayConnected)
+			text += i18nc("@item:inlistbox", " (display connected)");
+		ffmpegGpuBox->addItem(text, QStringLiteral("GPU%1").arg(i));
+	}
+	int gpuIndex = ffmpegGpuBox->findData(Configuration::instance()->getFfmpegGpuSelector());
+	if (gpuIndex < 0)
+		gpuIndex = ffmpegGpuBox->findData(QString());
+	ffmpegGpuBox->setCurrentIndex(gpuIndex);
+	label->setBuddy(ffmpegGpuBox);
+	gridLayout->addWidget(label, 0, 0);
+	gridLayout->addWidget(ffmpegGpuBox, 0, 1);
+
+	label = new QLabel(i18nc("@label:spinbox", "Maximum subtitle display time:"), widget);
+	subtitleCapBox = new QSpinBox(widget);
+	subtitleCapBox->setRange(0, 600);
+	subtitleCapBox->setValue(Configuration::instance()->getSubtitleMaxDisplaySec());
+	subtitleCapBox->setSuffix(i18nc("@item:units", " s"));
+	subtitleCapBox->setToolTip(i18nc("@info:tooltip",
+					"A subtitle page leaves the screen after this time even when "
+					"no newer page replaces it. 0 disables the cap."));
+	label->setBuddy(subtitleCapBox);
+	gridLayout->addWidget(label, 1, 0);
+	gridLayout->addWidget(subtitleCapBox, 1, 1);
+
+	gridLayout->setRowStretch(2, 1);
+
+	page = new KPageWidgetItem(widget, i18nc("@title:group", "FFmpeg"));
+	page->setIcon(QIcon::fromTheme(QLatin1String("video-x")));
+	addPage(page);
+
 	resize(100 * fontMetrics().averageCharWidth(), 28 * fontMetrics().height());
 }
 
@@ -141,6 +216,25 @@ void ConfigurationDialog::accept()
 	configuration->setShortSkipDuration(shortSkipBox->value());
 	configuration->setLongSkipDuration(longSkipBox->value());
 	configuration->setLibVlcArguments(libVlcArguments->text());
+	configuration->setFfmpegGpuSelector(ffmpegGpuBox->currentData().toString());
+	configuration->setSubtitleMaxDisplaySec(subtitleCapBox->value());
+
+	const QString backend = backendBox->currentData().toString();
+	const KSharedConfig::Ptr config = KSharedConfig::openConfig();
+	KConfigGroup group(config, QStringLiteral("MediaObject"));
+
+	if (backend != group.readEntry("Backend", QStringLiteral("vlc")))
+		KMessageBox::information(this,
+			i18n("The new media backend setting will be applied after you restart Kaffeine."),
+			i18nc("@title:window", "Media backend"));
+
+	group.writeEntry("Backend", backend);
+
+	/*
+	 * The selection takes effect at the next start: main.cpp picks the
+	 * backend then, and adapts the Qt platform to it (libVLC needs X11
+	 * under Wayland, the FFmpeg backend works natively).
+	 */
 	KPageDialog::accept();
 }
 

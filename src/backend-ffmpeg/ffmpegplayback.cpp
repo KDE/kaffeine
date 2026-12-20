@@ -20,6 +20,7 @@
 
 #include "ffmpegplayback.h"
 #include "ffmpegaccelerator.h"
+#include "../configuration.h"
 
 #include <QDebug>
 #include <QColor>
@@ -523,8 +524,11 @@ void FfmpegPlayback::run()
 		}
 
 		QStringList acceleratorFailures;
-		const QString gpuSelector =
+		// The environment variable wins over the config file, as at startup.
+		QString gpuSelector =
 			QString::fromLocal8Bit(qgetenv("KAFFEINE_FFMPEG_GPU"));
+		if (gpuSelector.isEmpty())
+			gpuSelector = Configuration::instance()->getFfmpegGpuSelector();
 		accelerators = ffmpegHardwareAcceleratorCandidates(gpuSelector);
 		for (const auto &candidate : accelerators) {
 			QString error;
@@ -1798,6 +1802,14 @@ void FfmpegPlayback::run()
 							static_cast<qint64>(subtitle.start_display_time) * 1000;
 						qint64 endUs = packetPtsUs +
 							static_cast<qint64>(subtitle.end_display_time) * 1000;
+						const int subtitleMaxDisplaySec =
+						    Configuration::instance()->getSubtitleMaxDisplaySec();
+						if (subtitleMaxDisplaySec > 0) {
+							const qint64 maxDisplayUs =
+							    static_cast<qint64>(subtitleMaxDisplaySec) * 1000000;
+							if (endUs > startUs + maxDisplayUs)
+								endUs = startUs + maxDisplayUs;
+						}
 						if (endUs <= startUs)
 							endUs = startUs + 5000000;
 						for (unsigned int i = 0; i < subtitle.num_rects; ++i) {

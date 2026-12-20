@@ -63,6 +63,9 @@ private:
 	QSpinBox *shortSkipBox;
 	QSpinBox *longSkipBox;
 	QLineEdit *libVlcArguments;
+	QComboBox *backendBox;
+	QComboBox *ffmpegGpuBox;
+	QSpinBox *subtitleCapBox;
 };
 
 #endif /* CONFIGURATIONDIALOG_H */

@@ -69,6 +69,20 @@ public:
 		return libVlcArguments;
 	}
 
+	void setFfmpegGpuSelector(QString newSelector);
+
+	QString getFfmpegGpuSelector() const
+	{
+		return ffmpegGpuSelector;
+	}
+
+	void setSubtitleMaxDisplaySec(int newSubtitleMaxDisplaySec);
+
+	int getSubtitleMaxDisplaySec() const
+	{
+		return subtitleMaxDisplaySec;
+	}
+
 	void setLongSkipDuration(int newLongSkipDuration);
 
 signals:
@@ -82,6 +96,8 @@ private:
 	int shortSkipDuration;
 	int longSkipDuration;
 	QString libVlcArguments;
+	QString ffmpegGpuSelector;
+	int subtitleMaxDisplaySec;
 };
 
 #endif /* CONFIGURATION_H */
