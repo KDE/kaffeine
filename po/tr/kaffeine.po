@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extragear-multimedia-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 00:59+0000\n"
-"PO-Revision-Date: 2026-12-08 17:05+0300\n"
+"PO-Revision-Date: 2026-12-19 17:28+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: backend-mplayer/mplayermediawidget.cpp:260
 #, kde-format
@@ -35,7 +35,7 @@ msgstr "Alt yazı %1"
 #: backend-vlc/vlcmediawidget.cpp:879
 #, kde-format
 msgid "CD track %1"
-msgstr "CD izi %1"
+msgstr "CD parçası %1"
 
 #: configurationdialog.cpp:42
 #, kde-format
@@ -605,19 +605,17 @@ msgstr ""
 #: dvb/dvbconfigdialog.cpp:710
 #, kde-format
 msgid "Failed to uncompress the scan data file."
-msgstr ""
+msgstr "Tarama veri dosyası sıkıştırması açılamadı."
 
 #: dvb/dvbconfigdialog.cpp:713
 #, kde-format
 msgid "The scan data file has an invalid format."
-msgstr ""
+msgstr "Tarama verisinin biçimi geçersiz olarak algılandı."
 
 #: dvb/dvbconfigdialog.cpp:716
-#, fuzzy, kde-format
-#| msgctxt "message box"
-#| msgid "Cannot open the SQLite database."
+#, kde-format
 msgid "Cannot open the scan data file for writing."
-msgstr "SQLite veri tabanı açılamıyor."
+msgstr "Tarama veri dosyası yazma için açılamadı."
 
 #: dvb/dvbconfigdialog.cpp:726
 #, kde-format
@@ -835,7 +833,7 @@ msgstr "Enlem:"
 #: dvb/dvbconfigdialog.cpp:1262
 #, kde-format
 msgid "[S -90 ... 90 N]"
-msgstr "[S -90 … 90 N]"
+msgstr "[G -90 … 90 K]"
 
 #: dvb/dvbconfigdialog.cpp:1280
 #, kde-format
@@ -845,7 +843,7 @@ msgstr "Boylam:"
 #: dvb/dvbconfigdialog.cpp:1285
 #, kde-format
 msgid "[W -180 ... 180 E]"
-msgstr "[W -180 … 180 E]"
+msgstr "[B -180 … 180 D]"
 
 #: dvb/dvbconfigdialog.cpp:1634
 #, kde-format
@@ -865,7 +863,7 @@ msgstr "Frekans değiştir (MHz)"
 #: dvb/dvbconfigdialog.cpp:1658 dvb/dvbconfigdialog.cpp:1705
 #, kde-format
 msgid "Low range: %1 MHz to %2 MHz"
-msgstr "Düşük aralık: %1 MHz’den %2 MHz’ye"
+msgstr "Düşük erim: %1 MHz’den %2 MHz’ye"
 
 #: dvb/dvbconfigdialog.cpp:1711
 #, kde-format
@@ -875,7 +873,7 @@ msgstr "Bantyığınlı"
 #: dvb/dvbconfigdialog.cpp:1715
 #, kde-format
 msgid "High range: %1 MHz to %2 MHz"
-msgstr "Yüksek aralık: %1 MHz’den %2 MHz’ye"
+msgstr "Yüksek erim: %1 MHz’den %2 MHz’ye"
 
 #: dvb/dvbepg.cpp:650
 msgid "Detective"
@@ -2615,7 +2613,7 @@ msgstr "Albüm"
 #, kde-format
 msgctxt "playlist track"
 msgid "Track Number"
-msgstr "Parça Sırası"
+msgstr "Parça Numarası"
 
 #: playlist/playlistmodel.cpp:806
 #, kde-format

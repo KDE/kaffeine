@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 00:59+0000\n"
-"PO-Revision-Date: 2026-12-08 07:46+0200\n"
+"PO-Revision-Date: 2026-12-19 07:45+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -612,19 +612,17 @@ msgstr ""
 #: dvb/dvbconfigdialog.cpp:710
 #, kde-format
 msgid "Failed to uncompress the scan data file."
-msgstr ""
+msgstr "Не удалось распаковать файл данных поиска."
 
 #: dvb/dvbconfigdialog.cpp:713
 #, kde-format
 msgid "The scan data file has an invalid format."
-msgstr ""
+msgstr "Неверный формат файла данных поиска."
 
 #: dvb/dvbconfigdialog.cpp:716
-#, fuzzy, kde-format
-#| msgctxt "message box"
-#| msgid "Cannot open the SQLite database."
+#, kde-format
 msgid "Cannot open the scan data file for writing."
-msgstr "Не удалось открыть базу данных SQLite"
+msgstr "Не удалось открыть файл данных поиска для записи."
 
 #: dvb/dvbconfigdialog.cpp:726
 #, kde-format

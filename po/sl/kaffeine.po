@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 00:59+0000\n"
-"PO-Revision-Date: 2026-12-08 07:29+0100\n"
+"PO-Revision-Date: 2026-12-19 08:32+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -604,19 +604,17 @@ msgstr ""
 #: dvb/dvbconfigdialog.cpp:710
 #, kde-format
 msgid "Failed to uncompress the scan data file."
-msgstr ""
+msgstr "Razširjanje datoteke s podatki skeniranja ni uspelo."
 
 #: dvb/dvbconfigdialog.cpp:713
 #, kde-format
 msgid "The scan data file has an invalid format."
-msgstr ""
+msgstr "Datoteka s podatki skeniranja ima neveljaven format."
 
 #: dvb/dvbconfigdialog.cpp:716
-#, fuzzy, kde-format
-#| msgctxt "message box"
-#| msgid "Cannot open the SQLite database."
+#, kde-format
 msgid "Cannot open the scan data file for writing."
-msgstr "Ni mogoče odpreti podatkovne zbirke SQLite."
+msgstr "Datoteke s podatki skeniranja ni mogoče odpreti za pisanje."
 
 #: dvb/dvbconfigdialog.cpp:726
 #, kde-format
