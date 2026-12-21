@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2026-04-29 17:40+0000\n"
 "Last-Translator: Sveinn í Felli <sv1@fellsnet.is>\n"
 "Language-Team: Icelandic\n"
@@ -864,512 +864,512 @@ msgstr "Stöfluð tíðnisvið"
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "Hátt tíðnisvið: %1 MHz til %2 MHz"
 
-#: dvb/dvbepg.cpp:650
+#: dvb/dvbepg.cpp:654
 msgid "Detective"
 msgstr "Rannsókn"
 
-#: dvb/dvbepg.cpp:651
+#: dvb/dvbepg.cpp:655
 msgid "Adventure"
 msgstr "Ævintýri"
 
-#: dvb/dvbepg.cpp:652
+#: dvb/dvbepg.cpp:656
 msgid "Science Fiction"
 msgstr "Vísindaskáldskapur"
 
-#: dvb/dvbepg.cpp:653
+#: dvb/dvbepg.cpp:657
 msgid "Comedy"
 msgstr "Gamanefni"
 
-#: dvb/dvbepg.cpp:654
+#: dvb/dvbepg.cpp:658
 msgid "Soap"
 msgstr "Sápur"
 
-#: dvb/dvbepg.cpp:655
+#: dvb/dvbepg.cpp:659
 msgid "Romance"
 msgstr "Rómantík"
 
-#: dvb/dvbepg.cpp:656 dvb/dvbepg.cpp:707
+#: dvb/dvbepg.cpp:660 dvb/dvbepg.cpp:711
 msgid "Classical"
 msgstr "Klassískt"
 
-#: dvb/dvbepg.cpp:657
+#: dvb/dvbepg.cpp:661
 msgid "Adult"
 msgstr "Fullorðinsefni"
 
-#: dvb/dvbepg.cpp:658 dvb/dvbepg.cpp:793
+#: dvb/dvbepg.cpp:662 dvb/dvbepg.cpp:797
 msgid "User defined"
 msgstr "Skilgreint af notanda"
 
-#: dvb/dvbepg.cpp:663
+#: dvb/dvbepg.cpp:667
 msgid "Weather"
 msgstr "Veður"
 
-#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:681 dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:733
+#: dvb/dvbepg.cpp:668 dvb/dvbepg.cpp:685 dvb/dvbepg.cpp:730 dvb/dvbepg.cpp:737
 msgid "Magazine"
 msgstr "Fréttatengt"
 
-#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:825
+#: dvb/dvbepg.cpp:669 dvb/dvbepg.cpp:829
 msgid "Documentary"
 msgstr "Heimildarmyndir"
 
-#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:861
+#: dvb/dvbepg.cpp:670 dvb/dvbepg.cpp:865
 msgid "Discussion"
 msgstr "Umræður"
 
-#: dvb/dvbepg.cpp:667 dvb/dvbepg.cpp:675 dvb/dvbepg.cpp:691 dvb/dvbepg.cpp:701
-#: dvb/dvbepg.cpp:712 dvb/dvbepg.cpp:728 dvb/dvbepg.cpp:736 dvb/dvbepg.cpp:748
-#: dvb/dvbepg.cpp:760 dvb/dvbepg.cpp:769
+#: dvb/dvbepg.cpp:671 dvb/dvbepg.cpp:679 dvb/dvbepg.cpp:695 dvb/dvbepg.cpp:705
+#: dvb/dvbepg.cpp:716 dvb/dvbepg.cpp:732 dvb/dvbepg.cpp:740 dvb/dvbepg.cpp:752
+#: dvb/dvbepg.cpp:764 dvb/dvbepg.cpp:773
 msgid "User Defined"
 msgstr "Skilgreint af notanda"
 
-#: dvb/dvbepg.cpp:672
+#: dvb/dvbepg.cpp:676
 msgid "Quiz"
 msgstr "Spurningaleikir"
 
-#: dvb/dvbepg.cpp:673 dvb/dvbepg.cpp:803
+#: dvb/dvbepg.cpp:677 dvb/dvbepg.cpp:807
 msgid "Variety"
 msgstr "Skemmtiþáttur"
 
-#: dvb/dvbepg.cpp:674
+#: dvb/dvbepg.cpp:678
 msgid "Talk"
 msgstr "Spjall"
 
-#: dvb/dvbepg.cpp:680
+#: dvb/dvbepg.cpp:684
 msgid "Events"
 msgstr "Atburðir"
 
-#: dvb/dvbepg.cpp:682
+#: dvb/dvbepg.cpp:686
 msgid "Football"
 msgstr "Fótbolti"
 
-#: dvb/dvbepg.cpp:683
+#: dvb/dvbepg.cpp:687
 msgid "Tennis"
 msgstr "Tennis"
 
-#: dvb/dvbepg.cpp:684
+#: dvb/dvbepg.cpp:688
 msgid "Team"
 msgstr "Teymi"
 
-#: dvb/dvbepg.cpp:685
+#: dvb/dvbepg.cpp:689
 msgid "Athletics"
 msgstr "Frjálsíþróttir"
 
-#: dvb/dvbepg.cpp:686
+#: dvb/dvbepg.cpp:690
 msgid "Motor"
 msgstr "Akstursíþróttir"
 
-#: dvb/dvbepg.cpp:687
+#: dvb/dvbepg.cpp:691
 msgid "Water"
 msgstr "Vatnasport"
 
-#: dvb/dvbepg.cpp:688
+#: dvb/dvbepg.cpp:692
 msgid "Winter"
 msgstr "Vetraríþróttir"
 
-#: dvb/dvbepg.cpp:689
+#: dvb/dvbepg.cpp:693
 msgid "Equestrian"
 msgstr "Hestaíþróttir"
 
-#: dvb/dvbepg.cpp:690
+#: dvb/dvbepg.cpp:694
 msgid "Martial"
 msgstr "Bardagaíþróttir"
 
-#: dvb/dvbepg.cpp:696
+#: dvb/dvbepg.cpp:700
 msgid "Preschool"
 msgstr "Leikskóla"
 
-#: dvb/dvbepg.cpp:697
+#: dvb/dvbepg.cpp:701
 msgid "06 to 14"
 msgstr "6 til 14 ára"
 
-#: dvb/dvbepg.cpp:698
+#: dvb/dvbepg.cpp:702
 msgid "10 to 16"
 msgstr "10 til 16 ára"
 
-#: dvb/dvbepg.cpp:699
+#: dvb/dvbepg.cpp:703
 msgid "Educational"
 msgstr "Kennsluefni"
 
-#: dvb/dvbepg.cpp:700
+#: dvb/dvbepg.cpp:704
 msgid "Cartoons"
 msgstr "Teiknimyndir"
 
-#: dvb/dvbepg.cpp:706
+#: dvb/dvbepg.cpp:710
 msgid "Poprock"
 msgstr "Popprokk"
 
-#: dvb/dvbepg.cpp:708
+#: dvb/dvbepg.cpp:712
 msgid "Folk"
 msgstr "Þjóðlagatónlist"
 
-#: dvb/dvbepg.cpp:709
+#: dvb/dvbepg.cpp:713
 msgid "Jazz"
 msgstr "Djass"
 
-#: dvb/dvbepg.cpp:710
+#: dvb/dvbepg.cpp:714
 msgid "Opera"
 msgstr "Ópera"
 
-#: dvb/dvbepg.cpp:711
+#: dvb/dvbepg.cpp:715
 msgid "Ballet"
 msgstr "Ballet"
 
-#: dvb/dvbepg.cpp:717
+#: dvb/dvbepg.cpp:721
 msgid "Performance"
 msgstr "Afköst"
 
-#: dvb/dvbepg.cpp:718
+#: dvb/dvbepg.cpp:722
 msgid "Fine Arts"
 msgstr "Æðri listir"
 
-#: dvb/dvbepg.cpp:719 dvb/dvbepg.cpp:868
+#: dvb/dvbepg.cpp:723 dvb/dvbepg.cpp:872
 msgid "Religion"
 msgstr "Trúarlegt"
 
-#: dvb/dvbepg.cpp:720
+#: dvb/dvbepg.cpp:724
 msgid "Traditional"
 msgstr "Hefðbundið"
 
-#: dvb/dvbepg.cpp:721
+#: dvb/dvbepg.cpp:725
 msgid "Literature"
 msgstr "Bókmenntir"
 
-#: dvb/dvbepg.cpp:722
+#: dvb/dvbepg.cpp:726
 msgid "Cinema"
 msgstr "Kvikmyndir"
 
-#: dvb/dvbepg.cpp:723
+#: dvb/dvbepg.cpp:727
 msgid "Experimental"
 msgstr "Á tilraunastigi"
 
-#: dvb/dvbepg.cpp:724
+#: dvb/dvbepg.cpp:728
 msgid "Press"
 msgstr "Pressan"
 
-#: dvb/dvbepg.cpp:725
+#: dvb/dvbepg.cpp:729
 msgid "New Media"
 msgstr "Nýmiðlun"
 
-#: dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:846
+#: dvb/dvbepg.cpp:731 dvb/dvbepg.cpp:850
 msgid "Fashion"
 msgstr "Tíska"
 
-#: dvb/dvbepg.cpp:734
+#: dvb/dvbepg.cpp:738
 msgid "Advisory"
 msgstr "Flokkun efnis"
 
-#: dvb/dvbepg.cpp:735
+#: dvb/dvbepg.cpp:739
 msgid "People"
 msgstr "Fólk"
 
-#: dvb/dvbepg.cpp:741
+#: dvb/dvbepg.cpp:745
 msgid "Nature"
 msgstr "Náttúra"
 
-#: dvb/dvbepg.cpp:742
+#: dvb/dvbepg.cpp:746
 msgid "Technology"
 msgstr "Tækni"
 
-#: dvb/dvbepg.cpp:743
+#: dvb/dvbepg.cpp:747
 msgid "Medicine"
 msgstr "Læknisfræði"
 
-#: dvb/dvbepg.cpp:744
+#: dvb/dvbepg.cpp:748
 msgid "Foreign"
 msgstr "Erlent"
 
-#: dvb/dvbepg.cpp:745 dvb/dvbepg.cpp:786
+#: dvb/dvbepg.cpp:749 dvb/dvbepg.cpp:790
 msgid "Social"
 msgstr "Félagslegt"
 
-#: dvb/dvbepg.cpp:746
+#: dvb/dvbepg.cpp:750
 msgid "Further"
 msgstr "Frekari"
 
-#: dvb/dvbepg.cpp:747
+#: dvb/dvbepg.cpp:751
 msgid "Language"
 msgstr "Tungumál"
 
-#: dvb/dvbepg.cpp:753 dvb/dvbepg.cpp:849
+#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:853
 msgid "Travel"
 msgstr "Ferðalög"
 
-#: dvb/dvbepg.cpp:754
+#: dvb/dvbepg.cpp:758
 msgid "Handicraft"
 msgstr "Handverk"
 
-#: dvb/dvbepg.cpp:755
+#: dvb/dvbepg.cpp:759
 msgid "Motoring"
 msgstr "Vöktun"
 
-#: dvb/dvbepg.cpp:756
+#: dvb/dvbepg.cpp:760
 msgid "Fitness"
 msgstr "Líkamsrækt"
 
-#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:845
+#: dvb/dvbepg.cpp:761 dvb/dvbepg.cpp:849
 msgid "Cooking"
 msgstr "Matreiðsla"
 
-#: dvb/dvbepg.cpp:758
+#: dvb/dvbepg.cpp:762
 msgid "Shopping"
 msgstr "Verslun"
 
-#: dvb/dvbepg.cpp:759
+#: dvb/dvbepg.cpp:763
 msgid "Gardening"
 msgstr "Garðyrkja"
 
-#: dvb/dvbepg.cpp:764 iso-codes.cpp:125 iso-codes.cpp:155
+#: dvb/dvbepg.cpp:768 iso-codes.cpp:125 iso-codes.cpp:155
 #, kde-format
 msgid "Original Language"
 msgstr "Upprunalegt tungumál"
 
-#: dvb/dvbepg.cpp:765
+#: dvb/dvbepg.cpp:769
 msgid "Black and White "
 msgstr "Svarthvítt "
 
-#: dvb/dvbepg.cpp:766
+#: dvb/dvbepg.cpp:770
 msgid "Unpublished"
 msgstr "Óútgefið"
 
-#: dvb/dvbepg.cpp:767
+#: dvb/dvbepg.cpp:771
 msgid "Live"
 msgstr "Í beinni"
 
-#: dvb/dvbepg.cpp:768
+#: dvb/dvbepg.cpp:772
 msgid "Planostereoscopic"
 msgstr "Flöt-rúmvörpun"
 
-#: dvb/dvbepg.cpp:770
+#: dvb/dvbepg.cpp:774
 msgid "User Defined 1"
 msgstr "Skilgreint af notanda 1"
 
-#: dvb/dvbepg.cpp:771
+#: dvb/dvbepg.cpp:775
 msgid "User Defined 2"
 msgstr "Skilgreint af notanda 2"
 
-#: dvb/dvbepg.cpp:772
+#: dvb/dvbepg.cpp:776
 msgid "User Defined 3"
 msgstr "Skilgreint af notanda 3"
 
-#: dvb/dvbepg.cpp:773
+#: dvb/dvbepg.cpp:777
 msgid "User Defined 4"
 msgstr "Skilgreint af notanda 4"
 
-#: dvb/dvbepg.cpp:778
+#: dvb/dvbepg.cpp:782
 msgid "Undefined"
 msgstr "Óskilgreint"
 
-#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:809
+#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:813
 msgid "Movie"
 msgstr "Kvikmynd"
 
-#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:797 dvb/dvbepg.cpp:823
+#: dvb/dvbepg.cpp:784 dvb/dvbepg.cpp:801 dvb/dvbepg.cpp:827
 msgid "News"
 msgstr "Fréttir"
 
-#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:837
+#: dvb/dvbepg.cpp:785 dvb/dvbepg.cpp:841
 msgid "Show"
 msgstr "Þáttur"
 
-#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:798
+#: dvb/dvbepg.cpp:786 dvb/dvbepg.cpp:802
 msgid "Sports"
 msgstr "Íþróttir"
 
-#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:807
+#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:811
 msgid "Children"
 msgstr "Börn"
 
-#: dvb/dvbepg.cpp:784
+#: dvb/dvbepg.cpp:788
 msgid "Music"
 msgstr "Tónlist"
 
-#: dvb/dvbepg.cpp:785
+#: dvb/dvbepg.cpp:789
 msgid "Culture"
 msgstr "Menning"
 
-#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:799
+#: dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:803
 msgid "Education"
 msgstr "Menntun"
 
-#: dvb/dvbepg.cpp:788
+#: dvb/dvbepg.cpp:792
 msgid "Leisure"
 msgstr "Afþreying"
 
-#: dvb/dvbepg.cpp:789
+#: dvb/dvbepg.cpp:793
 msgid "Special"
 msgstr "Sérstakt"
 
-#: dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:792
+#: dvb/dvbepg.cpp:794 dvb/dvbepg.cpp:795 dvb/dvbepg.cpp:796
 msgid "Reserved"
 msgstr "Frátekið"
 
-#: dvb/dvbepg.cpp:800
+#: dvb/dvbepg.cpp:804
 msgid "Soap opera"
 msgstr "Sápuópera"
 
-#: dvb/dvbepg.cpp:801
+#: dvb/dvbepg.cpp:805
 msgid "Mini-series"
 msgstr "Lítil þáttaröð"
 
-#: dvb/dvbepg.cpp:802
+#: dvb/dvbepg.cpp:806
 msgid "Series"
 msgstr "Þáttaröð"
 
-#: dvb/dvbepg.cpp:804
+#: dvb/dvbepg.cpp:808
 msgid "Reality show"
 msgstr "Raunveruleikaþáttur"
 
-#: dvb/dvbepg.cpp:805
+#: dvb/dvbepg.cpp:809
 msgid "Information"
 msgstr "Upplýsingar"
 
-#: dvb/dvbepg.cpp:806
+#: dvb/dvbepg.cpp:810
 msgid "Comical"
 msgstr "Fyndið"
 
-#: dvb/dvbepg.cpp:808
+#: dvb/dvbepg.cpp:812
 msgid "Erotic"
 msgstr "Erótískt"
 
-#: dvb/dvbepg.cpp:810
+#: dvb/dvbepg.cpp:814
 msgid "Raffle, television sales, prizing"
 msgstr "Sjónvarpsmarkaður, verðsamanburður, sölukynning"
 
-#: dvb/dvbepg.cpp:811
+#: dvb/dvbepg.cpp:815
 msgid "Debate/interview"
 msgstr "Umræður / Viðtöl / Kappræður"
 
-#: dvb/dvbepg.cpp:812
+#: dvb/dvbepg.cpp:816
 msgid "Other"
 msgstr "Annað"
 
-#: dvb/dvbepg.cpp:824
+#: dvb/dvbepg.cpp:828
 msgid "Report"
 msgstr "Rannsóknarblaðamennska"
 
-#: dvb/dvbepg.cpp:826
+#: dvb/dvbepg.cpp:830
 msgid "Biography"
 msgstr "Æviágrip"
 
-#: dvb/dvbepg.cpp:830
+#: dvb/dvbepg.cpp:834
 msgid "Educative"
 msgstr "Uppfræðandi"
 
-#: dvb/dvbepg.cpp:836
+#: dvb/dvbepg.cpp:840
 msgid "Auditorium"
 msgstr "Fyrirlestrar"
 
-#: dvb/dvbepg.cpp:838
+#: dvb/dvbepg.cpp:842
 msgid "Musical"
 msgstr "Söngleikir"
 
-#: dvb/dvbepg.cpp:839
+#: dvb/dvbepg.cpp:843
 msgid "Making of"
 msgstr "Um gerð"
 
-#: dvb/dvbepg.cpp:840
+#: dvb/dvbepg.cpp:844
 msgid "Feminine"
 msgstr "Kvenlegt"
 
-#: dvb/dvbepg.cpp:841
+#: dvb/dvbepg.cpp:845
 msgid "Game show"
 msgstr "Leikir"
 
-#: dvb/dvbepg.cpp:847
+#: dvb/dvbepg.cpp:851
 msgid "Country"
 msgstr "Land"
 
-#: dvb/dvbepg.cpp:848
+#: dvb/dvbepg.cpp:852
 msgid "Health"
 msgstr "Heilsa"
 
-#: dvb/dvbepg.cpp:856
+#: dvb/dvbepg.cpp:860
 msgid "Raffle"
 msgstr "Hlutavelta"
 
-#: dvb/dvbepg.cpp:857
+#: dvb/dvbepg.cpp:861
 msgid "Television sales"
 msgstr "Sjónvarpsmarkaður"
 
-#: dvb/dvbepg.cpp:858
+#: dvb/dvbepg.cpp:862
 msgid "Prizing"
 msgstr "Sölukynning"
 
-#: dvb/dvbepg.cpp:862
+#: dvb/dvbepg.cpp:866
 msgid "Interview"
 msgstr "Viðtöl"
 
-#: dvb/dvbepg.cpp:865
+#: dvb/dvbepg.cpp:869
 msgid "Adult cartoon"
 msgstr "Teiknað fullorðinsefni"
 
-#: dvb/dvbepg.cpp:866
+#: dvb/dvbepg.cpp:870
 msgid "Interactive"
 msgstr "Gagnvirkt"
 
-#: dvb/dvbepg.cpp:867
+#: dvb/dvbepg.cpp:871
 msgid "Policy"
 msgstr "Stefnumótun"
 
-#: dvb/dvbepg.cpp:900
+#: dvb/dvbepg.cpp:904
 #, no-c-format, kde-format
 msgid "Genre: %1"
 msgstr "Stíll: %1"
 
-#: dvb/dvbepg.cpp:907
+#: dvb/dvbepg.cpp:911
 msgid "reserved"
 msgstr "frátekið"
 
-#: dvb/dvbepg.cpp:908
+#: dvb/dvbepg.cpp:912
 msgid "all audiences"
 msgstr "allir aldurshópar"
 
-#: dvb/dvbepg.cpp:909
+#: dvb/dvbepg.cpp:913
 msgid "10 years"
 msgstr "10 ára"
 
-#: dvb/dvbepg.cpp:910
+#: dvb/dvbepg.cpp:914
 msgid "12 years"
 msgstr "12 ára"
 
-#: dvb/dvbepg.cpp:911
+#: dvb/dvbepg.cpp:915
 msgid "14 years"
 msgstr "14 ára"
 
-#: dvb/dvbepg.cpp:912
+#: dvb/dvbepg.cpp:916
 msgid "16 years"
 msgstr "16 ára"
 
-#: dvb/dvbepg.cpp:913
+#: dvb/dvbepg.cpp:917
 msgid "18 years"
 msgstr "18 ára"
 
-#: dvb/dvbepg.cpp:936
+#: dvb/dvbepg.cpp:940
 #, no-c-format, kde-format
 msgid "Country %1: not rated\n"
 msgstr "Land %1: engin einkunn\n"
 
-#: dvb/dvbepg.cpp:948
+#: dvb/dvbepg.cpp:952
 #, kde-format
 msgid "violence / "
 msgstr "ofbeldi / "
 
-#: dvb/dvbepg.cpp:950
+#: dvb/dvbepg.cpp:954
 #, kde-format
 msgid "sex / "
 msgstr "kynlíf / "
 
-#: dvb/dvbepg.cpp:952
+#: dvb/dvbepg.cpp:956
 #, kde-format
 msgid "drugs / "
 msgstr "eiturlyf / "
 
-#: dvb/dvbepg.cpp:960
+#: dvb/dvbepg.cpp:964
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2%3\n"
 msgstr "Land %1: einkunn: %2%3\n"
 
-#: dvb/dvbepg.cpp:963
+#: dvb/dvbepg.cpp:967
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2 years.\n"
 msgstr "Country %1: einkunn: %2 ára.\n"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2026-12-19 08:32+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -874,512 +874,512 @@ msgstr "Večpasovno"
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "Visoko območje: %1 MHz do %2 MHz"
 
-#: dvb/dvbepg.cpp:650
+#: dvb/dvbepg.cpp:654
 msgid "Detective"
 msgstr "Detektivke"
 
-#: dvb/dvbepg.cpp:651
+#: dvb/dvbepg.cpp:655
 msgid "Adventure"
 msgstr "Pustolovščine"
 
-#: dvb/dvbepg.cpp:652
+#: dvb/dvbepg.cpp:656
 msgid "Science Fiction"
 msgstr "Znanstvena fantastika"
 
-#: dvb/dvbepg.cpp:653
+#: dvb/dvbepg.cpp:657
 msgid "Comedy"
 msgstr "Komedije"
 
-#: dvb/dvbepg.cpp:654
+#: dvb/dvbepg.cpp:658
 msgid "Soap"
 msgstr "Limonadnice"
 
-#: dvb/dvbepg.cpp:655
+#: dvb/dvbepg.cpp:659
 msgid "Romance"
 msgstr "Romantika"
 
-#: dvb/dvbepg.cpp:656 dvb/dvbepg.cpp:707
+#: dvb/dvbepg.cpp:660 dvb/dvbepg.cpp:711
 msgid "Classical"
 msgstr "Klasika"
 
-#: dvb/dvbepg.cpp:657
+#: dvb/dvbepg.cpp:661
 msgid "Adult"
 msgstr "Za odrasle"
 
-#: dvb/dvbepg.cpp:658 dvb/dvbepg.cpp:793
+#: dvb/dvbepg.cpp:662 dvb/dvbepg.cpp:797
 msgid "User defined"
 msgstr "Uporabniško določeno"
 
-#: dvb/dvbepg.cpp:663
+#: dvb/dvbepg.cpp:667
 msgid "Weather"
 msgstr "Vreme"
 
-#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:681 dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:733
+#: dvb/dvbepg.cpp:668 dvb/dvbepg.cpp:685 dvb/dvbepg.cpp:730 dvb/dvbepg.cpp:737
 msgid "Magazine"
 msgstr "Revija"
 
-#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:825
+#: dvb/dvbepg.cpp:669 dvb/dvbepg.cpp:829
 msgid "Documentary"
 msgstr "Dokumentarec"
 
-#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:861
+#: dvb/dvbepg.cpp:670 dvb/dvbepg.cpp:865
 msgid "Discussion"
 msgstr "Razprava"
 
-#: dvb/dvbepg.cpp:667 dvb/dvbepg.cpp:675 dvb/dvbepg.cpp:691 dvb/dvbepg.cpp:701
-#: dvb/dvbepg.cpp:712 dvb/dvbepg.cpp:728 dvb/dvbepg.cpp:736 dvb/dvbepg.cpp:748
-#: dvb/dvbepg.cpp:760 dvb/dvbepg.cpp:769
+#: dvb/dvbepg.cpp:671 dvb/dvbepg.cpp:679 dvb/dvbepg.cpp:695 dvb/dvbepg.cpp:705
+#: dvb/dvbepg.cpp:716 dvb/dvbepg.cpp:732 dvb/dvbepg.cpp:740 dvb/dvbepg.cpp:752
+#: dvb/dvbepg.cpp:764 dvb/dvbepg.cpp:773
 msgid "User Defined"
 msgstr "Uporabniško določeno"
 
-#: dvb/dvbepg.cpp:672
+#: dvb/dvbepg.cpp:676
 msgid "Quiz"
 msgstr "Kviz"
 
-#: dvb/dvbepg.cpp:673 dvb/dvbepg.cpp:803
+#: dvb/dvbepg.cpp:677 dvb/dvbepg.cpp:807
 msgid "Variety"
 msgstr "Raznoliko"
 
-#: dvb/dvbepg.cpp:674
+#: dvb/dvbepg.cpp:678
 msgid "Talk"
 msgstr "Klepet"
 
-#: dvb/dvbepg.cpp:680
+#: dvb/dvbepg.cpp:684
 msgid "Events"
 msgstr "Dogodki"
 
-#: dvb/dvbepg.cpp:682
+#: dvb/dvbepg.cpp:686
 msgid "Football"
 msgstr "Nogomet"
 
-#: dvb/dvbepg.cpp:683
+#: dvb/dvbepg.cpp:687
 msgid "Tennis"
 msgstr "Tenis"
 
-#: dvb/dvbepg.cpp:684
+#: dvb/dvbepg.cpp:688
 msgid "Team"
 msgstr "Ekipa"
 
-#: dvb/dvbepg.cpp:685
+#: dvb/dvbepg.cpp:689
 msgid "Athletics"
 msgstr "Atletika"
 
-#: dvb/dvbepg.cpp:686
+#: dvb/dvbepg.cpp:690
 msgid "Motor"
 msgstr "Motor"
 
-#: dvb/dvbepg.cpp:687
+#: dvb/dvbepg.cpp:691
 msgid "Water"
 msgstr "Voda"
 
-#: dvb/dvbepg.cpp:688
+#: dvb/dvbepg.cpp:692
 msgid "Winter"
 msgstr "Zima"
 
-#: dvb/dvbepg.cpp:689
+#: dvb/dvbepg.cpp:693
 msgid "Equestrian"
 msgstr "Konjeništvo"
 
-#: dvb/dvbepg.cpp:690
+#: dvb/dvbepg.cpp:694
 msgid "Martial"
 msgstr "Borbe"
 
-#: dvb/dvbepg.cpp:696
+#: dvb/dvbepg.cpp:700
 msgid "Preschool"
 msgstr "Predšolsko"
 
-#: dvb/dvbepg.cpp:697
+#: dvb/dvbepg.cpp:701
 msgid "06 to 14"
 msgstr "6 do 14"
 
-#: dvb/dvbepg.cpp:698
+#: dvb/dvbepg.cpp:702
 msgid "10 to 16"
 msgstr "10 do 16"
 
-#: dvb/dvbepg.cpp:699
+#: dvb/dvbepg.cpp:703
 msgid "Educational"
 msgstr "Izobraževanje"
 
-#: dvb/dvbepg.cpp:700
+#: dvb/dvbepg.cpp:704
 msgid "Cartoons"
 msgstr "Risanke"
 
-#: dvb/dvbepg.cpp:706
+#: dvb/dvbepg.cpp:710
 msgid "Poprock"
 msgstr "Pop/rock"
 
-#: dvb/dvbepg.cpp:708
+#: dvb/dvbepg.cpp:712
 msgid "Folk"
 msgstr "Folk"
 
-#: dvb/dvbepg.cpp:709
+#: dvb/dvbepg.cpp:713
 msgid "Jazz"
 msgstr "Jazz"
 
-#: dvb/dvbepg.cpp:710
+#: dvb/dvbepg.cpp:714
 msgid "Opera"
 msgstr "Opera"
 
-#: dvb/dvbepg.cpp:711
+#: dvb/dvbepg.cpp:715
 msgid "Ballet"
 msgstr "Balet"
 
-#: dvb/dvbepg.cpp:717
+#: dvb/dvbepg.cpp:721
 msgid "Performance"
 msgstr "Izvedba"
 
-#: dvb/dvbepg.cpp:718
+#: dvb/dvbepg.cpp:722
 msgid "Fine Arts"
 msgstr "Umetnost"
 
-#: dvb/dvbepg.cpp:719 dvb/dvbepg.cpp:868
+#: dvb/dvbepg.cpp:723 dvb/dvbepg.cpp:872
 msgid "Religion"
 msgstr "Vera"
 
-#: dvb/dvbepg.cpp:720
+#: dvb/dvbepg.cpp:724
 msgid "Traditional"
 msgstr "Tradicionalno"
 
-#: dvb/dvbepg.cpp:721
+#: dvb/dvbepg.cpp:725
 msgid "Literature"
 msgstr "Literatura"
 
-#: dvb/dvbepg.cpp:722
+#: dvb/dvbepg.cpp:726
 msgid "Cinema"
 msgstr "Kino"
 
-#: dvb/dvbepg.cpp:723
+#: dvb/dvbepg.cpp:727
 msgid "Experimental"
 msgstr "Poskusno"
 
-#: dvb/dvbepg.cpp:724
+#: dvb/dvbepg.cpp:728
 msgid "Press"
 msgstr "Tisk"
 
-#: dvb/dvbepg.cpp:725
+#: dvb/dvbepg.cpp:729
 msgid "New Media"
 msgstr "Novi mediji"
 
-#: dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:846
+#: dvb/dvbepg.cpp:731 dvb/dvbepg.cpp:850
 msgid "Fashion"
 msgstr "Moda"
 
-#: dvb/dvbepg.cpp:734
+#: dvb/dvbepg.cpp:738
 msgid "Advisory"
 msgstr "Svetovanje"
 
-#: dvb/dvbepg.cpp:735
+#: dvb/dvbepg.cpp:739
 msgid "People"
 msgstr "Ljudje"
 
-#: dvb/dvbepg.cpp:741
+#: dvb/dvbepg.cpp:745
 msgid "Nature"
 msgstr "Narava"
 
-#: dvb/dvbepg.cpp:742
+#: dvb/dvbepg.cpp:746
 msgid "Technology"
 msgstr "Tehnologija"
 
-#: dvb/dvbepg.cpp:743
+#: dvb/dvbepg.cpp:747
 msgid "Medicine"
 msgstr "Zdravstvo"
 
-#: dvb/dvbepg.cpp:744
+#: dvb/dvbepg.cpp:748
 msgid "Foreign"
 msgstr "Tuje"
 
-#: dvb/dvbepg.cpp:745 dvb/dvbepg.cpp:786
+#: dvb/dvbepg.cpp:749 dvb/dvbepg.cpp:790
 msgid "Social"
 msgstr "Družabno"
 
-#: dvb/dvbepg.cpp:746
+#: dvb/dvbepg.cpp:750
 msgid "Further"
 msgstr "Nadaljnje"
 
-#: dvb/dvbepg.cpp:747
+#: dvb/dvbepg.cpp:751
 msgid "Language"
 msgstr "Jezik"
 
-#: dvb/dvbepg.cpp:753 dvb/dvbepg.cpp:849
+#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:853
 msgid "Travel"
 msgstr "Potovanje"
 
-#: dvb/dvbepg.cpp:754
+#: dvb/dvbepg.cpp:758
 msgid "Handicraft"
 msgstr "Ročna dela"
 
-#: dvb/dvbepg.cpp:755
+#: dvb/dvbepg.cpp:759
 msgid "Motoring"
 msgstr "Avtomobilizem"
 
-#: dvb/dvbepg.cpp:756
+#: dvb/dvbepg.cpp:760
 msgid "Fitness"
 msgstr "Fitnes"
 
-#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:845
+#: dvb/dvbepg.cpp:761 dvb/dvbepg.cpp:849
 msgid "Cooking"
 msgstr "Kuhanje"
 
-#: dvb/dvbepg.cpp:758
+#: dvb/dvbepg.cpp:762
 msgid "Shopping"
 msgstr "Nakupovanje"
 
-#: dvb/dvbepg.cpp:759
+#: dvb/dvbepg.cpp:763
 msgid "Gardening"
 msgstr "Vrtnarjenje"
 
-#: dvb/dvbepg.cpp:764 iso-codes.cpp:125 iso-codes.cpp:155
+#: dvb/dvbepg.cpp:768 iso-codes.cpp:125 iso-codes.cpp:155
 #, kde-format
 msgid "Original Language"
 msgstr "Izvorni jezik"
 
-#: dvb/dvbepg.cpp:765
+#: dvb/dvbepg.cpp:769
 msgid "Black and White "
 msgstr "Črno-belo "
 
-#: dvb/dvbepg.cpp:766
+#: dvb/dvbepg.cpp:770
 msgid "Unpublished"
 msgstr "Neobjavljeno"
 
-#: dvb/dvbepg.cpp:767
+#: dvb/dvbepg.cpp:771
 msgid "Live"
 msgstr "V živo"
 
-#: dvb/dvbepg.cpp:768
+#: dvb/dvbepg.cpp:772
 msgid "Planostereoscopic"
 msgstr "Planostereoskopsko"
 
-#: dvb/dvbepg.cpp:770
+#: dvb/dvbepg.cpp:774
 msgid "User Defined 1"
 msgstr "Uporabniško določeno 1"
 
-#: dvb/dvbepg.cpp:771
+#: dvb/dvbepg.cpp:775
 msgid "User Defined 2"
 msgstr "Uporabniško določeno 2"
 
-#: dvb/dvbepg.cpp:772
+#: dvb/dvbepg.cpp:776
 msgid "User Defined 3"
 msgstr "Uporabniško določeno 3"
 
-#: dvb/dvbepg.cpp:773
+#: dvb/dvbepg.cpp:777
 msgid "User Defined 4"
 msgstr "Uporabniško določeno 4"
 
-#: dvb/dvbepg.cpp:778
+#: dvb/dvbepg.cpp:782
 msgid "Undefined"
 msgstr "Nedoločeno"
 
-#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:809
+#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:813
 msgid "Movie"
 msgstr "Film"
 
-#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:797 dvb/dvbepg.cpp:823
+#: dvb/dvbepg.cpp:784 dvb/dvbepg.cpp:801 dvb/dvbepg.cpp:827
 msgid "News"
 msgstr "Novice"
 
-#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:837
+#: dvb/dvbepg.cpp:785 dvb/dvbepg.cpp:841
 msgid "Show"
 msgstr "Predstava"
 
-#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:798
+#: dvb/dvbepg.cpp:786 dvb/dvbepg.cpp:802
 msgid "Sports"
 msgstr "Šport"
 
-#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:807
+#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:811
 msgid "Children"
 msgstr "Otroci"
 
-#: dvb/dvbepg.cpp:784
+#: dvb/dvbepg.cpp:788
 msgid "Music"
 msgstr "Glasba"
 
-#: dvb/dvbepg.cpp:785
+#: dvb/dvbepg.cpp:789
 msgid "Culture"
 msgstr "Kultura"
 
-#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:799
+#: dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:803
 msgid "Education"
 msgstr "Izobraževanje"
 
-#: dvb/dvbepg.cpp:788
+#: dvb/dvbepg.cpp:792
 msgid "Leisure"
 msgstr "Prosti čas"
 
-#: dvb/dvbepg.cpp:789
+#: dvb/dvbepg.cpp:793
 msgid "Special"
 msgstr "Posebno"
 
-#: dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:792
+#: dvb/dvbepg.cpp:794 dvb/dvbepg.cpp:795 dvb/dvbepg.cpp:796
 msgid "Reserved"
 msgstr "Rezervirano"
 
-#: dvb/dvbepg.cpp:800
+#: dvb/dvbepg.cpp:804
 msgid "Soap opera"
 msgstr "Limonadnica"
 
-#: dvb/dvbepg.cpp:801
+#: dvb/dvbepg.cpp:805
 msgid "Mini-series"
 msgstr "Mini serija"
 
-#: dvb/dvbepg.cpp:802
+#: dvb/dvbepg.cpp:806
 msgid "Series"
 msgstr "Serija"
 
-#: dvb/dvbepg.cpp:804
+#: dvb/dvbepg.cpp:808
 msgid "Reality show"
 msgstr "Resničnostni šov"
 
-#: dvb/dvbepg.cpp:805
+#: dvb/dvbepg.cpp:809
 msgid "Information"
 msgstr "Informacije"
 
-#: dvb/dvbepg.cpp:806
+#: dvb/dvbepg.cpp:810
 msgid "Comical"
 msgstr "Komedija"
 
-#: dvb/dvbepg.cpp:808
+#: dvb/dvbepg.cpp:812
 msgid "Erotic"
 msgstr "Erotika"
 
-#: dvb/dvbepg.cpp:810
+#: dvb/dvbepg.cpp:814
 msgid "Raffle, television sales, prizing"
 msgstr "Žrebanja, prodaje, nagrajevanje"
 
-#: dvb/dvbepg.cpp:811
+#: dvb/dvbepg.cpp:815
 msgid "Debate/interview"
 msgstr "Razprave/intervjuji"
 
-#: dvb/dvbepg.cpp:812
+#: dvb/dvbepg.cpp:816
 msgid "Other"
 msgstr "Drugo"
 
-#: dvb/dvbepg.cpp:824
+#: dvb/dvbepg.cpp:828
 msgid "Report"
 msgstr "Poročilo"
 
-#: dvb/dvbepg.cpp:826
+#: dvb/dvbepg.cpp:830
 msgid "Biography"
 msgstr "Biografija"
 
-#: dvb/dvbepg.cpp:830
+#: dvb/dvbepg.cpp:834
 msgid "Educative"
 msgstr "Izobraževanje"
 
-#: dvb/dvbepg.cpp:836
+#: dvb/dvbepg.cpp:840
 msgid "Auditorium"
 msgstr "Dvorana"
 
-#: dvb/dvbepg.cpp:838
+#: dvb/dvbepg.cpp:842
 msgid "Musical"
 msgstr "Glasba"
 
-#: dvb/dvbepg.cpp:839
+#: dvb/dvbepg.cpp:843
 msgid "Making of"
 msgstr "Izdelava"
 
-#: dvb/dvbepg.cpp:840
+#: dvb/dvbepg.cpp:844
 msgid "Feminine"
 msgstr "Ženski spol"
 
-#: dvb/dvbepg.cpp:841
+#: dvb/dvbepg.cpp:845
 msgid "Game show"
 msgstr "TV igre"
 
-#: dvb/dvbepg.cpp:847
+#: dvb/dvbepg.cpp:851
 msgid "Country"
 msgstr "Država"
 
-#: dvb/dvbepg.cpp:848
+#: dvb/dvbepg.cpp:852
 msgid "Health"
 msgstr "Zdravje"
 
-#: dvb/dvbepg.cpp:856
+#: dvb/dvbepg.cpp:860
 msgid "Raffle"
 msgstr "Žrebanje"
 
-#: dvb/dvbepg.cpp:857
+#: dvb/dvbepg.cpp:861
 msgid "Television sales"
 msgstr "Prodaje"
 
-#: dvb/dvbepg.cpp:858
+#: dvb/dvbepg.cpp:862
 msgid "Prizing"
 msgstr "Nagrajevanje"
 
-#: dvb/dvbepg.cpp:862
+#: dvb/dvbepg.cpp:866
 msgid "Interview"
 msgstr "Intervju"
 
-#: dvb/dvbepg.cpp:865
+#: dvb/dvbepg.cpp:869
 msgid "Adult cartoon"
 msgstr "Risanka za odrasle"
 
-#: dvb/dvbepg.cpp:866
+#: dvb/dvbepg.cpp:870
 msgid "Interactive"
 msgstr "Vzajemno"
 
-#: dvb/dvbepg.cpp:867
+#: dvb/dvbepg.cpp:871
 msgid "Policy"
 msgstr "Pravilnik"
 
-#: dvb/dvbepg.cpp:900
+#: dvb/dvbepg.cpp:904
 #, no-c-format, kde-format
 msgid "Genre: %1"
 msgstr "Zvrst: %1"
 
-#: dvb/dvbepg.cpp:907
+#: dvb/dvbepg.cpp:911
 msgid "reserved"
 msgstr "rezervirano"
 
-#: dvb/dvbepg.cpp:908
+#: dvb/dvbepg.cpp:912
 msgid "all audiences"
 msgstr "vso občinstvo"
 
-#: dvb/dvbepg.cpp:909
+#: dvb/dvbepg.cpp:913
 msgid "10 years"
 msgstr "10 let"
 
-#: dvb/dvbepg.cpp:910
+#: dvb/dvbepg.cpp:914
 msgid "12 years"
 msgstr "12 let"
 
-#: dvb/dvbepg.cpp:911
+#: dvb/dvbepg.cpp:915
 msgid "14 years"
 msgstr "14 let"
 
-#: dvb/dvbepg.cpp:912
+#: dvb/dvbepg.cpp:916
 msgid "16 years"
 msgstr "16 let"
 
-#: dvb/dvbepg.cpp:913
+#: dvb/dvbepg.cpp:917
 msgid "18 years"
 msgstr "18 let"
 
-#: dvb/dvbepg.cpp:936
+#: dvb/dvbepg.cpp:940
 #, no-c-format, kde-format
 msgid "Country %1: not rated\n"
 msgstr "Država %1: brez ocene\n"
 
-#: dvb/dvbepg.cpp:948
+#: dvb/dvbepg.cpp:952
 #, kde-format
 msgid "violence / "
 msgstr "nasilje / "
 
-#: dvb/dvbepg.cpp:950
+#: dvb/dvbepg.cpp:954
 #, kde-format
 msgid "sex / "
 msgstr "spolnost / "
 
-#: dvb/dvbepg.cpp:952
+#: dvb/dvbepg.cpp:956
 #, kde-format
 msgid "drugs / "
 msgstr "droge / "
 
-#: dvb/dvbepg.cpp:960
+#: dvb/dvbepg.cpp:964
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2%3\n"
 msgstr "Država %1: ocena: %2%3\n"
 
-#: dvb/dvbepg.cpp:963
+#: dvb/dvbepg.cpp:967
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2 years.\n"
 msgstr "Država %1: ocena: %2 let.\n"

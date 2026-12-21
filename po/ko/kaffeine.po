@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
 "PO-Revision-Date: 2023-07-23 23:20+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -868,524 +868,524 @@ msgid "High range: %1 MHz to %2 MHz"
 msgstr "고주파 대역: %1 MHz - %2 MHz"
 
 # TV 프로그램 장르: Movie/Drama
-#: dvb/dvbepg.cpp:650
+#: dvb/dvbepg.cpp:654
 msgid "Detective"
 msgstr "탐정물"
 
-#: dvb/dvbepg.cpp:651
+#: dvb/dvbepg.cpp:655
 msgid "Adventure"
 msgstr "어드벤처"
 
-#: dvb/dvbepg.cpp:652
+#: dvb/dvbepg.cpp:656
 msgid "Science Fiction"
 msgstr "공상 과학"
 
-#: dvb/dvbepg.cpp:653
+#: dvb/dvbepg.cpp:657
 msgid "Comedy"
 msgstr "코미디"
 
-#: dvb/dvbepg.cpp:654
+#: dvb/dvbepg.cpp:658
 msgid "Soap"
 msgstr "연속극"
 
-#: dvb/dvbepg.cpp:655
+#: dvb/dvbepg.cpp:659
 msgid "Romance"
 msgstr "로맨스"
 
-#: dvb/dvbepg.cpp:656 dvb/dvbepg.cpp:707
+#: dvb/dvbepg.cpp:660 dvb/dvbepg.cpp:711
 msgid "Classical"
 msgstr "클래식"
 
-#: dvb/dvbepg.cpp:657
+#: dvb/dvbepg.cpp:661
 msgid "Adult"
 msgstr "성인"
 
-#: dvb/dvbepg.cpp:658 dvb/dvbepg.cpp:793
+#: dvb/dvbepg.cpp:662 dvb/dvbepg.cpp:797
 msgid "User defined"
 msgstr "사용자 정의"
 
 # TV 프로그램 장르: News/Current affairs
-#: dvb/dvbepg.cpp:663
+#: dvb/dvbepg.cpp:667
 msgid "Weather"
 msgstr "일기 예보"
 
-#: dvb/dvbepg.cpp:664 dvb/dvbepg.cpp:681 dvb/dvbepg.cpp:726 dvb/dvbepg.cpp:733
+#: dvb/dvbepg.cpp:668 dvb/dvbepg.cpp:685 dvb/dvbepg.cpp:730 dvb/dvbepg.cpp:737
 msgid "Magazine"
 msgstr "매거진"
 
-#: dvb/dvbepg.cpp:665 dvb/dvbepg.cpp:825
+#: dvb/dvbepg.cpp:669 dvb/dvbepg.cpp:829
 msgid "Documentary"
 msgstr "다큐멘터리"
 
-#: dvb/dvbepg.cpp:666 dvb/dvbepg.cpp:861
+#: dvb/dvbepg.cpp:670 dvb/dvbepg.cpp:865
 msgid "Discussion"
 msgstr "토론"
 
-#: dvb/dvbepg.cpp:667 dvb/dvbepg.cpp:675 dvb/dvbepg.cpp:691 dvb/dvbepg.cpp:701
-#: dvb/dvbepg.cpp:712 dvb/dvbepg.cpp:728 dvb/dvbepg.cpp:736 dvb/dvbepg.cpp:748
-#: dvb/dvbepg.cpp:760 dvb/dvbepg.cpp:769
+#: dvb/dvbepg.cpp:671 dvb/dvbepg.cpp:679 dvb/dvbepg.cpp:695 dvb/dvbepg.cpp:705
+#: dvb/dvbepg.cpp:716 dvb/dvbepg.cpp:732 dvb/dvbepg.cpp:740 dvb/dvbepg.cpp:752
+#: dvb/dvbepg.cpp:764 dvb/dvbepg.cpp:773
 msgid "User Defined"
 msgstr "사용자 정의"
 
 # TV 프로그램 장르: Show/Game show
-#: dvb/dvbepg.cpp:672
+#: dvb/dvbepg.cpp:676
 msgid "Quiz"
 msgstr "퀴즈"
 
-#: dvb/dvbepg.cpp:673 dvb/dvbepg.cpp:803
+#: dvb/dvbepg.cpp:677 dvb/dvbepg.cpp:807
 msgid "Variety"
 msgstr "버라이어티"
 
-#: dvb/dvbepg.cpp:674
+#: dvb/dvbepg.cpp:678
 msgid "Talk"
 msgstr "토크쇼"
 
 # TV 프로그램 장르: Sports
-#: dvb/dvbepg.cpp:680
+#: dvb/dvbepg.cpp:684
 msgid "Events"
 msgstr "이벤트"
 
-#: dvb/dvbepg.cpp:682
+#: dvb/dvbepg.cpp:686
 msgid "Football"
 msgstr "축구"
 
-#: dvb/dvbepg.cpp:683
+#: dvb/dvbepg.cpp:687
 msgid "Tennis"
 msgstr "테니스"
 
-#: dvb/dvbepg.cpp:684
+#: dvb/dvbepg.cpp:688
 msgid "Team"
 msgstr "팀 스포츠"
 
-#: dvb/dvbepg.cpp:685
+#: dvb/dvbepg.cpp:689
 msgid "Athletics"
 msgstr "육상"
 
-#: dvb/dvbepg.cpp:686
+#: dvb/dvbepg.cpp:690
 msgid "Motor"
 msgstr "모터 스포츠"
 
-#: dvb/dvbepg.cpp:687
+#: dvb/dvbepg.cpp:691
 msgid "Water"
 msgstr "수상 경기"
 
-#: dvb/dvbepg.cpp:688
+#: dvb/dvbepg.cpp:692
 msgid "Winter"
 msgstr "동계 스포츠"
 
-#: dvb/dvbepg.cpp:689
+#: dvb/dvbepg.cpp:693
 msgid "Equestrian"
 msgstr "승마"
 
-#: dvb/dvbepg.cpp:690
+#: dvb/dvbepg.cpp:694
 msgid "Martial"
 msgstr "무도"
 
 # TV 프로그램 장르: Children's/Youth
-#: dvb/dvbepg.cpp:696
+#: dvb/dvbepg.cpp:700
 msgid "Preschool"
 msgstr "미취학 아동"
 
-#: dvb/dvbepg.cpp:697
+#: dvb/dvbepg.cpp:701
 msgid "06 to 14"
 msgstr "만 6세부터 14세까지"
 
-#: dvb/dvbepg.cpp:698
+#: dvb/dvbepg.cpp:702
 msgid "10 to 16"
 msgstr "만 10세부터 16세까지"
 
-#: dvb/dvbepg.cpp:699
+#: dvb/dvbepg.cpp:703
 msgid "Educational"
 msgstr "교육"
 
-#: dvb/dvbepg.cpp:700
+#: dvb/dvbepg.cpp:704
 msgid "Cartoons"
 msgstr "만화"
 
 # TV 프로그램 장르: Music/Ballet/Dance
-#: dvb/dvbepg.cpp:706
+#: dvb/dvbepg.cpp:710
 msgid "Poprock"
 msgstr "팝/록"
 
-#: dvb/dvbepg.cpp:708
+#: dvb/dvbepg.cpp:712
 msgid "Folk"
 msgstr "포크"
 
-#: dvb/dvbepg.cpp:709
+#: dvb/dvbepg.cpp:713
 msgid "Jazz"
 msgstr "재즈"
 
-#: dvb/dvbepg.cpp:710
+#: dvb/dvbepg.cpp:714
 msgid "Opera"
 msgstr "오페라"
 
-#: dvb/dvbepg.cpp:711
+#: dvb/dvbepg.cpp:715
 msgid "Ballet"
 msgstr "발레"
 
 # TV 프로그램 장르: Arts/Culture
-#: dvb/dvbepg.cpp:717
+#: dvb/dvbepg.cpp:721
 msgid "Performance"
 msgstr "공연"
 
-#: dvb/dvbepg.cpp:718
+#: dvb/dvbepg.cpp:722
 msgid "Fine Arts"
 msgstr "예술"
 
-#: dvb/dvbepg.cpp:719 dvb/dvbepg.cpp:868
+#: dvb/dvbepg.cpp:723 dvb/dvbepg.cpp:872
 msgid "Religion"
 msgstr "종교"
 
-#: dvb/dvbepg.cpp:720
+#: dvb/dvbepg.cpp:724
 msgid "Traditional"
 msgstr "전통"
 
-#: dvb/dvbepg.cpp:721
+#: dvb/dvbepg.cpp:725
 msgid "Literature"
 msgstr "문학"
 
-#: dvb/dvbepg.cpp:722
+#: dvb/dvbepg.cpp:726
 msgid "Cinema"
 msgstr "영화"
 
-#: dvb/dvbepg.cpp:723
+#: dvb/dvbepg.cpp:727
 msgid "Experimental"
 msgstr "실험적"
 
-#: dvb/dvbepg.cpp:724
+#: dvb/dvbepg.cpp:728
 msgid "Press"
 msgstr "언론"
 
-#: dvb/dvbepg.cpp:725
+#: dvb/dvbepg.cpp:729
 msgid "New Media"
 msgstr "뉴미디어"
 
-#: dvb/dvbepg.cpp:727 dvb/dvbepg.cpp:846
+#: dvb/dvbepg.cpp:731 dvb/dvbepg.cpp:850
 msgid "Fashion"
 msgstr "패션"
 
 # TV 프로그램 장르: Social/Political/Economics
-#: dvb/dvbepg.cpp:734
+#: dvb/dvbepg.cpp:738
 msgid "Advisory"
 msgstr "참조"
 
-#: dvb/dvbepg.cpp:735
+#: dvb/dvbepg.cpp:739
 msgid "People"
 msgstr "사람"
 
 # TV 프로그램 장르: Education/Science/Factual
-#: dvb/dvbepg.cpp:741
+#: dvb/dvbepg.cpp:745
 msgid "Nature"
 msgstr "자연"
 
-#: dvb/dvbepg.cpp:742
+#: dvb/dvbepg.cpp:746
 msgid "Technology"
 msgstr "기술"
 
-#: dvb/dvbepg.cpp:743
+#: dvb/dvbepg.cpp:747
 msgid "Medicine"
 msgstr "의약"
 
-#: dvb/dvbepg.cpp:744
+#: dvb/dvbepg.cpp:748
 msgid "Foreign"
 msgstr "외국"
 
-#: dvb/dvbepg.cpp:745 dvb/dvbepg.cpp:786
+#: dvb/dvbepg.cpp:749 dvb/dvbepg.cpp:790
 msgid "Social"
 msgstr "사회"
 
-#: dvb/dvbepg.cpp:746
+#: dvb/dvbepg.cpp:750
 msgid "Further"
 msgstr "추가"
 
-#: dvb/dvbepg.cpp:747
+#: dvb/dvbepg.cpp:751
 msgid "Language"
 msgstr "언어"
 
 # TV 프로그램 장르: Leisure/Hobbies
-#: dvb/dvbepg.cpp:753 dvb/dvbepg.cpp:849
+#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:853
 msgid "Travel"
 msgstr "여행"
 
-#: dvb/dvbepg.cpp:754
+#: dvb/dvbepg.cpp:758
 msgid "Handicraft"
 msgstr "수공예"
 
-#: dvb/dvbepg.cpp:755
+#: dvb/dvbepg.cpp:759
 msgid "Motoring"
 msgstr "자동차"
 
-#: dvb/dvbepg.cpp:756
+#: dvb/dvbepg.cpp:760
 msgid "Fitness"
 msgstr "체력 단련"
 
-#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:845
+#: dvb/dvbepg.cpp:761 dvb/dvbepg.cpp:849
 msgid "Cooking"
 msgstr "요리"
 
-#: dvb/dvbepg.cpp:758
+#: dvb/dvbepg.cpp:762
 msgid "Shopping"
 msgstr "쇼핑"
 
-#: dvb/dvbepg.cpp:759
+#: dvb/dvbepg.cpp:763
 msgid "Gardening"
 msgstr "정원"
 
 # EPG: Special characteristics
-#: dvb/dvbepg.cpp:764 iso-codes.cpp:125 iso-codes.cpp:155
+#: dvb/dvbepg.cpp:768 iso-codes.cpp:125 iso-codes.cpp:155
 #, kde-format
 msgid "Original Language"
 msgstr "원어"
 
-#: dvb/dvbepg.cpp:765
+#: dvb/dvbepg.cpp:769
 msgid "Black and White "
 msgstr "흑백"
 
-#: dvb/dvbepg.cpp:766
+#: dvb/dvbepg.cpp:770
 msgid "Unpublished"
 msgstr "미방영분"
 
-#: dvb/dvbepg.cpp:767
+#: dvb/dvbepg.cpp:771
 msgid "Live"
 msgstr "라이브"
 
-#: dvb/dvbepg.cpp:768
+#: dvb/dvbepg.cpp:772
 msgid "Planostereoscopic"
 msgstr "3D 방송"
 
-#: dvb/dvbepg.cpp:770
+#: dvb/dvbepg.cpp:774
 msgid "User Defined 1"
 msgstr "사용자 정의 1"
 
-#: dvb/dvbepg.cpp:771
+#: dvb/dvbepg.cpp:775
 msgid "User Defined 2"
 msgstr "사용자 정의 2"
 
-#: dvb/dvbepg.cpp:772
+#: dvb/dvbepg.cpp:776
 msgid "User Defined 3"
 msgstr "사용자 정의 3"
 
-#: dvb/dvbepg.cpp:773
+#: dvb/dvbepg.cpp:777
 msgid "User Defined 4"
 msgstr "사용자 정의 4"
 
 # EPG 프로그램 장르 분류
-#: dvb/dvbepg.cpp:778
+#: dvb/dvbepg.cpp:782
 msgid "Undefined"
 msgstr "정의되지 않음"
 
-#: dvb/dvbepg.cpp:779 dvb/dvbepg.cpp:809
+#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:813
 msgid "Movie"
 msgstr "영화"
 
-#: dvb/dvbepg.cpp:780 dvb/dvbepg.cpp:797 dvb/dvbepg.cpp:823
+#: dvb/dvbepg.cpp:784 dvb/dvbepg.cpp:801 dvb/dvbepg.cpp:827
 msgid "News"
 msgstr "뉴스"
 
-#: dvb/dvbepg.cpp:781 dvb/dvbepg.cpp:837
+#: dvb/dvbepg.cpp:785 dvb/dvbepg.cpp:841
 msgid "Show"
 msgstr "쇼"
 
-#: dvb/dvbepg.cpp:782 dvb/dvbepg.cpp:798
+#: dvb/dvbepg.cpp:786 dvb/dvbepg.cpp:802
 msgid "Sports"
 msgstr "스포츠"
 
-#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:807
+#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:811
 msgid "Children"
 msgstr "어린이"
 
-#: dvb/dvbepg.cpp:784
+#: dvb/dvbepg.cpp:788
 msgid "Music"
 msgstr "음악"
 
-#: dvb/dvbepg.cpp:785
+#: dvb/dvbepg.cpp:789
 msgid "Culture"
 msgstr "문화"
 
-#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:799
+#: dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:803
 msgid "Education"
 msgstr "교육"
 
-#: dvb/dvbepg.cpp:788
+#: dvb/dvbepg.cpp:792
 msgid "Leisure"
 msgstr "레저"
 
-#: dvb/dvbepg.cpp:789
+#: dvb/dvbepg.cpp:793
 msgid "Special"
 msgstr "특수"
 
-#: dvb/dvbepg.cpp:790 dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:792
+#: dvb/dvbepg.cpp:794 dvb/dvbepg.cpp:795 dvb/dvbepg.cpp:796
 msgid "Reserved"
 msgstr "예약됨"
 
-#: dvb/dvbepg.cpp:800
+#: dvb/dvbepg.cpp:804
 msgid "Soap opera"
 msgstr "연속극"
 
-#: dvb/dvbepg.cpp:801
+#: dvb/dvbepg.cpp:805
 msgid "Mini-series"
 msgstr "미니시리즈"
 
-#: dvb/dvbepg.cpp:802
+#: dvb/dvbepg.cpp:806
 msgid "Series"
 msgstr "시리즈"
 
-#: dvb/dvbepg.cpp:804
+#: dvb/dvbepg.cpp:808
 msgid "Reality show"
 msgstr "리얼리티 쇼"
 
-#: dvb/dvbepg.cpp:805
+#: dvb/dvbepg.cpp:809
 msgid "Information"
 msgstr "정보"
 
-#: dvb/dvbepg.cpp:806
+#: dvb/dvbepg.cpp:810
 msgid "Comical"
 msgstr "코믹"
 
-#: dvb/dvbepg.cpp:808
+#: dvb/dvbepg.cpp:812
 msgid "Erotic"
 msgstr "에로틱"
 
-#: dvb/dvbepg.cpp:810
+#: dvb/dvbepg.cpp:814
 msgid "Raffle, television sales, prizing"
 msgstr "추첨, TV 홈쇼핑, 시상"
 
-#: dvb/dvbepg.cpp:811
+#: dvb/dvbepg.cpp:815
 msgid "Debate/interview"
 msgstr "토론/인터뷰"
 
-#: dvb/dvbepg.cpp:812
+#: dvb/dvbepg.cpp:816
 msgid "Other"
 msgstr "기타"
 
-#: dvb/dvbepg.cpp:824
+#: dvb/dvbepg.cpp:828
 msgid "Report"
 msgstr "리포트"
 
-#: dvb/dvbepg.cpp:826
+#: dvb/dvbepg.cpp:830
 msgid "Biography"
 msgstr "일대기"
 
-#: dvb/dvbepg.cpp:830
+#: dvb/dvbepg.cpp:834
 msgid "Educative"
 msgstr "교육"
 
-#: dvb/dvbepg.cpp:836
+#: dvb/dvbepg.cpp:840
 msgid "Auditorium"
 msgstr "강당"
 
-#: dvb/dvbepg.cpp:838
+#: dvb/dvbepg.cpp:842
 msgid "Musical"
 msgstr "뮤지컬"
 
-#: dvb/dvbepg.cpp:839
+#: dvb/dvbepg.cpp:843
 msgid "Making of"
 msgstr "메이킹 필름"
 
-#: dvb/dvbepg.cpp:840
+#: dvb/dvbepg.cpp:844
 msgid "Feminine"
 msgstr "여성"
 
-#: dvb/dvbepg.cpp:841
+#: dvb/dvbepg.cpp:845
 msgid "Game show"
 msgstr "게임 쇼"
 
-#: dvb/dvbepg.cpp:847
+#: dvb/dvbepg.cpp:851
 msgid "Country"
 msgstr "컨트리"
 
-#: dvb/dvbepg.cpp:848
+#: dvb/dvbepg.cpp:852
 msgid "Health"
 msgstr "건강"
 
-#: dvb/dvbepg.cpp:856
+#: dvb/dvbepg.cpp:860
 msgid "Raffle"
 msgstr "추첨"
 
-#: dvb/dvbepg.cpp:857
+#: dvb/dvbepg.cpp:861
 msgid "Television sales"
 msgstr "TV 홈쇼핑"
 
-#: dvb/dvbepg.cpp:858
+#: dvb/dvbepg.cpp:862
 msgid "Prizing"
 msgstr "시상"
 
-#: dvb/dvbepg.cpp:862
+#: dvb/dvbepg.cpp:866
 msgid "Interview"
 msgstr "인터뷰"
 
-#: dvb/dvbepg.cpp:865
+#: dvb/dvbepg.cpp:869
 msgid "Adult cartoon"
 msgstr "성인 카툰"
 
-#: dvb/dvbepg.cpp:866
+#: dvb/dvbepg.cpp:870
 msgid "Interactive"
 msgstr "인터랙티브"
 
-#: dvb/dvbepg.cpp:867
+#: dvb/dvbepg.cpp:871
 msgid "Policy"
 msgstr "정책"
 
-#: dvb/dvbepg.cpp:900
+#: dvb/dvbepg.cpp:904
 #, no-c-format, kde-format
 msgid "Genre: %1"
 msgstr "장르: %1"
 
 # EPG: 영상물 등급
-#: dvb/dvbepg.cpp:907
+#: dvb/dvbepg.cpp:911
 msgid "reserved"
 msgstr "예약됨"
 
-#: dvb/dvbepg.cpp:908
+#: dvb/dvbepg.cpp:912
 msgid "all audiences"
 msgstr "전체 관람가"
 
-#: dvb/dvbepg.cpp:909
+#: dvb/dvbepg.cpp:913
 msgid "10 years"
 msgstr "만 10세 이상 관람가"
 
-#: dvb/dvbepg.cpp:910
+#: dvb/dvbepg.cpp:914
 msgid "12 years"
 msgstr "만 12세 이상 관람가"
 
-#: dvb/dvbepg.cpp:911
+#: dvb/dvbepg.cpp:915
 msgid "14 years"
 msgstr "만 14세 이상 관람가"
 
-#: dvb/dvbepg.cpp:912
+#: dvb/dvbepg.cpp:916
 msgid "16 years"
 msgstr "만 16세 이상 관람가"
 
-#: dvb/dvbepg.cpp:913
+#: dvb/dvbepg.cpp:917
 msgid "18 years"
 msgstr "만 18세 이상 관람가"
 
-#: dvb/dvbepg.cpp:936
+#: dvb/dvbepg.cpp:940
 #, no-c-format, kde-format
 msgid "Country %1: not rated\n"
 msgstr "%1 등급: 미부여\n"
 
-#: dvb/dvbepg.cpp:948
+#: dvb/dvbepg.cpp:952
 #, kde-format
 msgid "violence / "
 msgstr "폭력성 / "
 
-#: dvb/dvbepg.cpp:950
+#: dvb/dvbepg.cpp:954
 #, kde-format
 msgid "sex / "
 msgstr "선정성 / "
 
-#: dvb/dvbepg.cpp:952
+#: dvb/dvbepg.cpp:956
 #, kde-format
 msgid "drugs / "
 msgstr "약물 / "
 
-#: dvb/dvbepg.cpp:960
+#: dvb/dvbepg.cpp:964
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2%3\n"
 msgstr "%1: 등급: %2%3\n"
 
-#: dvb/dvbepg.cpp:963
+#: dvb/dvbepg.cpp:967
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2 years.\n"
 msgstr "%1: 등급: 만 %2세 이상 관람가.\n"
