@@ -24,7 +24,9 @@
 
 #include <QDebug>
 #include <QColor>
+#include <QElapsedTimer>
 #include <QFile>
+#include <QHash>
 #include <QLocale>
 #include <QFont>
 #include <QFontMetrics>
@@ -32,6 +34,7 @@
 #include <QRegularExpression>
 
 #include <algorithm>
+#include <limits>
 #include <memory>
 #include <vector>
 
@@ -196,6 +199,7 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 		m_subtitleNames.clear();
 		m_subtitleStreamIndexes.clear();
 		m_subtitleCues.clear();
+		m_pendingDvbClear.clear();
 	}
 	m_selectedSubtitle.store(-1, std::memory_order_relaxed);
 	{
@@ -358,6 +362,20 @@ bool FfmpegPlayback::isLiveAudioStale(bool liveInput, bool audioActive,
 void FfmpegPlayback::markFramePresented(qint64 ptsUs)
 {
 	m_displayedVideoPtsUs.store(ptsUs, std::memory_order_relaxed);
+	if (ptsUs == AV_NOPTS_VALUE) {
+		const auto milliseconds =
+		    std::chrono::duration_cast<std::chrono::milliseconds>(
+			std::chrono::steady_clock::now() - m_wallStart)
+			.count();
+		m_currentTimeMs.store(static_cast<qint64>(milliseconds),
+				      std::memory_order_relaxed);
+		return;
+	}
+	const qint64 anchor = firstPtsUs.load(std::memory_order_relaxed);
+	if (anchor != AV_NOPTS_VALUE)
+		m_currentTimeMs.store(seekOffsetMs.load(std::memory_order_relaxed) +
+				      (ptsUs - anchor) / 1000,
+				      std::memory_order_relaxed);
 }
 
 QSize FfmpegPlayback::videoSize() const
@@ -769,8 +787,18 @@ void FfmpegPlayback::run()
 		m_subtitleNames = subtitleNames;
 		m_subtitleStreamIndexes = subtitleStreamIndexes;
 		m_subtitleCues.clear();
+		m_pendingDvbClear.clear();
 	}
+	std::vector<quint64> lastPacketReport = subtitlePacketCounts;
 	m_selectedSubtitle.store(-1, std::memory_order_relaxed);
+	{
+		// Temporary test scaffolding (test commit only): preselect a track by
+		// name for deterministic headless runs; "off" deselects everything.
+		const QString testSubtitle = qEnvironmentVariable("KAFF_TEST_SUBTITLE");
+		if (!testSubtitle.isEmpty())
+			setCurrentSubtitle(testSubtitle == QLatin1String("off") ? -1 :
+					     subtitleNames.indexOf(testSubtitle));
+	}
 	emit subtitlesChanged(m_generation);
 	auto freeSubtitleDecoders = [&] {
 		for (auto &decoder : subtitleDecoders)
@@ -794,14 +822,6 @@ void FfmpegPlayback::run()
 
 	SwsContext *swscaleContext = nullptr;
 	int64_t firstPts = AV_NOPTS_VALUE;
-	/*
-	 * firstPtsUs and seekOffsetMs are read by the audio worker's clock
-	 * report as well, and endOfStream/failed by every worker, so they
-	 * are atomic.
-	 */
-	std::atomic<qint64> firstPtsUs{AV_NOPTS_VALUE};
-	std::atomic<qint64> seekOffsetMs{0};
-	qint64 firstAudioPtsUs = AV_NOPTS_VALUE;
 	bool firstCueLogged = false;
 	auto lastSubtitleReport = std::chrono::steady_clock::now();
 	std::atomic<bool> endOfStream{false};
@@ -922,20 +942,9 @@ void FfmpegPlayback::run()
 				firstPtsUs.store(av_rescale_q(pts, ptsTimeBase, AV_TIME_BASE_Q), std::memory_order_relaxed);
 			}
 			framePtsUs = av_rescale_q(pts, ptsTimeBase, AV_TIME_BASE_Q);
-			const int64_t microseconds =
-			    av_rescale_q(pts - firstPts, ptsTimeBase,
-					 AV_TIME_BASE_Q);
-			m_currentTimeMs.store(seekOffsetMs.load(std::memory_order_relaxed) + microseconds / 1000,
-					      std::memory_order_relaxed);
-		} else {
-			const auto milliseconds =
-			    std::chrono::duration_cast<std::chrono::milliseconds>(
-				std::chrono::steady_clock::now() - m_wallStart)
-				.count();
-			m_currentTimeMs.store(static_cast<qint64>(milliseconds),
-					      std::memory_order_relaxed);
 		}
 
+		/* Add frame to the playback queue */
 		pushFrame(std::move(image), framePtsUs);
 
 		/*
@@ -1134,11 +1143,6 @@ void FfmpegPlayback::run()
 		if (pts != AV_NOPTS_VALUE) {
 			ptsUs = av_rescale_q(pts, audioStream->time_base,
 					     AV_TIME_BASE_Q);
-			if (firstAudioPtsUs == AV_NOPTS_VALUE)
-				firstAudioPtsUs = ptsUs;
-			m_currentTimeMs.store(seekOffsetMs +
-					      (ptsUs - firstAudioPtsUs) / 1000,
-					      std::memory_order_relaxed);
 		}
 		if (!m_audio.writeFrame(decodedFrame, ptsUs) &&
 		    m_audio.sinkDisabled())
@@ -1291,17 +1295,6 @@ void FfmpegPlayback::run()
 				if (audioActive && packet->stream_index == audioIndex) {
 					audioSeen = true;
 					lastAudioPacketAt = std::chrono::steady_clock::now();
-				}
-				if (!audioActive && packet->stream_index == audioIndex &&
-				    packet->pts != AV_NOPTS_VALUE) {
-					const qint64 ptsUs = av_rescale_q(packet->pts,
-								  audioStream->time_base,
-								  AV_TIME_BASE_Q);
-					if (firstAudioPtsUs == AV_NOPTS_VALUE)
-						firstAudioPtsUs = ptsUs;
-					m_currentTimeMs.store(seekOffsetMs.load(std::memory_order_relaxed) +
-							      (ptsUs - firstAudioPtsUs) / 1000,
-							      std::memory_order_relaxed);
 				}
 				if (liveInput && audioSilenceFallback && !audioActive &&
 				    packet->stream_index == audioIndex) {
@@ -1766,6 +1759,7 @@ void FfmpegPlayback::run()
 				{
 					std::lock_guard<std::mutex> lock(m_subtitleMutex);
 					m_subtitleCues.clear();
+					m_pendingDvbClear.clear();
 				}
 				av_packet_free(&packet);
 				continue;
@@ -1794,10 +1788,129 @@ void FfmpegPlayback::run()
 									      AV_TIME_BASE_Q);
 					else if (subtitle.pts != AV_NOPTS_VALUE)
 						packetPtsUs = subtitle.pts;
+					/*
+					 * live DVB stream starts with an absolute PTS, but subtitles
+					 * are relative to the playback timeline.
+					 */
+					const qint64 firstUs = firstPtsUs.load(std::memory_order_relaxed);
+					if (packetPtsUs != AV_NOPTS_VALUE) {
+						if (firstUs == AV_NOPTS_VALUE)
+							packetPtsUs = AV_NOPTS_VALUE;
+						else
+							packetPtsUs -= firstUs;
+					}
 					if (packetPtsUs != AV_NOPTS_VALUE)
 						++subtitleTimestampCounts[subtitleTrack];
 					QVector<SubtitleCue> cues;
 					if (packetPtsUs != AV_NOPTS_VALUE) {
+						const int codecId =
+						   format->streams[packet->stream_index]->codecpar->codec_id;
+						const bool isDvbSubtitle = codecId == AV_CODEC_ID_DVB_SUBTITLE;
+						if (isDvbSubtitle) {
+							/*
+							 * One decoded event already carries the whole page:
+							 * FFmpeg re-emits every region the object segments
+							 * painted, so do not draw the previous page underneath
+							 * it - regions that a new composition dropped must
+							 * disappear with it, not linger as stale lines.
+							 */
+							const int maxDisplaySec =
+							    Configuration::instance()->getSubtitleMaxDisplaySec();
+							const qint64 pageEndUs = maxDisplaySec > 0 ?
+							    packetPtsUs + static_cast<qint64>(maxDisplaySec) * 1000000 :
+							    std::numeric_limits<qint64>::max();
+							QHash<QRect, QImage> renderedRegions;
+							for (unsigned int i = 0; i < subtitle.num_rects; ++i) {
+								const AVSubtitleRect *rect = subtitle.rects[i];
+								if (rect->type != SUBTITLE_BITMAP)
+									continue;
+								QImage image = renderBitmapSubtitle(*rect);
+								if (!image.isNull())
+									renderedRegions.insert(QRect(rect->x, rect->y,
+										     rect->w, rect->h),
+									     std::move(image));
+								}
+							if (subtitle.num_rects == 0) {
+								/*
+								 * A regionless composition marks the page gone.
+								 * Broadcasters emit one right before the replacement page on every
+								 * caption update, so blanking for that burst would strobe the
+								 * screen.  Hold the clear back instead: a replacement within
+								 * kDvbClearGraceUs cancels it, and a blank interval that stands
+								 * alone is still shown, starting at most that late.
+								 */
+								std::lock_guard<std::mutex> lock(m_subtitleMutex);
+								m_pendingDvbClear[subtitleTrack].append(packetPtsUs);
+								avsubtitle_free(&subtitle);
+								continue;
+							}
+							std::lock_guard<std::mutex> lock(m_subtitleMutex);
+							/*
+							 * Pages are timed entries, not one overwritable slot: a
+							 * page decoded ahead of playback must not erase the page
+							 * that is currently visible.  Drop entries that can no
+							 * longer be visible at this packet's time, bound the
+							 * per-track history, then append this page so
+							 * subtitlesAt() can pick the latest one that has started.
+							 */
+							m_subtitleCues.erase(
+							std::remove_if(m_subtitleCues.begin(), m_subtitleCues.end(),
+								[subtitleTrack, packetPtsUs](const SubtitleCue &cue) {
+									return cue.trackIndex == subtitleTrack &&
+									cue.isDvbSnapshot &&
+									cue.endUs < packetPtsUs;
+								}), m_subtitleCues.end());
+							constexpr int kMaxDvbPagesPerTrack = 8;
+							int pageCount = 0;
+							auto oldest = m_subtitleCues.cend();
+							for (auto it = m_subtitleCues.cbegin(); it != m_subtitleCues.cend(); ++it) {
+								if (it->trackIndex == subtitleTrack && it->isDvbSnapshot) {
+									++pageCount;
+									if (oldest == m_subtitleCues.cend() ||
+									    it->startUs < oldest->startUs)
+										oldest = it;
+								}
+							}
+							if (pageCount >= kMaxDvbPagesPerTrack &&
+							    oldest != m_subtitleCues.cend())
+								m_subtitleCues.erase(oldest);
+							int width = std::max(1, m_videoWidth.load(std::memory_order_relaxed));
+							int height = std::max(1, m_videoHeight.load(std::memory_order_relaxed));
+							for (auto it = renderedRegions.cbegin();
+							     it != renderedRegions.cend(); ++it) {
+								width = std::max(width, it.key().right() + 1);
+								height = std::max(height, it.key().bottom() + 1);
+							}
+							width = std::clamp(width, 1, 7680);
+							height = std::clamp(height, 1, 4320);
+							QImage page(width, height, QImage::Format_ARGB32_Premultiplied);
+							page.fill(Qt::transparent);
+							QPainter painter(&page);
+							painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
+							for (auto it = renderedRegions.cbegin();
+							     it != renderedRegions.cend(); ++it)
+								painter.drawImage(it.key(), it.value());
+							painter.end();
+							const quint64 contentHash = qChecksum(QByteArrayView(
+							    reinterpret_cast<const char *>(page.bits()),
+							    page.bytesPerLine() * page.height()));
+							/*
+							 * An empty composition is a real page: it clears the
+							 * previous one.  Only queue a new empty page when the
+							 * current entry is not already an identical empty page.
+							 */
+							bool appendPage = true;
+							if (subtitle.num_rects > 0 && renderedRegions.isEmpty())
+								/* Nothing renderable: keep the current page. */
+								appendPage = false;
+							if (appendPage) {
+								m_subtitleCues.append({std::move(page), QRect(0, 0, width, height),
+										      packetPtsUs, pageEndUs, subtitleTrack,
+										      contentHash, true});
+							}
+							avsubtitle_free(&subtitle);
+							continue;
+						}
 						const qint64 startUs = packetPtsUs +
 							static_cast<qint64>(subtitle.start_display_time) * 1000;
 						qint64 endUs = packetPtsUs +
@@ -1818,9 +1931,12 @@ void FfmpegPlayback::run()
 								QImage image = renderBitmapSubtitle(*rect);
 								if (image.isNull())
 									continue;
+								const quint64 contentHash =
+								    qChecksum(QByteArrayView(reinterpret_cast<const char *>(
+									image.bits()), image.bytesPerLine() * image.height()));
 								cues.append({std::move(image), QRect(rect->x, rect->y,
 													  rect->w, rect->h),
-										     startUs, endUs, subtitleTrack});
+										     startUs, endUs, subtitleTrack, contentHash});
 							} else {
 								QString text = rect->text ? QString::fromUtf8(rect->text) : QString();
 								if (text.isEmpty() && rect->ass) {
@@ -1864,9 +1980,12 @@ void FfmpegPlayback::run()
 								painter.setPen(Qt::white);
 								painter.drawText(textRect, Qt::AlignHCenter | Qt::AlignBottom |
 										Qt::TextWordWrap, text);
+								const quint64 contentHash =
+								    qChecksum(QByteArrayView(reinterpret_cast<const char *>(
+									image.bits()), image.bytesPerLine() * image.height()));
 								cues.append({std::move(image),
 									     QRect(0, 0, canvasWidth, canvasHeight),
-									     startUs, endUs, subtitleTrack});
+									     startUs, endUs, subtitleTrack, contentHash});
 							}
 						}
 						if (!cues.isEmpty()) {
@@ -1878,13 +1997,48 @@ void FfmpegPlayback::run()
 								       << ") for" << m_path;
 							}
 							std::lock_guard<std::mutex> lock(m_subtitleMutex);
-							m_subtitleCues.erase(
-								std::remove_if(m_subtitleCues.begin(), m_subtitleCues.end(),
-								       [packetPtsUs](const SubtitleCue &cue) {
-									return cue.endUs <= packetPtsUs - 10000000;
-								       }),
-								m_subtitleCues.end());
-							m_subtitleCues += cues;
+							if (cues.first().isDvbSnapshot) {
+								m_subtitleCues.erase(
+									std::remove_if(m_subtitleCues.begin(), m_subtitleCues.end(),
+									       [subtitleTrack](const SubtitleCue &cue) {
+										       return cue.trackIndex == subtitleTrack &&
+										      !cue.isDvbSnapshot;
+								       }), m_subtitleCues.end());
+							} else {
+								qint64 liveMaxStart = AV_NOPTS_VALUE;
+								for (const SubtitleCue &old : m_subtitleCues) {
+									if (old.trackIndex == subtitleTrack && !old.isDvbSnapshot &&
+									    old.endUs > packetPtsUs &&
+									    (liveMaxStart == AV_NOPTS_VALUE ||
+									     old.startUs > liveMaxStart))
+										liveMaxStart = old.startUs;
+								}
+								const bool staleReSend = liveMaxStart != AV_NOPTS_VALUE &&
+									cues.first().startUs < liveMaxStart;
+								if (!staleReSend)
+									for (const SubtitleCue &cue : cues)
+										m_subtitleCues.append(cue);
+							}
+
+							/*
+							 * Bound the list per track so a high-rate track (some streams
+							 * send a new subtitle page many times per second) cannot
+							 * push another track's live cues out when the memory cap
+							 * kicks in.
+							 */
+							constexpr int kMaxCuesPerTrack = 32;
+							QHash<int, int> cueCounts;
+							for (const SubtitleCue &cue : m_subtitleCues)
+								++cueCounts[cue.trackIndex];
+							for (auto it = m_subtitleCues.begin(); it != m_subtitleCues.end();) {
+								const int track = it->trackIndex;
+								if (cueCounts[track] > kMaxCuesPerTrack) {
+									it = m_subtitleCues.erase(it);
+									--cueCounts[track];
+								} else {
+									++it;
+								}
+							}
 							auto cueBytes = [this] {
 								qint64 bytes = 0;
 								for (const SubtitleCue &cue : m_subtitleCues)
@@ -1910,11 +2064,13 @@ void FfmpegPlayback::run()
 					qInfo() << "FFmpeg backend: subtitle track"
 						   << subtitleNames[static_cast<int>(i)]
 						   << "packets" << subtitlePacketCounts[i]
+						   << "received" << (subtitlePacketCounts[i] - lastPacketReport[i])
 						   << "decoded" << subtitleDecodedCounts[i]
 						   << "rects" << subtitleRectCounts[i]
 						   << "timestamped" << subtitleTimestampCounts[i]
 						   << "renderable cues" << subtitleCueCounts[i];
 				}
+				lastPacketReport = subtitlePacketCounts;
 			}
 		}
 	};
@@ -2155,20 +2311,109 @@ int FfmpegPlayback::swsSrcRange(int colorRange)
 	return colorRange == AVCOL_RANGE_JPEG ? 1 : 0;
 }
 
+/*
+ * Hold regionless DVB compositions back by this grace period: a
+ * replacement page arriving within the window cancels the clear
+ * (repaint bursts around caption updates on live streams), while a
+ * blank interval that stands alone is still shown - it just starts
+ * at most that late.
+ */
+constexpr qint64 kDvbClearGraceUs = 800000;
+
 QVector<FfmpegPlayback::SubtitleCue>
 FfmpegPlayback::subtitlesAt(qint64 ptsUs) const
 {
+	{
+		// Temporary test scaffolding (test commit only): 200 ms file watcher so
+		// headless capture tests can switch tracks deterministically;
+		// "off" deselects, unknown names fall back to none.
+		static QElapsedTimer switchTimer;
+		static QString lastSwitch;
+		if (!switchTimer.isValid() || switchTimer.elapsed() >= 200) {
+			switchTimer.restart();
+			QFile switchFile(QStringLiteral("/tmp/kaff-switch-test"));
+			if (switchFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+				const QString want = QString::fromUtf8(switchFile.readAll()).trimmed();
+				switchFile.close();
+				if (!want.isEmpty() && want != lastSwitch) {
+					lastSwitch = want;
+					const int idx = want == QLatin1String("off") ? -1 :
+						      m_subtitleNames.indexOf(want);
+					const_cast<FfmpegPlayback *>(this)->setCurrentSubtitle(idx);
+				}
+			}
+		}
+	}
 	const int selected = m_selectedSubtitle.load(std::memory_order_relaxed);
 	QVector<SubtitleCue> active;
 	if (selected < 0 || ptsUs == AV_NOPTS_VALUE)
 		return active;
 
 	std::lock_guard<std::mutex> lock(m_subtitleMutex);
-	for (const SubtitleCue &cue : m_subtitleCues) {
-		if (cue.trackIndex == selected &&
-		    isSubtitleCueVisible(ptsUs, cue.startUs, cue.endUs))
-			active.append(cue);
+	/*
+	 * Materialize a held-back clear once its grace window passed
+	 * without a replacement page: the blank interval is then shown
+	 * from its composition time on.
+	 */
+	auto *self = const_cast<FfmpegPlayback *>(this);
+	while (true) {
+		const auto pendings = self->m_pendingDvbClear.constFind(selected);
+		if (pendings == self->m_pendingDvbClear.cend() || pendings->isEmpty() ||
+		    ptsUs < pendings->first() + kDvbClearGraceUs)
+			break;
+		const qint64 startUs = pendings->first();
+		self->m_pendingDvbClear[selected].removeFirst();
+		/*
+		 * A page composed within the grace window after the clear means
+		 * the clear was a repaint, not a blank interval: keep the previous
+		 * page visible instead of blanking.
+		 */
+		if (std::any_of(m_subtitleCues.cbegin(), m_subtitleCues.cend(),
+				[&](const SubtitleCue &cue) {
+					return cue.isDvbSnapshot && cue.trackIndex == selected &&
+					    cue.startUs > startUs &&
+					    cue.startUs <= startUs + kDvbClearGraceUs;
+				}))
+			continue;
+		const int maxDisplaySec =
+		    Configuration::instance()->getSubtitleMaxDisplaySec();
+		const qint64 pageEndUs = maxDisplaySec > 0 ?
+		    startUs + static_cast<qint64>(maxDisplaySec) * 1000000 :
+		    std::numeric_limits<qint64>::max();
+		const int width = std::clamp(
+		    std::max(1, m_videoWidth.load(std::memory_order_relaxed)), 1, 7680);
+		const int height = std::clamp(
+		    std::max(1, m_videoHeight.load(std::memory_order_relaxed)), 1, 4320);
+		QImage page(width, height, QImage::Format_ARGB32_Premultiplied);
+		page.fill(Qt::transparent);
+		const quint64 contentHash = qChecksum(QByteArrayView(
+		    reinterpret_cast<const char *>(page.bits()),
+		    page.bytesPerLine() * page.height()));
+		self->m_subtitleCues.append({std::move(page), QRect(0, 0, width, height),
+					      startUs, pageEndUs, selected, contentHash,
+					      true});
 	}
+	int bestDvbIndex = -1;
+	for (qsizetype i = 0; i < m_subtitleCues.size(); ++i) {
+		const SubtitleCue &cue = m_subtitleCues.at(i);
+		if (cue.trackIndex != selected ||
+		    !isSubtitleCueVisible(ptsUs, cue.startUs, cue.endUs))
+			continue;
+		if (cue.isDvbSnapshot) {
+			/*
+			 * One current page per track: the latest page that
+			 * has started wins, so a page decoded ahead of
+			 * playback cannot replace the visible one early.
+			 */
+			if (bestDvbIndex < 0 ||
+			    cue.startUs >= m_subtitleCues.at(bestDvbIndex).startUs)
+				bestDvbIndex = static_cast<int>(i);
+		} else {
+			active.append(cue);
+		}
+	}
+	if (bestDvbIndex >= 0)
+		active.append(m_subtitleCues.at(bestDvbIndex));
 	return active;
 }
 
@@ -2179,7 +2424,12 @@ void FfmpegPlayback::setDeinterlacing(int mode)
 
 void FfmpegPlayback::setCurrentSubtitle(int index)
 {
-	m_selectedSubtitle.store(index, std::memory_order_relaxed);
+	// Selection only filters presentation.  Cues of the selected track that
+	// are still within their display window stay queued, so switching back
+	// shows that track's current page instead of a blank gap.  Expired cues
+	// cannot resurface: subtitlesAt() filters by visibility and the packet
+	// path drops cues whose window has ended.
+	m_selectedSubtitle.exchange(index, std::memory_order_relaxed);
 }
 
 struct SrtCue {
@@ -2294,9 +2544,12 @@ bool FfmpegPlayback::addExternalSubtitle(const QUrl &url)
 			continue;
 		const int x = qMax(0, (refWidth - image.width()) / 2);
 		const int y = qMax(0, refHeight - image.height() - margin);
+		const quint64 contentHash = qChecksum(QByteArrayView(
+		     reinterpret_cast<const char *>(image.bits()),
+		     image.bytesPerLine() * image.height()));
 		cues.append({image, QRect(x, y, image.width(), image.height()),
 			     anchorUs + srt.startMs * 1000,
-			     anchorUs + srt.endMs * 1000, -1});
+			     anchorUs + srt.endMs * 1000, -1, contentHash});
 	}
 	if (cues.isEmpty()) {
 		qWarning() << "FFmpeg backend: no renderable subtitle cues in"

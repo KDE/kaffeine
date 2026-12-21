@@ -24,6 +24,7 @@
 #include "ffmpeginput.h"
 #include "ffmpegaudio.h"
 
+#include <QHash>
 #include <QImage>
 #include <QMap>
 #include <QObject>
@@ -32,6 +33,7 @@
 #include <QString>
 #include <QStringList>
 #include <QUrl>
+#include <QList>
 #include <QVector>
 
 #include <atomic>
@@ -121,6 +123,8 @@ public:
 		qint64 startUs;
 		qint64 endUs;
 		int trackIndex;
+		quint64 contentHash;
+		bool isDvbSnapshot = false;
 	};
 
 	enum FinishStatus {
@@ -297,6 +301,7 @@ private:
 	QStringList m_subtitleNames;
 	QVector<int> m_subtitleStreamIndexes;
 	QVector<SubtitleCue> m_subtitleCues;
+	QHash<int, QVector<qint64>> m_pendingDvbClear;
 	std::atomic<int> m_selectedSubtitle{-1};
 	std::atomic<int> m_deinterlaceMode{0};
 
@@ -323,6 +328,10 @@ private:
 	std::chrono::steady_clock::time_point m_lastSyncLog;
 
 	std::atomic<qint64> m_displayedVideoPtsUs{INT64_MIN};
+	/* Anchor for the reported playback time: the first decoded video
+	 * frame of the session and the offset added by seeks. */
+	std::atomic<qint64> firstPtsUs{AV_NOPTS_VALUE};
+	std::atomic<qint64> seekOffsetMs{0};
 	std::atomic<qint64> m_audioClockPtsUs{INT64_MIN};
 	std::atomic<qint64> m_lastDecodedVideoPtsUs{INT64_MIN};
 	std::atomic<quint64> m_frameQueueDrops{0};

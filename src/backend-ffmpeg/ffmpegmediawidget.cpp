@@ -561,6 +561,13 @@ QSize FfmpegMediaWidget::displaySize() const
 
 void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 {
+	/*
+	 * Mark the frame about to be drawn before drawing: the playback
+	 * clock must already carry this frame's pts when drawVideoFrame()
+	 * selects the captions, or they would be chosen for a stale time.
+	 */
+	if (m_playback)
+		m_playback->markFramePresented(m_currentFramePtsUs);
 	QPainter painter(this);
 	painter.fillRect(rect(), Qt::black);
 	if (m_currentFrame.isNull())
@@ -612,7 +619,6 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 	}
 
 	if (m_playback) {
-		m_playback->markFramePresented(m_currentFramePtsUs);
 		recordSyncSample();
 	}
 }
