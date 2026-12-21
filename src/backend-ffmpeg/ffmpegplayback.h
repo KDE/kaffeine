@@ -236,6 +236,14 @@ public:
 	void setAudioDevice(const QString &device);
 	void setVolume(int volume);
 	void setMuted(bool muted);
+
+	/* True while a DVB teletext page service was found in the
+	 * current session; the media widget uses it to offer the
+	 * interactive teletext viewer. */
+	bool hasTeletext() const
+	{
+		return m_hasTeletext.load(std::memory_order_relaxed);
+	}
 	void setPaused(bool paused);
 
 signals:
@@ -247,6 +255,9 @@ signals:
 	void subtitlesChanged(quint64 generation);
 	void audioStreamsChanged(quint64 generation);
 	void seekCompleted(quint64 generation, qint64 timeMs, bool success);
+	/* A newly decoded DVB teletext page, distinct from the previously
+	 * emitted one.  Emitted from the subtitle worker thread. */
+	void teletextPageAvailable(const QImage &page);
 
 private:
 	void run();
@@ -303,6 +314,7 @@ private:
 	QVector<SubtitleCue> m_subtitleCues;
 	QHash<int, QVector<qint64>> m_pendingDvbClear;
 	std::atomic<int> m_selectedSubtitle{-1};
+	std::atomic<bool> m_hasTeletext{false};
 	std::atomic<int> m_deinterlaceMode{0};
 
 	mutable std::mutex m_audioStreamsMutex;

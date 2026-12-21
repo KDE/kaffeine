@@ -27,6 +27,10 @@
 
 #include <QPainter>
 #include <QResizeEvent>
+#include <QContextMenuEvent>
+#include <QDateTime>
+#include <QKeyEvent>
+#include <QMouseEvent>
 
 #include <QDebug>
 
@@ -40,6 +44,18 @@ extern "C" {
 FfmpegMediaWidget::FfmpegMediaWidget(QWidget *parent)
     : DummyMediaWidget(parent)
 {
+	/* The shared media widget is focusable as well; the teletext
+	 * viewer keys arrive while the video is focused. */
+	setFocusPolicy(Qt::StrongFocus);
+	/*
+	 * The viewer's keys are handled by an application-level filter:
+	 * without a window manager the X input focus may sit on the top
+	 * level window instead of the widget, and browsing must not
+	 * depend on which window holds the focus.
+	 */
+	qApp->installEventFilter(this);
+
+	/* Touch a libavutil symbol so the link is exercised as well. */
 	qInfo() << "FFmpeg backend selected, libav" << av_version_info();
 
 	m_updateTimer = new QTimer(this);
@@ -143,8 +159,18 @@ void FfmpegMediaWidget::setCurrentSubtitle(int selected)
 {
 	if (!m_playback)
 		return;
-	m_playback->setCurrentSubtitle(selected > 0 ? selected - 1 : -1);
+	const int track = selected > 0 ? selected - 1 : -1;
+	m_playback->setCurrentSubtitle(track);
 	currentSubtitle = selected;
+	const QStringList names = m_playback->subtitleNames();
+	if (track >= 0 && track < names.size() &&
+	    names.at(track).startsWith(QStringLiteral("Teletext"))) {
+		/* Selecting the teletext track shows the interactive
+		 * viewer instead of a cue overlay. */
+		openTeletextViewer();
+	} else {
+		closeTeletextViewer();
+	}
 	update();
 }
 
@@ -275,6 +301,11 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live,
 			   << (live ? "live DVB" : "file")
 			   << "session for" << path;
 
+	/* Teletext pages of the previous session must not survive. */
+	m_teletextOpen = false;
+	m_teletextPages.clear();
+	m_teletextIndex = -1;
+
 	m_playback = new FfmpegPlayback(this);
 	connect(m_playback, &FfmpegPlayback::frameAvailable, this,
 		&FfmpegMediaWidget::onFrameAvailable, Qt::QueuedConnection);
@@ -296,6 +327,8 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live,
 		&FfmpegMediaWidget::onAudioStreamsChanged, Qt::QueuedConnection);
 	connect(m_playback, &FfmpegPlayback::sessionFinished, this,
 		&FfmpegMediaWidget::onSessionFinished, Qt::QueuedConnection);
+	connect(m_playback, &FfmpegPlayback::teletextPageAvailable, this,
+		&FfmpegMediaWidget::onTeletextPage, Qt::QueuedConnection);
 	/* Apply the stored audio preferences to the new session. */
 	m_playback->setAudioDevice(m_audioDevice);
 	m_playback->setVolume(m_volume);
@@ -312,6 +345,9 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live,
 
 void FfmpegMediaWidget::stopSession()
 {
+	m_teletextOpen = false;
+	m_teletextPages.clear();
+	m_teletextIndex = -1;
 	m_sessionActive.store(false, std::memory_order_release);
 	m_updateTimer->stop();
 	m_frameTimer->stop();
@@ -570,52 +606,20 @@ void FfmpegMediaWidget::paintEvent(QPaintEvent *)
 		m_playback->markFramePresented(m_currentFramePtsUs);
 	QPainter painter(this);
 	painter.fillRect(rect(), Qt::black);
-	if (m_currentFrame.isNull())
-		return;
-
-	/* Scale the frame once per presented picture and cache it: a paint
-	 * triggered by unrelated UI activity must not re-run the
-	 * full-resolution smooth scale on the GUI thread, which would starve
-	 * the frame timer and let the displayed picture drift from the
-	 * audio master during decoder bursts. */
-	if (m_scaledFramePtsUs != m_currentFramePtsUs ||
-	    m_scaledFrameTargetSize != size() ||
-	    m_cachedAspectRatio != m_aspectRatio ||
-	    m_cachedResizeFactor != m_resizeFactor) {
-		const QSize scaled = displaySize();
-		const Qt::TransformationMode scaleMode = m_sessionLive
-			? Qt::FastTransformation : Qt::SmoothTransformation;
-		const Qt::AspectRatioMode aspectMode =
-			m_aspectRatio == MediaWidget::AspectRatioAuto &&
-			    m_resizeFactor <= 0
-			? Qt::KeepAspectRatio : Qt::IgnoreAspectRatio;
-		m_scaledFrame =
-			m_currentFrame.scaled(scaled, aspectMode, scaleMode);
-		m_scaledFramePtsUs = m_currentFramePtsUs;
-		m_scaledFrameTargetSize = size();
-		m_cachedAspectRatio = m_aspectRatio;
-		m_cachedResizeFactor = m_resizeFactor;
-	}
-
-	const QSize scaled = m_scaledFrame.size();
-	const QRect target((width() - scaled.width()) / 2,
-			   (height() - scaled.height()) / 2,
-			   scaled.width(), scaled.height());
-	painter.drawImage(target, m_scaledFrame);
-	if (m_playback && m_currentFrame.width() > 0 && m_currentFrame.height() > 0) {
-		const qreal scaleX = static_cast<qreal>(target.width()) /
-				     m_currentFrame.width();
-		const qreal scaleY = static_cast<qreal>(target.height()) /
-				     m_currentFrame.height();
-		for (const FfmpegPlayback::SubtitleCue &cue :
-		     m_playback->subtitlesAt(m_playback->currentTimeMs() * 1000)) {
-			const QRectF subtitleTarget(
-				target.x() + cue.sourceRect.x() * scaleX,
-				target.y() + cue.sourceRect.y() * scaleY,
-				cue.sourceRect.width() * scaleX,
-				cue.sourceRect.height() * scaleY);
-			painter.drawImage(subtitleTarget, cue.image);
+	if (m_teletextOpen) {
+		/* The viewer shows the teletext page in place of the video. */
+		const QImage page = currentTeletextPage();
+		if (!page.isNull()) {
+			/* Teletext pages fill the video area; their broadcast
+			 * geometry does not match the stream aspect. */
+			const QImage scaledPage = page.scaled(
+				size(), Qt::IgnoreAspectRatio, Qt::FastTransformation);
+			const int pageX = (width() - scaledPage.width()) / 2;
+			const int pageY = (height() - scaledPage.height()) / 2;
+			painter.drawImage(QPoint(pageX, pageY), scaledPage);
 		}
+	} else if (!m_currentFrame.isNull()) {
+		drawVideoFrame(painter);
 	}
 
 	if (m_playback) {
@@ -678,6 +682,208 @@ void FfmpegMediaWidget::resizeEvent(QResizeEvent *event)
 {
 	DummyMediaWidget::resizeEvent(event);
 	update();
+}
+
+void FfmpegMediaWidget::drawVideoFrame(QPainter &painter)
+{
+	/* Scale the frame once per presented picture and cache it: a paint
+	 * triggered by unrelated UI activity must not re-run the
+	 * full-resolution smooth scale on the GUI thread, which would starve
+	 * the frame timer and let the displayed picture drift from the
+	 * audio master during decoder bursts. */
+	if (m_scaledFramePtsUs != m_currentFramePtsUs ||
+	    m_scaledFrameTargetSize != size() ||
+	    m_cachedAspectRatio != m_aspectRatio ||
+	    m_cachedResizeFactor != m_resizeFactor) {
+		const QSize scaled = displaySize();
+		const Qt::TransformationMode scaleMode = m_sessionLive
+			? Qt::FastTransformation : Qt::SmoothTransformation;
+		const Qt::AspectRatioMode aspectMode =
+			m_aspectRatio == MediaWidget::AspectRatioAuto &&
+			    m_resizeFactor <= 0
+			? Qt::KeepAspectRatio : Qt::IgnoreAspectRatio;
+		m_scaledFrame =
+			m_currentFrame.scaled(scaled, aspectMode, scaleMode);
+		m_scaledFramePtsUs = m_currentFramePtsUs;
+		m_scaledFrameTargetSize = size();
+		m_cachedAspectRatio = m_aspectRatio;
+		m_cachedResizeFactor = m_resizeFactor;
+	}
+
+	const QSize scaled = m_scaledFrame.size();
+	const QRect target((width() - scaled.width()) / 2,
+			   (height() - scaled.height()) / 2,
+			   scaled.width(), scaled.height());
+	painter.drawImage(target, m_scaledFrame);
+	if (m_playback && m_currentFrame.width() > 0 && m_currentFrame.height() > 0) {
+		const qreal scaleX = static_cast<qreal>(target.width()) /
+				     m_currentFrame.width();
+		const qreal scaleY = static_cast<qreal>(target.height()) /
+				     m_currentFrame.height();
+		for (const FfmpegPlayback::SubtitleCue &cue :
+		     m_playback->subtitlesAt(m_playback->currentTimeMs() * 1000)) {
+			const QRectF subtitleTarget(
+				target.x() + cue.sourceRect.x() * scaleX,
+				target.y() + cue.sourceRect.y() * scaleY,
+				cue.sourceRect.width() * scaleX,
+				cue.sourceRect.height() * scaleY);
+			painter.drawImage(subtitleTarget, cue.image);
+		}
+	}
+}
+
+QImage FfmpegMediaWidget::currentTeletextPage() const
+{
+	if (m_teletextPages.isEmpty() || m_teletextIndex < 0 ||
+	    m_teletextIndex >= m_teletextPages.size())
+		return QImage();
+	return m_teletextPages.at(m_teletextIndex).second;
+}
+
+void FfmpegMediaWidget::onTeletextPage(const QImage &page)
+{
+	/*
+	 * The transmitter sweeps the whole teletext magazine far faster
+	 * than a person reads it, so a viewer that follows the stream
+	 * only blurs: once open, the ring freezes at the pages already
+	 * received (filled up to the limit first, so an open with an
+	 * empty buffer still captures something).  Escape closes the
+	 * viewer; opening again captures a fresh window.
+	 */
+	if (m_teletextOpen && m_teletextPages.size() >= kMaxTeletextPages)
+		return;
+	/*
+	 * The broadcast repeats pages with row updates; those arrive
+	 * much more often than real page changes and differ only in a
+	 * few rows.  Keep only the distinct pages so the ring holds a
+	 * browsable history instead of a churn of near-identical frames.
+	 */
+	static QImage lastPage;
+	if (!lastPage.isNull() && lastPage.size() == page.size()) {
+		int diff = 0;
+		int samples = 0;
+		for (int y = 0; y < page.height(); y += 4) {
+			for (int x = 0; x < page.width(); x += 4) {
+				++samples;
+				if (lastPage.pixel(x, y) != page.pixel(x, y))
+					++diff;
+			}
+		}
+		if (samples > 0 && 100.0 * diff / samples < 25.0)
+			return;
+	}
+	lastPage = page;
+	m_teletextPages.append(qMakePair(QDateTime::currentMSecsSinceEpoch(), page));
+	while (m_teletextPages.size() > kMaxTeletextPages) {
+		m_teletextPages.removeFirst();
+		/* Dropping the oldest entry shifts every remaining page
+		 * one slot down; follow it so the selection stays on the
+		 * page the user picked.  New pages must not pull the
+		 * view away while the viewer is open. */
+		if (m_teletextIndex > 0)
+			--m_teletextIndex;
+	}
+	if (m_teletextOpen)
+		update();
+}
+
+void FfmpegMediaWidget::openTeletextViewer()
+{
+	if (!m_playback || !m_playback->hasTeletext())
+		return;
+	m_teletextOpen = true;
+	m_teletextIndex = m_teletextPages.size() - 1;
+	update();
+}
+
+void FfmpegMediaWidget::closeTeletextViewer()
+{
+	m_teletextOpen = false;
+	update();
+}
+
+void FfmpegMediaWidget::stepTeletextPage(int delta)
+{
+	if (m_teletextPages.isEmpty())
+		return;
+	m_teletextIndex = qBound(0, m_teletextIndex + delta, m_teletextPages.size() - 1);
+	update();
+}
+
+bool FfmpegMediaWidget::eventFilter(QObject *obj, QEvent *event)
+{
+	if (event->type() == QEvent::KeyPress && m_teletextOpen) {
+		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
+		switch (keyEvent->key()) {
+		case Qt::Key_Escape:
+			closeTeletextViewer();
+			return true;
+		case Qt::Key_Left:
+		case Qt::Key_Up:
+			stepTeletextPage(-1);
+			return true;
+		case Qt::Key_Right:
+		case Qt::Key_Down:
+			stepTeletextPage(1);
+			return true;
+		default:
+			break;
+		}
+	}
+	return DummyMediaWidget::eventFilter(obj, event);
+}
+
+void FfmpegMediaWidget::keyPressEvent(QKeyEvent *event)
+{
+	if (m_teletextOpen) {
+		switch (event->key()) {
+		case Qt::Key_Escape:
+			closeTeletextViewer();
+			break;
+		case Qt::Key_Left:
+		case Qt::Key_Up:
+			stepTeletextPage(-1);
+			break;
+		case Qt::Key_Right:
+		case Qt::Key_Down:
+			stepTeletextPage(1);
+			break;
+		default:
+			break;
+		}
+		return;
+	}
+	if (event->key() == Qt::Key_T && m_playback &&
+	    m_playback->hasTeletext()) {
+		openTeletextViewer();
+		return;
+	}
+	DummyMediaWidget::keyPressEvent(event);
+}
+
+void FfmpegMediaWidget::mousePressEvent(QMouseEvent *event)
+{
+	if (m_teletextOpen) {
+		/* Walk the cached pages: left for the newer page, right for
+		 * the older one. */
+		if (event->button() == Qt::LeftButton)
+			stepTeletextPage(1);
+		else if (event->button() == Qt::RightButton)
+			stepTeletextPage(-1);
+		return;
+	}
+	DummyMediaWidget::mousePressEvent(event);
+}
+
+void FfmpegMediaWidget::contextMenuEvent(QContextMenuEvent *event)
+{
+	if (m_teletextOpen) {
+		/* The viewer walks pages with the mouse; keep the shared
+		 * playback menu out of the way. */
+		event->accept();
+		return;
+	}
+	DummyMediaWidget::contextMenuEvent(event);
 }
 
 static struct FfmpegBackendRegistrar

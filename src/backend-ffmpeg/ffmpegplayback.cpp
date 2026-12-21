@@ -202,6 +202,7 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 		m_pendingDvbClear.clear();
 	}
 	m_selectedSubtitle.store(-1, std::memory_order_relaxed);
+	m_hasTeletext.store(false, std::memory_order_relaxed);
 	{
 		std::lock_guard<std::mutex> lock(m_frameMutex);
 		m_frames.clear();
@@ -781,6 +782,8 @@ void FfmpegPlayback::run()
 		subtitleRectCounts.push_back(0);
 		subtitleTimestampCounts.push_back(0);
 		subtitleCueCounts.push_back(0);
+		if (stream->codecpar->codec_id == AV_CODEC_ID_DVB_TELETEXT)
+			m_hasTeletext.store(true, std::memory_order_relaxed);
 	}
 	{
 		std::lock_guard<std::mutex> lock(m_subtitleMutex);
@@ -1738,6 +1741,9 @@ void FfmpegPlayback::run()
 
 	auto subtitleWorker = [&]() {
 		quint64 lastGeneration = m_decodeGeneration.load(std::memory_order_acquire);
+		/* Last page handed to the viewer, to skip re-emissions while the
+		 * broadcast keeps repeating the same page. */
+		QImage lastTeletextPage;
 		while (true) {
 			AVPacket *packet = m_subtitleQueue.pop();
 			if (!packet)
@@ -1804,7 +1810,7 @@ void FfmpegPlayback::run()
 					QVector<SubtitleCue> cues;
 					if (packetPtsUs != AV_NOPTS_VALUE) {
 						const int codecId =
-						   format->streams[packet->stream_index]->codecpar->codec_id;
+						    format->streams[packet->stream_index]->codecpar->codec_id;
 						const bool isDvbSubtitle = codecId == AV_CODEC_ID_DVB_SUBTITLE;
 						if (isDvbSubtitle) {
 							/*
@@ -1931,6 +1937,22 @@ void FfmpegPlayback::run()
 								QImage image = renderBitmapSubtitle(*rect);
 								if (image.isNull())
 									continue;
+								const int codecId =
+								    format->streams[packet->stream_index]->codecpar->codec_id;
+								if (codecId == AV_CODEC_ID_DVB_TELETEXT) {
+								/*
+								 * Teletext pages belong to the viewer, not to the
+								 * subtitle overlay: the transmitter sweeps the whole
+								 * magazine far faster than a person reads it, so
+								 * handing every page to the overlay would run the
+								 * pages through the picture.
+								 */
+									if (image != lastTeletextPage) {
+										lastTeletextPage = image;
+										emit teletextPageAvailable(image);
+									}
+									continue;
+								}
 								const quint64 contentHash =
 								    qChecksum(QByteArrayView(reinterpret_cast<const char *>(
 									image.bits()), image.bytesPerLine() * image.height()));

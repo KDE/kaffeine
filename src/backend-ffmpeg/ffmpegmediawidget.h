@@ -25,6 +25,8 @@
 
 #include <QElapsedTimer>
 #include <QImage>
+#include <QList>
+#include <QPair>
 #include <QTimer>
 #include <QUrl>
 
@@ -33,6 +35,8 @@
 #include <deque>
 
 class FfmpegPlayback;
+class QContextMenuEvent;
+class QPainter;
 
 class FfmpegMediaWidget : public DummyMediaWidget
 {
@@ -65,6 +69,11 @@ public:
 protected:
 	void paintEvent(QPaintEvent *event) override;
 	void resizeEvent(QResizeEvent *event) override;
+	bool eventFilter(QObject *obj, QEvent *event) override;
+
+	void keyPressEvent(QKeyEvent *event) override;
+	void mousePressEvent(QMouseEvent *event) override;
+	void contextMenuEvent(QContextMenuEvent *event) override;
 
 	int updatePlaybackStatus() override;
 	void updateCurrentTotalTime() override;
@@ -77,6 +86,7 @@ protected:
 
 private slots:
 	void onFrameAvailable(quint64 generation);
+	void onTeletextPage(const QImage &page);
 	void presentDueFrame();
 	void recordSyncSample();
 	void onVideoSizeChanged(quint64 generation);
@@ -90,6 +100,11 @@ private:
 			   const QString &forcedFormat = QString());
 	void stopSession();
 	QSize displaySize() const;
+	QImage currentTeletextPage() const;
+	void drawVideoFrame(QPainter &painter);
+	void openTeletextViewer();
+	void closeTeletextViewer();
+	void stepTeletextPage(int delta);
 
 	static constexpr int kOpenDeadlineMs = 5000;
 	static constexpr int kMaxRetries = 2;
@@ -142,6 +157,19 @@ private:
 	bool m_firstFrameLogged = false;
 	std::atomic<bool> m_sessionActive{false};
 	std::atomic<bool> m_paused{false};
+	/*
+	 * Basic interactive teletext viewer.  The backend emits each newly
+	 * decoded DVB teletext page; the viewer shows the most recently
+	 * broadcast pages full screen in place of the video and walks
+	 * through them with the mouse or the arrow keys.  Page numbers,
+	 * FLOF/TOP colour links and subpages are not implemented: they
+	 * would need a full EN 300 706 page parser, which this viewer
+	 * deliberately does not carry.
+	 */
+	bool m_teletextOpen = false;
+	QList<QPair<qint64, QImage>> m_teletextPages;
+	int m_teletextIndex = -1;
+	static constexpr int kMaxTeletextPages = 12;
 };
 
 #endif /* FFMPEG_MEDIA_WIDGET_H */
