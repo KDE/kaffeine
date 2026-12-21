@@ -29,6 +29,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <deque>
 
 class FfmpegPlayback;
 
@@ -99,23 +100,10 @@ private:
 	quint64 m_syncFramesInRange = 0;
 	qint64 m_syncMinOffsetUs = INT64_MAX;
 	qint64 m_syncMaxOffsetUs = INT64_MIN;
-	/* Temporary presentation-timing diagnostics (drop once the
-	 * presentation bottleneck is resolved): inter-frame interval and
-	 * paintEvent duration, reported every 5 s. */
-	QTimer *m_diagTimer = nullptr;
-	qint64 m_lastPresentNs = 0;
-	qint64 m_lastPaintPtsUs = INT64_MIN;
-	quint64 m_ivCount = 0;
-	double m_ivMeanNs = 0.0;
-	double m_ivM2Ns = 0.0;
-	qint64 m_ivMinNs = INT64_MAX;
-	qint64 m_ivMaxNs = INT64_MIN;
-	quint64 m_pdCount = 0;
-	double m_pdMeanNs = 0.0;
-	double m_pdM2Ns = 0.0;
-	qint64 m_pdMinNs = INT64_MAX;
-	qint64 m_pdMaxNs = INT64_MIN;
-	/* Audio sink preferences; applied to each new playback session. */
+	/* Sliding window of recent presentation offsets (video PTS minus
+	 * audio clock); its mean drives the adaptive lead target. */
+	std::deque<qint64> m_syncOffsetWindow;
+	static constexpr std::size_t kSyncOffsetWindowSamples = 250;
 	QString m_audioDevice = QStringLiteral("default");
 	int m_volume = 100;
 	bool m_muted = false;

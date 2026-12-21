@@ -44,6 +44,118 @@ FfmpegPlayback::~FfmpegPlayback()
 	stop();
 }
 
+/* A bounded queue of owned AVPackets shared between the demultiplexer
+ * thread (producer) and one stream worker thread (consumer). */
+bool PacketQueue::push(AVPacket *packet)
+{
+	return push(packet, false);
+}
+
+bool PacketQueue::push(AVPacket *packet, bool dropOldest)
+{
+	if (!packet)
+		return false;
+	std::unique_lock<std::mutex> lock(m_mutex);
+	if (!dropOldest) {
+		m_notFull.wait(lock, [this] {
+			return m_stopped || m_packets.size() < m_maxPackets;
+		});
+	}
+	if (m_stopped)
+		return false;
+	if (m_packets.size() >= m_maxPackets) {
+		if (!dropOldest)
+			return false;
+		av_packet_free(&m_packets.front());
+		m_packets.pop_front();
+	}
+	m_packets.push_back(packet);
+	m_notEmpty.notify_one();
+	return true;
+}
+
+AVPacket *PacketQueue::pop()
+{
+	std::unique_lock<std::mutex> lock(m_mutex);
+	m_notEmpty.wait(lock, [this] {
+		return m_stopped || m_producerDone || !m_packets.empty();
+	});
+	if (m_packets.empty())
+		return nullptr;
+	AVPacket *packet = m_packets.front();
+	m_packets.pop_front();
+	m_notFull.notify_one();
+	return packet;
+}
+
+PacketQueue::PopResult PacketQueue::pop(AVPacket *&packet,
+					std::chrono::milliseconds timeout)
+{
+	std::unique_lock<std::mutex> lock(m_mutex);
+	packet = nullptr;
+	const auto deadline = std::chrono::steady_clock::now() + timeout;
+	while (m_packets.empty() && !m_stopped && !m_producerDone) {
+		if (m_notEmpty.wait_for(
+			    lock,
+			    deadline - std::chrono::steady_clock::now()) ==
+		    std::cv_status::timeout)
+			break;
+	}
+	if (!m_packets.empty()) {
+		packet = m_packets.front();
+		m_packets.pop_front();
+		m_notFull.notify_one();
+		return PopResult::Packet;
+	}
+	if (m_stopped || m_producerDone)
+		return PopResult::Finished;
+	return PopResult::Timeout;
+}
+
+void PacketQueue::close()
+{
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_producerDone = true;
+	}
+	m_notEmpty.notify_all();
+	m_notFull.notify_all();
+}
+
+void PacketQueue::stop()
+{
+	{
+		std::lock_guard<std::mutex> lock(m_mutex);
+		m_stopped = true;
+	}
+	m_notEmpty.notify_all();
+	m_notFull.notify_all();
+}
+
+void PacketQueue::reset()
+{
+	std::lock_guard<std::mutex> lock(m_mutex);
+	for (AVPacket *queued : m_packets)
+		av_packet_free(&queued);
+	m_packets.clear();
+	m_producerDone = false;
+	m_stopped = false;
+	m_notEmpty.notify_all();
+	m_notFull.notify_all();
+}
+
+bool PacketQueue::empty() const
+{
+	std::lock_guard<std::mutex> lock(m_mutex);
+	return m_packets.empty();
+}
+
+std::size_t PacketQueue::size() const
+{
+	std::lock_guard<std::mutex> lock(m_mutex);
+	return m_packets.size();
+}
+
 void FfmpegPlayback::start(const QString &path, quint64 generation,
 			       int openDeadlineMs)
 {
@@ -62,6 +174,9 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 	m_totalTimeMs.store(0, std::memory_order_relaxed);
 	m_seekRequestMs.store(-1, std::memory_order_relaxed);
 	m_seekable.store(false, std::memory_order_relaxed);
+	m_videoQueue.reset();
+	m_audioQueue.reset();
+	m_subtitleQueue.reset();
 	{
 		std::lock_guard<std::mutex> lock(m_chapterMutex);
 		m_chapterStartsMs.clear();
@@ -91,6 +206,9 @@ void FfmpegPlayback::start(const QString &path, quint64 generation,
 void FfmpegPlayback::stop()
 {
 	m_cancelRequested.store(true, std::memory_order_release);
+	m_videoQueue.stop();
+	m_audioQueue.stop();
+	m_subtitleQueue.stop();
 	m_input.cancel();
 	if (m_thread.joinable())
 		m_thread.join();
@@ -119,29 +237,62 @@ bool FfmpegPlayback::takeLatestFrame(QImage &frame, qint64 *ptsUs)
 }
 
 bool FfmpegPlayback::isFrameDue(qint64 framePtsUs, qint64 masterPtsUs,
-				qint64 toleranceUs)
+				qint64 lagToleranceUs, qint64 leadToleranceUs)
 {
 	return framePtsUs != AV_NOPTS_VALUE && masterPtsUs != AV_NOPTS_VALUE &&
-	       framePtsUs <= masterPtsUs + toleranceUs;
+	       framePtsUs >= masterPtsUs - lagToleranceUs &&
+	       framePtsUs <= masterPtsUs + leadToleranceUs;
 }
 
 bool FfmpegPlayback::takeFrameForPresentation(qint64 masterPtsUs,
 						 QImage &frame, qint64 *ptsUs)
 {
 	std::lock_guard<std::mutex> lock(m_frameMutex);
-	size_t dueIndex = m_frames.size();
-	for (size_t i = 0; i < m_frames.size(); ++i) {
-		if (isFrameDue(m_frames[i].ptsUs, masterPtsUs))
-			dueIndex = i;
-	}
-	if (dueIndex == m_frames.size())
+	if (m_frames.empty())
 		return false;
 
-	for (size_t i = 0; i < dueIndex; ++i) {
-		m_queuedFrameBytes -= m_frames.front().image.sizeInBytes();
-		m_frames.pop_front();
-		m_frameQueueDrops.fetch_add(1, std::memory_order_relaxed);
+	/*
+	 * Actively drop frames that fell outside the BT.1359-1
+	 * acceptability window on the lag side: presenting them would only
+	 * add A/V delay.  Frames still inside the window are presented in
+	 * order, so a short sync excursion is absorbed instead of being
+	 * skipped and counted as a drop.
+	 */
+	size_t dropCount = 0;
+	while (!m_frames.empty()) {
+		const qint64 frontPtsUs = m_frames.front().ptsUs;
+		if (frontPtsUs == AV_NOPTS_VALUE ||
+		    frontPtsUs < masterPtsUs - kVideoLagAcceptUs) {
+			m_queuedFrameBytes -= m_frames.front().image.sizeInBytes();
+			m_frames.pop_front();
+			++dropCount;
+		} else {
+			break;
+		}
 	}
+	m_frameQueueDrops.fetch_add(dropCount, std::memory_order_relaxed);
+	if (m_frames.empty())
+		return false;
+
+	/*
+	 * Present the oldest frame that has entered the lead side of the
+	 * presentation gate; the lead side is the adaptive lead target,
+	 * which starts at the full acceptability lead and slides toward
+	 * the measured sync offset.  Frames further ahead of the audio
+	 * clock simply wait for the clock to catch up.
+	 *
+	 * The first frame of a session is the exception: a live tune
+	 * lands mid-GOP, so the first keyframe can sit far ahead of the
+	 * audio clock, and waiting for the clock would keep the picture
+	 * black for the GOP remainder.  Show it as soon as it is
+	 * decoded; later frames follow the adaptive gate.
+	 */
+	if (m_firstFramePresented &&
+	    !isFrameDue(m_frames.front().ptsUs, masterPtsUs,
+			kVideoLagAcceptUs,
+			m_leadTargetUs.load(std::memory_order_relaxed)))
+		return false;
+
 	const qint64 framePtsUs = m_frames.front().ptsUs;
 	m_queuedFrameBytes -= m_frames.front().image.sizeInBytes();
 	frame = std::move(m_frames.front().image);
@@ -163,6 +314,29 @@ bool FfmpegPlayback::takeFrameForPresentation(qint64 masterPtsUs,
 	if (offsetUs >= -kVideoLagAcceptUs && offsetUs <= kVideoLeadAcceptUs)
 		++m_qualityInSyncAccept;
 	return true;
+}
+
+void FfmpegPlayback::slideLeadTarget(qint64 meanOffsetUs)
+{
+	const qint64 current = m_leadTargetUs.load(std::memory_order_relaxed);
+	qint64 target;
+	if (meanOffsetUs > kLeadStableBandUs) {
+		/* Still converging: video leads by more than the stable band,
+		 * so slide down with the fast step. */
+		target = meanOffsetUs - kLeadTargetStepUs;
+	} else if (meanOffsetUs < -kLeadStableBandUs) {
+		/* Sustained lag (system load): loosen slowly so a tight target
+		 * does not keep producing lag spikes. */
+		target = current + kLeadTargetStepSlowUs;
+	} else {
+		/* Converged: fine-tune toward zero at the slow rate. */
+		target = meanOffsetUs - kLeadTargetStepSlowUs;
+	}
+	if (target < kLeadTargetFloorUs)
+		target = kLeadTargetFloorUs;
+	else if (target > kVideoLeadAcceptUs)
+		target = kVideoLeadAcceptUs;
+	m_leadTargetUs.store(target, std::memory_order_relaxed);
 }
 
 bool FfmpegPlayback::isLiveAudioStale(bool liveInput, bool audioActive,
@@ -533,13 +707,18 @@ void FfmpegPlayback::run()
 
 	SwsContext *swscaleContext = nullptr;
 	int64_t firstPts = AV_NOPTS_VALUE;
-	qint64 firstPtsUs = AV_NOPTS_VALUE;
-	qint64 seekOffsetMs = 0;
+	/*
+	 * firstPtsUs and seekOffsetMs are read by the audio worker's clock
+	 * report as well, and endOfStream/failed by every worker, so they
+	 * are atomic.
+	 */
+	std::atomic<qint64> firstPtsUs{AV_NOPTS_VALUE};
+	std::atomic<qint64> seekOffsetMs{0};
 	qint64 firstAudioPtsUs = AV_NOPTS_VALUE;
 	bool firstCueLogged = false;
 	auto lastSubtitleReport = std::chrono::steady_clock::now();
-	bool endOfStream = false;
-	bool failed = false;
+	std::atomic<bool> endOfStream{false};
+	std::atomic<bool> failed{false};
 
 	/*
 	 * Converts one decoded frame to ARGB32 and queues it.  The
@@ -568,7 +747,7 @@ void FfmpegPlayback::run()
 			    av_hwframe_transfer_data(transferFrame, decodedFrame, 0) < 0 ||
 			    av_frame_copy_props(transferFrame, decodedFrame) < 0) {
 				qWarning() << "FFmpeg backend: failed to transfer a hardware-decoded frame";
-				failed = true;
+				failed.store(true, std::memory_order_release);
 				av_frame_free(&transferFrame);
 				return;
 			}
@@ -587,7 +766,7 @@ void FfmpegPlayback::run()
 					nullptr, nullptr, nullptr);
 		if (!swscaleContext) {
 			qWarning() << "FFmpeg backend: cannot create the swscale context";
-			failed = true;
+			failed.store(true, std::memory_order_release);
 			av_frame_free(&transferFrame);
 			return;
 		}
@@ -622,7 +801,7 @@ void FfmpegPlayback::run()
 			qWarning() << "FFmpeg backend: incomplete video color conversion;"
 				   << outputLines << "of" << decodedFrame->height
 				   << "lines produced";
-			failed = true;
+			failed.store(true, std::memory_order_release);
 			return;
 		}
 
@@ -631,15 +810,14 @@ void FfmpegPlayback::run()
 		if (pts != AV_NOPTS_VALUE) {
 			if (firstPts == AV_NOPTS_VALUE) {
 				firstPts = pts;
-				firstPtsUs = av_rescale_q(pts, videoStream->time_base,
-							  AV_TIME_BASE_Q);
+				firstPtsUs.store(av_rescale_q(pts, videoStream->time_base, AV_TIME_BASE_Q), std::memory_order_relaxed);
 			}
 			framePtsUs = av_rescale_q(pts, videoStream->time_base,
 						 AV_TIME_BASE_Q);
 			const int64_t microseconds =
 			    av_rescale_q(pts - firstPts, videoStream->time_base,
 					 AV_TIME_BASE_Q);
-			m_currentTimeMs.store(seekOffsetMs + microseconds / 1000,
+			m_currentTimeMs.store(seekOffsetMs.load(std::memory_order_relaxed) + microseconds / 1000,
 					      std::memory_order_relaxed);
 		} else {
 			const auto milliseconds =
@@ -651,6 +829,40 @@ void FfmpegPlayback::run()
 		}
 
 		pushFrame(std::move(image), framePtsUs);
+
+		/*
+		 * Pace decoding against playback: the decoded picture must not
+		 * run further ahead of the audio clock than the frame queue can
+		 * hold, or the queue overflows and frames get dropped.  Before
+		 * the audio sink is running (or on audio-less sources) the wall
+		 * clock keeps the startup from running away.
+		 */
+		if (framePtsUs != AV_NOPTS_VALUE) {
+			const qint64 firstUs = firstPtsUs.load(std::memory_order_relaxed);
+			const quint64 generationAtFrame = m_decodeGeneration.load(std::memory_order_acquire);
+			const auto paceDeadline =
+			    std::chrono::steady_clock::now() +
+			    std::chrono::milliseconds(kVideoPaceMaxWaitMs);
+			while (!m_cancelRequested.load(std::memory_order_acquire) &&
+			       !endOfStream.load(std::memory_order_acquire) &&
+			       !failed.load(std::memory_order_acquire) &&
+			       m_decodeGeneration.load(std::memory_order_relaxed) == generationAtFrame) {
+				qint64 limitUs = AV_NOPTS_VALUE;
+				const qint64 clockUs = m_audioClockPtsUs.load(std::memory_order_relaxed);
+				if (clockUs != AV_NOPTS_VALUE)
+					limitUs = clockUs + kVideoDecodeLeadUs;
+				else if (firstUs != AV_NOPTS_VALUE && framePtsUs >= firstUs) {
+					const qint64 wallUs = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - m_wallStart).count();
+					limitUs = wallUs + kVideoDecodeLeadUs + firstUs;
+				}
+				if (limitUs == AV_NOPTS_VALUE || framePtsUs <= limitUs)
+					break;
+				if (std::chrono::steady_clock::now() >= paceDeadline)
+					break;
+				std::this_thread::sleep_for(std::chrono::milliseconds(5));
+			}
+		}
+
 		av_frame_free(&transferFrame);
 	};
 
@@ -673,9 +885,737 @@ void FfmpegPlayback::run()
 			m_audioClockPtsUs.store(anchorUs + m_audio.positionUs(),
 						std::memory_order_relaxed);
 	};
+	/*
+	 * One worker per stream: the demultiplexer loop below only reads
+	 * packets and routes them to the bounded queues, while video,
+	 * audio and subtitle decoding run in parallel here.  Each worker
+	 * owns its decoders and flushes them when a seek bumps
+	 * m_decodeGeneration.
+	 */
+	auto videoWorker = [&]() {
+		quint64 lastGeneration = m_decodeGeneration.load(std::memory_order_acquire);
+		while (true) {
+			AVPacket *packet = m_videoQueue.pop();
+			if (!packet)
+				break;
+			if (m_cancelRequested.load(std::memory_order_acquire)) {
+				av_packet_free(&packet);
+				break;
+			}
+			const quint64 generation = m_decodeGeneration.load(std::memory_order_acquire);
+			if (generation != lastGeneration) {
+				lastGeneration = generation;
+				/*
+				 * A seek moved the timeline: reset it,
+				 * flush the decoder and drop the frames
+				 * it still holds.
+				 */
+				seekOffsetMs.store(m_seekTargetMs.load(std::memory_order_relaxed), std::memory_order_relaxed);
+				firstPts = AV_NOPTS_VALUE;
+				firstPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
+				if (codecContext)
+					avcodec_flush_buffers(codecContext);
+				av_packet_free(&packet);
+				continue;
+			}
+			if (packet->stream_index == videoIndex) {
+				/*
+				 * Feed the decoder.  When its input FIFO is full
+				 * (EAGAIN) drain it and retry the same packet
+				 * instead of dropping it, then deliver everything
+				 * the decoder has buffered.  A bad packet must not
+				 * end the session: skip it and keep decoding, since
+				 * corrupt bursts recover at the next keyframe.
+				 */
+				for (;;) {
+					const int sendRet =
+					    avcodec_send_packet(codecContext, packet);
+					if (sendRet == 0) {
+						videoSendErrors = 0;
+						break;
+					}
+					if (sendRet != AVERROR(EAGAIN)) {
+						if (videoSendErrors == 0)
+							qWarning() << "FFmpeg backend: undecodable video packet, skipping";
+						++videoSendErrors;
+						break;
+					}
+					if (avcodec_receive_frame(codecContext, frame) < 0) {
+						/*
+						 * Nothing deliverable right now:
+						 * drop the packet rather than
+						 * stalling the live stream.
+						 */
+						break;
+					}
+					if (!m_cancelRequested.load(std::memory_order_acquire))
+						convert(frame);
+					av_frame_unref(frame);
+				}
+
+				while (!failed.load(std::memory_order_acquire) &&
+				       !m_cancelRequested.load(std::memory_order_acquire) &&
+				       avcodec_receive_frame(codecContext, frame) == 0) {
+					convert(frame);
+					av_frame_unref(frame);
+				}
+			}
+			av_packet_free(&packet);
+		}
+		/*
+		 * On a clean end of stream flush the decoder so the frames
+		 * it still holds get out; cancel and errors skip the
+		 * flush.
+		 */
+		if (codecContext &&
+		    endOfStream.load(std::memory_order_acquire) &&
+		    !failed.load(std::memory_order_acquire) &&
+		    !m_cancelRequested.load(std::memory_order_acquire)) {
+			avcodec_send_packet(codecContext, nullptr);
+			while (!m_cancelRequested.load(std::memory_order_acquire) &&
+			       avcodec_receive_frame(codecContext, frame) == 0) {
+				convert(frame);
+				av_frame_unref(frame);
+			}
+		}
+	};
+
+	auto audioWorker = [&]() {
+		quint64 lastGeneration = m_decodeGeneration.load(std::memory_order_acquire);
+		while (true) {
+			AVPacket *packet = nullptr;
+			const PacketQueue::PopResult result = m_audioQueue.pop(packet, std::chrono::milliseconds(250));
+			if (result == PacketQueue::PopResult::Finished)
+				break;
+			if (result == PacketQueue::PopResult::Packet) {
+				if (m_cancelRequested.load(std::memory_order_acquire)) {
+					av_packet_free(&packet);
+					break;
+				}
+				const quint64 generation = m_decodeGeneration.load(std::memory_order_acquire);
+				if (generation != lastGeneration) {
+					lastGeneration = generation;
+					/*
+					 * A seek moved the timeline: flush
+					 * the audio decoder, drop the
+					 * candidate stream state and the
+					 * sink clock anchor.
+					 */
+					if (audioCodecContext)
+						avcodec_flush_buffers(audioCodecContext);
+					avcodec_free_context(&candidateAudioCodecContext);
+					candidateAudioIndex = -1;
+					candidateAudioPackets = 0;
+					candidateAudioSendErrors = 0;
+					rejectedAudioIndex = -1;
+					audioSeen = false;
+					av_packet_free(&packet);
+					continue;
+				}
+				m_audio.setPaused(m_paused.load(std::memory_order_acquire));
+				if (audioActive && packet->stream_index == audioIndex) {
+					audioSeen = true;
+					lastAudioPacketAt = std::chrono::steady_clock::now();
+				}
+				if (!audioActive && packet->stream_index == audioIndex &&
+				    packet->pts != AV_NOPTS_VALUE) {
+					const qint64 ptsUs = av_rescale_q(packet->pts,
+								  audioStream->time_base,
+								  AV_TIME_BASE_Q);
+					if (firstAudioPtsUs == AV_NOPTS_VALUE)
+						firstAudioPtsUs = ptsUs;
+					m_currentTimeMs.store(seekOffsetMs.load(std::memory_order_relaxed) +
+							      (ptsUs - firstAudioPtsUs) / 1000,
+							      std::memory_order_relaxed);
+				}
+				if (liveInput && audioSilenceFallback && !audioActive &&
+				    packet->stream_index == audioIndex) {
+					QString device;
+					{
+						std::lock_guard<std::mutex> lock(m_audioSettingsMutex);
+						device = m_audioDevice;
+					}
+					audioActive = audioCodecContext &&
+						m_audio.open(device, audioStream->codecpar) ==
+							FfmpegAudio::OpenResult::Ok;
+					audioSilenceFallback = false;
+					if (audioActive) {
+						lastAudioPacketAt = std::chrono::steady_clock::now();
+						audioSeen = true;
+						m_audio.setPaused(m_paused.load(std::memory_order_acquire));
+						qInfo() << "FFmpeg backend: live audio packets resumed on stream"
+							<< audioIndex;
+					} else {
+						qWarning() << "FFmpeg backend: cannot reopen live audio after packet resumption";
+					}
+				}
+				bool audioPacketHandled = false;
+				if (liveInput &&
+				    packet->stream_index >= 0 &&
+				    packet->stream_index <
+					static_cast<int>(format->nb_streams) &&
+				    format->streams[packet->stream_index]->codecpar->
+					codec_type == AVMEDIA_TYPE_AUDIO &&
+				    packet->stream_index != audioIndex &&
+				    packet->stream_index != rejectedAudioIndex) {
+					if (packet->stream_index != candidateAudioIndex) {
+						avcodec_free_context(&candidateAudioCodecContext);
+						candidateAudioIndex = packet->stream_index;
+						candidateAudioPackets = 0;
+						candidateAudioSendErrors = 0;
+						AVStream *candidateStream =
+						    format->streams[candidateAudioIndex];
+						const AVCodec *decoder =
+						    avcodec_find_decoder(candidateStream->codecpar->
+										   codec_id);
+						candidateAudioCodecContext =
+						    decoder
+							? avcodec_alloc_context3(decoder)
+							: nullptr;
+						if (!candidateAudioCodecContext ||
+						    avcodec_parameters_to_context(
+								candidateAudioCodecContext,
+								candidateStream->codecpar) < 0 ||
+						    avcodec_open2(candidateAudioCodecContext, decoder,
+								    nullptr) < 0) {
+							qWarning() << "FFmpeg backend: cannot open candidate live audio stream"
+								   << candidateAudioIndex
+								   << "PID" << candidateStream->id
+								   << "codec" << candidateStream->codecpar->codec_id
+								   << "; keeping stream" << audioIndex;
+							rejectedAudioIndex = candidateAudioIndex;
+							avcodec_free_context(&candidateAudioCodecContext);
+							candidateAudioIndex = -1;
+						} else {
+							qInfo() << "FFmpeg backend: validating candidate live audio stream"
+								<< candidateAudioIndex
+								<< "PID" << candidateStream->id
+								<< "codec" << candidateStream->codecpar->codec_id;
+						}
+					}
+
+					if (candidateAudioCodecContext &&
+					    candidateAudioIndex == packet->stream_index) {
+						++candidateAudioPackets;
+						av_frame_unref(audioFrame);
+						int sendResult = avcodec_send_packet(
+							candidateAudioCodecContext, packet);
+						bool packetSent = sendResult == 0;
+						bool candidateFrameReady = false;
+						if (sendResult == AVERROR(EAGAIN)) {
+							candidateFrameReady = avcodec_receive_frame(
+								candidateAudioCodecContext,
+								audioFrame) == 0;
+							if (!candidateFrameReady) {
+								sendResult = avcodec_send_packet(
+									candidateAudioCodecContext,
+									packet);
+								packetSent = sendResult == 0;
+							}
+						}
+						if (!candidateFrameReady && packetSent)
+							candidateFrameReady = avcodec_receive_frame(
+								candidateAudioCodecContext,
+								audioFrame) == 0;
+						if (sendResult < 0 && sendResult != AVERROR(EAGAIN))
+							++candidateAudioSendErrors;
+
+						if (candidateFrameReady) {
+							AVStream *candidateStream =
+								format->streams[candidateAudioIndex];
+							AVCodecParameters *candidateParameters =
+								avcodec_parameters_alloc();
+							bool parametersReady =
+							    candidateParameters &&
+							    avcodec_parameters_copy(candidateParameters,
+										    candidateStream->
+											codecpar) >= 0;
+							const int sampleRate =
+								audioFrame->sample_rate > 0
+									? audioFrame->sample_rate
+									: candidateAudioCodecContext->
+										  sample_rate;
+							const AVSampleFormat sampleFormat =
+								audioFrame->format >= 0
+									? static_cast<AVSampleFormat>(
+										    audioFrame->format)
+									: candidateAudioCodecContext->
+										  sample_fmt;
+							const AVChannelLayout *channelLayout =
+								audioFrame->ch_layout.nb_channels > 0
+									? &audioFrame->ch_layout
+									: &candidateAudioCodecContext->
+										  ch_layout;
+							const int channelCount = channelLayout->nb_channels;
+							parametersReady = parametersReady &&
+								sampleRate > 0 &&
+								sampleFormat != AV_SAMPLE_FMT_NONE &&
+								channelLayout->nb_channels > 0;
+							if (parametersReady) {
+								candidateParameters->sample_rate =
+									sampleRate;
+								candidateParameters->format =
+									sampleFormat;
+								av_channel_layout_uninit(
+									&candidateParameters->ch_layout);
+								parametersReady =
+								    av_channel_layout_copy(
+										&candidateParameters->ch_layout,
+										channelLayout) >= 0;
+							}
+
+							const bool previousAudioActive = audioActive;
+							AVStream *previousAudioStream = audioStream;
+							QString device;
+							{
+								std::lock_guard<std::mutex>
+								    lock(m_audioSettingsMutex);
+								device = m_audioDevice;
+							}
+							const bool sinkOpened = parametersReady &&
+							    m_audio.open(device, candidateParameters) ==
+							    FfmpegAudio::OpenResult::Ok;
+							if (sinkOpened) {
+								AVCodecContext *previousAudioCodec =
+									audioCodecContext;
+								audioCodecContext =
+									candidateAudioCodecContext;
+								candidateAudioCodecContext = nullptr;
+								audioIndex = candidateAudioIndex;
+								audioStream = candidateStream;
+								audioActive = true;
+								audioSendErrors = 0;
+								m_audioClockPtsUs.store(AV_NOPTS_VALUE,
+										std::memory_order_relaxed);
+								m_audio.setPaused(m_paused.load(
+									std::memory_order_acquire));
+								writeAudio(audioFrame);
+								av_frame_unref(audioFrame);
+								audioPacketHandled = packetSent;
+								while (avcodec_receive_frame(audioCodecContext,
+										audioFrame) == 0) {
+									writeAudio(audioFrame);
+									av_frame_unref(audioFrame);
+								}
+								avcodec_free_context(&previousAudioCodec);
+								qInfo() << "FFmpeg backend: switched live audio to stream"
+									<< audioIndex
+									<< "PID" << audioStream->id
+									<< "codec" << audioStream->codecpar->
+										codec_id
+									<< "input" << sampleRate << "Hz"
+									<< channelCount << "channel(s)";
+							} else {
+								bool restored = previousAudioActive;
+								if (parametersReady && previousAudioActive &&
+								    previousAudioStream) {
+									restored =
+									    m_audio.open(device,
+											previousAudioStream->
+											codecpar) ==
+										FfmpegAudio::OpenResult::Ok;
+									if (restored)
+										m_audio.setPaused(m_paused.load(
+											std::memory_order_acquire));
+								}
+								audioActive = restored;
+								qWarning() << "FFmpeg backend: selected live audio stream"
+									   << candidateAudioIndex
+									   << "PID" << candidateStream->id
+									   << (parametersReady
+										   ? "could not open a sink after decoding;"
+										   : "decoded frame has incomplete audio parameters;")
+									   << (restored
+										   ? "retained the previous audio stream"
+										   : "no active audio path could be restored");
+							}
+							avcodec_parameters_free(&candidateParameters);
+							av_frame_unref(audioFrame);
+							rejectedAudioIndex = candidateAudioIndex;
+							avcodec_free_context(&candidateAudioCodecContext);
+							candidateAudioIndex = -1;
+							candidateAudioPackets = 0;
+						} else if (candidateAudioSendErrors >= kMaxAudioSendErrors ||
+							   candidateAudioPackets >= 32) {
+							qWarning() << "FFmpeg backend: live audio candidate stream"
+								   << candidateAudioIndex << "PID"
+								   << format->streams[candidateAudioIndex]->id
+								   << "did not decode a frame; keeping stream" << audioIndex;
+							rejectedAudioIndex = candidateAudioIndex;
+							avcodec_free_context(&candidateAudioCodecContext);
+							candidateAudioIndex = -1;
+							candidateAudioPackets = 0;
+						}
+					}
+				}
+
+				if (audioActive && packet->stream_index == audioIndex &&
+				    !audioPacketHandled) {
+					/*
+					 * Same send/drain pattern as the video decoder, but a
+					 * single bad packet must not silence a noisy stream:
+					 * skip it and only disable audio after a streak of
+					 * consecutive failures.
+					 */
+					for (;;) {
+						const int sendRet =
+						    avcodec_send_packet(audioCodecContext, packet);
+						if (sendRet == 0) {
+							audioSendErrors = 0;
+							break;
+						}
+						if (sendRet != AVERROR(EAGAIN)) {
+							if (++audioSendErrors >= kMaxAudioSendErrors) {
+								qWarning() << "FFmpeg backend: cannot decode an audio packet, disabling audio";
+								audioActive = false;
+								break;
+							}
+							qWarning() << "FFmpeg backend: dropping an undecodable audio packet ("
+								   << audioSendErrors << "/" << kMaxAudioSendErrors
+								   << ")";
+							break;
+						}
+						if (avcodec_receive_frame(audioCodecContext, audioFrame) < 0)
+							break;
+						writeAudio(audioFrame);
+						av_frame_unref(audioFrame);
+					}
+
+					while (audioActive &&
+					       !m_cancelRequested.load(std::memory_order_acquire) &&
+					       avcodec_receive_frame(audioCodecContext, audioFrame) == 0) {
+						writeAudio(audioFrame);
+						av_frame_unref(audioFrame);
+					}
+				}
+				av_packet_free(&packet);
+			}
+
+			/*
+			 * Woken without a packet (the timed pop expired):
+			 * run the periodic checks below anyway so live
+			 * audio staleness and the sync report keep their
+			 * cadence.
+			 */
+			if (isLiveAudioStale(
+				    liveInput, audioActive, audioSeen,
+				    std::chrono::duration_cast<std::chrono::milliseconds>(
+					    std::chrono::steady_clock::now() - lastAudioPacketAt)
+						.count())) {
+				qWarning() << "FFmpeg backend: live audio packets stopped, continuing video-only";
+				m_audio.close(false);
+				audioActive = false;
+				audioSilenceFallback = true;
+				m_audioClockPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
+			}
+			/* Periodic A/V clock report for live sync measurements. */
+			if (audioActive && !m_cancelRequested.load(std::memory_order_acquire)) {
+				const auto now = std::chrono::steady_clock::now();
+				if (now - m_lastSyncLog >= std::chrono::seconds(5)) {
+					const double reportSecs =
+					    std::chrono::duration<double>(now - m_lastSyncLog).count();
+					m_lastSyncLog = now;
+					/* ffplay-style A/V offset: one snapshot of every clock,
+					 * all in absolute stream time, audio master corrected
+					 * by the sink buffer delay.  Invalid anchors report no
+					 * offset instead of a misleading zero. */
+					const qint64 videoPtsUs =
+					    m_displayedVideoPtsUs.load(
+						    std::memory_order_relaxed);
+					const qint64 videoPosUs =
+					    videoPtsUs == AV_NOPTS_VALUE ||
+						    firstPtsUs.load(std::memory_order_acquire) == AV_NOPTS_VALUE
+						? AV_NOPTS_VALUE
+						: videoPtsUs - firstPtsUs;
+					const qint64 audioPosUs = m_audio.positionUs();
+					const qint64 anchorUs = m_audio.anchorPtsUs();
+					const qint64 audioAbsUs =
+					    anchorUs == AV_NOPTS_VALUE
+						? AV_NOPTS_VALUE
+						: anchorUs + audioPosUs;
+					const bool offsetValid =
+					    videoPtsUs != AV_NOPTS_VALUE &&
+					    audioAbsUs != AV_NOPTS_VALUE;
+					const qint64 lastDecodedPtsUs =
+					    m_lastDecodedVideoPtsUs.load(
+						    std::memory_order_relaxed);
+					const quint64 queueDrops =
+					    m_frameQueueDrops.load(std::memory_order_relaxed);
+					std::size_t queueDepth = 0;
+					qint64 oldestQueuedPtsUs = AV_NOPTS_VALUE;
+					qint64 newestQueuedPtsUs = AV_NOPTS_VALUE;
+					{
+						std::lock_guard<std::mutex> lock(m_frameMutex);
+						queueDepth = m_frames.size();
+						if (!m_frames.empty()) {
+							oldestQueuedPtsUs = m_frames.front().ptsUs;
+							newestQueuedPtsUs = m_frames.back().ptsUs;
+						}
+					}
+					qInfo() << "FFmpeg backend: A/V sync - video"
+					       << (videoPosUs == AV_NOPTS_VALUE
+						   ? QStringLiteral("n/a")
+						   : QString::number(videoPosUs / 1000))
+					       << "ms, audio" << audioPosUs / 1000
+					       << "ms, offset"
+					       << (offsetValid
+						  ? QString::number(
+							 (videoPtsUs - audioAbsUs) / 1000)
+							 + QStringLiteral("ms")
+						  : QStringLiteral("n/a"))
+					       << ", displayed PTS" << videoPtsUs << "us, audio anchor"
+					       << anchorUs << "us, decoded PTS" << lastDecodedPtsUs
+					       << "us, queued" << queueDepth << "frames ["
+					       << oldestQueuedPtsUs << "," << newestQueuedPtsUs
+					       << "us], queue drops" << queueDrops;
+
+					/*
+					 * BT.1359-1 quality for the report window: the
+					 * share of presented frames whose video/audio
+					 * offset stays inside the detectability and
+					 * acceptability windows, the share of decoded
+					 * frames dropped instead of presented, and the
+					 * presentation rate actually achieved.
+					 */
+					qint64 qualityDisplayed = 0;
+					qint64 qualityDetect = 0;
+					qint64 qualityAccept = 0;
+					quint64 droppedDelta = 0;
+					{
+						std::lock_guard<std::mutex> lock(m_frameMutex);
+						const quint64 dropsNow =
+						    m_frameQueueDrops.load(std::memory_order_relaxed);
+						droppedDelta = dropsNow - m_qualityDropsBase;
+						m_qualityDropsBase = dropsNow;
+						qualityDisplayed = m_qualityDisplayed;
+						qualityDetect = m_qualityInSyncDetect;
+						qualityAccept = m_qualityInSyncAccept;
+						m_qualityDisplayed = 0;
+						m_qualityInSyncDetect = 0;
+						m_qualityInSyncAccept = 0;
+					}
+					const auto percent = [](qint64 numerator, qint64 denominator) {
+						if (denominator <= 0)
+							return QStringLiteral("n/a");
+						return QString::number(100.0 * numerator / denominator, 'f', 1)
+						       + QStringLiteral("%");
+					};
+					/*
+					 * Dropped frames belong to the denominator as well: they
+					 * were never presented, so they count against the in-sync
+					 * percentages instead of staying invisible next to a
+					 * 100 % report.
+					 */
+					const qint64 qualityTotal =
+					    qualityDisplayed +
+					    static_cast<qint64>(droppedDelta);
+					qInfo() << QStringLiteral(
+						"FFmpeg backend: BT.1359-1 A/V sync quality (last 5 s): "
+						"detectability: %1, acceptability: %2, "
+						"frames dropped %3, displayed %4 fps")
+						.arg(percent(qualityDetect, qualityTotal))
+						.arg(percent(qualityAccept, qualityTotal))
+						.arg(percent(static_cast<qint64>(droppedDelta),
+							     qualityTotal))
+						.arg(qualityDisplayed /
+							    (reportSecs > 0 ? reportSecs : 1.0),
+						      0, 'f', 1);
+				}
+			}
+		}
+		/*
+		 * On a clean end of stream flush the decoder so the frames
+		 * it still holds get out; cancel and errors skip the
+		 * flush.
+		 */
+		if (audioActive && audioCodecContext &&
+		    endOfStream.load(std::memory_order_acquire) &&
+		    !failed.load(std::memory_order_acquire) &&
+		    !m_cancelRequested.load(std::memory_order_acquire)) {
+			avcodec_send_packet(audioCodecContext, nullptr);
+			while (!m_cancelRequested.load(std::memory_order_acquire) &&
+			       avcodec_receive_frame(audioCodecContext, audioFrame) == 0) {
+				writeAudio(audioFrame);
+				av_frame_unref(audioFrame);
+			}
+		}
+	};
+
+	auto subtitleWorker = [&]() {
+		quint64 lastGeneration = m_decodeGeneration.load(std::memory_order_acquire);
+		while (true) {
+			AVPacket *packet = m_subtitleQueue.pop();
+			if (!packet)
+				break;
+			if (m_cancelRequested.load(std::memory_order_acquire)) {
+				av_packet_free(&packet);
+				break;
+			}
+			const quint64 generation = m_decodeGeneration.load(std::memory_order_acquire);
+			if (generation != lastGeneration) {
+				lastGeneration = generation;
+				/*
+				 * A seek moved the timeline: flush the
+				 * subtitle decoders and drop the cues
+				 * decoded so far.
+				 */
+				for (auto &decoder : subtitleDecoders)
+					avcodec_flush_buffers(decoder.second);
+				{
+					std::lock_guard<std::mutex> lock(m_subtitleMutex);
+					m_subtitleCues.clear();
+				}
+				av_packet_free(&packet);
+				continue;
+			}
+			const int subtitleTrack = [&] {
+				for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
+					if (subtitleDecoders[i].first == packet->stream_index)
+						return static_cast<int>(i);
+				}
+				return -1;
+			}();
+			if (subtitleTrack >= 0) {
+				++subtitlePacketCounts[subtitleTrack];
+				AVSubtitle subtitle{};
+				int gotSubtitle = 0;
+				AVCodecContext *context = subtitleDecoders[subtitleTrack].second;
+				const int subtitleResult = avcodec_decode_subtitle2(
+					context, &subtitle, &gotSubtitle, packet);
+				if (subtitleResult >= 0 && gotSubtitle) {
+					++subtitleDecodedCounts[subtitleTrack];
+					subtitleRectCounts[subtitleTrack] += subtitle.num_rects;
+					AVStream *stream = format->streams[packet->stream_index];
+					qint64 packetPtsUs = AV_NOPTS_VALUE;
+					if (packet->pts != AV_NOPTS_VALUE)
+						packetPtsUs = av_rescale_q(packet->pts, stream->time_base,
+									      AV_TIME_BASE_Q);
+					else if (subtitle.pts != AV_NOPTS_VALUE)
+						packetPtsUs = subtitle.pts;
+					if (packetPtsUs != AV_NOPTS_VALUE)
+						++subtitleTimestampCounts[subtitleTrack];
+					QVector<SubtitleCue> cues;
+					if (packetPtsUs != AV_NOPTS_VALUE) {
+						const qint64 startUs = packetPtsUs +
+							static_cast<qint64>(subtitle.start_display_time) * 1000;
+						qint64 endUs = packetPtsUs +
+							static_cast<qint64>(subtitle.end_display_time) * 1000;
+						if (endUs <= startUs)
+							endUs = startUs + 5000000;
+						for (unsigned int i = 0; i < subtitle.num_rects; ++i) {
+							const AVSubtitleRect *rect = subtitle.rects[i];
+							if (rect->type == SUBTITLE_BITMAP) {
+								QImage image = renderBitmapSubtitle(*rect);
+								if (image.isNull())
+									continue;
+								cues.append({std::move(image), QRect(rect->x, rect->y,
+													  rect->w, rect->h),
+										     startUs, endUs, subtitleTrack});
+							} else {
+								QString text = rect->text ? QString::fromUtf8(rect->text) : QString();
+								if (text.isEmpty() && rect->ass) {
+									text = QString::fromUtf8(rect->ass);
+									int textStart = -1;
+									int fieldSeparators = 0;
+									for (int i = 0; i < text.size(); ++i) {
+										if (text.at(i) == QLatin1Char(',') &&
+											    ++fieldSeparators == 8) {
+											textStart = i + 1;
+											break;
+										}
+									}
+									if (textStart >= 0)
+										text = text.mid(textStart);
+									text.remove(QRegularExpression(QStringLiteral("\\\\{[^}]*\\\\}")));
+									text.replace(QStringLiteral("\\\\N"), QStringLiteral("\\n"));
+									text.replace(QStringLiteral("\\\\n"), QStringLiteral("\\n"));
+									text.replace(QStringLiteral("\\\\h"), QStringLiteral(" "));
+								}
+								if (text.isEmpty())
+									continue;
+								const int canvasWidth = std::max(
+									1, m_videoWidth.load(std::memory_order_relaxed));
+								const int canvasHeight = std::max(
+									1, m_videoHeight.load(std::memory_order_relaxed));
+								const int width = std::clamp(canvasWidth, 320, 3840);
+								const int height = std::clamp(canvasHeight, 180, 2160);
+								QImage image(width, height, QImage::Format_ARGB32_Premultiplied);
+								image.fill(Qt::transparent);
+								QPainter painter(&image);
+								painter.setRenderHint(QPainter::TextAntialiasing);
+								QFont font = painter.font();
+								font.setPixelSize(std::max(18, height / 24));
+								font.setBold(true);
+								painter.setFont(font);
+								const QRect textRect(30, height * 3 / 4, width - 60, height / 4 - 20);
+								painter.setPen(QPen(Qt::black, 4));
+								painter.drawText(textRect.translated(1, 1), Qt::AlignHCenter |
+										Qt::AlignBottom | Qt::TextWordWrap, text);
+								painter.setPen(Qt::white);
+								painter.drawText(textRect, Qt::AlignHCenter | Qt::AlignBottom |
+										Qt::TextWordWrap, text);
+								cues.append({std::move(image),
+									     QRect(0, 0, canvasWidth, canvasHeight),
+									     startUs, endUs, subtitleTrack});
+							}
+						}
+						if (!cues.isEmpty()) {
+							++subtitleCueCounts[subtitleTrack];
+							if (!firstCueLogged) {
+								firstCueLogged = true;
+								qInfo() << "FFmpeg backend: decoded first subtitle cue ("
+								       << cues.size() << "rect(s), track" << subtitleTrack
+								       << ") for" << m_path;
+							}
+							std::lock_guard<std::mutex> lock(m_subtitleMutex);
+							m_subtitleCues.erase(
+								std::remove_if(m_subtitleCues.begin(), m_subtitleCues.end(),
+								       [packetPtsUs](const SubtitleCue &cue) {
+									return cue.endUs <= packetPtsUs - 10000000;
+								       }),
+								m_subtitleCues.end());
+							m_subtitleCues += cues;
+							auto cueBytes = [this] {
+								qint64 bytes = 0;
+								for (const SubtitleCue &cue : m_subtitleCues)
+									bytes += cue.image.sizeInBytes();
+								return bytes;
+							};
+							while (!m_subtitleCues.isEmpty() &&
+							       (m_subtitleCues.size() > 128 ||
+								cueBytes() > 32 * 1024 * 1024))
+								m_subtitleCues.removeFirst();
+						}
+					}
+				}
+				avsubtitle_free(&subtitle);
+			}
+			av_packet_free(&packet);
+
+			/* Periodic subtitle decode telemetry for live service verification. */
+			const auto subtitleReportNow = std::chrono::steady_clock::now();
+			if (subtitleReportNow - lastSubtitleReport >= std::chrono::seconds(10)) {
+				lastSubtitleReport = subtitleReportNow;
+				for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
+					qInfo() << "FFmpeg backend: subtitle track"
+						   << subtitleNames[static_cast<int>(i)]
+						   << "packets" << subtitlePacketCounts[i]
+						   << "decoded" << subtitleDecodedCounts[i]
+						   << "rects" << subtitleRectCounts[i]
+						   << "timestamped" << subtitleTimestampCounts[i]
+						   << "renderable cues" << subtitleCueCounts[i];
+				}
+			}
+		}
+	};
+
+	m_videoThread = std::thread(videoWorker);
+	m_audioThread = std::thread(audioWorker);
+	m_subtitleThread = std::thread(subtitleWorker);
 
 	while (!m_cancelRequested.load(std::memory_order_acquire) &&
-	       !endOfStream && !failed) {
+	       !endOfStream.load(std::memory_order_acquire) &&
+	       !failed.load(std::memory_order_acquire)) {
 		const qint64 seekMs =
 		    m_seekRequestMs.exchange(-1, std::memory_order_acq_rel);
 		if (seekMs >= 0) {
@@ -689,41 +1629,49 @@ void FfmpegPlayback::run()
 						       INT64_MAX, AVSEEK_FLAG_BACKWARD) >= 0;
 			}
 			if (seekSucceeded) {
-				if (codecContext)
-					avcodec_flush_buffers(codecContext);
-				for (auto &decoder : subtitleDecoders)
-					avcodec_flush_buffers(decoder.second);
-				{
-					std::lock_guard<std::mutex> lock(m_subtitleMutex);
-					m_subtitleCues.clear();
-				}
-				av_packet_unref(packet);
-				av_frame_unref(frame);
+				/*
+				 * The workers flush their decoders and drop
+				 * their queued packets when the generation
+				 * changes; the seek target feeds the video
+				 * worker's timeline.
+				 */
+				m_seekTargetMs.store(seekMs, std::memory_order_relaxed);
+				m_decodeGeneration.fetch_add(1, std::memory_order_release);
+				m_videoQueue.reset();
+				m_audioQueue.reset();
+				m_subtitleQueue.reset();
 				{
 					std::lock_guard<std::mutex> lock(m_frameMutex);
 					m_frames.clear();
 					m_queuedFrameBytes = 0;
 					m_notificationPending = false;
 				}
-				m_currentTimeMs.store(seekMs,
-						      std::memory_order_relaxed);
-				m_audioClockPtsUs.store(AV_NOPTS_VALUE,
-							std::memory_order_relaxed);
-				m_lastDecodedVideoPtsUs.store(AV_NOPTS_VALUE,
-								std::memory_order_relaxed);
-				m_displayedVideoPtsUs.store(AV_NOPTS_VALUE,
-								std::memory_order_relaxed);
-				seekOffsetMs = seekMs;
-				firstPts = AV_NOPTS_VALUE;
-				firstPtsUs = AV_NOPTS_VALUE;
+				m_currentTimeMs.store(seekMs, std::memory_order_relaxed);
+				m_audioClockPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
+				m_lastDecodedVideoPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
+				m_displayedVideoPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
 			}
 			emit seekCompleted(m_generation, seekMs, seekSucceeded);
 		}
 
+		/*
+		 * Do not read ahead of the video worker: once the video queue
+		 * fills up this thread would block in push() and the audio
+		 * worker would starve of packets.  Waiting here keeps every
+		 * queue shallow.  Live sources never wait: the source is a FIFO
+		 * and backing it up loses transport-stream packets.
+		 */
+		while (!liveInput &&
+		       !m_cancelRequested.load(std::memory_order_acquire) &&
+		       !endOfStream.load(std::memory_order_acquire) &&
+		       !failed.load(std::memory_order_acquire) &&
+		       m_seekRequestMs.load(std::memory_order_relaxed) < 0 &&
+		       m_videoQueue.size() >= kVideoQueueHighWater)
+			std::this_thread::sleep_for(std::chrono::milliseconds(2));
+
 		const int ret = m_input.readPacket(packet);
-		m_audio.setPaused(m_paused.load(std::memory_order_acquire));
 		if (ret == AVERROR_EOF) {
-			endOfStream = true;
+			endOfStream.store(true, std::memory_order_release);
 			break;
 		}
 		if (ret < 0) {
@@ -731,618 +1679,59 @@ void FfmpegPlayback::run()
 			    m_cancelRequested.load(std::memory_order_acquire))
 				break;
 			qWarning() << "FFmpeg backend: read failure on" << m_path;
-			failed = true;
+			failed.store(true, std::memory_order_release);
 			break;
 		}
 
-		if (audioActive && packet->stream_index == audioIndex) {
-			audioSeen = true;
-			lastAudioPacketAt = std::chrono::steady_clock::now();
-		}
-
-		const int subtitleTrack = [&] {
-			for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
-				if (subtitleDecoders[i].first == packet->stream_index)
-					return static_cast<int>(i);
-			}
-			return -1;
-		}();
-		if (subtitleTrack >= 0) {
-			++subtitlePacketCounts[subtitleTrack];
-			AVSubtitle subtitle{};
-			int gotSubtitle = 0;
-			AVCodecContext *context = subtitleDecoders[subtitleTrack].second;
-			const int subtitleResult = avcodec_decode_subtitle2(
-				context, &subtitle, &gotSubtitle, packet);
-			if (subtitleResult >= 0 && gotSubtitle) {
-				++subtitleDecodedCounts[subtitleTrack];
-				subtitleRectCounts[subtitleTrack] += subtitle.num_rects;
-				AVStream *stream = format->streams[packet->stream_index];
-				qint64 packetPtsUs = AV_NOPTS_VALUE;
-				if (packet->pts != AV_NOPTS_VALUE)
-					packetPtsUs = av_rescale_q(packet->pts, stream->time_base,
-								      AV_TIME_BASE_Q);
-				else if (subtitle.pts != AV_NOPTS_VALUE)
-					packetPtsUs = subtitle.pts;
-				if (packetPtsUs != AV_NOPTS_VALUE)
-					++subtitleTimestampCounts[subtitleTrack];
-				QVector<SubtitleCue> cues;
-				if (packetPtsUs != AV_NOPTS_VALUE) {
-					const qint64 startUs = packetPtsUs +
-						static_cast<qint64>(subtitle.start_display_time) * 1000;
-					qint64 endUs = packetPtsUs +
-						static_cast<qint64>(subtitle.end_display_time) * 1000;
-					if (endUs <= startUs)
-						endUs = startUs + 5000000;
-					for (unsigned int i = 0; i < subtitle.num_rects; ++i) {
-						const AVSubtitleRect *rect = subtitle.rects[i];
-						if (rect->type == SUBTITLE_BITMAP) {
-							QImage image = renderBitmapSubtitle(*rect);
-							if (image.isNull())
-								continue;
-							cues.append({std::move(image), QRect(rect->x, rect->y,
-												  rect->w, rect->h),
-									     startUs, endUs, subtitleTrack});
-						} else {
-							QString text = rect->text ? QString::fromUtf8(rect->text) : QString();
-							if (text.isEmpty() && rect->ass) {
-								text = QString::fromUtf8(rect->ass);
-								int textStart = -1;
-								int fieldSeparators = 0;
-								for (int i = 0; i < text.size(); ++i) {
-									if (text.at(i) == QLatin1Char(',') &&
-										    ++fieldSeparators == 8) {
-										textStart = i + 1;
-										break;
-									}
-								}
-								if (textStart >= 0)
-									text = text.mid(textStart);
-								text.remove(QRegularExpression(QStringLiteral("\\\\{[^}]*\\\\}")));
-								text.replace(QStringLiteral("\\\\N"), QStringLiteral("\\n"));
-								text.replace(QStringLiteral("\\\\n"), QStringLiteral("\\n"));
-								text.replace(QStringLiteral("\\\\h"), QStringLiteral(" "));
-							}
-							if (text.isEmpty())
-								continue;
-							const int canvasWidth = std::max(
-								1, m_videoWidth.load(std::memory_order_relaxed));
-							const int canvasHeight = std::max(
-								1, m_videoHeight.load(std::memory_order_relaxed));
-							const int width = std::clamp(canvasWidth, 320, 3840);
-							const int height = std::clamp(canvasHeight, 180, 2160);
-							QImage image(width, height, QImage::Format_ARGB32_Premultiplied);
-							image.fill(Qt::transparent);
-							QPainter painter(&image);
-							painter.setRenderHint(QPainter::TextAntialiasing);
-							QFont font = painter.font();
-							font.setPixelSize(std::max(18, height / 24));
-							font.setBold(true);
-							painter.setFont(font);
-							const QRect textRect(30, height * 3 / 4, width - 60, height / 4 - 20);
-							painter.setPen(QPen(Qt::black, 4));
-							painter.drawText(textRect.translated(1, 1), Qt::AlignHCenter |
-									Qt::AlignBottom | Qt::TextWordWrap, text);
-							painter.setPen(Qt::white);
-							painter.drawText(textRect, Qt::AlignHCenter | Qt::AlignBottom |
-									Qt::TextWordWrap, text);
-							cues.append({std::move(image),
-								     QRect(0, 0, canvasWidth, canvasHeight),
-								     startUs, endUs, subtitleTrack});
-						}
+		/*
+		 * Route the packet to the worker that owns its stream.  A
+		 * copy is queued because `packet` is reused by the next
+		 * read; a stopped queue ends the session.
+		 */
+		bool queueStopped = false;
+		const int streamIndex = packet->stream_index;
+		if (streamIndex >= 0 &&
+		    streamIndex < static_cast<int>(format->nb_streams)) {
+			const int codecType = format->streams[streamIndex]->codecpar->codec_type;
+			PacketQueue *queue = nullptr;
+			if (codecType == AVMEDIA_TYPE_VIDEO &&
+			    streamIndex == videoIndex)
+				queue = &m_videoQueue;
+			else if (codecType == AVMEDIA_TYPE_AUDIO)
+				queue = &m_audioQueue;
+			else if (codecType == AVMEDIA_TYPE_SUBTITLE)
+				queue = &m_subtitleQueue;
+			if (queue) {
+				AVPacket *queued = av_packet_alloc();
+				if (queued && av_packet_ref(queued, packet) >= 0) {
+					if (!queue->push(queued, liveInput)) {
+						av_packet_free(&queued);
+						queueStopped = true;
 					}
-					if (!cues.isEmpty()) {
-						++subtitleCueCounts[subtitleTrack];
-						if (!firstCueLogged) {
-							firstCueLogged = true;
-							qInfo() << "FFmpeg backend: decoded first subtitle cue ("
-							       << cues.size() << "rect(s), track" << subtitleTrack
-							       << ") for" << m_path;
-						}
-						std::lock_guard<std::mutex> lock(m_subtitleMutex);
-						m_subtitleCues.erase(
-							std::remove_if(m_subtitleCues.begin(), m_subtitleCues.end(),
-							       [packetPtsUs](const SubtitleCue &cue) {
-								return cue.endUs <= packetPtsUs - 10000000;
-							       }),
-							m_subtitleCues.end());
-						m_subtitleCues += cues;
-						auto cueBytes = [this] {
-							qint64 bytes = 0;
-							for (const SubtitleCue &cue : m_subtitleCues)
-								bytes += cue.image.sizeInBytes();
-							return bytes;
-						};
-						while (!m_subtitleCues.isEmpty() &&
-						       (m_subtitleCues.size() > 128 ||
-							cueBytes() > 32 * 1024 * 1024))
-							m_subtitleCues.removeFirst();
-					}
-				}
-			}
-			avsubtitle_free(&subtitle);
-		}
-
-		if (packet->stream_index == videoIndex) {
-			/*
-			 * Feed the decoder.  When its input FIFO is full
-			 * (EAGAIN) drain it and retry the same packet
-			 * instead of dropping it, then deliver everything
-			 * the decoder has buffered.  A bad packet must not
-			 * end the session: skip it and keep decoding, since
-			 * corrupt bursts recover at the next keyframe.
-			 */
-			for (;;) {
-				const int sendRet =
-				    avcodec_send_packet(codecContext, packet);
-				if (sendRet == 0) {
-					videoSendErrors = 0;
-					break;
-				}
-				if (sendRet != AVERROR(EAGAIN)) {
-					if (videoSendErrors == 0)
-						qWarning() << "FFmpeg backend: undecodable video packet, skipping";
-					++videoSendErrors;
-					break;
-				}
-				if (avcodec_receive_frame(codecContext, frame) < 0) {
-					/*
-					 * Nothing deliverable right now:
-					 * drop the packet rather than
-					 * stalling the live stream.
-					 */
-					break;
-				}
-				if (!m_cancelRequested.load(std::memory_order_acquire))
-					convert(frame);
-				av_frame_unref(frame);
-			}
-
-			while (!failed &&
-			       !m_cancelRequested.load(std::memory_order_acquire) &&
-			       avcodec_receive_frame(codecContext, frame) == 0) {
-				convert(frame);
-				av_frame_unref(frame);
-			}
-		} else {
-			if (!audioActive && packet->stream_index == audioIndex &&
-			    packet->pts != AV_NOPTS_VALUE) {
-				const qint64 ptsUs = av_rescale_q(packet->pts,
-							  audioStream->time_base,
-							  AV_TIME_BASE_Q);
-				if (firstAudioPtsUs == AV_NOPTS_VALUE)
-					firstAudioPtsUs = ptsUs;
-				m_currentTimeMs.store(seekOffsetMs +
-						      (ptsUs - firstAudioPtsUs) / 1000,
-						      std::memory_order_relaxed);
-			}
-			if (liveInput && audioSilenceFallback && !audioActive &&
-			    packet->stream_index == audioIndex) {
-				QString device;
-				{
-					std::lock_guard<std::mutex> lock(m_audioSettingsMutex);
-					device = m_audioDevice;
-				}
-				audioActive = audioCodecContext &&
-					m_audio.open(device, audioStream->codecpar) ==
-						FfmpegAudio::OpenResult::Ok;
-				audioSilenceFallback = false;
-				if (audioActive) {
-					lastAudioPacketAt = std::chrono::steady_clock::now();
-					audioSeen = true;
-					m_audio.setPaused(m_paused.load(std::memory_order_acquire));
-					qInfo() << "FFmpeg backend: live audio packets resumed on stream"
-						<< audioIndex;
 				} else {
-					qWarning() << "FFmpeg backend: cannot reopen live audio after packet resumption";
-				}
-			}
-			bool audioPacketHandled = false;
-			if (liveInput &&
-			    packet->stream_index >= 0 &&
-			    packet->stream_index <
-				static_cast<int>(format->nb_streams) &&
-			    format->streams[packet->stream_index]->codecpar->
-				codec_type == AVMEDIA_TYPE_AUDIO &&
-			    packet->stream_index != audioIndex &&
-			    packet->stream_index != rejectedAudioIndex) {
-				if (packet->stream_index != candidateAudioIndex) {
-					avcodec_free_context(&candidateAudioCodecContext);
-					candidateAudioIndex = packet->stream_index;
-					candidateAudioPackets = 0;
-					candidateAudioSendErrors = 0;
-					AVStream *candidateStream =
-					    format->streams[candidateAudioIndex];
-					const AVCodec *decoder =
-					    avcodec_find_decoder(candidateStream->codecpar->
-									   codec_id);
-					candidateAudioCodecContext =
-					    decoder
-						? avcodec_alloc_context3(decoder)
-						: nullptr;
-					if (!candidateAudioCodecContext ||
-					    avcodec_parameters_to_context(
-							candidateAudioCodecContext,
-							candidateStream->codecpar) < 0 ||
-					    avcodec_open2(candidateAudioCodecContext, decoder,
-							    nullptr) < 0) {
-						qWarning() << "FFmpeg backend: cannot open candidate live audio stream"
-							   << candidateAudioIndex
-							   << "PID" << candidateStream->id
-							   << "codec" << candidateStream->codecpar->codec_id
-							   << "; keeping stream" << audioIndex;
-						rejectedAudioIndex = candidateAudioIndex;
-						avcodec_free_context(&candidateAudioCodecContext);
-						candidateAudioIndex = -1;
-					} else {
-						qInfo() << "FFmpeg backend: validating candidate live audio stream"
-							<< candidateAudioIndex
-							<< "PID" << candidateStream->id
-							<< "codec" << candidateStream->codecpar->codec_id;
-					}
-				}
-
-				if (candidateAudioCodecContext &&
-				    candidateAudioIndex == packet->stream_index) {
-					++candidateAudioPackets;
-					av_frame_unref(audioFrame);
-					int sendResult = avcodec_send_packet(
-						candidateAudioCodecContext, packet);
-					bool packetSent = sendResult == 0;
-					bool candidateFrameReady = false;
-					if (sendResult == AVERROR(EAGAIN)) {
-						candidateFrameReady = avcodec_receive_frame(
-							candidateAudioCodecContext,
-							audioFrame) == 0;
-						if (!candidateFrameReady) {
-							sendResult = avcodec_send_packet(
-								candidateAudioCodecContext,
-								packet);
-							packetSent = sendResult == 0;
-						}
-					}
-					if (!candidateFrameReady && packetSent)
-						candidateFrameReady = avcodec_receive_frame(
-							candidateAudioCodecContext,
-							audioFrame) == 0;
-					if (sendResult < 0 && sendResult != AVERROR(EAGAIN))
-						++candidateAudioSendErrors;
-
-					if (candidateFrameReady) {
-						AVStream *candidateStream =
-							format->streams[candidateAudioIndex];
-						AVCodecParameters *candidateParameters =
-							avcodec_parameters_alloc();
-						bool parametersReady =
-						    candidateParameters &&
-						    avcodec_parameters_copy(candidateParameters,
-									    candidateStream->
-										codecpar) >= 0;
-						const int sampleRate =
-							audioFrame->sample_rate > 0
-								? audioFrame->sample_rate
-								: candidateAudioCodecContext->
-									  sample_rate;
-						const AVSampleFormat sampleFormat =
-							audioFrame->format >= 0
-								? static_cast<AVSampleFormat>(
-									    audioFrame->format)
-								: candidateAudioCodecContext->
-									  sample_fmt;
-						const AVChannelLayout *channelLayout =
-							audioFrame->ch_layout.nb_channels > 0
-								? &audioFrame->ch_layout
-								: &candidateAudioCodecContext->
-									  ch_layout;
-						const int channelCount = channelLayout->nb_channels;
-						parametersReady = parametersReady &&
-							sampleRate > 0 &&
-							sampleFormat != AV_SAMPLE_FMT_NONE &&
-							channelLayout->nb_channels > 0;
-						if (parametersReady) {
-							candidateParameters->sample_rate =
-								sampleRate;
-							candidateParameters->format =
-								sampleFormat;
-							av_channel_layout_uninit(
-								&candidateParameters->ch_layout);
-							parametersReady =
-							    av_channel_layout_copy(
-									&candidateParameters->ch_layout,
-									channelLayout) >= 0;
-						}
-
-						const bool previousAudioActive = audioActive;
-						AVStream *previousAudioStream = audioStream;
-						QString device;
-						{
-							std::lock_guard<std::mutex>
-							    lock(m_audioSettingsMutex);
-							device = m_audioDevice;
-						}
-						const bool sinkOpened = parametersReady &&
-						    m_audio.open(device, candidateParameters) ==
-						    FfmpegAudio::OpenResult::Ok;
-						if (sinkOpened) {
-							AVCodecContext *previousAudioCodec =
-								audioCodecContext;
-							audioCodecContext =
-								candidateAudioCodecContext;
-							candidateAudioCodecContext = nullptr;
-							audioIndex = candidateAudioIndex;
-							audioStream = candidateStream;
-							audioActive = true;
-							audioSendErrors = 0;
-							m_audioClockPtsUs.store(AV_NOPTS_VALUE,
-									std::memory_order_relaxed);
-							m_audio.setPaused(m_paused.load(
-								std::memory_order_acquire));
-							writeAudio(audioFrame);
-							av_frame_unref(audioFrame);
-							audioPacketHandled = packetSent;
-							while (avcodec_receive_frame(audioCodecContext,
-									audioFrame) == 0) {
-								writeAudio(audioFrame);
-								av_frame_unref(audioFrame);
-							}
-							avcodec_free_context(&previousAudioCodec);
-							qInfo() << "FFmpeg backend: switched live audio to stream"
-								<< audioIndex
-								<< "PID" << audioStream->id
-								<< "codec" << audioStream->codecpar->
-									codec_id
-								<< "input" << sampleRate << "Hz"
-								<< channelCount << "channel(s)";
-						} else {
-							bool restored = previousAudioActive;
-							if (parametersReady && previousAudioActive &&
-							    previousAudioStream) {
-								restored =
-								    m_audio.open(device,
-										previousAudioStream->
-										codecpar) ==
-									FfmpegAudio::OpenResult::Ok;
-								if (restored)
-									m_audio.setPaused(m_paused.load(
-										std::memory_order_acquire));
-							}
-							audioActive = restored;
-							qWarning() << "FFmpeg backend: selected live audio stream"
-								   << candidateAudioIndex
-								   << "PID" << candidateStream->id
-								   << (parametersReady
-									   ? "could not open a sink after decoding;"
-									   : "decoded frame has incomplete audio parameters;")
-								   << (restored
-									   ? "retained the previous audio stream"
-									   : "no active audio path could be restored");
-						}
-						avcodec_parameters_free(&candidateParameters);
-						av_frame_unref(audioFrame);
-						rejectedAudioIndex = candidateAudioIndex;
-						avcodec_free_context(&candidateAudioCodecContext);
-						candidateAudioIndex = -1;
-						candidateAudioPackets = 0;
-					} else if (candidateAudioSendErrors >= kMaxAudioSendErrors ||
-						   candidateAudioPackets >= 32) {
-						qWarning() << "FFmpeg backend: live audio candidate stream"
-							   << candidateAudioIndex << "PID"
-							   << format->streams[candidateAudioIndex]->id
-							   << "did not decode a frame; keeping stream" << audioIndex;
-						rejectedAudioIndex = candidateAudioIndex;
-						avcodec_free_context(&candidateAudioCodecContext);
-						candidateAudioIndex = -1;
-						candidateAudioPackets = 0;
-					}
-				}
-			}
-
-			if (audioActive && packet->stream_index == audioIndex &&
-			    !audioPacketHandled) {
-				/*
-				 * Same send/drain pattern as the video decoder, but a
-				 * single bad packet must not silence a noisy stream:
-				 * skip it and only disable audio after a streak of
-				 * consecutive failures.
-				 */
-				for (;;) {
-					const int sendRet =
-					    avcodec_send_packet(audioCodecContext, packet);
-					if (sendRet == 0) {
-						audioSendErrors = 0;
-						break;
-					}
-					if (sendRet != AVERROR(EAGAIN)) {
-						if (++audioSendErrors >= kMaxAudioSendErrors) {
-							qWarning() << "FFmpeg backend: cannot decode an audio packet, disabling audio";
-							audioActive = false;
-							break;
-						}
-						qWarning() << "FFmpeg backend: dropping an undecodable audio packet ("
-							   << audioSendErrors << "/" << kMaxAudioSendErrors
-							   << ")";
-						break;
-					}
-					if (avcodec_receive_frame(audioCodecContext, audioFrame) < 0)
-						break;
-					writeAudio(audioFrame);
-					av_frame_unref(audioFrame);
-				}
-
-				while (audioActive &&
-				       !m_cancelRequested.load(std::memory_order_acquire) &&
-				       avcodec_receive_frame(audioCodecContext, audioFrame) == 0) {
-					writeAudio(audioFrame);
-					av_frame_unref(audioFrame);
+					av_packet_free(&queued);
 				}
 			}
 		}
-
-		if (isLiveAudioStale(
-			    liveInput, audioActive, audioSeen,
-			    std::chrono::duration_cast<std::chrono::milliseconds>(
-				    std::chrono::steady_clock::now() - lastAudioPacketAt)
-					.count())) {
-			qWarning() << "FFmpeg backend: live audio packets stopped, continuing video-only";
-			m_audio.close(false);
-			audioActive = false;
-			audioSilenceFallback = true;
-			m_audioClockPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
-		}
-
-		/* Periodic subtitle decode telemetry for live service verification. */
-		const auto subtitleReportNow = std::chrono::steady_clock::now();
-		if (subtitleReportNow - lastSubtitleReport >= std::chrono::seconds(10)) {
-			lastSubtitleReport = subtitleReportNow;
-			for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
-				qInfo() << "FFmpeg backend: subtitle track"
-					   << subtitleNames[static_cast<int>(i)]
-					   << "packets" << subtitlePacketCounts[i]
-					   << "decoded" << subtitleDecodedCounts[i]
-					   << "rects" << subtitleRectCounts[i]
-					   << "timestamped" << subtitleTimestampCounts[i]
-					   << "renderable cues" << subtitleCueCounts[i];
-			}
-		}
-
-		/* Periodic A/V clock report for live sync measurements. */
-		if (audioActive && !m_cancelRequested.load(std::memory_order_acquire)) {
-			const auto now = std::chrono::steady_clock::now();
-			if (now - m_lastSyncLog >= std::chrono::seconds(5)) {
-				const double reportSecs =
-				    std::chrono::duration<double>(now - m_lastSyncLog).count();
-				m_lastSyncLog = now;
-				/* ffplay-style A/V offset: one snapshot of every clock,
-				 * all in absolute stream time, audio master corrected
-				 * by the sink buffer delay.  Invalid anchors report no
-				 * offset instead of a misleading zero. */
-				const qint64 videoPtsUs =
-				    m_displayedVideoPtsUs.load(
-					    std::memory_order_relaxed);
-				const qint64 videoPosUs =
-				    videoPtsUs == AV_NOPTS_VALUE ||
-					    firstPtsUs == AV_NOPTS_VALUE
-					? AV_NOPTS_VALUE
-					: videoPtsUs - firstPtsUs;
-				const qint64 audioPosUs = m_audio.positionUs();
-				const qint64 anchorUs = m_audio.anchorPtsUs();
-				const qint64 audioAbsUs =
-				    anchorUs == AV_NOPTS_VALUE
-					? AV_NOPTS_VALUE
-					: anchorUs + audioPosUs;
-				const bool offsetValid =
-				    videoPtsUs != AV_NOPTS_VALUE &&
-				    audioAbsUs != AV_NOPTS_VALUE;
-				const qint64 lastDecodedPtsUs =
-				    m_lastDecodedVideoPtsUs.load(
-					    std::memory_order_relaxed);
-				const quint64 queueDrops =
-				    m_frameQueueDrops.load(std::memory_order_relaxed);
-				std::size_t queueDepth = 0;
-				qint64 oldestQueuedPtsUs = AV_NOPTS_VALUE;
-				qint64 newestQueuedPtsUs = AV_NOPTS_VALUE;
-				{
-					std::lock_guard<std::mutex> lock(m_frameMutex);
-					queueDepth = m_frames.size();
-					if (!m_frames.empty()) {
-						oldestQueuedPtsUs = m_frames.front().ptsUs;
-						newestQueuedPtsUs = m_frames.back().ptsUs;
-					}
-				}
-				qInfo() << "FFmpeg backend: A/V sync - video"
-				       << (videoPosUs == AV_NOPTS_VALUE
-					   ? QStringLiteral("n/a")
-					   : QString::number(videoPosUs / 1000))
-				       << "ms, audio" << audioPosUs / 1000
-				       << "ms, offset"
-				       << (offsetValid
-					  ? QString::number(
-						 (videoPtsUs - audioAbsUs) / 1000)
-						 + QStringLiteral("ms")
-					  : QStringLiteral("n/a"))
-				       << ", displayed PTS" << videoPtsUs << "us, audio anchor"
-				       << anchorUs << "us, decoded PTS" << lastDecodedPtsUs
-				       << "us, queued" << queueDepth << "frames ["
-				       << oldestQueuedPtsUs << "," << newestQueuedPtsUs
-				       << "us], queue drops" << queueDrops;
-
-				/*
-				 * BT.1359-1 quality for the report window: the
-				 * share of presented frames whose video/audio
-				 * offset stays inside the detectability and
-				 * acceptability windows, the share of decoded
-				 * frames dropped instead of presented, and the
-				 * presentation rate actually achieved.
-				 */
-				qint64 qualityDisplayed = 0;
-				qint64 qualityDetect = 0;
-				qint64 qualityAccept = 0;
-				quint64 droppedDelta = 0;
-				{
-					std::lock_guard<std::mutex> lock(m_frameMutex);
-					const quint64 dropsNow =
-					    m_frameQueueDrops.load(std::memory_order_relaxed);
-					droppedDelta = dropsNow - m_qualityDropsBase;
-					m_qualityDropsBase = dropsNow;
-					qualityDisplayed = m_qualityDisplayed;
-					qualityDetect = m_qualityInSyncDetect;
-					qualityAccept = m_qualityInSyncAccept;
-					m_qualityDisplayed = 0;
-					m_qualityInSyncDetect = 0;
-					m_qualityInSyncAccept = 0;
-				}
-				const auto percent = [](qint64 numerator, qint64 denominator) {
-					if (denominator <= 0)
-						return QStringLiteral("n/a");
-					return QString::number(100.0 * numerator / denominator, 'f', 1)
-					       + QStringLiteral("%");
-				};
-				/*
-				 * Dropped frames belong to the denominator as well: they
-				 * were never presented, so they count against the in-sync
-				 * percentages instead of staying invisible next to a
-				 * 100 % report.
-				 */
-				const qint64 qualityTotal =
-				    qualityDisplayed +
-				    static_cast<qint64>(droppedDelta);
-				qInfo() << QStringLiteral(
-					"FFmpeg backend: BT.1359-1 A/V sync quality (last 5 s): "
-					"detectability: %1, acceptability: %2, "
-					"frames dropped %3, displayed %4 fps")
-					.arg(percent(qualityDetect, qualityTotal))
-					.arg(percent(qualityAccept, qualityTotal))
-					.arg(percent(static_cast<qint64>(droppedDelta),
-						     qualityTotal))
-					.arg(qualityDisplayed /
-						    (reportSecs > 0 ? reportSecs : 1.0),
-					      0, 'f', 1);
-			}
-		}
-
 		av_packet_unref(packet);
+		if (queueStopped)
+			break;
 	}
 
-	if (endOfStream && !failed
-	    && !m_cancelRequested.load(std::memory_order_acquire)) {
-		/* Flush the decoders so the frames they still hold get out. */
-		if (codecContext) {
-			avcodec_send_packet(codecContext, nullptr);
-			while (!m_cancelRequested.load(std::memory_order_acquire) &&
-			       avcodec_receive_frame(codecContext, frame) == 0) {
-				convert(frame);
-				av_frame_unref(frame);
-			}
-		}
-		if (audioActive) {
-			avcodec_send_packet(audioCodecContext, nullptr);
-			while (!m_cancelRequested.load(std::memory_order_acquire) &&
-			       avcodec_receive_frame(audioCodecContext, audioFrame) == 0) {
-				writeAudio(audioFrame);
-				av_frame_unref(audioFrame);
-			}
-		}
-	}
+	/*
+	 * The demultiplexer is done: close the queues so the workers drain
+	 * and flush their decoders, then wait for them before releasing
+	 * the shared decoder state.
+	 */
+	m_videoQueue.close();
+	m_audioQueue.close();
+	m_subtitleQueue.close();
+	if (m_videoThread.joinable())
+		m_videoThread.join();
+	if (m_audioThread.joinable())
+		m_audioThread.join();
+	if (m_subtitleThread.joinable())
+		m_subtitleThread.join();
 
 	for (size_t i = 0; i < subtitleDecoders.size(); ++i) {
 		qInfo() << "FFmpeg backend: subtitle track" << subtitleNames[static_cast<int>(i)]
@@ -1365,7 +1754,7 @@ void FfmpegPlayback::run()
 
 	const int finishStatus = m_cancelRequested.load(std::memory_order_acquire)
 				     ? Cancelled
-				     : (endOfStream && !failed ? EndOfStream : Error);
+				     : (endOfStream.load(std::memory_order_acquire) && !failed.load(std::memory_order_acquire) ? EndOfStream : Error);
 	emit sessionFinished(m_generation, finishStatus);
 }
 

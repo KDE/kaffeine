@@ -203,6 +203,7 @@ void FfmpegMediaWidget::startSession(const QString &path, bool live)
 	m_syncFramesInRange = 0;
 	m_syncMinOffsetUs = INT64_MAX;
 	m_syncMaxOffsetUs = INT64_MIN;
+	m_syncOffsetWindow.clear();
 
 
 	qCInfo(logMediaWidget) << "FFmpeg backend: starting"
@@ -461,7 +462,12 @@ void FfmpegMediaWidget::recordSyncSample()
 	m_lastSyncSamplePtsUs = m_currentFramePtsUs;
 	const qint64 offsetUs = m_currentFramePtsUs - audioPtsUs;
 	++m_syncFrameCount;
-	if (offsetUs >= -90000 && offsetUs <= 185000)
+	m_syncOffsetWindow.push_back(offsetUs);
+	if (m_syncOffsetWindow.size() > kSyncOffsetWindowSamples)
+		m_syncOffsetWindow.pop_front();
+	/* BT.1359-1 acceptability window: video lag up to 185 ms, lead up to
+	 * 90 ms (offset = video PTS minus audio clock). */
+	if (offsetUs >= -185000 && offsetUs <= 90000)
 		++m_syncFramesInRange;
 	m_syncMinOffsetUs = std::min(m_syncMinOffsetUs, offsetUs);
 	m_syncMaxOffsetUs = std::max(m_syncMaxOffsetUs, offsetUs);
@@ -469,13 +475,21 @@ void FfmpegMediaWidget::recordSyncSample()
 	if (m_syncFrameCount % 250 == 0) {
 		const double inRangePercent =
 			100.0 * m_syncFramesInRange / m_syncFrameCount;
+		qint64 offsetSum = 0;
+		for (const qint64 offset : m_syncOffsetWindow)
+			offsetSum += offset;
+		const qint64 meanOffsetUs =
+			offsetSum / static_cast<qint64>(m_syncOffsetWindow.size());
+		m_playback->slideLeadTarget(meanOffsetUs);
 		qCInfo(logMediaWidget) << "FFmpeg backend: ITU-R BT.1359 frame sync"
 				       << "frames" << m_syncFrameCount
-				       << "in range [-90,+185] ms" << m_syncFramesInRange
+				       << "in range [-185,+90] ms" << m_syncFramesInRange
 				       << "(" << QString::number(inRangePercent, 'f', 2) << "%),"
 				       << "observed offset range"
 				       << m_syncMinOffsetUs / 1000 << "to"
-				       << m_syncMaxOffsetUs / 1000 << "ms";
+				       << m_syncMaxOffsetUs / 1000 << "ms"
+				       << ", lead target" << m_playback->leadTargetUs() / 1000
+				       << "ms";
 	}
 }
 
