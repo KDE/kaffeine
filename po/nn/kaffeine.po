@@ -1,12 +1,12 @@
 # Translation of kaffeine to Norwegian Nynorsk
 #
-# Karl Ove Hufthammer <karl@huftis.org>, 2017, 2018, 2019, 2020, 2022, 2024.
+# Karl Ove Hufthammer <karl@huftis.org>, 2017, 2018, 2019, 2020, 2022, 2024, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: KDE 4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 01:01+0000\n"
-"PO-Revision-Date: 2024-07-14 12:20+0200\n"
+"PO-Revision-Date: 2026-12-15 20:04+0100\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
 "Language: nn\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
 "X-Text-Markup: kde4\n"
-"X-Generator: Lokalize 24.07.70\n"
+"X-Generator: Lokalize 27.03.70\n"
 
 #: backend-mplayer/mplayermediawidget.cpp:260
 #, kde-format
@@ -1482,12 +1482,10 @@ msgid "Name"
 msgstr "Namn"
 
 #: dvb/dvbrecordingdialog.cpp:260
-#, fuzzy, kde-format
-#| msgctxt "@label tv show"
-#| msgid "End:"
+#, kde-format
 msgctxt "@title:column tv show"
 msgid "End"
-msgstr "Slutt:"
+msgstr "Slutt"
 
 #: dvb/dvbrecordingdialog.cpp:262
 #, kde-format
@@ -2695,6 +2693,3 @@ msgstr "Installert Qt SQLite-tillegget."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "Klarte ikkje opna SQLite-databasen."
-
-#~ msgid "Scan data update failed."
-#~ msgstr "Feil ved oppdatering av skannedata."

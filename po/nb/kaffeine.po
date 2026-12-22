@@ -2646,6 +2646,3 @@ msgstr "Installer SQLite-programtillegget for Qt."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "Kan ikke åpne SQLite-databasen."
-
-#~ msgid "Scan data update failed."
-#~ msgstr "Feil ved oppdatering av skannedata."

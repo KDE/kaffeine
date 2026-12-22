@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 01:01+0000\n"
-"PO-Revision-Date: 2026-12-15 09:13+0200\n"
+"PO-Revision-Date: 2026-12-21 09:27+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: backend-mplayer/mplayermediawidget.cpp:260
 #, kde-format
@@ -599,19 +599,17 @@ msgstr ""
 #: dvb/dvbconfigdialog.cpp:710
 #, kde-format
 msgid "Failed to uncompress the scan data file."
-msgstr ""
+msgstr "פריסת קובץ נתוני הסריקה נכשלה."
 
 #: dvb/dvbconfigdialog.cpp:713
 #, kde-format
 msgid "The scan data file has an invalid format."
-msgstr ""
+msgstr "המבנה של קובץ נתוני הסריקה שגוי."
 
 #: dvb/dvbconfigdialog.cpp:716
-#, fuzzy, kde-format
-#| msgctxt "message box"
-#| msgid "Cannot open the SQLite database."
+#, kde-format
 msgid "Cannot open the scan data file for writing."
-msgstr "לא ניתן לפתוח את מסד הנתונים מסוג SQLite."
+msgstr "לא ניתן לפתוח את קובץ נתוני הסריקה לכתיבה."
 
 #: dvb/dvbconfigdialog.cpp:726
 #, kde-format
