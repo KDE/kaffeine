@@ -293,7 +293,7 @@ bool XmlTv::parseProgram(void)
 
 	DvbSharedChannel channel = channelModel->findChannelByName(*name);
 	DvbEpgEntry epgEntry;
-	DvbEpgLangEntry *langEntry;
+	DvbEpgLangEntry *langEntry = nullptr;
 	QString start = attrs.value("start").toString();
 	QString stop = attrs.value("stop").toString();
 

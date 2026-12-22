@@ -601,18 +601,12 @@ void DvbTab::playChannel(const DvbSharedChannel &channel, const QModelIndex &ind
 }
 
 DvbSharedRecording *DvbTab::getInstantRecording(DvbSharedChannel ch) {
-	DvbSharedRecording *ret = NULL;
-
-	QListIterator<DvbSharedRecording> i(instantRecordings);
-	while (i.hasNext()) {
-		DvbSharedRecording r = i.next();
-		if(r.constData()->channel == ch) {
-			ret = &r;
-			break;
-		}
+	for (DvbSharedRecording &rec : instantRecordings) {
+		if (rec.constData()->channel == ch)
+			return &rec;
 	}
 
-	return ret;
+	return NULL;
 }
 
 #include "moc_dvbtab.cpp"
