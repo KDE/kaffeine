@@ -261,8 +261,13 @@ private:
 			const QModelIndex &oldIndex = oldPersistentIndexes.at(i);
 			const ItemType &item = persistentItems.at(i);
 
-			if (item.isValid()) {
-				int row = binaryFind(item);
+			// findRow() instead of binaryFind(): with equal sort keys
+			// binaryFind() maps different items to the same row, which
+			// creates two persistent indexes for one model index and
+			// corrupts Qt's persistent index bookkeeping
+			int row = item.isValid() ? findRow(item) : -1;
+
+			if (row >= 0) {
 				newPersistentIndexes.append(index(row, oldIndex.column()));
 			} else {
 				newPersistentIndexes.append(QModelIndex());
