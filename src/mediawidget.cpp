@@ -19,6 +19,7 @@
  */
 
 #include "log.h"
+#include "shortcutgroup.h"
 
 #include <KActionCollection>
 #include <KConfigGroup>
@@ -102,7 +103,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionPrevious->setText(i18n("Previous"));
 	actionPrevious->setShortcut(Qt::Key_PageUp);
 	connect(actionPrevious, SIGNAL(triggered()), this, SLOT(previous()));
-	toolBar->addAction(collection->addAction(QLatin1String("controls_previous"), actionPrevious));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_previous"), actionPrevious));
 	menu->addAction(actionPrevious);
 
 	actionPlayPause = new QWidgetAction(this);
@@ -112,7 +113,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	iconPlay = QIcon::fromTheme(QLatin1String("media-playback-start"), QIcon(":media-playback-start"));
 	iconPause = QIcon::fromTheme(QLatin1String("media-playback-pause"), QIcon(":media-playback-pause"));
 	connect(actionPlayPause, SIGNAL(triggered(bool)), this, SLOT(pausedChanged(bool)));
-	toolBar->addAction(collection->addAction(QLatin1String("controls_play_pause"), actionPlayPause));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_play_pause"), actionPlayPause));
 	menu->addAction(actionPlayPause);
 
 	actionStop = new QWidgetAction(this);
@@ -120,7 +121,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionStop->setText(i18n("Stop"));
 	actionStop->setShortcut(Qt::Key_Backspace);
 	connect(actionStop, SIGNAL(triggered()), this, SLOT(stop()));
-	toolBar->addAction(collection->addAction(QLatin1String("controls_stop"), actionStop));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_stop"), actionStop));
 	menu->addAction(actionStop);
 
 	actionNext = new QWidgetAction(this);
@@ -128,7 +129,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionNext->setText(i18n("Next"));
 	actionNext->setShortcut(Qt::Key_PageDown);
 	connect(actionNext, SIGNAL(triggered()), this, SLOT(next()));
-	toolBar->addAction(collection->addAction(QLatin1String("controls_next"), actionNext));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_next"), actionNext));
 	menu->addAction(actionNext);
 	menu->addSeparator();
 
@@ -137,20 +138,20 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	fullScreenAction->setText(i18nc("'Playback' menu", "Full Screen Mode"));
 	fullScreenAction->setShortcut(Qt::Key_F);
 	connect(fullScreenAction, SIGNAL(triggered()), this, SLOT(toggleFullScreen()));
-	menu->addAction(collection->addAction(QLatin1String("view_fullscreen"), fullScreenAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Video"), QLatin1String("view_fullscreen"), fullScreenAction));
 
 	minimalModeAction = new QWidgetAction(this);
 	minimalModeAction->setIcon(QIcon::fromTheme(QLatin1String("view-fullscreen"), QIcon(":view-fullscreen")));
 	minimalModeAction->setText(i18nc("'Playback' menu", "Minimal Mode"));
 	minimalModeAction->setShortcut(Qt::Key_Period);
 	connect(minimalModeAction, SIGNAL(triggered()), this, SLOT(toggleMinimalMode()));
-	menu->addAction(collection->addAction(QLatin1String("view_minimal_mode"), minimalModeAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Video"), QLatin1String("view_minimal_mode"), minimalModeAction));
 
 	QAction *actionExitFullScreen = new QAction(this);
 	actionExitFullScreen->setText(i18nc("'Playback' menu", "Exit Full Screen Mode"));
 	actionExitFullScreen->setShortcut(Qt::Key_Escape);
 	connect(actionExitFullScreen, &QAction::triggered, this, &MediaWidget::exitFullScreen);
-	menu->addAction(collection->addAction(QLatin1String("view_exit_full_screen"), actionExitFullScreen));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Video"), QLatin1String("view_exit_full_screen"), actionExitFullScreen));
 
 	audioStreamBox = new QComboBox(toolBar);
 	connect(audioStreamBox, SIGNAL(currentIndexChanged(int)),
@@ -175,7 +176,8 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("'Subtitle' menu", "Add subtitle file"));
 	action->setIcon(QIcon::fromTheme(QLatin1String("application-x-subrip"), QIcon(":application-x-subrip")));
 	connect(action, &QWidgetAction::triggered, this, &MediaWidget::openSubtitle);
-	subtitleMenu->addAction(action);
+	subtitleMenu->addAction(addCategoryAction(collection, QLatin1String("Subtitles"),
+		QLatin1String("subtitle_open_file"), action));
 
 	menu->addMenu(subtitleMenu);
 
@@ -194,14 +196,14 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("'Audio' menu", "Increase Volume"));
 	action->setShortcut(Qt::Key_Plus);
 	connect(action, SIGNAL(triggered()), this, SLOT(increaseVolume()));
-	audioMenu->addAction(collection->addAction(QLatin1String("controls_increase_volume"), action));
+	audioMenu->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_increase_volume"), action));
 
 	action = new QWidgetAction(this);
 	action->setIcon(QIcon::fromTheme(QLatin1String("audio-volume-low"), QIcon(":audio-volume-low")));
 	action->setText(i18nc("'Audio' menu", "Decrease Volume"));
 	action->setShortcut(Qt::Key_Minus);
 	connect(action, SIGNAL(triggered()), this, SLOT(decreaseVolume()));
-	audioMenu->addAction(collection->addAction(QLatin1String("controls_decrease_volume"), action));
+	audioMenu->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_decrease_volume"), action));
 
 	muteAction = new QWidgetAction(this);
 	muteAction->setText(i18nc("'Audio' menu", "Mute Volume"));
@@ -210,7 +212,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	muteAction->setIcon(unmutedIcon);
 	muteAction->setShortcut(Qt::Key_M);
 	connect(muteAction, SIGNAL(triggered()), this, SLOT(mutedChanged()));
-	toolBar->addAction(collection->addAction(QLatin1String("controls_mute_volume"), muteAction));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_mute_volume"), muteAction));
 	audioMenu->addAction(muteAction);
 	menu->addMenu(audioMenu);
 
@@ -230,68 +232,68 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setCheckable(true);
 	action->setShortcut(Qt::Key_D);
 	action->setData(DeinterlaceDisabled);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_disabled"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_disabled"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "discard"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceDiscard);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_discard"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_discard"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "bob"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceBob);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_bob"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_bob"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "linear"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceLinear);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_linear"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_linear"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "yadif"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceYadif);
 	action->setShortcut(Qt::Key_I);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_yadif"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_yadif"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "yadif2x"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceYadif2x);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_yadif2x"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_yadif2x"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "phosphor"));
 	action->setCheckable(true);
 	action->setData(DeinterlacePhosphor);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_phosphor"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_phosphor"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "x"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceX);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_x"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_x"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "mean"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceMean);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_mean"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_mean"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "blend"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceBlend);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_blend"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_blend"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "Inverse telecine"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceIvtc);
-	deinterlaceMenu->addAction(collection->addAction(QLatin1String("interlace_ivtc"), action));
+	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_ivtc"), action));
 
 	deinterlaceMode =
 		KSharedConfig::openConfig()->group("MediaObject").readEntry("Deinterlace", 0);
@@ -318,55 +320,55 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("'Aspect Ratio' menu", "Automatic"));
 	action->setCheckable(true);
 	action->setData(AspectRatioAuto);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_auto"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_auto"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "1:1"));
 	action->setCheckable(true);
 	action->setData(AspectRatio1_1);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_1_1"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_1_1"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "4:3"));
 	action->setCheckable(true);
 	action->setData(AspectRatio4_3);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_4_3"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_4_3"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "5:4"));
 	action->setCheckable(true);
 	action->setData(AspectRatio5_4);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_5_4"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_5_4"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "16:9"));
 	action->setCheckable(true);
 	action->setData(AspectRatio16_9);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_16_9"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_16_9"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "16:10"));
 	action->setCheckable(true);
 	action->setData(AspectRatio16_10);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_16_10"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_16_10"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "2.21:1"));
 	action->setCheckable(true);
 	action->setData(AspectRatio221_100);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_221_100"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_221_100"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "2.35:1"));
 	action->setCheckable(true);
 	action->setData(AspectRatio235_100);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_235_100"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_235_100"), action));
 
 	action = new QWidgetAction(aspectGroup);
 	action->setText(i18nc("'Aspect Ratio' menu", "2.39:1"));
 	action->setCheckable(true);
 	action->setData(AspectRatio239_100);
-	aspectMenu->addAction(collection->addAction(QLatin1String("controls_aspect_239_100"), action));
+	aspectMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Aspect Mode"), QLatin1String("controls_aspect_239_100"), action));
 
 	QMenu *autoResizeMenu = new QMenu(i18n("Video size"), this);
 	QActionGroup *autoResizeGroup = new QActionGroup(this);
@@ -379,19 +381,19 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("Video size", "Automatic"));
 	action->setCheckable(true);
 	action->setData(0);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_off"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_off"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "25%"));
 	action->setCheckable(true);
 	action->setData(25);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "50%"));
 	action->setCheckable(true);
 	action->setData(50);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 
 
 	action = new QWidgetAction(autoResizeGroup);
@@ -399,36 +401,36 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setCheckable(true);
 	action->setData(75);
 
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "Original Size"));
 	action->setCheckable(true);
 	action->setData(100);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_original"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_original"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "150%"));
 	action->setCheckable(true);
 	action->setData(150);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "200%"));
 	action->setCheckable(true);
 	action->setData(200);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "250%"));
 	action->setCheckable(true);
 	action->setData(250);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "300%"));
 	action->setCheckable(true);
 	action->setData(300);
-	autoResizeMenu->addAction(collection->addAction(QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
 
 	autoResizeFactor =
 		KSharedConfig::openConfig()->group("MediaObject").readEntry("AutoResizeFactor", 0);
@@ -459,14 +461,14 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	connect(volumeSlider, SIGNAL(valueChanged(int)), this, SLOT(volumeChanged(int)));
 	backend->setVolume(volumeSlider->value());
 	action->setDefaultWidget(volumeSlider);
-	toolBar->addAction(collection->addAction(QLatin1String("controls_volume_slider"), action));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_volume_slider"), action));
 
 	jumpToPositionAction = new QWidgetAction(this);
 	jumpToPositionAction->setIcon(QIcon::fromTheme(QLatin1String("go-jump"), QIcon(":go-jump")));
 	jumpToPositionAction->setText(i18nc("@action:inmenu", "Jump to Position..."));
 	jumpToPositionAction->setShortcut(Qt::CTRL | Qt::Key_J);
 	connect(jumpToPositionAction, SIGNAL(triggered()), this, SLOT(jumpToPosition()));
-	menu->addAction(collection->addAction(QLatin1String("controls_jump_to_position"), jumpToPositionAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_jump_to_position"), jumpToPositionAction));
 
 	navigationMenu = new QMenu(i18nc("playback menu", "Skip"), this);
 	menu->addMenu(navigationMenu);
@@ -486,7 +488,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	longSkipBackwardAction->setShortcut(Qt::SHIFT | Qt::Key_Left);
 	connect(longSkipBackwardAction, SIGNAL(triggered()), this, SLOT(longSkipBackward()));
 	navigationMenu->addAction(
-		collection->addAction(QLatin1String("controls_long_skip_backward"), longSkipBackwardAction));
+		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_long_skip_backward"), longSkipBackwardAction));
 
 	shortSkipBackwardAction = new QWidgetAction(this);
 	shortSkipBackwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-backward"), QIcon(":media-skip-backward")));
@@ -495,7 +497,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	shortSkipBackwardAction->setShortcut(Qt::Key_Left);
 	connect(shortSkipBackwardAction, SIGNAL(triggered()), this, SLOT(shortSkipBackward()));
 	navigationMenu->addAction(
-		collection->addAction(QLatin1String("controls_skip_backward"), shortSkipBackwardAction));
+		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_skip_backward"), shortSkipBackwardAction));
 
 	shortSkipForwardAction = new QWidgetAction(this);
 	shortSkipForwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-forward"), QIcon(":media-skip-forward")));
@@ -504,7 +506,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	shortSkipForwardAction->setShortcut(Qt::Key_Right);
 	connect(shortSkipForwardAction, SIGNAL(triggered()), this, SLOT(shortSkipForward()));
 	navigationMenu->addAction(
-		collection->addAction(QLatin1String("controls_skip_forward"), shortSkipForwardAction));
+		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_skip_forward"), shortSkipForwardAction));
 
 	longSkipForwardAction = new QWidgetAction(this);
 	longSkipForwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-forward"), QIcon(":media-skip-forward")));
@@ -513,7 +515,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	longSkipForwardAction->setShortcut(Qt::SHIFT | Qt::Key_Right);
 	connect(longSkipForwardAction, SIGNAL(triggered()), this, SLOT(longSkipForward()));
 	navigationMenu->addAction(
-		collection->addAction(QLatin1String("controls_long_skip_forward"), longSkipForwardAction));
+		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_long_skip_forward"), longSkipForwardAction));
 
 	toolBar->addAction(QIcon::fromTheme(QLatin1String("player-time"), QIcon(":player-time")), i18n("Seek Slider"))->setEnabled(false);
 
@@ -525,13 +527,13 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	seekSlider->setToolTip(action->text());
 	connect(seekSlider, SIGNAL(valueChanged(int)), this, SLOT(seek(int)));
 	action->setDefaultWidget(seekSlider);
-	toolBar->addAction(collection->addAction(QLatin1String("controls_position_slider"), action));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_position_slider"), action));
 
 	menuAction = new QWidgetAction(this);
 	menuAction->setIcon(QIcon::fromTheme(QLatin1String("media-optical-video"), QIcon(":media-optical-video")));
 	menuAction->setText(i18nc("dvd navigation", "DVD Menu"));
 	connect(menuAction, SIGNAL(triggered()), this, SLOT(toggleMenu()));
-	menu->addAction(collection->addAction(QLatin1String("controls_toggle_menu"), menuAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_toggle_menu"), menuAction));
 
 	titleMenu = new QMenu(i18nc("dvd navigation", "Title"), this);
 	titleGroup = new QActionGroup(this);
@@ -558,7 +560,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	timeButton->setToolTip(action->text());
 	connect(timeButton, SIGNAL(clicked(bool)), this, SLOT(timeButtonClicked()));
 	action->setDefaultWidget(timeButton);
-	toolBar->addAction(collection->addAction(QLatin1String("controls_time_button"), action));
+	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_time_button"), action));
 
 	QTimer *timer = new QTimer(this);
 	timer->start(50000);

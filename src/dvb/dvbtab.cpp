@@ -36,6 +36,7 @@
 
 #include "../osdwidget.h"
 #include "dvbchanneldialog.h"
+#include "shortcutgroup.h"
 #include "dvbconfigdialog.h"
 #include "dvbepg.h"
 #include "dvbepgdialog.h"
@@ -91,37 +92,37 @@ DvbTab::DvbTab(QMenu *menu, KActionCollection *collection, MediaWidget *mediaWid
 	QAction *channelsAction = new QAction(QIcon::fromTheme(QLatin1String("video-television"), QIcon(":video-television")), i18n("Channels"), this);
 	channelsAction->setShortcut(Qt::Key_C);
 	connect(channelsAction, SIGNAL(triggered(bool)), this, SLOT(showChannelDialog()));
-	menu->addAction(collection->addAction(QLatin1String("dvb_channels"), channelsAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_channels"), channelsAction));
 
 	QAction *epgAction = new QAction(QIcon::fromTheme(QLatin1String("view-list-details"), QIcon(":view-list-details")), i18n("Program Guide"), this);
 	epgAction->setShortcut(Qt::Key_G);
 	connect(epgAction, SIGNAL(triggered(bool)), this, SLOT(toggleEpgDialog()));
-	menu->addAction(collection->addAction(QLatin1String("dvb_epg"), epgAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_epg"), epgAction));
 
 	QAction *osdAction = new QAction(QIcon::fromTheme(QLatin1String("dialog-information"), QIcon(":dialog-information")), i18n("OSD"), this);
 	osdAction->setShortcut(Qt::Key_O);
 	connect(osdAction, SIGNAL(triggered(bool)), manager->getLiveView(), SLOT(toggleOsd()));
-	menu->addAction(collection->addAction(QLatin1String("dvb_osd"), osdAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_osd"), osdAction));
 
 	QAction *recordingsAction = new QAction(QIcon::fromTheme(QLatin1String("view-pim-calendar"), QIcon(":view-pim-calendar")),
 		i18nc("dialog", "Recording Schedule"), this);
 	recordingsAction->setShortcut(Qt::Key_R);
 	connect(recordingsAction, SIGNAL(triggered(bool)), this, SLOT(showRecordingDialog()));
-	menu->addAction(collection->addAction(QLatin1String("dvb_recordings"), recordingsAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_recordings"), recordingsAction));
 
 	menu->addSeparator();
 
 	instantRecordAction = new QAction(documentSaveIcon, i18n("Instant Record"), this);
 	instantRecordAction->setCheckable(true);
 	connect(instantRecordAction, SIGNAL(triggered(bool)), this, SLOT(instantRecord(bool)));
-	menu->addAction(collection->addAction(QLatin1String("dvb_instant_record"), instantRecordAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_instant_record"), instantRecordAction));
 
 	menu->addSeparator();
 
 	QAction *configureAction = new QAction(QIcon::fromTheme(QLatin1String("configure"), QIcon(":configure")),
 		i18nc("@action:inmenu", "Configure Television..."), this);
 	connect(configureAction, SIGNAL(triggered()), this, SLOT(configureDvb()));
-	menu->addAction(collection->addAction(QLatin1String("settings_dvb"), configureAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Settings"), QLatin1String("settings_dvb"), configureAction));
 
 	connect(manager->getLiveView(), SIGNAL(previous()), this, SLOT(previousChannel()));
 	connect(manager->getLiveView(), SIGNAL(next()), this, SLOT(nextChannel()));

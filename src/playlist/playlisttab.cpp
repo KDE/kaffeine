@@ -44,6 +44,7 @@
 #endif
 
 #include "playlistmodel.h"
+#include "shortcutgroup.h"
 #include "playlisttab.h"
 
 PlaylistBrowserModel::PlaylistBrowserModel(PlaylistModel *playlistModel_,
@@ -401,12 +402,12 @@ PlaylistTab::PlaylistTab(QMenu *menu, KActionCollection *collection, MediaWidget
 	repeatAction = new QAction(QIcon::fromTheme(QLatin1String("media-playlist-repeat"), QIcon(":media-playlist-repeat")),
 		i18nc("playlist menu", "Repeat"), this);
 	repeatAction->setCheckable(true);
-	menu->addAction(collection->addAction(QLatin1String("playlist_repeat"), repeatAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_repeat"), repeatAction));
 
 	randomAction = new QAction(QIcon::fromTheme(QLatin1String("media-playlist-shuffle"), QIcon(":media-playlist-shuffle")),
 		i18nc("playlist menu", "Random"), this);
 	randomAction->setCheckable(true);
-	menu->addAction(collection->addAction(QLatin1String("playlist_random"), randomAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_random"), randomAction));
 
 	KConfigGroup cfg = KSharedConfig::openConfig()->group("Playlist");
 	repeatAction->setChecked(cfg.readEntry("Repeat", false));
@@ -418,39 +419,39 @@ PlaylistTab::PlaylistTab(QMenu *menu, KActionCollection *collection, MediaWidget
 
 	QAction *addSubtitleAction =
 		new QAction(QIcon::fromTheme(QLatin1String("application-x-subrip"), QIcon(":application-x-subrip")), i18n("Add Subtitle"), this);
-	collection->addAction(QLatin1String("playlist_add_subtitle"), addSubtitleAction);
+	addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_add_subtitle"), addSubtitleAction);
 
 	QAction *removeTrackAction =
 		new QAction(QIcon::fromTheme(QLatin1String("edit-delete"), QIcon(":edit-delete")), i18nc("@action", "Remove"), this);
-	collection->addAction(QLatin1String("playlist_remove_track"), removeTrackAction);
+	addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_remove_track"), removeTrackAction);
 
 	QAction *clearAction = new QAction(QIcon::fromTheme(QLatin1String("edit-clear-list"), QIcon(":edit-clear-list")),
 		i18nc("remove all items from a list", "Clear"), this);
 	connect(clearAction, SIGNAL(triggered(bool)), playlistModel, SLOT(clearVisiblePlaylist()));
-	menu->addAction(collection->addAction(QLatin1String("playlist_clear"), clearAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_clear"), clearAction));
 
 	menu->addSeparator();
 
 	QAction *newAction = new QAction(QIcon::fromTheme(QLatin1String("list-add"), QIcon(":list-add")), i18nc("@action:inmenu playlist", "New"), this);
 	connect(newAction, SIGNAL(triggered(bool)), this, SLOT(newPlaylist()));
-	menu->addAction(collection->addAction(QLatin1String("playlist_new"), newAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_new"), newAction));
 
 	QAction *renameAction = new QAction(QIcon::fromTheme(QLatin1String("edit-rename"), QIcon(":edit-rename")),
 		i18nc("rename an entry in a list", "Rename"), this);
 	connect(renameAction, SIGNAL(triggered(bool)), this, SLOT(renamePlaylist()));
-	menu->addAction(collection->addAction(QLatin1String("playlist_rename"), renameAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_rename"), renameAction));
 
 	QAction *removePlaylistAction =
 		new QAction(QIcon::fromTheme(QLatin1String("edit-delete"), QIcon(":edit-delete")), i18nc("@action", "Remove"), this);
 	connect(removePlaylistAction, SIGNAL(triggered(bool)), this, SLOT(removePlaylist()));
-	menu->addAction(collection->addAction(QLatin1String("playlist_remove"), removePlaylistAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_remove"), removePlaylistAction));
 
 	QAction *savePlaylistAction = KStandardAction::save(this, SLOT(savePlaylist()), this);
-	menu->addAction(collection->addAction(QLatin1String("playlist_save"), savePlaylistAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_save"), savePlaylistAction));
 
 	QAction *savePlaylistAsAction =
 		KStandardAction::saveAs(this, SLOT(savePlaylistAs()), this);
-	menu->addAction(collection->addAction(QLatin1String("playlist_save_as"), savePlaylistAsAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_save_as"), savePlaylistAsAction));
 
 	QBoxLayout *widgetLayout = new QHBoxLayout(this);
 	widgetLayout->setContentsMargins(0, 0, 0, 0);

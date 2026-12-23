@@ -19,6 +19,7 @@
  */
 
 #include "log.h"
+#include "shortcutgroup.h"
 
 #include <KAboutData>
 #include <KActionCollection>
@@ -208,41 +209,41 @@ void MainWindow::run()
 	menuBar->addMenu(menu);
 
 	QAction *action = KStandardAction::open(this, SLOT(open()), collection);
-	menu->addAction(collection->addAction(QLatin1String("file_open"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_open"), action));
 
 	action = new QAction(QIcon::fromTheme(QLatin1String("text-html"), QIcon(":text-html")),
 		i18nc("@action:inmenu", "Open URL..."), collection);
 	action->setShortcut(Qt::CTRL | Qt::Key_U);
 	connect(action, SIGNAL(triggered(bool)), this, SLOT(openUrl()));
-	menu->addAction(collection->addAction(QLatin1String("file_open_url"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_open_url"), action));
 
 	actionOpenRecent = KStandardAction::openRecent(this, SLOT(openUrl(QUrl)), collection);
 	actionOpenRecent->loadEntries(KSharedConfig::openConfig()->group("Recent Files"));
-	menu->addAction(collection->addAction(QLatin1String("file_open_recent"), actionOpenRecent));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_open_recent"), actionOpenRecent));
 
 	menu->addSeparator();
 
 	action = new QAction(QIcon::fromTheme(QLatin1String("media-optical-audio"), QIcon(":media-optical-audio")), i18n("Play Audio CD"), collection);
 	connect(action, SIGNAL(triggered(bool)), this, SLOT(openAudioCd()));
-	menu->addAction(collection->addAction(QLatin1String("file_play_audiocd"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_play_audiocd"), action));
 
 	action = new QAction(QIcon::fromTheme(QLatin1String("media-optical"), QIcon(":media-optical-video")), i18n("Play Video CD"), collection);
 	connect(action, SIGNAL(triggered(bool)), this, SLOT(openVideoCd()));
-	menu->addAction(collection->addAction(QLatin1String("file_play_videocd"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_play_videocd"), action));
 
 	action = new QAction(QIcon::fromTheme(QLatin1String("media-optical"), QIcon(":media-optical")), i18n("Play DVD"), collection);
 	connect(action, SIGNAL(triggered(bool)), this, SLOT(openDvd()));
-	menu->addAction(collection->addAction(QLatin1String("file_play_dvd"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_play_dvd"), action));
 
 	action = new QAction(QIcon::fromTheme(QLatin1String("media-optical"), QIcon(":media-optical")), i18nc("@action:inmenu", "Play DVD Folder"),
 		collection);
 	connect(action, SIGNAL(triggered()), this, SLOT(playDvdFolder()));
-	menu->addAction(collection->addAction(QLatin1String("file_play_dvd_folder"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_play_dvd_folder"), action));
 
 	menu->addSeparator();
 
 	action = KStandardAction::quit(this, SLOT(close()), collection);
-	menu->addAction(collection->addAction(QLatin1String("file_quit"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_quit"), action));
 
 	QMenu *playerMenu = new QMenu(i18n("&Playback"), this);
 	menuBar->addMenu(playerMenu);
@@ -259,10 +260,10 @@ void MainWindow::run()
 	menuBar->addMenu(menu);
 
 	action = KStandardAction::keyBindings(this, SLOT(configureKeys()), collection);
-	menu->addAction(collection->addAction(QLatin1String("settings_keys"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Settings"), QLatin1String("settings_keys"), action));
 
 	action = KStandardAction::preferences(this, SLOT(configureKaffeine()), collection);
-	menu->addAction(collection->addAction(QLatin1String("settings_kaffeine"), action));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Settings"), QLatin1String("settings_kaffeine"), action));
 
 	action = new QAction(this);
 	action->setText(i18n("Toggle Menu Bar"));
@@ -271,7 +272,7 @@ void MainWindow::run()
 		/* Toggle the menu bar visibility, like other Plasma apps. */
 		menuBar->setVisible(!menuBar->isVisible());
 	});
-	collection->addAction(QLatin1String("settings_toggle_menu_bar"), action);
+	addCategoryAction(collection, QLatin1String("Settings"), QLatin1String("settings_toggle_menu_bar"), action);
 
 	menuBar->addSeparator();
 	KHelpMenu *helpMenu = new KHelpMenu(this, *aboutData);
