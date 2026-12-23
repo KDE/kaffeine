@@ -646,235 +646,235 @@ QTime DvbEpgFilter::bcdToTime(int bcd)
 	return QTime(h, m, s);
 }
 
-static const QByteArray contentStr[16][16] = {
-	[0] = {},
-	[1] = {
-			/* Movie/Drama */
-		{},
-		{kli18n("Detective").toString().toLatin1()},
-		{kli18n("Adventure").toString().toLatin1()},
-		{kli18n("Science Fiction").toString().toLatin1()},
-		{kli18n("Comedy").toString().toLatin1()},
-		{kli18n("Soap").toString().toLatin1()},
-		{kli18n("Romance").toString().toLatin1()},
-		{kli18n("Classical").toString().toLatin1()},
-		{kli18n("Adult").toString().toLatin1()},
-		{kli18n("User defined").toString().toLatin1()},
-	},
-	[2] = {
-			/* News/Current affairs */
-		{},
-		{kli18n("Weather").toString().toLatin1()},
-		{kli18n("Magazine").toString().toLatin1()},
-		{kli18n("Documentary").toString().toLatin1()},
-		{kli18n("Discussion").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[3] = {
-			/* Show/Game show */
-		{},
-		{kli18n("Quiz").toString().toLatin1()},
-		{kli18n("Variety").toString().toLatin1()},
-		{kli18n("Talk").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[4] = {
-			/* Sports */
-		{},
-		{kli18n("Events").toString().toLatin1()},
-		{kli18n("Magazine").toString().toLatin1()},
-		{kli18n("Football").toString().toLatin1()},
-		{kli18n("Tennis").toString().toLatin1()},
-		{kli18n("Team").toString().toLatin1()},
-		{kli18n("Athletics").toString().toLatin1()},
-		{kli18n("Motor").toString().toLatin1()},
-		{kli18n("Water").toString().toLatin1()},
-		{kli18n("Winter").toString().toLatin1()},
-		{kli18n("Equestrian").toString().toLatin1()},
-		{kli18n("Martial").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[5] = {
-			/* Children's/Youth */
-		{},
-		{kli18n("Preschool").toString().toLatin1()},
-		{kli18n("06 to 14").toString().toLatin1()},
-		{kli18n("10 to 16").toString().toLatin1()},
-		{kli18n("Educational").toString().toLatin1()},
-		{kli18n("Cartoons").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[6] = {
-			/* Music/Ballet/Dance */
-		{},
-		{kli18n("Poprock").toString().toLatin1()},
-		{kli18n("Classical").toString().toLatin1()},
-		{kli18n("Folk").toString().toLatin1()},
-		{kli18n("Jazz").toString().toLatin1()},
-		{kli18n("Opera").toString().toLatin1()},
-		{kli18n("Ballet").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[7] = {
-			/* Arts/Culture */
-		{},
-		{kli18n("Performance").toString().toLatin1()},
-		{kli18n("Fine Arts").toString().toLatin1()},
-		{kli18n("Religion").toString().toLatin1()},
-		{kli18n("Traditional").toString().toLatin1()},
-		{kli18n("Literature").toString().toLatin1()},
-		{kli18n("Cinema").toString().toLatin1()},
-		{kli18n("Experimental").toString().toLatin1()},
-		{kli18n("Press").toString().toLatin1()},
-		{kli18n("New Media").toString().toLatin1()},
-		{kli18n("Magazine").toString().toLatin1()},
-		{kli18n("Fashion").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[8] = {
-			/* Social/Political/Economics */
-		{},
-		{kli18n("Magazine").toString().toLatin1()},
-		{kli18n("Advisory").toString().toLatin1()},
-		{kli18n("People").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[9] = {
-			/* Education/Science/Factual */
-		{},
-		{kli18n("Nature").toString().toLatin1()},
-		{kli18n("Technology").toString().toLatin1()},
-		{kli18n("Medicine").toString().toLatin1()},
-		{kli18n("Foreign").toString().toLatin1()},
-		{kli18n("Social").toString().toLatin1()},
-		{kli18n("Further").toString().toLatin1()},
-		{kli18n("Language").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[10] = {
-			/* Leisure/Hobbies */
-		{},
-		{kli18n("Travel").toString().toLatin1()},
-		{kli18n("Handicraft").toString().toLatin1()},
-		{kli18n("Motoring").toString().toLatin1()},
-		{kli18n("Fitness").toString().toLatin1()},
-		{kli18n("Cooking").toString().toLatin1()},
-		{kli18n("Shopping").toString().toLatin1()},
-		{kli18n("Gardening").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-	},
-	[11] = {
-			/* Special characteristics */
-		{kli18n("Original Language").toString().toLatin1()},
-		{kli18n("Black and White ").toString().toLatin1()},
-		{kli18n("Unpublished").toString().toLatin1()},
-		{kli18n("Live").toString().toLatin1()},
-		{kli18n("Planostereoscopic").toString().toLatin1()},
-		{kli18n("User Defined").toString().toLatin1()},
-		{kli18n("User Defined 1").toString().toLatin1()},
-		{kli18n("User Defined 2").toString().toLatin1()},
-		{kli18n("User Defined 3").toString().toLatin1()},
-		{kli18n("User Defined 4").toString().toLatin1()}
-	}
-};
-
-static const QByteArray nibble1Str[16] = {
-	[0]  = {kli18n("Undefined").toString().toLatin1()},
-	[1]  = {kli18n("Movie").toString().toLatin1()},
-	[2]  = {kli18n("News").toString().toLatin1()},
-	[3]  = {kli18n("Show").toString().toLatin1()},
-	[4]  = {kli18n("Sports").toString().toLatin1()},
-	[5]  = {kli18n("Children").toString().toLatin1()},
-	[6]  = {kli18n("Music").toString().toLatin1()},
-	[7]  = {kli18n("Culture").toString().toLatin1()},
-	[8]  = {kli18n("Social").toString().toLatin1()},
-	[9]  = {kli18n("Education").toString().toLatin1()},
-	[10] = {kli18n("Leisure").toString().toLatin1()},
-	[11] = {kli18n("Special").toString().toLatin1()},
-	[12] = {kli18n("Reserved").toString().toLatin1()},
-	[13] = {kli18n("Reserved").toString().toLatin1()},
-	[14] = {kli18n("Reserved").toString().toLatin1()},
-	[15] = {kli18n("User defined").toString().toLatin1()},
-};
-
-static const QByteArray braNibble1Str[16] = {
-	[0]  = {kli18n("News").toString().toLatin1()},
-	[1]  = {kli18n("Sports").toString().toLatin1()},
-	[2]  = {kli18n("Education").toString().toLatin1()},
-	[3]  = {kli18n("Soap opera").toString().toLatin1()},
-	[4]  = {kli18n("Mini-series").toString().toLatin1()},
-	[5]  = {kli18n("Series").toString().toLatin1()},
-	[6]  = {kli18n("Variety").toString().toLatin1()},
-	[7]  = {kli18n("Reality show").toString().toLatin1()},
-	[8]  = {kli18n("Information").toString().toLatin1()},
-	[9]  = {kli18n("Comical").toString().toLatin1()},
-	[10] = {kli18n("Children").toString().toLatin1()},
-	[11] = {kli18n("Erotic").toString().toLatin1()},
-	[12] = {kli18n("Movie").toString().toLatin1()},
-	[13] = {kli18n("Raffle, television sales, prizing").toString().toLatin1()},
-	[14] = {kli18n("Debate/interview").toString().toLatin1()},
-	[15] = {kli18n("Other").toString().toLatin1()},
-};
-
-// Using the terms from the English version of NBR 15603-2:2007
-// The table omits nibble2="Other", as it is better to show nibble 1
-// definition instead.
-// when nibble2[x][0] == nibble1[x] and it has no other definition,
-// except for "Other", the field will be kept in blank, as the logic
-// will fall back to the definition at nibble 1.
-static QByteArray braNibble2Str[16][16] = {
-	[0] = {
-		{kli18n("News").toString().toLatin1()},
-		{kli18n("Report").toString().toLatin1()},
-		{kli18n("Documentary").toString().toLatin1()},
-		{kli18n("Biography").toString().toLatin1()},
-	},
-	[1] = {},
-	[2] = {
-		{kli18n("Educative").toString().toLatin1()},
-	},
-	[3] = {},
-	[4] = {},
-	[5] = {},
-	[6] = {
-		{kli18n("Auditorium").toString().toLatin1()},
-		{kli18n("Show").toString().toLatin1()},
-		{kli18n("Musical").toString().toLatin1()},
-		{kli18n("Making of").toString().toLatin1()},
-		{kli18n("Feminine").toString().toLatin1()},
-		{kli18n("Game show").toString().toLatin1()},
-	},
-	[7] = {},
-	[8] = {
-		{kli18n("Cooking").toString().toLatin1()},
-		{kli18n("Fashion").toString().toLatin1()},
-		{kli18n("Country").toString().toLatin1()},
-		{kli18n("Health").toString().toLatin1()},
-		{kli18n("Travel").toString().toLatin1()},
-	},
-	[9] = {},
-	[10] = {},
-	[11] = {},
-	[12] = {},
-	[13] = {
-		{kli18n("Raffle").toString().toLatin1()},
-		{kli18n("Television sales").toString().toLatin1()},
-		{kli18n("Prizing").toString().toLatin1()},
-	},
-	[14] = {
-		{kli18n("Discussion").toString().toLatin1()},
-		{kli18n("Interview").toString().toLatin1()},
-	},
-	[15] = {
-		{kli18n("Adult cartoon").toString().toLatin1()},
-		{kli18n("Interactive").toString().toLatin1()},
-		{kli18n("Policy").toString().toLatin1()},
-		{kli18n("Religion").toString().toLatin1()},
-	},
-};
-
 QString DvbEpgFilter::getContent(DvbContentDescriptor &descriptor)
 {
+	static const QByteArray contentStr[16][16] = {
+		[0] = {},
+		[1] = {
+				/* Movie/Drama */
+			{},
+			{kli18n("Detective").toString().toLatin1()},
+			{kli18n("Adventure").toString().toLatin1()},
+			{kli18n("Science Fiction").toString().toLatin1()},
+			{kli18n("Comedy").toString().toLatin1()},
+			{kli18n("Soap").toString().toLatin1()},
+			{kli18n("Romance").toString().toLatin1()},
+			{kli18n("Classical").toString().toLatin1()},
+			{kli18n("Adult").toString().toLatin1()},
+			{kli18n("User defined").toString().toLatin1()},
+		},
+		[2] = {
+				/* News/Current affairs */
+			{},
+			{kli18n("Weather").toString().toLatin1()},
+			{kli18n("Magazine").toString().toLatin1()},
+			{kli18n("Documentary").toString().toLatin1()},
+			{kli18n("Discussion").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[3] = {
+				/* Show/Game show */
+			{},
+			{kli18n("Quiz").toString().toLatin1()},
+			{kli18n("Variety").toString().toLatin1()},
+			{kli18n("Talk").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[4] = {
+				/* Sports */
+			{},
+			{kli18n("Events").toString().toLatin1()},
+			{kli18n("Magazine").toString().toLatin1()},
+			{kli18n("Football").toString().toLatin1()},
+			{kli18n("Tennis").toString().toLatin1()},
+			{kli18n("Team").toString().toLatin1()},
+			{kli18n("Athletics").toString().toLatin1()},
+			{kli18n("Motor").toString().toLatin1()},
+			{kli18n("Water").toString().toLatin1()},
+			{kli18n("Winter").toString().toLatin1()},
+			{kli18n("Equestrian").toString().toLatin1()},
+			{kli18n("Martial").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[5] = {
+				/* Children's/Youth */
+			{},
+			{kli18n("Preschool").toString().toLatin1()},
+			{kli18n("06 to 14").toString().toLatin1()},
+			{kli18n("10 to 16").toString().toLatin1()},
+			{kli18n("Educational").toString().toLatin1()},
+			{kli18n("Cartoons").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[6] = {
+				/* Music/Ballet/Dance */
+			{},
+			{kli18n("Poprock").toString().toLatin1()},
+			{kli18n("Classical").toString().toLatin1()},
+			{kli18n("Folk").toString().toLatin1()},
+			{kli18n("Jazz").toString().toLatin1()},
+			{kli18n("Opera").toString().toLatin1()},
+			{kli18n("Ballet").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[7] = {
+				/* Arts/Culture */
+			{},
+			{kli18n("Performance").toString().toLatin1()},
+			{kli18n("Fine Arts").toString().toLatin1()},
+			{kli18n("Religion").toString().toLatin1()},
+			{kli18n("Traditional").toString().toLatin1()},
+			{kli18n("Literature").toString().toLatin1()},
+			{kli18n("Cinema").toString().toLatin1()},
+			{kli18n("Experimental").toString().toLatin1()},
+			{kli18n("Press").toString().toLatin1()},
+			{kli18n("New Media").toString().toLatin1()},
+			{kli18n("Magazine").toString().toLatin1()},
+			{kli18n("Fashion").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[8] = {
+				/* Social/Political/Economics */
+			{},
+			{kli18n("Magazine").toString().toLatin1()},
+			{kli18n("Advisory").toString().toLatin1()},
+			{kli18n("People").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[9] = {
+				/* Education/Science/Factual */
+			{},
+			{kli18n("Nature").toString().toLatin1()},
+			{kli18n("Technology").toString().toLatin1()},
+			{kli18n("Medicine").toString().toLatin1()},
+			{kli18n("Foreign").toString().toLatin1()},
+			{kli18n("Social").toString().toLatin1()},
+			{kli18n("Further").toString().toLatin1()},
+			{kli18n("Language").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[10] = {
+				/* Leisure/Hobbies */
+			{},
+			{kli18n("Travel").toString().toLatin1()},
+			{kli18n("Handicraft").toString().toLatin1()},
+			{kli18n("Motoring").toString().toLatin1()},
+			{kli18n("Fitness").toString().toLatin1()},
+			{kli18n("Cooking").toString().toLatin1()},
+			{kli18n("Shopping").toString().toLatin1()},
+			{kli18n("Gardening").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+		},
+		[11] = {
+				/* Special characteristics */
+			{kli18n("Original Language").toString().toLatin1()},
+			{kli18n("Black and White ").toString().toLatin1()},
+			{kli18n("Unpublished").toString().toLatin1()},
+			{kli18n("Live").toString().toLatin1()},
+			{kli18n("Planostereoscopic").toString().toLatin1()},
+			{kli18n("User Defined").toString().toLatin1()},
+			{kli18n("User Defined 1").toString().toLatin1()},
+			{kli18n("User Defined 2").toString().toLatin1()},
+			{kli18n("User Defined 3").toString().toLatin1()},
+			{kli18n("User Defined 4").toString().toLatin1()}
+		}
+	};
+
+	static const QByteArray nibble1Str[16] = {
+		[0]  = {kli18n("Undefined").toString().toLatin1()},
+		[1]  = {kli18n("Movie").toString().toLatin1()},
+		[2]  = {kli18n("News").toString().toLatin1()},
+		[3]  = {kli18n("Show").toString().toLatin1()},
+		[4]  = {kli18n("Sports").toString().toLatin1()},
+		[5]  = {kli18n("Children").toString().toLatin1()},
+		[6]  = {kli18n("Music").toString().toLatin1()},
+		[7]  = {kli18n("Culture").toString().toLatin1()},
+		[8]  = {kli18n("Social").toString().toLatin1()},
+		[9]  = {kli18n("Education").toString().toLatin1()},
+		[10] = {kli18n("Leisure").toString().toLatin1()},
+		[11] = {kli18n("Special").toString().toLatin1()},
+		[12] = {kli18n("Reserved").toString().toLatin1()},
+		[13] = {kli18n("Reserved").toString().toLatin1()},
+		[14] = {kli18n("Reserved").toString().toLatin1()},
+		[15] = {kli18n("User defined").toString().toLatin1()},
+	};
+
+	static const QByteArray braNibble1Str[16] = {
+		[0]  = {kli18n("News").toString().toLatin1()},
+		[1]  = {kli18n("Sports").toString().toLatin1()},
+		[2]  = {kli18n("Education").toString().toLatin1()},
+		[3]  = {kli18n("Soap opera").toString().toLatin1()},
+		[4]  = {kli18n("Mini-series").toString().toLatin1()},
+		[5]  = {kli18n("Series").toString().toLatin1()},
+		[6]  = {kli18n("Variety").toString().toLatin1()},
+		[7]  = {kli18n("Reality show").toString().toLatin1()},
+		[8]  = {kli18n("Information").toString().toLatin1()},
+		[9]  = {kli18n("Comical").toString().toLatin1()},
+		[10] = {kli18n("Children").toString().toLatin1()},
+		[11] = {kli18n("Erotic").toString().toLatin1()},
+		[12] = {kli18n("Movie").toString().toLatin1()},
+		[13] = {kli18n("Raffle, television sales, prizing").toString().toLatin1()},
+		[14] = {kli18n("Debate/interview").toString().toLatin1()},
+		[15] = {kli18n("Other").toString().toLatin1()},
+	};
+
+	// Using the terms from the English version of NBR 15603-2:2007
+	// The table omits nibble2="Other", as it is better to show nibble 1
+	// definition instead.
+	// when nibble2[x][0] == nibble1[x] and it has no other definition,
+	// except for "Other", the field will be kept in blank, as the logic
+	// will fall back to the definition at nibble 1.
+	static QByteArray braNibble2Str[16][16] = {
+		[0] = {
+			{kli18n("News").toString().toLatin1()},
+			{kli18n("Report").toString().toLatin1()},
+			{kli18n("Documentary").toString().toLatin1()},
+			{kli18n("Biography").toString().toLatin1()},
+		},
+		[1] = {},
+		[2] = {
+			{kli18n("Educative").toString().toLatin1()},
+		},
+		[3] = {},
+		[4] = {},
+		[5] = {},
+		[6] = {
+			{kli18n("Auditorium").toString().toLatin1()},
+			{kli18n("Show").toString().toLatin1()},
+			{kli18n("Musical").toString().toLatin1()},
+			{kli18n("Making of").toString().toLatin1()},
+			{kli18n("Feminine").toString().toLatin1()},
+			{kli18n("Game show").toString().toLatin1()},
+		},
+		[7] = {},
+		[8] = {
+			{kli18n("Cooking").toString().toLatin1()},
+			{kli18n("Fashion").toString().toLatin1()},
+			{kli18n("Country").toString().toLatin1()},
+			{kli18n("Health").toString().toLatin1()},
+			{kli18n("Travel").toString().toLatin1()},
+		},
+		[9] = {},
+		[10] = {},
+		[11] = {},
+		[12] = {},
+		[13] = {
+			{kli18n("Raffle").toString().toLatin1()},
+			{kli18n("Television sales").toString().toLatin1()},
+			{kli18n("Prizing").toString().toLatin1()},
+		},
+		[14] = {
+			{kli18n("Discussion").toString().toLatin1()},
+			{kli18n("Interview").toString().toLatin1()},
+		},
+		[15] = {
+			{kli18n("Adult cartoon").toString().toLatin1()},
+			{kli18n("Interactive").toString().toLatin1()},
+			{kli18n("Policy").toString().toLatin1()},
+			{kli18n("Religion").toString().toLatin1()},
+		},
+	};
+
 	QString content;
 
 	for (DvbEitContentEntry entry = descriptor.contents(); entry.isValid(); entry.advance()) {
@@ -907,20 +907,21 @@ QString DvbEpgFilter::getContent(DvbContentDescriptor &descriptor)
 }
 
 /* As defined at ABNT NBR 15603-2 */
-static const QByteArray braRating[] = {
-	[0] = {kli18n("reserved").toString().toLatin1()},
-	[1] = {kli18n("all audiences").toString().toLatin1()},
-	[2] = {kli18n("10 years").toString().toLatin1()},
-	[3] = {kli18n("12 years").toString().toLatin1()},
-	[4] = {kli18n("14 years").toString().toLatin1()},
-	[5] = {kli18n("16 years").toString().toLatin1()},
-	[6] = {kli18n("18 years").toString().toLatin1()},
-};
 
 #define ARRAY_SIZE(x) (sizeof(x)/sizeof(x[0]))
 
 QString DvbEpgFilter::getParental(DvbParentalRatingDescriptor &descriptor)
 {
+	static const QByteArray braRating[] = {
+		[0] = {kli18n("reserved").toString().toLatin1()},
+		[1] = {kli18n("all audiences").toString().toLatin1()},
+		[2] = {kli18n("10 years").toString().toLatin1()},
+		[3] = {kli18n("12 years").toString().toLatin1()},
+		[4] = {kli18n("14 years").toString().toLatin1()},
+		[5] = {kli18n("16 years").toString().toLatin1()},
+		[6] = {kli18n("18 years").toString().toLatin1()},
+	};
+
 	QString parental;
 
 	for (DvbParentalRatingEntry entry = descriptor.contents(); entry.isValid(); entry.advance()) {
