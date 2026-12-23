@@ -226,8 +226,6 @@ int main(int argc, char *argv[])
 	app.setOrganizationDomain("kde.org");
 	app.setWindowIcon(QIcon::fromTheme(QLatin1String("kaffeine"), QIcon(":kaffeine")));
 
-	app.parser.addVersionOption();
-	app.parser.addHelpOption();
 	aboutData->setupCommandLine(&app.parser);
 
 	app.parser.process(app);
