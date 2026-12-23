@@ -34,7 +34,11 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include <config-kaffeine.h>
+
+#if HAVE_FFMPEG_BACKEND
 #include "backend-ffmpeg/ffmpegaccelerator.h"
+#endif
 #include "backendregistry.h"
 #include "configuration.h"
 #include "configurationdialog.h"
@@ -86,8 +90,10 @@ ConfigurationDialog::ConfigurationDialog(QWidget *parent) : KPageDialog(parent)
 	backendBox = new QComboBox(widget);
 	foreach (const QString &backend, availableMediaBackends()) {
 		QString display = backend;
+#if HAVE_FFMPEG_BACKEND
 		if (backend == QLatin1String("ffmpeg"))
 			display = i18nc("@item:inlistbox", "ffmpeg (EXPERIMENTAL)");
+#endif
 		backendBox->addItem(display, backend);
 	}
 
@@ -162,6 +168,7 @@ ConfigurationDialog::ConfigurationDialog(QWidget *parent) : KPageDialog(parent)
 	addPage(page);
 
 	// FFmpeg backend options
+#if HAVE_FFMPEG_BACKEND
 	widget = new QWidget(this);
 	gridLayout = new QGridLayout(widget);
 
@@ -201,6 +208,7 @@ ConfigurationDialog::ConfigurationDialog(QWidget *parent) : KPageDialog(parent)
 	page = new KPageWidgetItem(widget, i18nc("@title:group", "FFmpeg"));
 	page->setIcon(QIcon::fromTheme(QLatin1String("video-x")));
 	addPage(page);
+#endif
 
 	resize(100 * fontMetrics().averageCharWidth(), 28 * fontMetrics().height());
 }
@@ -216,8 +224,10 @@ void ConfigurationDialog::accept()
 	configuration->setShortSkipDuration(shortSkipBox->value());
 	configuration->setLongSkipDuration(longSkipBox->value());
 	configuration->setLibVlcArguments(libVlcArguments->text());
+#if HAVE_FFMPEG_BACKEND
 	configuration->setFfmpegGpuSelector(ffmpegGpuBox->currentData().toString());
 	configuration->setSubtitleMaxDisplaySec(subtitleCapBox->value());
+#endif
 
 	const QString backend = backendBox->currentData().toString();
 	const KSharedConfig::Ptr config = KSharedConfig::openConfig();

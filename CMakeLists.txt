@@ -16,10 +16,7 @@ option(BUILD_TOOLS "Build the helper tools" OFF)
 option(ENABLE_VLC_BACKEND "Build the libVLC media backend" ON)
 option(ENABLE_FFMPEG_BACKEND "Build the FFmpeg media backend (EXPERIMENTAL!)" OFF)
 
-if(NOT ENABLE_VLC_BACKEND AND NOT ENABLE_FFMPEG_BACKEND)
-  message(FATAL_ERROR "Enable at least one media backend: "
-    "ENABLE_VLC_BACKEND and/or ENABLE_FFMPEG_BACKEND")
-endif()
+set(HAVE_FFMPEG_BACKEND FALSE)
 
 set(QT_MIN_VERSION "6.6.0")
 set(KF6_MIN_VERSION "6.0.0")
@@ -80,22 +77,29 @@ if(ENABLE_VLC_BACKEND)
 endif()
 
 if(ENABLE_FFMPEG_BACKEND)
-  find_package(PkgConfig REQUIRED)
-  pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
-    libavformat>=61.1
-    libavcodec>=61.3
-    libavutil>=59.8
-    libswscale>=8.1
-    libswresample>=5.1
-    libavfilter>=9
-    libavdevice>=60
-    alsa)
-  add_feature_info(FFmpegBackend ENABLE_FFMPEG_BACKEND
-    "FFmpeg media backend for video playback")
-  include_directories(${FFMPEG_INCLUDE_DIRS})
-  set(HAVE_FFMPEG_BACKEND TRUE)
-else()
-  set(HAVE_FFMPEG_BACKEND FALSE)
+  find_package(PkgConfig QUIET)
+  if(PkgConfig_FOUND)
+    pkg_check_modules(FFMPEG QUIET IMPORTED_TARGET
+      libavformat>=61.1
+      libavcodec>=61.3
+      libavutil>=59.8
+      libswscale>=8.1
+      libswresample>=5.1
+      libavfilter>=9
+      libavdevice>=60
+      alsa)
+  endif()
+  if(PkgConfig_FOUND AND FFMPEG_FOUND)
+    set(HAVE_FFMPEG_BACKEND TRUE)
+  else()
+    message(STATUS "FFmpeg backend disabled: required FFmpeg/ALSA development libraries were not found")
+  endif()
+endif()
+add_feature_info(FFmpegBackend HAVE_FFMPEG_BACKEND
+  "FFmpeg media backend for video playback")
+
+if(NOT ENABLE_VLC_BACKEND AND NOT HAVE_FFMPEG_BACKEND)
+  message(FATAL_ERROR "No usable media backend found. Enable libVLC or install the FFmpeg/ALSA development libraries.")
 endif()
 
 feature_summary(WHAT ALL INCLUDE_QUIET_PACKAGES FATAL_ON_MISSING_REQUIRED_PACKAGES)

@@ -22,6 +22,7 @@
 #define CONFIGURATIONDIALOG_H
 
 #include <KPageDialog>
+#include <config-kaffeine.h>
 
 class QSpinBox;
 class QString;
@@ -64,8 +65,10 @@ private:
 	QSpinBox *longSkipBox;
 	QLineEdit *libVlcArguments;
 	QComboBox *backendBox;
+#if HAVE_FFMPEG_BACKEND
 	QComboBox *ffmpegGpuBox;
 	QSpinBox *subtitleCapBox;
+#endif
 };
 
 #endif /* CONFIGURATIONDIALOG_H */
