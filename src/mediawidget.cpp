@@ -101,13 +101,13 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionPrevious = new QWidgetAction(this);
 	actionPrevious->setIcon(QIcon::fromTheme(QLatin1String("media-skip-backward"), QIcon(":media-skip-backward")));
 	actionPrevious->setText(i18n("Previous"));
-	actionPrevious->setShortcut(Qt::Key_PageUp);
+	collection->setDefaultShortcut(actionPrevious, Qt::Key_PageUp);
 	connect(actionPrevious, SIGNAL(triggered()), this, SLOT(previous()));
 	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_previous"), actionPrevious));
 	menu->addAction(actionPrevious);
 
 	actionPlayPause = new QWidgetAction(this);
-	actionPlayPause->setShortcut(Qt::Key_Space);
+	collection->setDefaultShortcut(actionPlayPause, Qt::Key_Space);
 	textPlay = i18n("Play");
 	textPause = i18n("Pause");
 	iconPlay = QIcon::fromTheme(QLatin1String("media-playback-start"), QIcon(":media-playback-start"));
@@ -119,7 +119,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionStop = new QWidgetAction(this);
 	actionStop->setIcon(QIcon::fromTheme(QLatin1String("media-playback-stop"), QIcon(":media-playback-stop")));
 	actionStop->setText(i18n("Stop"));
-	actionStop->setShortcut(Qt::Key_Backspace);
+	collection->setDefaultShortcut(actionStop, Qt::Key_Backspace);
 	connect(actionStop, SIGNAL(triggered()), this, SLOT(stop()));
 	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_stop"), actionStop));
 	menu->addAction(actionStop);
@@ -127,7 +127,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionNext = new QWidgetAction(this);
 	actionNext->setIcon(QIcon::fromTheme(QLatin1String("media-skip-forward"), QIcon(":media-skip-forward")));
 	actionNext->setText(i18n("Next"));
-	actionNext->setShortcut(Qt::Key_PageDown);
+	collection->setDefaultShortcut(actionNext, Qt::Key_PageDown);
 	connect(actionNext, SIGNAL(triggered()), this, SLOT(next()));
 	toolBar->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_next"), actionNext));
 	menu->addAction(actionNext);
@@ -136,22 +136,22 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	fullScreenAction = new QWidgetAction(this);
 	fullScreenAction->setIcon(QIcon::fromTheme(QLatin1String("view-fullscreen"), QIcon(":view-fullscreen")));
 	fullScreenAction->setText(i18nc("'Playback' menu", "Full Screen Mode"));
-	fullScreenAction->setShortcut(Qt::Key_F);
+	collection->setDefaultShortcut(fullScreenAction, Qt::Key_F);
 	connect(fullScreenAction, SIGNAL(triggered()), this, SLOT(toggleFullScreen()));
-	menu->addAction(addCategoryAction(collection, QLatin1String("Video"), QLatin1String("view_fullscreen"), fullScreenAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_fullscreen"), fullScreenAction));
 
 	minimalModeAction = new QWidgetAction(this);
 	minimalModeAction->setIcon(QIcon::fromTheme(QLatin1String("view-fullscreen"), QIcon(":view-fullscreen")));
 	minimalModeAction->setText(i18nc("'Playback' menu", "Minimal Mode"));
-	minimalModeAction->setShortcut(Qt::Key_Period);
+	collection->setDefaultShortcut(minimalModeAction, Qt::Key_Period);
 	connect(minimalModeAction, SIGNAL(triggered()), this, SLOT(toggleMinimalMode()));
-	menu->addAction(addCategoryAction(collection, QLatin1String("Video"), QLatin1String("view_minimal_mode"), minimalModeAction));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_minimal_mode"), minimalModeAction));
 
 	QAction *actionExitFullScreen = new QAction(this);
 	actionExitFullScreen->setText(i18nc("'Playback' menu", "Exit Full Screen Mode"));
-	actionExitFullScreen->setShortcut(Qt::Key_Escape);
+	collection->setDefaultShortcut(actionExitFullScreen, Qt::Key_Escape);
 	connect(actionExitFullScreen, &QAction::triggered, this, &MediaWidget::exitFullScreen);
-	menu->addAction(addCategoryAction(collection, QLatin1String("Video"), QLatin1String("view_exit_full_screen"), actionExitFullScreen));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_exit_full_screen"), actionExitFullScreen));
 
 	audioStreamBox = new QComboBox(toolBar);
 	connect(audioStreamBox, SIGNAL(currentIndexChanged(int)),
@@ -194,14 +194,14 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action = new QWidgetAction(this);
 	action->setIcon(QIcon::fromTheme(QLatin1String("audio-volume-high"), QIcon(":audio-volume-high")));
 	action->setText(i18nc("'Audio' menu", "Increase Volume"));
-	action->setShortcut(Qt::Key_Plus);
+	collection->setDefaultShortcut(action, Qt::Key_Plus);
 	connect(action, SIGNAL(triggered()), this, SLOT(increaseVolume()));
 	audioMenu->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_increase_volume"), action));
 
 	action = new QWidgetAction(this);
 	action->setIcon(QIcon::fromTheme(QLatin1String("audio-volume-low"), QIcon(":audio-volume-low")));
 	action->setText(i18nc("'Audio' menu", "Decrease Volume"));
-	action->setShortcut(Qt::Key_Minus);
+	collection->setDefaultShortcut(action, Qt::Key_Minus);
 	connect(action, SIGNAL(triggered()), this, SLOT(decreaseVolume()));
 	audioMenu->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_decrease_volume"), action));
 
@@ -210,7 +210,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	mutedIcon = QIcon::fromTheme(QLatin1String("audio-volume-muted"), QIcon(":audio-volume-muted"));
 	unmutedIcon = QIcon::fromTheme(QLatin1String("audio-volume-medium"), QIcon(":audio-volume-medium"));
 	muteAction->setIcon(unmutedIcon);
-	muteAction->setShortcut(Qt::Key_M);
+	collection->setDefaultShortcut(muteAction, Qt::Key_M);
 	connect(muteAction, SIGNAL(triggered()), this, SLOT(mutedChanged()));
 	toolBar->addAction(addCategoryAction(collection, QLatin1String("Audio"), QLatin1String("controls_mute_volume"), muteAction));
 	audioMenu->addAction(muteAction);
@@ -230,7 +230,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action = new QWidgetAction(deinterlaceGroup);
 	action->setText(i18nc("'Deinterlace' menu", "disabled"));
 	action->setCheckable(true);
-	action->setShortcut(Qt::Key_D);
+	collection->setDefaultShortcut(action, Qt::Key_D);
 	action->setData(DeinterlaceDisabled);
 	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_disabled"), action));
 
@@ -256,7 +256,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("'Deinterlace' menu", "yadif"));
 	action->setCheckable(true);
 	action->setData(DeinterlaceYadif);
-	action->setShortcut(Qt::Key_I);
+	collection->setDefaultShortcut(action, Qt::Key_I);
 	deinterlaceMenu->addAction(addCategoryAction(collection, QLatin1String("Video: Deinterlace"), QLatin1String("interlace_yadif"), action));
 
 	action = new QWidgetAction(deinterlaceGroup);
@@ -466,7 +466,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	jumpToPositionAction = new QWidgetAction(this);
 	jumpToPositionAction->setIcon(QIcon::fromTheme(QLatin1String("go-jump"), QIcon(":go-jump")));
 	jumpToPositionAction->setText(i18nc("@action:inmenu", "Jump to Position..."));
-	jumpToPositionAction->setShortcut(Qt::CTRL | Qt::Key_J);
+	collection->setDefaultShortcut(jumpToPositionAction, Qt::CTRL | Qt::Key_J);
 	connect(jumpToPositionAction, SIGNAL(triggered()), this, SLOT(jumpToPosition()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_jump_to_position"), jumpToPositionAction));
 
@@ -485,7 +485,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	longSkipBackwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-backward"), QIcon(":media-skip-backward")));
 	// xgettext:no-c-format
 	longSkipBackwardAction->setText(i18nc("submenu of 'Skip'", "Skip %1s Backward", longSkipDuration));
-	longSkipBackwardAction->setShortcut(Qt::SHIFT | Qt::Key_Left);
+	collection->setDefaultShortcut(longSkipBackwardAction, Qt::SHIFT | Qt::Key_Left);
 	connect(longSkipBackwardAction, SIGNAL(triggered()), this, SLOT(longSkipBackward()));
 	navigationMenu->addAction(
 		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_long_skip_backward"), longSkipBackwardAction));
@@ -494,7 +494,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	shortSkipBackwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-backward"), QIcon(":media-skip-backward")));
 	// xgettext:no-c-format
 	shortSkipBackwardAction->setText(i18nc("submenu of 'Skip'", "Skip %1s Backward", shortSkipDuration));
-	shortSkipBackwardAction->setShortcut(Qt::Key_Left);
+	collection->setDefaultShortcut(shortSkipBackwardAction, Qt::Key_Left);
 	connect(shortSkipBackwardAction, SIGNAL(triggered()), this, SLOT(shortSkipBackward()));
 	navigationMenu->addAction(
 		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_skip_backward"), shortSkipBackwardAction));
@@ -503,7 +503,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	shortSkipForwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-forward"), QIcon(":media-skip-forward")));
 	// xgettext:no-c-format
 	shortSkipForwardAction->setText(i18nc("submenu of 'Skip'", "Skip %1s Forward", shortSkipDuration));
-	shortSkipForwardAction->setShortcut(Qt::Key_Right);
+	collection->setDefaultShortcut(shortSkipForwardAction, Qt::Key_Right);
 	connect(shortSkipForwardAction, SIGNAL(triggered()), this, SLOT(shortSkipForward()));
 	navigationMenu->addAction(
 		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_skip_forward"), shortSkipForwardAction));
@@ -512,7 +512,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	longSkipForwardAction->setIcon(QIcon::fromTheme(QLatin1String("media-skip-forward"), QIcon(":media-skip-forward")));
 	// xgettext:no-c-format
 	longSkipForwardAction->setText(i18nc("submenu of 'Skip'", "Skip %1s Forward", longSkipDuration));
-	longSkipForwardAction->setShortcut(Qt::SHIFT | Qt::Key_Right);
+	collection->setDefaultShortcut(longSkipForwardAction, Qt::SHIFT | Qt::Key_Right);
 	connect(longSkipForwardAction, SIGNAL(triggered()), this, SLOT(longSkipForward()));
 	navigationMenu->addAction(
 		addCategoryAction(collection, QLatin1String("Playback"), QLatin1String("controls_long_skip_forward"), longSkipForwardAction));

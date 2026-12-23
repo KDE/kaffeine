@@ -213,7 +213,7 @@ void MainWindow::run()
 
 	action = new QAction(QIcon::fromTheme(QLatin1String("text-html"), QIcon(":text-html")),
 		i18nc("@action:inmenu", "Open URL..."), collection);
-	action->setShortcut(Qt::CTRL | Qt::Key_U);
+	collection->setDefaultShortcut(action, Qt::CTRL | Qt::Key_U);
 	connect(action, SIGNAL(triggered(bool)), this, SLOT(openUrl()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("File"), QLatin1String("file_open_url"), action));
 
@@ -267,12 +267,12 @@ void MainWindow::run()
 
 	action = new QAction(this);
 	action->setText(i18n("Toggle Menu Bar"));
-	action->setShortcut(Qt::CTRL | Qt::Key_M);
+	collection->setDefaultShortcut(action, Qt::CTRL | Qt::Key_M);
 	connect(action, &QAction::triggered, this, [this, menuBar]() {
 		/* Toggle the menu bar visibility, like other Plasma apps. */
 		menuBar->setVisible(!menuBar->isVisible());
 	});
-	addCategoryAction(collection, QLatin1String("Settings"), QLatin1String("settings_toggle_menu_bar"), action);
+	addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("settings_toggle_menu_bar"), action);
 
 	menuBar->addSeparator();
 	KHelpMenu *helpMenu = new KHelpMenu(this, *aboutData);

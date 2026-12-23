@@ -90,23 +90,23 @@ DvbTab::DvbTab(QMenu *menu, KActionCollection *collection, MediaWidget *mediaWid
 	documentSaveIcon = QIcon::fromTheme(QLatin1String("document-save"), QIcon(":document-save"));
 
 	QAction *channelsAction = new QAction(QIcon::fromTheme(QLatin1String("video-television"), QIcon(":video-television")), i18n("Channels"), this);
-	channelsAction->setShortcut(Qt::Key_C);
+	collection->setDefaultShortcut(channelsAction, Qt::Key_C);
 	connect(channelsAction, SIGNAL(triggered(bool)), this, SLOT(showChannelDialog()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_channels"), channelsAction));
 
 	QAction *epgAction = new QAction(QIcon::fromTheme(QLatin1String("view-list-details"), QIcon(":view-list-details")), i18n("Program Guide"), this);
-	epgAction->setShortcut(Qt::Key_G);
+	collection->setDefaultShortcut(epgAction, Qt::Key_G);
 	connect(epgAction, SIGNAL(triggered(bool)), this, SLOT(toggleEpgDialog()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_epg"), epgAction));
 
 	QAction *osdAction = new QAction(QIcon::fromTheme(QLatin1String("dialog-information"), QIcon(":dialog-information")), i18n("OSD"), this);
-	osdAction->setShortcut(Qt::Key_O);
+	collection->setDefaultShortcut(osdAction, Qt::Key_O);
 	connect(osdAction, SIGNAL(triggered(bool)), manager->getLiveView(), SLOT(toggleOsd()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_osd"), osdAction));
 
 	QAction *recordingsAction = new QAction(QIcon::fromTheme(QLatin1String("view-pim-calendar"), QIcon(":view-pim-calendar")),
 		i18nc("dialog", "Recording Schedule"), this);
-	recordingsAction->setShortcut(Qt::Key_R);
+	collection->setDefaultShortcut(recordingsAction, Qt::Key_R);
 	connect(recordingsAction, SIGNAL(triggered(bool)), this, SLOT(showRecordingDialog()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Television"), QLatin1String("dvb_recordings"), recordingsAction));
 
