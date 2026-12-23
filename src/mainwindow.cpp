@@ -813,7 +813,7 @@ void MainWindow::configureKeys()
 		shortcuts->addCollection(collection);
 	}
 
-	shortcuts->show();
+	shortcuts->configure(true);
 }
 
 void MainWindow::configureKaffeine()
