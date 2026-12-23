@@ -300,6 +300,7 @@ private:
 	void Debug(QString text, const DvbSharedEpgEntry &entry);
 
 	Iterator removeEntry(Iterator it);
+	DvbSharedRecording findMatchingRecording(const DvbEpgEntry &entry) const;
 
 	DvbManager *manager;
 	QDateTime currentDateTimeUtc;

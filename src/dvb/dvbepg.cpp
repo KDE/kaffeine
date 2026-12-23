@@ -384,7 +384,15 @@ DvbSharedEpgEntry DvbEpgModel::addEntry(const DvbEpgEntry &entry)
 			return existingEntry;
 		}
 
-		DvbSharedEpgEntry newEntry(new DvbEpgEntry(entry));
+		DvbEpgEntry *addedEntry = new DvbEpgEntry(entry);
+
+		// Re-link already scheduled recordings, e.g. if the link got lost
+		// because epgdata.dvb couldn't be read or the entry was received again
+		if (!addedEntry->recording.isValid()) {
+			addedEntry->recording = findMatchingRecording(*addedEntry);
+		}
+
+		DvbSharedEpgEntry newEntry(addedEntry);
 		entries.insert(DvbEpgEntryId(newEntry), newEntry);
 
 		if (newEntry->recording.isValid()) {
@@ -596,6 +604,22 @@ void DvbEpgModel::timerEvent(QTimerEvent *event)
 			it = removeEntry(it);
 		}
 	}
+}
+
+DvbSharedRecording DvbEpgModel::findMatchingRecording(const DvbEpgEntry &entry) const
+{
+	// beginEPG / durationEPG are set by scheduleProgram() from the EPG entry
+	foreach (const DvbSharedRecording &recording, manager->getRecordingModel()->getRecordings()) {
+		if ((recording->channel == entry.channel) &&
+		    recording->beginEPG.isValid() &&
+		    (recording->beginEPG == entry.begin) &&
+		    (recording->durationEPG == entry.duration) &&
+		    !recordings.contains(recording)) {
+			return recording;
+		}
+	}
+
+	return DvbSharedRecording();
 }
 
 DvbEpgModel::Iterator DvbEpgModel::removeEntry(Iterator it)
