@@ -81,7 +81,6 @@ private:
 	void writeSettings();
 	void closeEvent(QCloseEvent *event) override;
 	bool event(QEvent *event) override;
-	void keyPressEvent(QKeyEvent *event) override;
 	void leaveEvent(QEvent *event) override;
 
 	KAboutData *aboutData;

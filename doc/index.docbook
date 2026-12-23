@@ -1628,6 +1628,31 @@ In order to simplify the use of the &kaffeine;, this menu only contains two menu
       </para>
     </listitem>
   </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap>F</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para>
+	Toggles full screen mode.  This key is also listed in the
+	<xref linkend="playback-menu"/>.
+      </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap>Esc</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para>
+	Exits full screen mode.
+      </para>
+    </listitem>
+  </varlistentry>
 </variablelist>
 
 </chapter>

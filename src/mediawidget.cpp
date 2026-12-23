@@ -146,6 +146,12 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	connect(minimalModeAction, SIGNAL(triggered()), this, SLOT(toggleMinimalMode()));
 	menu->addAction(collection->addAction(QLatin1String("view_minimal_mode"), minimalModeAction));
 
+	QAction *actionExitFullScreen = new QAction(this);
+	actionExitFullScreen->setText(i18nc("'Playback' menu", "Exit Full Screen Mode"));
+	actionExitFullScreen->setShortcut(Qt::Key_Escape);
+	connect(actionExitFullScreen, &QAction::triggered, this, &MediaWidget::exitFullScreen);
+	menu->addAction(collection->addAction(QLatin1String("view_exit_full_screen"), actionExitFullScreen));
+
 	audioStreamBox = new QComboBox(toolBar);
 	connect(audioStreamBox, SIGNAL(currentIndexChanged(int)),
 		this, SLOT(currentAudioStreamChanged(int)));
@@ -991,6 +997,12 @@ void MediaWidget::toggleFullScreen()
 		setDisplayMode(FullScreenReturnToMinimalMode);
 		break;
 	}
+}
+
+void MediaWidget::exitFullScreen()
+{
+	if (displayMode != NormalMode)
+		setDisplayMode(NormalMode);
 }
 
 void MediaWidget::toggleMinimalMode()

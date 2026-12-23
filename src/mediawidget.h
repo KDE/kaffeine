@@ -142,6 +142,7 @@ public slots:
 	void decreaseVolume();
 	void toggleFullScreen();
 	void toggleMinimalMode();
+	void exitFullScreen();
 	void shortSkipBackward();
 	void shortSkipForward();
 	void longSkipBackward();

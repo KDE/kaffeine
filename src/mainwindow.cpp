@@ -918,15 +918,6 @@ bool MainWindow::event(QEvent *event)
 	return retVal;
 }
 
-void MainWindow::keyPressEvent(QKeyEvent *event)
-{
-	if (event->key() == Qt::Key_Escape) {
-		mediaWidget->setDisplayMode(MediaWidget::NormalMode);
-	}
-
-	QMainWindow::keyPressEvent(event);
-}
-
 void MainWindow::leaveEvent(QEvent *event)
 {
 	if (autoHideControlBar) {
