@@ -6,11 +6,12 @@
 <refentry lang="&language;">
 <refentryinfo>
 <title>Kaffeine User's Manual</title>
-<author><personname>
+<author>
 <firstname>Burkhard</firstname>
 <surname>Lück</surname>
-</personname>
-<email>lueck@hube-lueck.de</email></author>
+<contrib>Man page author</contrib>
+<email>lueck@hube-lueck.de</email>
+</author>
 
 <date>2018-05-01</date>
 <releaseinfo>Kaffeine 2.0.15</releaseinfo>
