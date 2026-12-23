@@ -60,7 +60,10 @@ its excellent support of digital TV (DVB). Kaffeine has user-friendly interface,
 so that even first time users can start immediately playing their movies:
 from DVD (including DVD menus, titles, chapters, etc.), VCD, or a file.</para>
 
-<para>Kaffeine uses libVLC as video/audio play backend.</para>
+<para>Kaffeine uses LibVLC as the default video/audio playback backend. An
+experimental FFmpeg-based backend is also available; see the
+<emphasis>Media backend</emphasis> selector in the Configure Kaffeine dialog
+or the <envar>KAFFEINE_BACKEND</envar> environment variable described below.</para>
 
 </refsect1>
 
@@ -118,7 +121,7 @@ QT_LOGGING_RULES=kaffeine.<emphasis>category</emphasis>.debug=true
 </varlistentry>
 <varlistentry>
 <term><option>vlc</option></term>
-<listitem><para>for libVlc logs</para></listitem>
+<listitem><para>for LibVLC logs</para></listitem>
 </varlistentry>
 </variablelist>
 
@@ -219,6 +222,22 @@ used, it will default to automatic mode.</para>
 </listitem>
 </varlistentry>
 
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title>Environment Variables</title>
+
+<variablelist>
+<varlistentry>
+<term><envar>KAFFEINE_BACKEND</envar></term>
+<listitem><para>
+Overrides the media backend selected in the Configure Kaffeine dialog. Valid
+values are <option>vlc</option> (the default) and <option>ffmpeg</option>
+(the experimental FFmpeg-based backend). This variable takes precedence over
+the stored setting and is read once, at startup.
+</para></listitem>
+</varlistentry>
 </variablelist>
 </refsect1>
 
