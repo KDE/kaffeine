@@ -422,7 +422,7 @@ PlaylistTab::PlaylistTab(QMenu *menu, KActionCollection *collection, MediaWidget
 	addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_add_subtitle"), addSubtitleAction);
 
 	QAction *removeTrackAction =
-		new QAction(QIcon::fromTheme(QLatin1String("edit-delete"), QIcon(":edit-delete")), i18nc("@action", "Remove"), this);
+		new QAction(QIcon::fromTheme(QLatin1String("edit-delete"), QIcon(":edit-delete")), i18nc("@action", "Remove Track"), this);
 	addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_remove_track"), removeTrackAction);
 
 	QAction *clearAction = new QAction(QIcon::fromTheme(QLatin1String("edit-clear-list"), QIcon(":edit-clear-list")),
@@ -442,7 +442,7 @@ PlaylistTab::PlaylistTab(QMenu *menu, KActionCollection *collection, MediaWidget
 	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_rename"), renameAction));
 
 	QAction *removePlaylistAction =
-		new QAction(QIcon::fromTheme(QLatin1String("edit-delete"), QIcon(":edit-delete")), i18nc("@action", "Remove"), this);
+		new QAction(QIcon::fromTheme(QLatin1String("edit-delete"), QIcon(":edit-delete")), i18nc("@action", "Remove Playlist"), this);
 	connect(removePlaylistAction, SIGNAL(triggered(bool)), this, SLOT(removePlaylist()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Playlist"), QLatin1String("playlist_remove"), removePlaylistAction));
 

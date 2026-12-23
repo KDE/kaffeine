@@ -378,7 +378,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 		this, SLOT(autoResizeTriggered(QAction*)));
 
 	action = new QWidgetAction(autoResizeGroup);
-	action->setText(i18nc("Video size", "Automatic"));
+	action->setText(i18nc("Video size", "None"));
 	action->setCheckable(true);
 	action->setData(0);
 	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_off"), action));
@@ -387,13 +387,13 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("Video size", "25%"));
 	action->setCheckable(true);
 	action->setData(25);
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_25"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "50%"));
 	action->setCheckable(true);
 	action->setData(50);
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_50"), action));
 
 
 	action = new QWidgetAction(autoResizeGroup);
@@ -401,7 +401,7 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setCheckable(true);
 	action->setData(75);
 
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_75"), action));
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "Original Size"));
 	action->setCheckable(true);
@@ -412,25 +412,25 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	action->setText(i18nc("Video size", "150%"));
 	action->setCheckable(true);
 	action->setData(150);
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_150"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "200%"));
 	action->setCheckable(true);
 	action->setData(200);
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_200"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "250%"));
 	action->setCheckable(true);
 	action->setData(250);
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_250"), action));
 
 	action = new QWidgetAction(autoResizeGroup);
 	action->setText(i18nc("Video size", "300%"));
 	action->setCheckable(true);
 	action->setData(300);
-	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_double"), action));
+	autoResizeMenu->addAction(addCategoryAction(collection, QLatin1String("Video: size"), QLatin1String("controls_autoresize_300"), action));
 
 	autoResizeFactor =
 		KSharedConfig::openConfig()->group("MediaObject").readEntry("AutoResizeFactor", 0);
