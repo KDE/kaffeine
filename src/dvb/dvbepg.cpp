@@ -119,6 +119,14 @@ DvbEpgModel::DvbEpgModel(DvbManager *manager_, QObject *parent) : QObject(parent
 
 			stream >> count;
 
+			// A damaged file (or one written with a different size type for
+			// count) would otherwise lead to an almost endless loop, because
+			// QDataStream keeps calling read() after the end of the file.
+			if ((stream.status() != QDataStream::Ok) || (count < 0) || (count > 1000)) {
+				qCWarning(logEpg, "Corrupt data %s", qPrintable(file.fileName()));
+				break;
+			}
+
 			for (i = 0; i < count; i++) {
 				QString code;
 
@@ -127,6 +135,10 @@ DvbEpgModel::DvbEpgModel(DvbManager *manager_, QObject *parent) : QObject(parent
 				stream >> langEntry.title;
 				stream >> langEntry.subheading;
 				stream >> langEntry.details;
+
+				if (stream.status() != QDataStream::Ok) {
+					break;
+				}
 
 				entry.langEntry[code] = langEntry;
 
