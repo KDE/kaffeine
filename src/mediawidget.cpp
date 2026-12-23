@@ -151,6 +151,12 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	actionExitFullScreen->setText(i18nc("'Playback' menu", "Exit Full Screen Mode"));
 	collection->setDefaultShortcut(actionExitFullScreen, Qt::Key_Escape);
 	connect(actionExitFullScreen, &QAction::triggered, this, &MediaWidget::exitFullScreen);
+	/* The action is only meaningful while full screen mode is on. */
+	actionExitFullScreen->setEnabled(false);
+	connect(this, &MediaWidget::displayModeChanged, actionExitFullScreen,
+		[this, actionExitFullScreen]() {
+			actionExitFullScreen->setEnabled(displayMode != NormalMode);
+		});
 	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_exit_full_screen"), actionExitFullScreen));
 
 	audioStreamBox = new QComboBox(toolBar);
