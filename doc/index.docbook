@@ -280,11 +280,11 @@ and the following controls are available:</para>
 </thead>
 <tbody>
 <row>
-<entry><keycap>Left</keycap> / <keycap>Up</keycap> arrow</entry>
+<entry><keycap>Up</keycap> arrow</entry>
 <entry>Show an older cached page</entry>
 </row>
 <row>
-<entry><keycap>Right</keycap> / <keycap>Down</keycap> arrow</entry>
+<entry><keycap>Down</keycap> arrow</entry>
 <entry>Show a newer cached page</entry>
 </row>
 <row>
@@ -304,10 +304,16 @@ and the following controls are available:</para>
 </informaltable>
 
 <para>
+These keys can be reassigned in the <emphasis>Teletext</emphasis> category of
+the Configure Keyboard Shortcuts dialog; the entries exist only when the
+FFmpeg backend is enabled.
+</para>
+
+<para>
 The viewer walks through the pages that have been received and cached so far;
 it does not request specific page numbers from the transmitter. Selecting any
-non-teletext subtitle track, or pressing <keycap>Esc</keycap>, returns to the
-regular video display.
+non-teletext subtitle track, or pressing the teletext close key
+(<keycap>Esc</keycap> by default), returns to the regular video display.
 </para>
 </sect1>
 </chapter>
@@ -1649,7 +1655,11 @@ In order to simplify the use of the &kaffeine;, this menu only contains two menu
     </term>
     <listitem>
       <para>
-	Exits full screen mode.
+	Exits full screen mode.  The entry is only enabled while full
+	screen mode is active.  When the teletext viewer is open and
+	this entry shares its key with <emphasis>Close Teletext</emphasis>,
+	the first press closes the teletext and a second press exits
+	full screen mode.
       </para>
     </listitem>
   </varlistentry>

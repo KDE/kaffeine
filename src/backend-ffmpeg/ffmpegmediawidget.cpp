@@ -747,8 +747,8 @@ void FfmpegMediaWidget::onTeletextPage(const QImage &page)
 	 * than a person reads it, so a viewer that follows the stream
 	 * only blurs: once open, the ring freezes at the pages already
 	 * received (filled up to the limit first, so an open with an
-	 * empty buffer still captures something).  Escape closes the
-	 * viewer; opening again captures a fresh window.
+	 * empty buffer still captures something).  The teletext close
+	 * key closes the viewer; opening again captures a fresh window.
 	 */
 	if (m_teletextOpen && m_teletextPages.size() >= kMaxTeletextPages)
 		return;
@@ -798,8 +798,29 @@ void FfmpegMediaWidget::openTeletextViewer()
 
 void FfmpegMediaWidget::closeTeletextViewer()
 {
+	if (!m_teletextOpen)
+		return;
 	m_teletextOpen = false;
 	update();
+	/*
+	 * The teletext track is only usable through the viewer: leaving
+	 * the viewer must not leave the track selected in the subtitle
+	 * menu, so drop the selection back to off.  setCurrentSubtitle(0)
+	 * re-enters this function but returns early because the viewer is
+	 * already closed; the pending update refreshes the menu.
+	 */
+	const QStringList names =
+	    m_playback ? m_playback->subtitleNames() : QStringList();
+	if (currentSubtitle > 0 && currentSubtitle - 1 < names.size() &&
+	    names.at(currentSubtitle - 1).startsWith(QStringLiteral("Teletext")))
+		setCurrentSubtitle(0);
+	addPendingUpdates(Subtitles);
+}
+
+void FfmpegMediaWidget::openTeletext()
+{
+	if (m_playback && m_playback->hasTeletext())
+		openTeletextViewer();
 }
 
 void FfmpegMediaWidget::stepTeletextPage(int delta)
@@ -812,52 +833,12 @@ void FfmpegMediaWidget::stepTeletextPage(int delta)
 
 bool FfmpegMediaWidget::eventFilter(QObject *obj, QEvent *event)
 {
-	if (event->type() == QEvent::KeyPress && m_teletextOpen) {
-		QKeyEvent *keyEvent = static_cast<QKeyEvent *>(event);
-		switch (keyEvent->key()) {
-		case Qt::Key_Escape:
-			closeTeletextViewer();
-			return true;
-		case Qt::Key_Left:
-		case Qt::Key_Up:
-			stepTeletextPage(-1);
-			return true;
-		case Qt::Key_Right:
-		case Qt::Key_Down:
-			stepTeletextPage(1);
-			return true;
-		default:
-			break;
-		}
-	}
 	return DummyMediaWidget::eventFilter(obj, event);
 }
 
 void FfmpegMediaWidget::keyPressEvent(QKeyEvent *event)
 {
-	if (m_teletextOpen) {
-		switch (event->key()) {
-		case Qt::Key_Escape:
-			closeTeletextViewer();
-			break;
-		case Qt::Key_Left:
-		case Qt::Key_Up:
-			stepTeletextPage(-1);
-			break;
-		case Qt::Key_Right:
-		case Qt::Key_Down:
-			stepTeletextPage(1);
-			break;
-		default:
-			break;
-		}
-		return;
-	}
-	if (event->key() == Qt::Key_T && m_playback &&
-	    m_playback->hasTeletext()) {
-		openTeletextViewer();
-		return;
-	}
+	Q_UNUSED(event);
 	DummyMediaWidget::keyPressEvent(event);
 }
 

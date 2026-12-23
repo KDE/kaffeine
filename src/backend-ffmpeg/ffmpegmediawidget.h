@@ -73,6 +73,12 @@ protected:
 
 	void keyPressEvent(QKeyEvent *event) override;
 	void mousePressEvent(QMouseEvent *event) override;
+	bool teletextActive() const override { return m_teletextOpen; }
+	void closeTeletext() override { closeTeletextViewer(); }
+	bool hasTeletextViewer() const override { return true; }
+	void openTeletext() override;
+	void prevTeletextPage() override { stepTeletextPage(-1); }
+	void nextTeletextPage() override { stepTeletextPage(1); }
 	void contextMenuEvent(QContextMenuEvent *event) override;
 
 	int updatePlaybackStatus() override;

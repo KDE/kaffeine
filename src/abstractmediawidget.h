@@ -26,6 +26,7 @@
 
 class AbstractMediaWidget : public QWidget
 {
+	Q_OBJECT
 public:
 	explicit AbstractMediaWidget(QWidget *parent);
 	virtual ~AbstractMediaWidget() {};
@@ -63,6 +64,14 @@ public:
 	virtual void stop() = 0;
 	virtual void setPaused(bool paused) = 0;
 	virtual void seek(int time) = 0; // milliseconds
+
+	/* Teletext viewer is enabled? (FFmpeg backend only) */
+	virtual bool teletextActive() const { return false; }
+	virtual void closeTeletext() {}
+	virtual bool hasTeletextViewer() const { return false; }
+	virtual void openTeletext() {}
+	virtual void prevTeletextPage() {}
+	virtual void nextTeletextPage() {}
 	virtual void setCurrentAudioStream(int currentAudioStream) = 0;
 	virtual void setCurrentSubtitle(int currentSubtitle) = 0;
 	virtual void setExternalSubtitle(const QUrl &subtitleUrl) = 0;

@@ -52,11 +52,33 @@
 #include "backendregistry.h"
 #include "configuration.h"
 #include "mediawidget.h"
+#include <QShortcut>
+#include <functional>
 #include "mediawidget_p.h"
 #include "osdwidget.h"
 
 // Needs to be included before X11 headers, which define some things like "Bool"
 #include "moc_mediawidget.cpp"
+
+/* Two actions sharing one key dispatch neither of them (Qt marks such a
+ * shortcut event ambiguous and QAction::event() drops it).  Handling the
+ * ambiguous event here keeps the configured keys intact. */
+class TeletextAwareAction : public QAction
+{
+public:
+	std::function<bool()> ambiguous;
+
+	TeletextAwareAction(QObject *parent) : QAction(parent) {}
+
+	bool event(QEvent *e) override {
+		if (e->type() == QEvent::Shortcut) {
+			auto *se = static_cast<QShortcutEvent *>(e);
+			if (se->isAmbiguous() && ambiguous && ambiguous())
+				return true;
+		}
+		return QAction::event(e);
+	}
+};
 
 MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *collection,
 	QWidget *parent) : QWidget(parent), menu(menu_), displayMode(NormalMode),
@@ -147,17 +169,65 @@ MediaWidget::MediaWidget(QMenu *menu_, QToolBar *toolBar, KActionCollection *col
 	connect(minimalModeAction, SIGNAL(triggered()), this, SLOT(toggleMinimalMode()));
 	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_minimal_mode"), minimalModeAction));
 
-	QAction *actionExitFullScreen = new QAction(this);
-	actionExitFullScreen->setText(i18nc("'Playback' menu", "Exit Full Screen Mode"));
-	collection->setDefaultShortcut(actionExitFullScreen, Qt::Key_Escape);
-	connect(actionExitFullScreen, &QAction::triggered, this, &MediaWidget::exitFullScreen);
+	exitFullScreenAction = new TeletextAwareAction(this);
+
+	exitFullScreenAction->setText(i18nc("'Playback' menu", "Exit Full Screen Mode"));
+	collection->setDefaultShortcut(exitFullScreenAction, Qt::Key_Escape);
+	connect(exitFullScreenAction, &QAction::triggered, this, &MediaWidget::exitFullScreen);
 	/* The action is only meaningful while full screen mode is on. */
-	actionExitFullScreen->setEnabled(false);
-	connect(this, &MediaWidget::displayModeChanged, actionExitFullScreen,
-		[this, actionExitFullScreen]() {
-			actionExitFullScreen->setEnabled(displayMode != NormalMode);
+	exitFullScreenAction->setEnabled(false);
+	connect(this, &MediaWidget::displayModeChanged, exitFullScreenAction,
+		[this]() {
+			exitFullScreenAction->setEnabled(displayMode != NormalMode);
 		});
-	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_exit_full_screen"), actionExitFullScreen));
+	menu->addAction(addCategoryAction(collection, QLatin1String("Windows"), QLatin1String("view_exit_full_screen"), exitFullScreenAction));
+
+	if (backend->hasTeletextViewer()) {
+		QAction *action = new QAction(this);
+		action->setText(i18n("Open Teletext"));
+		collection->setDefaultShortcut(action, Qt::Key_T);
+		connect(action, &QAction::triggered, backend, &AbstractMediaWidget::openTeletext);
+		addCategoryAction(collection, QLatin1String("Teletext (FFmpeg only)"), QLatin1String("teletext_open"), action);
+
+		teletextCloseAction = new TeletextAwareAction(this);
+		teletextCloseAction->setText(i18n("Close Teletext"));
+		collection->setDefaultShortcut(teletextCloseAction, Qt::Key_Escape);
+		addCategoryAction(collection, QLatin1String("Teletext (FFmpeg only)"), QLatin1String("teletext_close"), teletextCloseAction);
+		connect(teletextCloseAction, &QAction::triggered, backend, &AbstractMediaWidget::closeTeletext);
+		auto *exitAct = static_cast<TeletextAwareAction *>(exitFullScreenAction);
+		auto *closeAct = static_cast<TeletextAwareAction *>(teletextCloseAction);
+		exitAct->ambiguous = [this]() {
+			if (exitFullScreenAction->shortcut() != teletextCloseAction->shortcut())
+				return false;
+			if (backend->teletextActive()) {
+				backend->closeTeletext();
+			} else if (exitFullScreenAction->isEnabled()) {
+				exitFullScreen();
+			}
+			return true;
+		};
+		closeAct->ambiguous = [this]() {
+			if (exitFullScreenAction->shortcut() != teletextCloseAction->shortcut())
+				return false;
+			if (backend->teletextActive())
+				backend->closeTeletext();
+			else
+				exitFullScreen();
+			return true;
+		};
+
+		action = new QAction(this);
+		action->setText(i18n("Teletext Previous Page"));
+		collection->setDefaultShortcut(action, Qt::Key_Up);
+		connect(action, &QAction::triggered, backend, &AbstractMediaWidget::prevTeletextPage);
+		addCategoryAction(collection, QLatin1String("Teletext (FFmpeg only)"), QLatin1String("teletext_prev"), action);
+
+		action = new QAction(this);
+		action->setText(i18n("Teletext Next Page"));
+		collection->setDefaultShortcut(action, Qt::Key_Down);
+		connect(action, &QAction::triggered, backend, &AbstractMediaWidget::nextTeletextPage);
+		addCategoryAction(collection, QLatin1String("Teletext (FFmpeg only)"), QLatin1String("teletext_next"), action);
+	}
 
 	audioStreamBox = new QComboBox(toolBar);
 	connect(audioStreamBox, SIGNAL(currentIndexChanged(int)),
@@ -1012,6 +1082,7 @@ void MediaWidget::exitFullScreen()
 	if (displayMode != NormalMode)
 		setDisplayMode(NormalMode);
 }
+
 
 void MediaWidget::toggleMinimalMode()
 {

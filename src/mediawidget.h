@@ -225,6 +225,8 @@ private:
 	QWidgetAction *actionStop;
 	QWidgetAction *actionNext;
 	QWidgetAction *fullScreenAction;
+	QAction *exitFullScreenAction;
+	QAction *teletextCloseAction;
 	QWidgetAction *minimalModeAction;
 	QComboBox *audioStreamBox;
 	QComboBox *subtitleBox;
