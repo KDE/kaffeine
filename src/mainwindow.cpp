@@ -271,6 +271,7 @@ void MainWindow::run()
 	// navigation bar - keep in sync with TabIndex enum!
 
 	navigationBar = new QToolBar(QLatin1String("navigation_bar"));
+	navigationBar->setObjectName(QLatin1String("navigation_bar"));
 	this->addToolBar(Qt::LeftToolBarArea, navigationBar);
 	connect(navigationBar, SIGNAL(orientationChanged(Qt::Orientation)),
 		this, SLOT(navigationBarOrientationChanged(Qt::Orientation)));
@@ -290,6 +291,7 @@ void MainWindow::run()
 	// control bar
 
 	controlBar = new QToolBar(QLatin1String("control_bar"), this);
+	controlBar->setObjectName(QLatin1String("control_bar"));
 	this->addToolBar(Qt::BottomToolBarArea, controlBar);
 
 	controlBar->setToolButtonStyle(Qt::ToolButtonIconOnly);
