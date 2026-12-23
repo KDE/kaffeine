@@ -329,7 +329,7 @@ QString DvbSiText::convertText(const char *data, int size)
 	case Iso8859_13: encStr = QLatin1String("ISO-8859-13"); break;
 	case Iso8859_14: encStr = QLatin1String("ISO-8859-14"); break;
 	case Iso8859_15: encStr = QLatin1String("ISO-8859-15"); break;
-	case Iso10646_ucs2: enc = QStringDecoder::Utf16; break;
+	case Iso10646_ucs2: enc = QStringDecoder::Utf16BE; break; // big endian per EN 300 468
 	case Iso2022_kr: enc = QStringDecoder::Latin1; break;
 	case Gb2312: enc = QStringDecoder::Latin1; break;
 	case Utf_16be: enc = QStringDecoder::Utf16BE; break;
@@ -338,7 +338,13 @@ QString DvbSiText::convertText(const char *data, int size)
 
 	QStringDecoder convert(enc);
 	if (!encStr.isEmpty()) {
-		convert = QStringDecoder(encStr);
+		QStringDecoder named(encStr);
+
+		// without ICU support in Qt most ISO 8859 decoders are missing;
+		// an invalid decoder would return empty strings
+		if (named.isValid()) {
+			convert = std::move(named);
+		}
 	}
 	QByteArray tmp;
 	if (encoding <= Iso8859_15) {
@@ -353,6 +359,12 @@ QString DvbSiText::convertText(const char *data, int size)
 		}
 	} else {
 		tmp = QByteArray(data, size);
+	}
+
+	// ISO 6937 (the default without a character table byte) isn't supported
+	// by QStringDecoder, use the decoder of DvbSiText
+	if (encoding == Iso6937) {
+		return Iso6937Codec().convertToUnicode(tmp.constData(), int(tmp.size()));
 	}
 
 	return convert(tmp);
