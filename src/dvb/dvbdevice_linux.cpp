@@ -200,7 +200,7 @@ private:
 #endif
 
 
-DvbLinuxDevice::DvbLinuxDevice(QObject *parent) : QThread(parent), ready(false), frontend(NULL),
+DvbLinuxDevice::DvbLinuxDevice(QObject *parent) : QThread(parent), dvbv5_parms(NULL), ready(false), frontend(NULL),
 	enabled(false), dvrFd(-1), dvrBuffer(NULL, 0), cam(parent)
 {
 	verbose = 1;
