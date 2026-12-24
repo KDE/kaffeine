@@ -82,6 +82,7 @@ public:
 	QString snrText;
 	DvbTransponder transponder;
 	bool readNit;
+	unsigned timeoutMultiply;
 	QList<DvbTransponder> nitTransponders;
 
 public slots:

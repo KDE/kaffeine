@@ -37,12 +37,17 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QPainter>
+#include <QMouseEvent>
+#include <QStyleOption>
+#include <QSlider>
 #include <QStyle>
 #include <QStyleOptionTab>
 #include <QSpinBox>
 #include <QStandardPaths>
 #include <QTabWidget>
 #include <QToolButton>
+#include <QVBoxLayout>
 #include <QTreeWidget>
 #include <QVBoxLayout>
 #include <QWidgetAction>
@@ -915,6 +920,83 @@ void DvbConfigPage::addHSeparator(const QString &title)
 	boxLayout->addWidget(new QLabel(title, this));
 }
 
+static QString scanTimeoutText(int percent)
+{
+	/* KLocalizedString.arg() mis-substitutes, so the number is appended
+	 * with plain QString formatting. */
+	return i18n("Scan timeout") + QStringLiteral(": %1%").arg(percent);
+}
+
+ScanTimeoutSlider::ScanTimeoutSlider(QWidget *parent) : QSlider(Qt::Horizontal, parent)
+{
+	setRange(MinPercent, MaxPercent);
+	setSingleStep(5);
+	/* A tick every 50 percent, above the groove. */
+	setTickPosition(QSlider::TicksAbove);
+	setTickInterval(50);
+	/* Room above the groove for the "Default" label and its marker. */
+	setContentsMargins(8, 20, 8, 4);
+	setMinimumHeight(48);
+	setMinimumWidth(280);
+	setToolTip(i18n("Double-click to reset to the default scan timeout"));
+
+	connect(this, &QSlider::valueChanged, this, &ScanTimeoutSlider::percentChanged);
+}
+
+int ScanTimeoutSlider::percent() const
+{
+	return value();
+}
+
+void ScanTimeoutSlider::setPercent(int percent)
+{
+	blockSignals(true);
+	setValue(qBound(MinPercent, percent, MaxPercent));
+	blockSignals(false);
+}
+
+void ScanTimeoutSlider::paintEvent(QPaintEvent *event)
+{
+	/* Mark the default value: a label and a highlight dash right above
+	 * its tick, aligned with the handle that value produces. */
+	QStyleOptionSlider opt;
+	initStyleOption(&opt);
+	opt.sliderPosition = DefaultPercent;
+	const QRect handle = style()->subControlRect(QStyle::CC_Slider, &opt,
+					QStyle::SC_SliderHandle, this);
+	const int defaultX = handle.center().x();
+
+	{
+		QPainter painter(this);
+		QFontMetrics metrics(painter.font());
+		painter.setRenderHint(QPainter::Antialiasing);
+
+		painter.setPen(palette().color(QPalette::Text));
+		painter.drawText(4, 14, QLatin1String("100%"));
+		painter.drawText(width() - metrics.horizontalAdvance(QLatin1String("500%")) - 4,
+				      14, QLatin1String("500%"));
+
+		QFont font = painter.font();
+		font.setPointSizeF(font.pointSizeF() * 0.85);
+		painter.setFont(font);
+		painter.setPen(palette().color(QPalette::PlaceholderText));
+		painter.drawText(QRect(defaultX - 30, 0, 60, 16),
+				      Qt::AlignCenter,
+				      QString::number(DefaultPercent) + QLatin1String("%"));
+
+		painter.setPen(QPen(palette().color(QPalette::Highlight), 2));
+		painter.drawLine(defaultX, 17, defaultX, 23);
+	}
+
+	QSlider::paintEvent(event);
+}
+
+void ScanTimeoutSlider::mouseDoubleClickEvent(QMouseEvent *event)
+{
+	setValue(DefaultPercent);
+	event->accept();
+}
+
 DvbConfigObject::DvbConfigObject(QWidget *parent, QBoxLayout *layout, DvbManager *manager,
 	DvbConfigBase *config_, bool isGen2_) : QObject(parent), config(config_)
 {
@@ -974,14 +1056,25 @@ DvbConfigObject::DvbConfigObject(QWidget *parent, QBoxLayout *layout, DvbManager
 	QGridLayout *gridLayout = new QGridLayout();
 	layout->addLayout(gridLayout);
 
-	gridLayout->addWidget(new QLabel(i18n("Tuner timeout (ms):")), 0, 0);
+timeoutLabel = new QLabel(parent);
+	timeoutLabel->setText(scanTimeoutText(qBound(ScanTimeoutSlider::MinPercent,
+		config->timeout / 10, ScanTimeoutSlider::MaxPercent)));
+	gridLayout->addWidget(timeoutLabel, 0, 0);
 
-	timeoutBox = new QSpinBox(parent);
-	timeoutBox->setRange(100, 5000);
-	timeoutBox->setSingleStep(100);
-	timeoutBox->setValue(config->timeout);
-	connect(timeoutBox, SIGNAL(valueChanged(int)), this, SLOT(timeoutChanged(int)));
+	timeoutBox = new ScanTimeoutSlider(parent);
+	timeoutBox->setPercent(qBound(ScanTimeoutSlider::MinPercent,
+		config->timeout / 10, ScanTimeoutSlider::MaxPercent));
 	gridLayout->addWidget(timeoutBox, 0, 1);
+	connect(timeoutBox, &ScanTimeoutSlider::percentChanged, this, &DvbConfigObject::timeoutChanged);
+
+	{
+		QPushButton *resetButton = new QPushButton(i18n("Default"), parent);
+		resetButton->setToolTip(i18n("Reset the scan timeout to its default"));
+		connect(resetButton, &QPushButton::clicked, this, [this] {
+			timeoutBox->setValue(ScanTimeoutSlider::DefaultPercent);
+		});
+		gridLayout->addWidget(resetButton, 0, 2);
+	}
 
 	gridLayout->addWidget(new QLabel(i18n("Source:")), 1, 0);
 
@@ -990,16 +1083,16 @@ DvbConfigObject::DvbConfigObject(QWidget *parent, QBoxLayout *layout, DvbManager
 	sourceBox->addItems(sources);
 	sourceBox->setCurrentIndex(sourceIndex + 1);
 	connect(sourceBox, SIGNAL(currentIndexChanged(int)), this, SLOT(sourceChanged(int)));
-	gridLayout->addWidget(sourceBox, 1, 1);
+	gridLayout->addWidget(sourceBox, 1, 1, 1, 2);
 
 	gridLayout->addWidget(new QLabel(i18n("Name:")), 2, 0);
 
 	nameEdit = new QLineEdit(parent);
 	nameEdit->setText(config->name);
 	connect(nameEdit, SIGNAL(editingFinished()), this, SLOT(nameChanged()));
-	gridLayout->addWidget(nameEdit, 2, 1);
+	gridLayout->addWidget(nameEdit, 2, 1, 1, 2);
 
-	timeoutChanged(timeoutBox->value());
+	timeoutChanged(timeoutBox->percent());
 	sourceChanged(sourceBox->currentIndex());
 	nameChanged();
 	connect(parent, SIGNAL(resetConfig()), this, SLOT(resetConfig()));
@@ -1009,9 +1102,10 @@ DvbConfigObject::~DvbConfigObject()
 {
 }
 
-void DvbConfigObject::timeoutChanged(int timeout)
+void DvbConfigObject::timeoutChanged(int percent)
 {
-	config->timeout = timeout;
+	config->timeout = percent * 10;
+	timeoutLabel->setText(scanTimeoutText(percent));
 }
 
 void DvbConfigObject::sourceChanged(int index)
@@ -1080,7 +1174,7 @@ void DvbConfigObject::nameChanged()
 
 void DvbConfigObject::resetConfig()
 {
-	timeoutBox->setValue(1500); // FIXME hardcoded
+	timeoutBox->setPercent(ScanTimeoutSlider::DefaultPercent);
 	sourceBox->setCurrentIndex(0);
 	nameEdit->setText(defaultName);
 }
@@ -1103,13 +1197,27 @@ DvbSConfigObject::DvbSConfigObject(QWidget *parent_, QBoxLayout *boxLayout, DvbM
 	layout = new QGridLayout();
 	boxLayout->addLayout(layout);
 
-	layout->addWidget(new QLabel(i18n("Tuner timeout (ms):")), 0, 0);
+timeoutLabel = new QLabel(parent);
+	timeoutLabel->setText(scanTimeoutText(qBound(ScanTimeoutSlider::MinPercent,
+		lnbConfig->timeout / 10, ScanTimeoutSlider::MaxPercent)));
+	layout->addWidget(timeoutLabel, 0, 0);
 
-	timeoutBox = new QSpinBox(parent);
-	timeoutBox->setRange(100, 5000);
-	timeoutBox->setSingleStep(100);
-	timeoutBox->setValue(lnbConfig->timeout);
+	timeoutBox = new ScanTimeoutSlider(parent);
+	timeoutBox->setPercent(qBound(ScanTimeoutSlider::MinPercent,
+		lnbConfig->timeout / 10, ScanTimeoutSlider::MaxPercent));
 	layout->addWidget(timeoutBox, 0, 1);
+	{
+		QPushButton *resetButton = new QPushButton(i18n("Default"), parent);
+		resetButton->setToolTip(i18n("Reset the scan timeout to its default"));
+		connect(resetButton, &QPushButton::clicked, this, [this] {
+			timeoutBox->setValue(ScanTimeoutSlider::DefaultPercent);
+		});
+		layout->addWidget(resetButton, 0, 2);
+	}
+	connect(timeoutBox, &ScanTimeoutSlider::percentChanged, this, [this](int percent) {
+		timeoutLabel->setText(scanTimeoutText(percent));
+		lnbConfig->timeout = percent * 10;
+	});
 
 	layout->addWidget(new QLabel(i18n("Use Higher LNBf voltage:")),
 		1, 0);
@@ -1190,7 +1298,7 @@ DvbSConfigObject::DvbSConfigObject(QWidget *parent_, QBoxLayout *boxLayout, DvbM
 	sourceBox->addItems(sources);
 	connect(this, &DvbSConfigObject::setRotorVisible, sourceBox,
 		&QComboBox::setVisible);
-	layout->addWidget(sourceBox, 7, 1);
+	layout->addWidget(sourceBox, 7, 1, 1, 2);
 
 	satelliteView = new QTreeWidget(parent);
 
@@ -1500,7 +1608,7 @@ void DvbSConfigObject::removeSatellite()
 
 void DvbSConfigObject::resetConfig()
 {
-	timeoutBox->setValue(1500);
+	timeoutBox->setPercent(ScanTimeoutSlider::DefaultPercent);
 	higherVoltageBox->setChecked(Qt::PartiallyChecked);
 	configBox->setCurrentIndex(0);
 
@@ -1523,13 +1631,13 @@ DvbConfigBase *DvbSConfigObject::createConfig(int lnbNumber)
 	return config;
 }
 
-DvbSLnbConfigObject::DvbSLnbConfigObject(QSpinBox *timeoutSpinBox,
+DvbSLnbConfigObject::DvbSLnbConfigObject(ScanTimeoutSlider *timeoutSlider,
 					 QCheckBox *higherVoltageBox,
 					 QComboBox *sourceBox_,
-	QPushButton *configureButton_, DvbConfigBase *config_, DvbDevice *device_) : QObject(timeoutSpinBox),
+	QPushButton *configureButton_, DvbConfigBase *config_, DvbDevice *device_) : QObject(timeoutSlider),
 	sourceBox(sourceBox_), configureButton(configureButton_), config(config_), device(device_)
 {
-	connect(timeoutSpinBox, SIGNAL(valueChanged(int)), this, SLOT(timeoutChanged(int)));
+	connect(timeoutSlider, &ScanTimeoutSlider::percentChanged, this, &DvbSLnbConfigObject::timeoutChanged);
 	connect(higherVoltageBox, SIGNAL(stateChanged(int)), this, SLOT(higherVoltageChanged(int)));
 	connect(configureButton, SIGNAL(clicked()), this, SLOT(configure()));
 
@@ -1539,7 +1647,7 @@ DvbSLnbConfigObject::DvbSLnbConfigObject(QSpinBox *timeoutSpinBox,
 		sourceChanged(sourceBox->currentIndex());
 	}
 
-	timeoutChanged(timeoutSpinBox->value());
+	timeoutChanged(timeoutSlider->percent());
 }
 
 DvbSLnbConfigObject::~DvbSLnbConfigObject()
@@ -1558,7 +1666,7 @@ void DvbSLnbConfigObject::resetConfig()
 
 void DvbSLnbConfigObject::timeoutChanged(int value)
 {
-	config->timeout = value;
+	config->timeout = value * 10;
 }
 
 void DvbSLnbConfigObject::higherVoltageChanged(int value)

@@ -25,8 +25,11 @@
 #include <QDialog>
 #include <QGridLayout>
 #include <QLayoutItem>
+#include <QSlider>
+#include <QWidget>
 
 class QBoxLayout;
+class QMouseEvent;
 class QButtonGroup;
 class QCheckBox;
 class QGridLayout;
@@ -54,6 +57,27 @@ class DvbManager;
 class DvbDevice;
 class DvbSConfigObject;
 class DvbSLnbConfigObject;
+
+class ScanTimeoutSlider : public QSlider
+{
+	Q_OBJECT
+public:
+	static constexpr int MinPercent = 100;
+	static constexpr int MaxPercent = 500;
+	static constexpr int DefaultPercent = 150;
+
+	explicit ScanTimeoutSlider(QWidget *parent = nullptr);
+
+	int percent() const;
+	void setPercent(int percent);
+
+signals:
+	void percentChanged(int percent);
+
+protected:
+	void paintEvent(QPaintEvent *) override;
+	void mouseDoubleClickEvent(QMouseEvent *) override;
+};
 
 class RegexInputLine : public QObject
 {
@@ -193,7 +217,8 @@ private slots:
 private:
 	DvbConfigBase *config;
 	QString defaultName;
-	QSpinBox *timeoutBox;
+	ScanTimeoutSlider *timeoutBox;
+	QLabel *timeoutLabel;
 	QComboBox *sourceBox;
 	QLineEdit *nameEdit;
 	bool isGen2;
@@ -236,7 +261,8 @@ private:
 	QList<DvbSLnbConfigObject *> lnbConfigs;
 	QStringList sources;
 	QGridLayout *layout;
-	QSpinBox *timeoutBox;
+	ScanTimeoutSlider *timeoutBox;
+	QLabel *timeoutLabel;
 	QCheckBox *higherVoltageBox;
 	QComboBox *configBox;
 	QComboBox *sourceBox;
@@ -254,7 +280,7 @@ class DvbSLnbConfigObject : public QObject
 {
 	Q_OBJECT
 public:
-	DvbSLnbConfigObject(QSpinBox *timeoutSpinBox,
+	DvbSLnbConfigObject(ScanTimeoutSlider *timeoutSlider,
 		QCheckBox *higherVoltageBox, QComboBox *sourceBox_,
 		QPushButton *configureButton_, DvbConfigBase *config_,
 		DvbDevice *device_);

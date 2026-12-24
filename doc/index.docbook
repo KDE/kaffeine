@@ -581,10 +581,12 @@ TV standard:
 </screenshot>
 
 <para>
-The <guilabel>Tuner timeout</guilabel> specifies the amount of time the
-channel scan will wait to get a signal lock. Usually, the default is
-enough for most devices, but if the device is too slow to lock, such
-value can be increased.
+The <guilabel>Scan timeout</guilabel> is expressed as a percentage of
+the default signal-lock wait (100% = 1000&nbsp;ms, the PAT/PMT table
+timeout used by libdvbv5). It scales both the wait for the tuner to
+lock and the per-table reception timeouts applied by libdvbv5; the
+default is 150%. Increase it if the device or the network is slow to
+lock and to deliver the tables.
 </para>
 
 <para>

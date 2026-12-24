@@ -505,7 +505,8 @@ static void readNitTransponders(struct dvb_table_nit *nit,
 }
 
 DvbScanTableReader::DvbScanTableReader(DvbLinuxDevice *device_, const QString &source_,
-	const DvbTransponder &transponder_, bool useOtherNit_) : transponder(transponder_), device(device_), source(source_), useOtherNit(useOtherNit_)
+	const DvbTransponder &transponder_, bool useOtherNit_) :
+	transponder(transponder_), timeoutMultiply(1), device(device_), source(source_), useOtherNit(useOtherNit_)
 {
 }
 
@@ -527,7 +528,7 @@ void DvbScanTableReader::readTables()
 	struct dvb_file *entries = NULL;
 
 	struct dvb_v5_descriptors *tables = dvb_get_ts_tables(device->dvbv5_parms, dmxFd,
-							    scanDeliverySystem(transponder), 0, 1);
+							    scanDeliverySystem(transponder), 0, timeoutMultiply);
 
 	/* On abort, libdvbv5 returns a partially-filled table whose last
 	 * PMT entry (or the PAT itself) is NULL; passing it to
@@ -604,7 +605,7 @@ void DvbScanTableReader::readTables()
 			struct dvb_table_nit *otherNit = NULL;
 
 			if (dvb_read_section(device->dvbv5_parms, dmxFd, DVB_TABLE_NIT2,
-						 DVB_TABLE_NIT_PID, (void **)&otherNit, 10) == 0) {
+						 DVB_TABLE_NIT_PID, (void **)&otherNit, 10 * timeoutMultiply) == 0) {
 				readNitTransponders(otherNit, transponder.getTransmissionType(),
 						     device, nitTransponders);
 				dvb_table_nit_free(otherNit);
@@ -656,6 +657,10 @@ void DvbScan::startTableRead()
 	tableReader->snrText = snrText();
 	tableReader->readNit = (!isAuto &&
 			       transponder.getTransmissionType() != DvbTransponderBase::Atsc);
+
+	/* The user-tunable scan timeout (ms) scales the per-table read
+	 * timeouts that libdvbv5 applies internally (seconds). */
+	tableReader->timeoutMultiply = qMax(1u, (unsigned)device->tuningTimeout() / 1000u);
 
 	QMetaObject::invokeMethod(tableReader, "readTables", Qt::QueuedConnection);
 }

@@ -101,6 +101,7 @@ public:
 	bool getProps(DvbTransponder &transponder) const;
 	float getSignal(DvbBackendDevice::Scale &scale) const;
 	float getSnr(DvbBackendDevice::Scale &scale) const;
+	int tuningTimeout() const;
 	DvbTransponder getAutoTransponder() const;
 
 	/*

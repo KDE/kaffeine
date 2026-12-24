@@ -623,6 +623,11 @@ float DvbDevice::getSnr(DvbBackendDevice::Scale &scale) const
 	return backend->getSnr(scale);
 }
 
+int DvbDevice::tuningTimeout() const
+{
+	return config ? config->timeout : 1500;
+}
+
 DvbTransponder DvbDevice::getAutoTransponder() const
 {
 	// FIXME query back information like frequency - tuning parameters - ...
