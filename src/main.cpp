@@ -36,8 +36,11 @@
 #include <QRegularExpression>
 
 #include <iostream>
+#include <atomic>
 
 #include <config-kaffeine.h>
+
+static std::atomic_bool s_messageHandlerEnabled{true};
 
 extern "C" {
   #include <unistd.h>
@@ -51,6 +54,9 @@ extern "C" {
 
 void verboseMessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {
+	if (!s_messageHandlerEnabled.load(std::memory_order_relaxed))
+		return;
+
 	static const QString typeStr[] = {
 		"[Debug   ] ",
 		"[Warning ] ",
@@ -195,6 +201,8 @@ void KaffeineApplication::startWindow()
 
 KaffeineApplication::~KaffeineApplication()
 {
+	s_messageHandlerEnabled.store(false);
+
 	// unlike qt, kde sets Qt::WA_DeleteOnClose and needs it to work properly
 	delete mainWindow; // QPointer; needed if kaffeine is closed via QCoreApplication::quit()
 }
