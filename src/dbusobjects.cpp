@@ -340,11 +340,13 @@ void DBusTelevisionObject::DigitPressed(int digit)
 void DBusTelevisionObject::PlayChannel(const QString &nameOrNumber)
 {
 	dvbTab->playChannel(nameOrNumber);
+	emit channelPlayed();
 }
 
 void DBusTelevisionObject::PlayLastChannel()
 {
 	dvbTab->playLastChannel();
+	emit channelPlayed();
 }
 
 void DBusTelevisionObject::ToggleInstantRecord()

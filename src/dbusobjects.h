@@ -154,6 +154,9 @@ public slots:
 		const QString &duration, int repeat);
 	void RemoveProgram(quint32 key);
 
+signals:
+	void channelPlayed();
+
 private:
 	DvbTab *dvbTab;
 };

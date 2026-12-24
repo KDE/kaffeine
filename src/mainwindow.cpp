@@ -413,8 +413,11 @@ void MainWindow::run()
 	QDBusConnection::sessionBus().registerObject(QLatin1String("/TrackList"),
 		new MprisTrackListObject(playlistTab, this), QDBusConnection::ExportAllContents);
 #if HAVE_DVB == 1
+	auto *tvObject = new DBusTelevisionObject(dvbTab, this);
+	connect(tvObject, &DBusTelevisionObject::channelPlayed,
+		this, [this] { activateTab(DvbTabId); });
 	QDBusConnection::sessionBus().registerObject(QLatin1String("/Television"),
-		new DBusTelevisionObject(dvbTab, this), QDBusConnection::ExportAllContents);
+		tvObject, QDBusConnection::ExportAllContents);
 #endif /* HAVE_DVB == 1 */
 	QDBusConnection::sessionBus().registerService(QLatin1String("org.mpris.kaffeine"));
 
