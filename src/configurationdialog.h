@@ -23,6 +23,7 @@
 
 #include <KPageDialog>
 #include <config-kaffeine.h>
+#include <QMutex>
 
 class QSpinBox;
 class QString;
@@ -35,13 +36,24 @@ public:
 	Log() {};
 	void storeLog(QString &newlog)
 	{
+		QMutexLocker locker(mutex());
 		log.append(newlog);
 	}
 	QString getLog()
 	{
+		QMutexLocker locker(mutex());
 		return log;
 	}
 private:
+	// Heap-allocated and deliberately never destroyed: the message
+	// handler can run at any point of the program life, including during
+	// static initialization and destruction, where a static QMutex object
+	// would not yet be constructed (or would already be destroyed).
+	static QMutex *mutex()
+	{
+		static QMutex *m = new QMutex();
+		return m;
+	}
 	static QString log;
 };
 
