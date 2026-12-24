@@ -87,9 +87,9 @@
 >&FDLNotice;</legalnotice>
 
 <date
->2019-05-01</date>
+>2026-12-23</date>
 <releaseinfo
->&kaffeine; 2.0.17</releaseinfo>
+>&kaffeine; 2.2</releaseinfo>
 
 <!-- Abstract about this handbook -->
 
@@ -145,7 +145,8 @@
 >Wie viele andere Mediaplayer unterstützt &kaffeine; eine breite Palette von Video- und Audioformaten sowie die Wiedergabe von Audio und Video von DVD und &CD;. Außerdem unterstützt es die Live-Wiedergabe von Digital-TV, wenn ein DVB-Gerät (Digital Video Broadcast) angeschlossen ist. </para>
 <para
 >Nach dem Start von &kaffeine; erscheint ein Bildschirm mit den Hauptfunktionen in der in der Mitte. Sie können entweder über die Menüleiste oder die linke Seitenleiste zu anderen Funktionen wechseln. </para>
-
+<para
+>&kaffeine; remembers how you arranged its window: the toolbars and the side panels are saved when you close it and restored when you start it again. </para>
 <screenshot>
 <screeninfo
 >Startfenster</screeninfo>
@@ -166,13 +167,27 @@
 <title
 >Wiedergabe einer Datei</title>
 <para
->Zum Abspielen einer Video- oder Audiodatei klicken auf <guibutton
->Datei abspielen</guibutton
-> und wählen eine Datei aus. Da &kaffeine; die Bibliothek LibVLC verwendet, unterstützt es die gleichen <ulink url="https://www.videolan.org/vlc/features.html"
->Dateiformate</ulink
-> wie VLC. Es unterstützt auch das Öffnen einer Liste von Dateien zum Erstellen und Verwalten von <ulink url="https://wiki.videolan.org/Playlist/"
->Wiedergabelisten</ulink
+>Playing a video or audio file is as simple as clicking on the <guibutton
+>Play File</guibutton
+> button. It will ask you to select the file to be played, and will begin playing it. </para>
+<para
+>As &kaffeine; default backend is LibVLC, it supports all the same <ulink url="https://www.videolan.org/vlc/features.html"
+>file formats</ulink
+> as VLC. It also supports opening a list of files to create and manage <ulink url="https://wiki.videolan.org/Playlist/"
+>playlists</ulink
 >. </para>
+<para
+>The new FFmpeg backend is currently experimental and may have some gaps when compared with the stable LibVLC backend</para>
+<note>
+<title
+>Experimental FFmpeg backend</title>
+<para
+>Since &kaffeine; version 2.2 an experimental <application
+>FFmpeg</application
+> based playback backend is also available, which can be selected in the <guimenu
+>Configure &kaffeine;...</guimenu
+> dialog. See the chapter called “The FFmpeg Backend (Experimental)” for details. </para>
+</note>
 
 <screenshot>
 <screeninfo
@@ -194,10 +209,12 @@
 <title
 >Das Fenster mit der Wiedergabeliste</title>
 <para
->&kaffeine; unterstützt mehrere Wiedergabelisten. Wählen Sie die aktive Liste mit <guilabel
->Wiedergabeliste</guilabel
-> in der linken Seitenleiste. Sie können einige Dateien oder Ordner aus dem Dateibrowser ziehen und auf der Wiedergabeliste ablegen, um sie in die Warteschlange zu stellen, oder sie auf dem Wiedergabefenster ablegen, um eine neue Wiedergabeliste zu erstellen. Um den Namen einer Wiedergabeliste zu ändern, bearbeiten Sie ihn und bestätigen Sie mit <keycap
->Eingabe</keycap
+>&kaffeine; supports multiple playlists. Choose the active one with the <guilabel
+>Playlist</guilabel
+> selector in the left sidebar. You can easily drag some files or folders from the file browser and drop it on the playlist to enqueue or drop it on the player window to create a new playlist. When a folder is added, its subfolders are scanned as well, so any media file inside it is added to the playlist. Instead of dragging, you can also select a file in the file browser and press <keycap
+>Return</keycap
+> to add it to the playlist and start playing it. Dropping a file with a subtitle extension on the player window loads it as a subtitle of the current playback, instead of creating a new playlist. To change a playlist name edit it and confirm with <keycap
+>Return</keycap
 >. </para>
 <screenshot>
 <screeninfo
@@ -217,6 +234,188 @@
 >Alle Funktionen für die Wiedergabeliste finden Sie unter dem Eintrag <guimenu
 >Wiedergabeliste</guimenu
 > in der Menüleiste und im Kontextmenü (Rechtsklick auf Wiedergabeliste). </para>
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-ffmpeg-backend">
+<title
+>The FFmpeg Backend (Experimental)</title>
+
+<para
+>By default &kaffeine; uses LibVLC to decode and play video and audio. Since &kaffeine; version 2.2 there is an alternative playback backend based on <application
+>FFmpeg</application
+> libraries. This backend is <emphasis
+>experimental</emphasis
+>: it is not enabled by default, and some features and behaviours may still change or be incomplete.</para>
+<para
+>One of the advantages of the FFmpeg plugin is that it doesn't use LibVLC overlay, so it works the same way on X11 and Wayland (and on other Qt6 backends). </para>
+
+<sect1 id="ffmpeg-backend-config">
+<title
+>Configuring the FFmpeg backend</title>
+
+<para
+>The media backend is selected in the <guimenu
+>Configure &kaffeine;...</guimenu
+> dialog, on the <guilabel
+>General</guilabel
+> page, using the <guilabel
+>Media backend</guilabel
+> selector. Choose <guilabel
+>ffmpeg (EXPERIMENTAL)</guilabel
+> to use the FFmpeg backend instead of the default <guilabel
+>vlc</guilabel
+>. </para>
+
+<para
+><emphasis
+>Notice that the new media backend setting is applied only after you restart &kaffeine;.</emphasis
+> &kaffeine;. The rationale is that LibVLC requires a hack to work with Wayland, forcing the Qt platform to use the <emphasis
+>xcb</emphasis
+> backend, which forces a X11 handler. </para>
+
+<para
+>The backend can also be overridden at startup with the <envar
+>KAFFEINE_BACKEND</envar
+> environment variable, which takes precedence over the stored setting, e.g.: </para>
+
+<programlisting
+>KAFFEINE_BACKEND=ffmpeg kaffeine
+</programlisting>
+
+<para
+>Would force FFmpeg backend.</para>
+
+<para
+>When the FFmpeg backend is active, the configuration dialog exposes an extra <guilabel
+>FFmpeg</guilabel
+> page with the following options: </para>
+
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>GPU acceleration</guilabel
+></term>
+<listitem
+><para
+>Selects the video output device used for hardware decoding. The default, <guilabel
+>Auto (all video devices)</guilabel
+> is used. Auto probes every available render node, opting to use the one with the display attached, if any; <guilabel
+>Disabled</guilabel
+> forces software decoding; <guilabel
+>GPU0, GPU1, ...</guilabel
+> allows selecting what GPU will do the decoding. This is interesting on systems that have multiple GPUs. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Maximum subtitle display time</guilabel
+></term>
+<listitem
+><para
+>A subtitle page leaves the screen after this time even when no newer page replaces it. Set it to <guilabel
+>0</guilabel
+> to make the last subtitle to last forever (until the next one appears). </para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="ffmpeg-teletext">
+<title
+>Teletext</title>
+
+<para
+>When the broadcast stream carries teletext, the FFmpeg backend can display it in place of the video. The viewer is a very basic interactive one: page numbers, <acronym
+>FLOF</acronym
+>, <acronym
+>TOP</acronym
+> colour links and sub-pages are currently <emphasis
+>not</emphasis
+> supported. </para>
+
+<para
+>The teletext viewer is opened in two ways:</para>
+
+<itemizedlist>
+<listitem
+><para
+>Press the <keycap
+>T</keycap
+> key while the video is shown (this works only when the current stream actually provides teletext). </para
+></listitem>
+<listitem
+><para
+>Select a subtitle track whose name starts with <quote
+>Teletext</quote
+> from the subtitle selector; this switches the display to the teletext viewer. </para
+></listitem>
+</itemizedlist>
+
+<para
+>While the viewer is open, the teletext page is drawn in place of the video and the following controls are available:</para>
+
+<informaltable>
+<tgroup cols="2">
+<thead>
+<row>
+<entry
+>Input</entry>
+<entry
+>Action</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry
+><keycap
+>Left</keycap
+> / <keycap
+>Up</keycap
+> arrow</entry>
+<entry
+>Show an older cached page</entry>
+</row>
+<row>
+<entry
+><keycap
+>Right</keycap
+> / <keycap
+>Down</keycap
+> arrow</entry>
+<entry
+>Show a newer cached page</entry>
+</row>
+<row>
+<entry
+>Left mouse button</entry>
+<entry
+>Show a newer cached page</entry>
+</row>
+<row>
+<entry
+>Right mouse button</entry>
+<entry
+>Show an older cached page</entry>
+</row>
+<row>
+<entry
+><keycap
+>Esc</keycap
+></entry>
+<entry
+>Close the viewer and return to the normal video display</entry>
+</row>
+</tbody>
+</tgroup>
+</informaltable>
+
+<para
+>The viewer walks through the pages that have been received and cached so far; it does not request specific page numbers from the transmitter. Selecting any non-teletext subtitle track, or pressing <keycap
+>Esc</keycap
+>, returns to the regular video display. </para>
 </sect1>
 </chapter>
 
@@ -1727,9 +1926,9 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ><imageobject
 ><imagedata fileref="media-playlist-repeat.png" format="PNG"/></imageobject
 ></inlinemediaobject
-> Ein Ankreuzfeld, um <action
->Dateien in der Wiedergabeliste wiederholt abzuspielen</action
->. </para
+> A check box to <action
+>replay in a loop the file(s)</action
+> that are in the playlist. The mode is remembered between sessions. </para
 ></listitem>
 </varlistentry>
 
@@ -1748,9 +1947,9 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ><imageobject
 ><imagedata fileref="media-playlist-shuffle.png" format="PNG"/></imageobject
 ></inlinemediaobject
-> Ein Ankreuzfeld, um <action
->Dateien in der Wiedergabeliste zufällig nacheinander abzuspielen</action
->. </para
+> A check box to <action
+>replay randomly the files</action
+> that are in the playlist until all of them have been played. The mode is remembered between sessions. </para
 ></listitem>
 </varlistentry>
 
@@ -1860,7 +2059,15 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ><imagedata fileref="document-save.png" format="PNG"/></imageobject
 ></inlinemediaobject
 > <action
->Speichert die aktuelle Wiedergabeliste</action
+>Save the current playlist</action
+>. The playlist is stored in the format defined by the file extension (<filename
+>.m3u</filename
+>, <filename
+>.pls</filename
+> or <filename
+>.xspf</filename
+>); when no known extension is given, the playlist is saved as <filename
+>.xspf</filename
 >. </para
 ></listitem>
 </varlistentry>

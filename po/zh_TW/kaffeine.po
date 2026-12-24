@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-24 00:58+0000\n"
 "PO-Revision-Date: 2023-12-29 20:17+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -16,119 +16,196 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 24.01.85\n"
 
-#: backend-mplayer/mplayermediawidget.cpp:260
-#, kde-format
-msgid "Cannot start mplayer process."
-msgstr "無法啟動 mplayer 行程。"
-
-#: backend-vlc/vlcmediawidget.cpp:701 backend-vlc/vlcmediawidget.cpp:943
+#: backend-vlc/vlcmediawidget.cpp:714 backend-vlc/vlcmediawidget.cpp:956
 #, kde-format
 msgid "Subtitle %1"
 msgstr "字幕 %1"
 
-#: backend-vlc/vlcmediawidget.cpp:879
+#: backend-vlc/vlcmediawidget.cpp:892
 #, kde-format
 msgid "CD track %1"
 msgstr "CD 軌道 %1"
 
-#: configurationdialog.cpp:42
+#: configurationdialog.cpp:51
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Kaffeine"
 msgstr "設定 Kaffeine"
 
-#: configurationdialog.cpp:49
+#: configurationdialog.cpp:58
 #, kde-format
 msgctxt "@item:inlistbox 'Startup display mode:'"
 msgid "Normal Mode"
 msgstr "正常模式"
 
-#: configurationdialog.cpp:51
+#: configurationdialog.cpp:60
 #, kde-format
 msgctxt "@item:inlistbox 'Startup display mode:'"
 msgid "Minimal Mode"
 msgstr "最小化模式"
 
-#: configurationdialog.cpp:53
+#: configurationdialog.cpp:62
 #, kde-format
 msgctxt "@item:inlistbox 'Startup display mode:'"
 msgid "Full Screen Mode"
 msgstr "全螢幕模式"
 
-#: configurationdialog.cpp:55
+#: configurationdialog.cpp:64
 #, kde-format
 msgctxt "@item:inlistbox 'Startup display mode:'"
 msgid "Remember Last Setting"
 msgstr "記住上次的設定"
 
-#: configurationdialog.cpp:59
+#: configurationdialog.cpp:68
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Startup display mode:"
 msgstr "啟動顯示模式："
 
-#: configurationdialog.cpp:68
+#: configurationdialog.cpp:77
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Short skip duration:"
 msgstr "短暫跳過期間："
 
-#: configurationdialog.cpp:77
+#: configurationdialog.cpp:86
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Long skip duration:"
 msgstr "長時跳過期間："
 
-#: configurationdialog.cpp:82
+#: configurationdialog.cpp:95
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "ffmpeg (EXPERIMENTAL)"
+msgstr ""
+
+#: configurationdialog.cpp:100
+#, kde-format
+msgctxt "@label:listbox"
+msgid "Media backend:"
+msgstr ""
+
+#: configurationdialog.cpp:122
 #, kde-format
 msgctxt "@title:group"
 msgid "General"
 msgstr "一般"
 
-#: configurationdialog.cpp:89
+#: configurationdialog.cpp:129
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Log messages:"
 msgstr "紀錄訊息："
 
-#: configurationdialog.cpp:92
+#: configurationdialog.cpp:132
 #, kde-format
 msgctxt "@action:button"
 msgid "Show dmesg"
 msgstr "顯示 dmesg 內容"
 
-#: configurationdialog.cpp:106
+#: configurationdialog.cpp:146
 #, kde-format
 msgctxt "@title:group"
 msgid "Diagnostics"
 msgstr "診斷"
 
-#: configurationdialog.cpp:114
+#: configurationdialog.cpp:154
 #, kde-format
 msgctxt "@label:textbox"
 msgid "LibVLC arguments:"
 msgstr "LibVLC 參數："
 
-#: configurationdialog.cpp:121
+#: configurationdialog.cpp:161
 #, kde-format
 msgctxt "@label:textbox"
 msgid "NOTE: Kaffeine should be restarted for the new arguments to take effect"
 msgstr "注意：需要重新啟動 Kaffeine 之後新的參數才會生效"
 
-#: configurationdialog.cpp:126
+#: configurationdialog.cpp:166
 #, kde-format
 msgctxt "@title:group"
 msgid "libVLC"
 msgstr "libVLC"
 
-#: configurationdialog.cpp:163
+#: configurationdialog.cpp:175
+#, fuzzy, kde-format
+#| msgid "Polarization:"
+msgctxt "@label:listbox"
+msgid "GPU acceleration:"
+msgstr "偏振（Polarization）："
+
+#: configurationdialog.cpp:177
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Auto (all video devices)"
+msgstr ""
+
+#: configurationdialog.cpp:178
+#, fuzzy, kde-format
+#| msgid "Disabled"
+msgctxt "@item:inlistbox"
+msgid "Disabled"
+msgstr "已停用"
+
+#: configurationdialog.cpp:181
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "GPU %1: %2"
+msgstr ""
+
+#: configurationdialog.cpp:183
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid " (display connected)"
+msgstr ""
+
+#: configurationdialog.cpp:194
+#, kde-format
+msgctxt "@label:spinbox"
+msgid "Maximum subtitle display time:"
+msgstr ""
+
+#: configurationdialog.cpp:198
+#, kde-format
+msgctxt "@item:units"
+msgid " s"
+msgstr ""
+
+#: configurationdialog.cpp:200
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"A subtitle page leaves the screen after this time even when no newer page "
+"replaces it. 0 disables the cap."
+msgstr ""
+
+#: configurationdialog.cpp:208
+#, kde-format
+msgctxt "@title:group"
+msgid "FFmpeg"
+msgstr ""
+
+#: configurationdialog.cpp:238
+#, kde-format
+msgid ""
+"The new media backend setting will be applied after you restart Kaffeine."
+msgstr ""
+
+#: configurationdialog.cpp:239
+#, kde-format
+msgctxt "@title:window"
+msgid "Media backend"
+msgstr ""
+
+#: configurationdialog.cpp:267
 #, kde-format
 msgctxt "@title:window"
 msgid "dmesg"
 msgstr "dmesg"
 
-#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:369
-#: dvb/dvbepgdialog.cpp:483 dvb/dvbrecordingdialog.cpp:256
+#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:375
+#: dvb/dvbepgdialog.cpp:489 dvb/dvbrecordingdialog.cpp:256
 #: dvb/dvbscandialog.cpp:235
 #, kde-format
 msgctxt "@title:column tv show"
@@ -865,521 +942,521 @@ msgstr ""
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "高頻範圍：%1 MHz 到 %2 MHz"
 
-#: dvb/dvbepg.cpp:654
+#: dvb/dvbepg.cpp:692
 msgid "Detective"
 msgstr "偵探"
 
-#: dvb/dvbepg.cpp:655
+#: dvb/dvbepg.cpp:693
 msgid "Adventure"
 msgstr "冒險"
 
-#: dvb/dvbepg.cpp:656
+#: dvb/dvbepg.cpp:694
 msgid "Science Fiction"
 msgstr "科幻"
 
-#: dvb/dvbepg.cpp:657
+#: dvb/dvbepg.cpp:695
 msgid "Comedy"
 msgstr "喜劇"
 
-#: dvb/dvbepg.cpp:658
+#: dvb/dvbepg.cpp:696
 msgid "Soap"
 msgstr ""
 
-#: dvb/dvbepg.cpp:659
+#: dvb/dvbepg.cpp:697
 msgid "Romance"
 msgstr "浪漫"
 
-#: dvb/dvbepg.cpp:660 dvb/dvbepg.cpp:711
+#: dvb/dvbepg.cpp:698 dvb/dvbepg.cpp:749
 msgid "Classical"
 msgstr "古典"
 
-#: dvb/dvbepg.cpp:661
+#: dvb/dvbepg.cpp:699
 msgid "Adult"
 msgstr "成人"
 
-#: dvb/dvbepg.cpp:662 dvb/dvbepg.cpp:797
+#: dvb/dvbepg.cpp:700 dvb/dvbepg.cpp:835
 msgid "User defined"
 msgstr "使用者定義"
 
-#: dvb/dvbepg.cpp:667
+#: dvb/dvbepg.cpp:705
 msgid "Weather"
 msgstr "天氣"
 
-#: dvb/dvbepg.cpp:668 dvb/dvbepg.cpp:685 dvb/dvbepg.cpp:730 dvb/dvbepg.cpp:737
+#: dvb/dvbepg.cpp:706 dvb/dvbepg.cpp:723 dvb/dvbepg.cpp:768 dvb/dvbepg.cpp:775
 msgid "Magazine"
 msgstr "雜誌"
 
-#: dvb/dvbepg.cpp:669 dvb/dvbepg.cpp:829
+#: dvb/dvbepg.cpp:707 dvb/dvbepg.cpp:867
 msgid "Documentary"
 msgstr "紀錄片"
 
-#: dvb/dvbepg.cpp:670 dvb/dvbepg.cpp:865
+#: dvb/dvbepg.cpp:708 dvb/dvbepg.cpp:903
 msgid "Discussion"
 msgstr "討論"
 
-#: dvb/dvbepg.cpp:671 dvb/dvbepg.cpp:679 dvb/dvbepg.cpp:695 dvb/dvbepg.cpp:705
-#: dvb/dvbepg.cpp:716 dvb/dvbepg.cpp:732 dvb/dvbepg.cpp:740 dvb/dvbepg.cpp:752
-#: dvb/dvbepg.cpp:764 dvb/dvbepg.cpp:773
+#: dvb/dvbepg.cpp:709 dvb/dvbepg.cpp:717 dvb/dvbepg.cpp:733 dvb/dvbepg.cpp:743
+#: dvb/dvbepg.cpp:754 dvb/dvbepg.cpp:770 dvb/dvbepg.cpp:778 dvb/dvbepg.cpp:790
+#: dvb/dvbepg.cpp:802 dvb/dvbepg.cpp:811
 msgid "User Defined"
 msgstr "使用者定義"
 
-#: dvb/dvbepg.cpp:676
+#: dvb/dvbepg.cpp:714
 msgid "Quiz"
 msgstr ""
 
-#: dvb/dvbepg.cpp:677 dvb/dvbepg.cpp:807
+#: dvb/dvbepg.cpp:715 dvb/dvbepg.cpp:845
 msgid "Variety"
 msgstr ""
 
-#: dvb/dvbepg.cpp:678
+#: dvb/dvbepg.cpp:716
 msgid "Talk"
 msgstr ""
 
-#: dvb/dvbepg.cpp:684
+#: dvb/dvbepg.cpp:722
 msgid "Events"
 msgstr ""
 
-#: dvb/dvbepg.cpp:686
+#: dvb/dvbepg.cpp:724
 msgid "Football"
 msgstr ""
 
-#: dvb/dvbepg.cpp:687
+#: dvb/dvbepg.cpp:725
 msgid "Tennis"
 msgstr ""
 
-#: dvb/dvbepg.cpp:688
+#: dvb/dvbepg.cpp:726
 msgid "Team"
 msgstr ""
 
-#: dvb/dvbepg.cpp:689
+#: dvb/dvbepg.cpp:727
 msgid "Athletics"
 msgstr ""
 
-#: dvb/dvbepg.cpp:690
+#: dvb/dvbepg.cpp:728
 msgid "Motor"
 msgstr ""
 
-#: dvb/dvbepg.cpp:691
+#: dvb/dvbepg.cpp:729
 msgid "Water"
 msgstr ""
 
-#: dvb/dvbepg.cpp:692
+#: dvb/dvbepg.cpp:730
 msgid "Winter"
 msgstr ""
 
-#: dvb/dvbepg.cpp:693
+#: dvb/dvbepg.cpp:731
 msgid "Equestrian"
 msgstr ""
 
-#: dvb/dvbepg.cpp:694
+#: dvb/dvbepg.cpp:732
 msgid "Martial"
 msgstr ""
 
-#: dvb/dvbepg.cpp:700
+#: dvb/dvbepg.cpp:738
 msgid "Preschool"
 msgstr ""
 
-#: dvb/dvbepg.cpp:701
+#: dvb/dvbepg.cpp:739
 msgid "06 to 14"
 msgstr ""
 
-#: dvb/dvbepg.cpp:702
+#: dvb/dvbepg.cpp:740
 msgid "10 to 16"
 msgstr ""
 
-#: dvb/dvbepg.cpp:703
+#: dvb/dvbepg.cpp:741
 msgid "Educational"
 msgstr "教育"
 
-#: dvb/dvbepg.cpp:704
+#: dvb/dvbepg.cpp:742
 msgid "Cartoons"
 msgstr "卡通"
 
-#: dvb/dvbepg.cpp:710
+#: dvb/dvbepg.cpp:748
 msgid "Poprock"
 msgstr ""
 
-#: dvb/dvbepg.cpp:712
+#: dvb/dvbepg.cpp:750
 msgid "Folk"
 msgstr ""
 
-#: dvb/dvbepg.cpp:713
+#: dvb/dvbepg.cpp:751
 msgid "Jazz"
 msgstr "爵士"
 
-#: dvb/dvbepg.cpp:714
+#: dvb/dvbepg.cpp:752
 msgid "Opera"
 msgstr ""
 
-#: dvb/dvbepg.cpp:715
+#: dvb/dvbepg.cpp:753
 msgid "Ballet"
 msgstr ""
 
-#: dvb/dvbepg.cpp:721
+#: dvb/dvbepg.cpp:759
 msgid "Performance"
 msgstr ""
 
-#: dvb/dvbepg.cpp:722
+#: dvb/dvbepg.cpp:760
 msgid "Fine Arts"
 msgstr ""
 
-#: dvb/dvbepg.cpp:723 dvb/dvbepg.cpp:872
+#: dvb/dvbepg.cpp:761 dvb/dvbepg.cpp:910
 msgid "Religion"
 msgstr "宗教"
 
-#: dvb/dvbepg.cpp:724
+#: dvb/dvbepg.cpp:762
 msgid "Traditional"
 msgstr "傳統"
 
-#: dvb/dvbepg.cpp:725
+#: dvb/dvbepg.cpp:763
 msgid "Literature"
 msgstr ""
 
-#: dvb/dvbepg.cpp:726
+#: dvb/dvbepg.cpp:764
 msgid "Cinema"
 msgstr ""
 
-#: dvb/dvbepg.cpp:727
+#: dvb/dvbepg.cpp:765
 msgid "Experimental"
 msgstr "實驗性"
 
-#: dvb/dvbepg.cpp:728
+#: dvb/dvbepg.cpp:766
 msgid "Press"
 msgstr ""
 
-#: dvb/dvbepg.cpp:729
+#: dvb/dvbepg.cpp:767
 msgid "New Media"
 msgstr "新媒體"
 
-#: dvb/dvbepg.cpp:731 dvb/dvbepg.cpp:850
+#: dvb/dvbepg.cpp:769 dvb/dvbepg.cpp:888
 msgid "Fashion"
 msgstr ""
 
-#: dvb/dvbepg.cpp:738
+#: dvb/dvbepg.cpp:776
 msgid "Advisory"
 msgstr ""
 
-#: dvb/dvbepg.cpp:739
+#: dvb/dvbepg.cpp:777
 msgid "People"
 msgstr "人們"
 
-#: dvb/dvbepg.cpp:745
+#: dvb/dvbepg.cpp:783
 msgid "Nature"
 msgstr "自然"
 
-#: dvb/dvbepg.cpp:746
+#: dvb/dvbepg.cpp:784
 msgid "Technology"
 msgstr "科技"
 
-#: dvb/dvbepg.cpp:747
+#: dvb/dvbepg.cpp:785
 msgid "Medicine"
 msgstr "醫學"
 
-#: dvb/dvbepg.cpp:748
+#: dvb/dvbepg.cpp:786
 msgid "Foreign"
 msgstr "外來"
 
-#: dvb/dvbepg.cpp:749 dvb/dvbepg.cpp:790
+#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:828
 msgid "Social"
 msgstr "社會"
 
-#: dvb/dvbepg.cpp:750
+#: dvb/dvbepg.cpp:788
 msgid "Further"
 msgstr ""
 
-#: dvb/dvbepg.cpp:751
+#: dvb/dvbepg.cpp:789
 msgid "Language"
 msgstr "語言"
 
-#: dvb/dvbepg.cpp:757 dvb/dvbepg.cpp:853
+#: dvb/dvbepg.cpp:795 dvb/dvbepg.cpp:891
 msgid "Travel"
 msgstr "旅行"
 
-#: dvb/dvbepg.cpp:758
+#: dvb/dvbepg.cpp:796
 msgid "Handicraft"
 msgstr ""
 
-#: dvb/dvbepg.cpp:759
+#: dvb/dvbepg.cpp:797
 msgid "Motoring"
 msgstr ""
 
-#: dvb/dvbepg.cpp:760
+#: dvb/dvbepg.cpp:798
 msgid "Fitness"
 msgstr ""
 
-#: dvb/dvbepg.cpp:761 dvb/dvbepg.cpp:849
+#: dvb/dvbepg.cpp:799 dvb/dvbepg.cpp:887
 msgid "Cooking"
 msgstr ""
 
-#: dvb/dvbepg.cpp:762
+#: dvb/dvbepg.cpp:800
 msgid "Shopping"
 msgstr ""
 
-#: dvb/dvbepg.cpp:763
+#: dvb/dvbepg.cpp:801
 msgid "Gardening"
 msgstr ""
 
-#: dvb/dvbepg.cpp:768 iso-codes.cpp:125 iso-codes.cpp:155
+#: dvb/dvbepg.cpp:806 iso-codes.cpp:125 iso-codes.cpp:155
 #, kde-format
 msgid "Original Language"
 msgstr "原始語言"
 
-#: dvb/dvbepg.cpp:769
+#: dvb/dvbepg.cpp:807
 msgid "Black and White "
 msgstr "黑白 "
 
-#: dvb/dvbepg.cpp:770
+#: dvb/dvbepg.cpp:808
 msgid "Unpublished"
 msgstr "未出版"
 
-#: dvb/dvbepg.cpp:771
+#: dvb/dvbepg.cpp:809
 msgid "Live"
 msgstr "現場"
 
-#: dvb/dvbepg.cpp:772
+#: dvb/dvbepg.cpp:810
 msgid "Planostereoscopic"
 msgstr ""
 
-#: dvb/dvbepg.cpp:774
+#: dvb/dvbepg.cpp:812
 msgid "User Defined 1"
 msgstr "使用者定義 1"
 
-#: dvb/dvbepg.cpp:775
+#: dvb/dvbepg.cpp:813
 msgid "User Defined 2"
 msgstr "使用者定義 2"
 
-#: dvb/dvbepg.cpp:776
+#: dvb/dvbepg.cpp:814
 msgid "User Defined 3"
 msgstr "使用者定義 3"
 
-#: dvb/dvbepg.cpp:777
+#: dvb/dvbepg.cpp:815
 msgid "User Defined 4"
 msgstr "使用者定義 4"
 
-#: dvb/dvbepg.cpp:782
+#: dvb/dvbepg.cpp:820
 msgid "Undefined"
 msgstr "未定義"
 
-#: dvb/dvbepg.cpp:783 dvb/dvbepg.cpp:813
+#: dvb/dvbepg.cpp:821 dvb/dvbepg.cpp:851
 msgid "Movie"
 msgstr "電影"
 
-#: dvb/dvbepg.cpp:784 dvb/dvbepg.cpp:801 dvb/dvbepg.cpp:827
+#: dvb/dvbepg.cpp:822 dvb/dvbepg.cpp:839 dvb/dvbepg.cpp:865
 msgid "News"
 msgstr "新聞"
 
-#: dvb/dvbepg.cpp:785 dvb/dvbepg.cpp:841
+#: dvb/dvbepg.cpp:823 dvb/dvbepg.cpp:879
 msgid "Show"
 msgstr ""
 
-#: dvb/dvbepg.cpp:786 dvb/dvbepg.cpp:802
+#: dvb/dvbepg.cpp:824 dvb/dvbepg.cpp:840
 msgid "Sports"
 msgstr "運動"
 
-#: dvb/dvbepg.cpp:787 dvb/dvbepg.cpp:811
+#: dvb/dvbepg.cpp:825 dvb/dvbepg.cpp:849
 msgid "Children"
 msgstr "兒童"
 
-#: dvb/dvbepg.cpp:788
+#: dvb/dvbepg.cpp:826
 msgid "Music"
 msgstr "音樂"
 
-#: dvb/dvbepg.cpp:789
+#: dvb/dvbepg.cpp:827
 msgid "Culture"
 msgstr "文化"
 
-#: dvb/dvbepg.cpp:791 dvb/dvbepg.cpp:803
+#: dvb/dvbepg.cpp:829 dvb/dvbepg.cpp:841
 msgid "Education"
 msgstr "教育"
 
-#: dvb/dvbepg.cpp:792
+#: dvb/dvbepg.cpp:830
 msgid "Leisure"
 msgstr ""
 
-#: dvb/dvbepg.cpp:793
+#: dvb/dvbepg.cpp:831
 msgid "Special"
 msgstr "特殊"
 
-#: dvb/dvbepg.cpp:794 dvb/dvbepg.cpp:795 dvb/dvbepg.cpp:796
+#: dvb/dvbepg.cpp:832 dvb/dvbepg.cpp:833 dvb/dvbepg.cpp:834
 msgid "Reserved"
 msgstr "保留"
 
-#: dvb/dvbepg.cpp:804
+#: dvb/dvbepg.cpp:842
 msgid "Soap opera"
 msgstr ""
 
-#: dvb/dvbepg.cpp:805
+#: dvb/dvbepg.cpp:843
 msgid "Mini-series"
 msgstr "迷你系列"
 
-#: dvb/dvbepg.cpp:806
+#: dvb/dvbepg.cpp:844
 msgid "Series"
 msgstr "系列"
 
-#: dvb/dvbepg.cpp:808
+#: dvb/dvbepg.cpp:846
 msgid "Reality show"
 msgstr "實境秀"
 
-#: dvb/dvbepg.cpp:809
+#: dvb/dvbepg.cpp:847
 #, fuzzy
 #| msgid "Configuration:"
 msgid "Information"
 msgstr "設定："
 
-#: dvb/dvbepg.cpp:810
+#: dvb/dvbepg.cpp:848
 msgid "Comical"
 msgstr ""
 
-#: dvb/dvbepg.cpp:812
+#: dvb/dvbepg.cpp:850
 msgid "Erotic"
 msgstr ""
 
-#: dvb/dvbepg.cpp:814
+#: dvb/dvbepg.cpp:852
 msgid "Raffle, television sales, prizing"
 msgstr ""
 
-#: dvb/dvbepg.cpp:815
+#: dvb/dvbepg.cpp:853
 msgid "Debate/interview"
 msgstr ""
 
-#: dvb/dvbepg.cpp:816
+#: dvb/dvbepg.cpp:854
 msgid "Other"
 msgstr "其他"
 
-#: dvb/dvbepg.cpp:828
+#: dvb/dvbepg.cpp:866
 msgid "Report"
 msgstr ""
 
-#: dvb/dvbepg.cpp:830
+#: dvb/dvbepg.cpp:868
 msgid "Biography"
 msgstr ""
 
-#: dvb/dvbepg.cpp:834
+#: dvb/dvbepg.cpp:872
 #, fuzzy
 #| msgid "Duration"
 msgid "Educative"
 msgstr "期間"
 
-#: dvb/dvbepg.cpp:840
+#: dvb/dvbepg.cpp:878
 #, fuzzy
 #| msgctxt "'Playback' menu"
 #| msgid "Audio"
 msgid "Auditorium"
 msgstr "音效"
 
-#: dvb/dvbepg.cpp:842
+#: dvb/dvbepg.cpp:880
 msgid "Musical"
 msgstr ""
 
-#: dvb/dvbepg.cpp:843
+#: dvb/dvbepg.cpp:881
 msgid "Making of"
 msgstr ""
 
-#: dvb/dvbepg.cpp:844
+#: dvb/dvbepg.cpp:882
 msgid "Feminine"
 msgstr ""
 
-#: dvb/dvbepg.cpp:845
+#: dvb/dvbepg.cpp:883
 msgid "Game show"
 msgstr ""
 
-#: dvb/dvbepg.cpp:851
+#: dvb/dvbepg.cpp:889
 msgid "Country"
 msgstr "鄉村"
 
-#: dvb/dvbepg.cpp:852
+#: dvb/dvbepg.cpp:890
 msgid "Health"
 msgstr ""
 
-#: dvb/dvbepg.cpp:860
+#: dvb/dvbepg.cpp:898
 msgid "Raffle"
 msgstr ""
 
-#: dvb/dvbepg.cpp:861
+#: dvb/dvbepg.cpp:899
 #, fuzzy
 #| msgid "Television"
 msgid "Television sales"
 msgstr "電視"
 
-#: dvb/dvbepg.cpp:862
+#: dvb/dvbepg.cpp:900
 msgid "Prizing"
 msgstr ""
 
-#: dvb/dvbepg.cpp:866
+#: dvb/dvbepg.cpp:904
 msgid "Interview"
 msgstr "訪談"
 
-#: dvb/dvbepg.cpp:869
+#: dvb/dvbepg.cpp:907
 msgid "Adult cartoon"
 msgstr ""
 
-#: dvb/dvbepg.cpp:870
+#: dvb/dvbepg.cpp:908
 msgid "Interactive"
 msgstr "互動式"
 
-#: dvb/dvbepg.cpp:871
+#: dvb/dvbepg.cpp:909
 msgid "Policy"
 msgstr "政策"
 
-#: dvb/dvbepg.cpp:904
+#: dvb/dvbepg.cpp:940
 #, no-c-format, kde-format
 msgid "Genre: %1"
 msgstr "風格：%1"
 
-#: dvb/dvbepg.cpp:911
+#: dvb/dvbepg.cpp:952
 msgid "reserved"
 msgstr "保留區"
 
-#: dvb/dvbepg.cpp:912
+#: dvb/dvbepg.cpp:953
 msgid "all audiences"
 msgstr "所有受眾"
 
-#: dvb/dvbepg.cpp:913
+#: dvb/dvbepg.cpp:954
 msgid "10 years"
 msgstr "10 歲"
 
-#: dvb/dvbepg.cpp:914
+#: dvb/dvbepg.cpp:955
 msgid "12 years"
 msgstr "12 歲"
 
-#: dvb/dvbepg.cpp:915
+#: dvb/dvbepg.cpp:956
 msgid "14 years"
 msgstr "14 歲"
 
-#: dvb/dvbepg.cpp:916
+#: dvb/dvbepg.cpp:957
 msgid "16 years"
 msgstr "16 歲"
 
-#: dvb/dvbepg.cpp:917
+#: dvb/dvbepg.cpp:958
 msgid "18 years"
 msgstr "18 歲"
 
-#: dvb/dvbepg.cpp:940
+#: dvb/dvbepg.cpp:977
 #, no-c-format, kde-format
 msgid "Country %1: not rated\n"
 msgstr "國家 %1：未評斷等級\n"
 
-#: dvb/dvbepg.cpp:952
+#: dvb/dvbepg.cpp:989
 #, kde-format
 msgid "violence / "
 msgstr "暴力 / "
 
-#: dvb/dvbepg.cpp:954
+#: dvb/dvbepg.cpp:991
 #, kde-format
 msgid "sex / "
 msgstr "性 / "
 
-#: dvb/dvbepg.cpp:956
+#: dvb/dvbepg.cpp:993
 #, kde-format
 msgid "drugs / "
 msgstr "藥物 / "
 
-#: dvb/dvbepg.cpp:964
+#: dvb/dvbepg.cpp:1001
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2%3\n"
 msgstr "國家 %1：內容評級：%2%3\n"
 
-#: dvb/dvbepg.cpp:967
+#: dvb/dvbepg.cpp:1004
 #, no-c-format, kde-format
 msgid "Country %1: rating: %2 years.\n"
 msgstr "國家 %1：內容評級：%2 歲。\n"
@@ -1395,7 +1472,7 @@ msgstr "節目指南"
 msgid "EPG language:"
 msgstr "EPG 語言："
 
-#: dvb/dvbepgdialog.cpp:105 dvb/dvbepgdialog.cpp:200
+#: dvb/dvbepgdialog.cpp:105 dvb/dvbepgdialog.cpp:206
 #, kde-format
 msgid "Any language"
 msgstr "任何語言"
@@ -1417,19 +1494,19 @@ msgctxt "@label:textbox"
 msgid "Search:"
 msgstr "搜尋："
 
-#: dvb/dvbepgdialog.cpp:477 dvb/dvbrecordingdialog.cpp:258
+#: dvb/dvbepgdialog.cpp:483 dvb/dvbrecordingdialog.cpp:258
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Start"
 msgstr "開始"
 
-#: dvb/dvbepgdialog.cpp:479
+#: dvb/dvbepgdialog.cpp:485
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Duration"
 msgstr "期間"
 
-#: dvb/dvbepgdialog.cpp:481
+#: dvb/dvbepgdialog.cpp:487
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Title"
@@ -1850,38 +1927,38 @@ msgstr "原始語言：%1"
 msgid "Country: %1"
 msgstr "國家：%1"
 
-#: main.cpp:136 mainwindow.cpp:345 mainwindow.cpp:377
+#: main.cpp:138 mainwindow.cpp:347 mainwindow.cpp:379
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
 
-#: main.cpp:140
+#: main.cpp:142
 #, kde-format
 msgid "A media player by KDE with digital TV support."
 msgstr "KDE 所做的媒體播放器，有支援數位電視。"
 
-#: main.cpp:144
+#: main.cpp:146
 #, kde-format
 msgid "(C) 2007-2019 The Kaffeine Authors."
 msgstr "(C) 2007-2019 Kaffeine 作者群。"
 
-#: main.cpp:162
+#: main.cpp:164
 #, kde-format
 msgid "Maintainer"
 msgstr "維護者"
 
-#: main.cpp:167
+#: main.cpp:169
 #, kde-format
 msgid "Previous maintainer (for versions 1.x)"
 msgstr "前任維護者（1.x 版）"
 
-#: main.cpp:171
+#: main.cpp:173
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Frank Weng (a.k.a. Franklin)"
 
-#: main.cpp:172
+#: main.cpp:174
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
@@ -1949,17 +2026,17 @@ msgctxt "@action:inmenu"
 msgid "Open URL..."
 msgstr "開啟網址..."
 
-#: mainwindow.cpp:225 mainwindow.cpp:486
+#: mainwindow.cpp:225 mainwindow.cpp:488
 #, kde-format
 msgid "Play Audio CD"
 msgstr "播放音訊 CD"
 
-#: mainwindow.cpp:229 mainwindow.cpp:487
+#: mainwindow.cpp:229 mainwindow.cpp:489
 #, kde-format
 msgid "Play Video CD"
 msgstr "播放影像光碟"
 
-#: mainwindow.cpp:233 mainwindow.cpp:488
+#: mainwindow.cpp:233 mainwindow.cpp:490
 #, kde-format
 msgid "Play DVD"
 msgstr "播放 DVD"
@@ -1991,57 +2068,57 @@ msgstr "電視(&T)"
 msgid "&Settings"
 msgstr "設定(&S)"
 
-#: mainwindow.cpp:279
+#: mainwindow.cpp:280
 #, kde-format
 msgid "Start"
 msgstr "開始"
 
-#: mainwindow.cpp:280
+#: mainwindow.cpp:281
 #, kde-format
 msgid "Playback"
 msgstr "播放"
 
-#: mainwindow.cpp:281
+#: mainwindow.cpp:282
 #, kde-format
 msgid "Playlist"
 msgstr "播放清單"
 
-#: mainwindow.cpp:283
+#: mainwindow.cpp:284
 #, kde-format
 msgid "Television"
 msgstr "電視"
 
-#: mainwindow.cpp:347
+#: mainwindow.cpp:349
 #, kde-format
 msgid "Play &File"
 msgstr "播放檔案(&F)"
 
-#: mainwindow.cpp:351
+#: mainwindow.cpp:353
 #, kde-format
 msgid "Play &Audio CD"
 msgstr "播放音訊 CD(&A)"
 
-#: mainwindow.cpp:355
+#: mainwindow.cpp:357
 #, kde-format
 msgid "Play &Video CD"
 msgstr "播放影像光碟(&V)"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:361
 #, kde-format
 msgid "Play &DVD"
 msgstr "播放 DVD(&D)"
 
-#: mainwindow.cpp:364
+#: mainwindow.cpp:366
 #, kde-format
 msgid "&Watch Digital TV"
 msgstr "看數位電視(&W)"
 
-#: mainwindow.cpp:368
+#: mainwindow.cpp:370
 #, kde-format
 msgid "&Quit"
 msgstr "離開(&Q)"
 
-#: mainwindow.cpp:481
+#: mainwindow.cpp:483
 #, kde-format
 msgid ""
 "Enable all debug messages. Please notice that Kaffeine also allows enabling "
@@ -2054,426 +2131,426 @@ msgstr ""
 "QT_LOGGING_RULES=kaffeine.分類.debug=true\n"
 "其中 '分類' 可以是：\n"
 
-#: mainwindow.cpp:482
+#: mainwindow.cpp:484
 #, kde-format
 msgid "The files/URLs opened by the application will be deleted after use"
 msgstr "應用程式開啟的檔案 / URL 在使用後會被刪除"
 
-#: mainwindow.cpp:483
+#: mainwindow.cpp:485
 #, kde-format
 msgid "Start in full screen mode"
 msgstr "以全螢幕模式開始"
 
-#: mainwindow.cpp:484
+#: mainwindow.cpp:486
 #, kde-format
 msgid "Start in minimal mode"
 msgstr "以最小化模式開始"
 
-#: mainwindow.cpp:485
+#: mainwindow.cpp:487
 #, kde-format
 msgid "Start with always on top"
 msgstr "開始時將視窗置於其他視窗之上"
 
-#: mainwindow.cpp:492
+#: mainwindow.cpp:494
 #, kde-format
 msgctxt "command line option"
 msgid "Dump dvb data (debug option)"
 msgstr "印出 dvb 資料（除錯選項）"
 
-#: mainwindow.cpp:493
+#: mainwindow.cpp:495
 #, kde-format
 msgctxt "command line option"
 msgid "Play TV channel"
 msgstr "播放電視頻道"
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:496
 #, kde-format
 msgctxt "command line option"
 msgid "(deprecated option)"
 msgstr "（已廢棄選項）"
 
-#: mainwindow.cpp:495
+#: mainwindow.cpp:497
 #, kde-format
 msgctxt "command line option"
 msgid "Play last tuned TV channel"
 msgstr "播放上次調整的電視頻道"
 
-#: mainwindow.cpp:497
+#: mainwindow.cpp:499
 #, kde-format
 msgid "Files or URLs to play"
 msgstr "要播放的檔案或網址"
 
-#: mainwindow.cpp:719
+#: mainwindow.cpp:721
 #, kde-format
 msgctxt "@title:window"
 msgid "Open files"
 msgstr "開啟檔案"
 
-#: mainwindow.cpp:732
+#: mainwindow.cpp:734
 #, kde-format
 msgctxt "@title:window"
 msgid "Open URL"
 msgstr "開啟網址"
 
-#: mainwindow.cpp:732
+#: mainwindow.cpp:734
 #, kde-format
 msgid "Enter a URL:"
 msgstr "輸入網址："
 
-#: mediawidget.cpp:90
+#: mediawidget.cpp:102
 #, kde-format
 msgid "Previous"
 msgstr "前一個"
 
-#: mediawidget.cpp:98
+#: mediawidget.cpp:110
 #, kde-format
 msgid "Play"
 msgstr "播放"
 
-#: mediawidget.cpp:99
+#: mediawidget.cpp:111
 #, kde-format
 msgid "Pause"
 msgstr "暫停"
 
-#: mediawidget.cpp:108
+#: mediawidget.cpp:120
 #, kde-format
 msgid "Stop"
 msgstr "停止"
 
-#: mediawidget.cpp:116
+#: mediawidget.cpp:128
 #, kde-format
 msgid "Next"
 msgstr "下一個"
 
-#: mediawidget.cpp:125 mediawidget.cpp:669
+#: mediawidget.cpp:137 mediawidget.cpp:681
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Full Screen Mode"
 msgstr "全螢幕模式"
 
-#: mediawidget.cpp:132 mediawidget.cpp:684
+#: mediawidget.cpp:144 mediawidget.cpp:696
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Minimal Mode"
 msgstr "最小化模式"
 
-#: mediawidget.cpp:145
+#: mediawidget.cpp:157
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Subtitle"
 msgstr "字幕"
 
-#: mediawidget.cpp:149
+#: mediawidget.cpp:161
 #, kde-format
 msgctxt "subtitle selection entry"
 msgid "off"
 msgstr "關"
 
-#: mediawidget.cpp:157
+#: mediawidget.cpp:169
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Add subtitle file"
 msgstr "新增字幕檔"
 
-#: mediawidget.cpp:164
+#: mediawidget.cpp:176
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio"
 msgstr "音效"
 
-#: mediawidget.cpp:167
+#: mediawidget.cpp:179
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Audio Device"
 msgstr "音訊裝置"
 
-#: mediawidget.cpp:169
+#: mediawidget.cpp:181
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio Device"
 msgstr "音訊裝置"
 
-#: mediawidget.cpp:176
+#: mediawidget.cpp:188
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Increase Volume"
 msgstr "提高音量"
 
-#: mediawidget.cpp:183
+#: mediawidget.cpp:195
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Decrease Volume"
 msgstr "降低音量"
 
-#: mediawidget.cpp:189
+#: mediawidget.cpp:201
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Mute Volume"
 msgstr "靜音"
 
-#: mediawidget.cpp:199
+#: mediawidget.cpp:211
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Video"
 msgstr "影像"
 
-#: mediawidget.cpp:203
+#: mediawidget.cpp:215
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Deinterlace"
 msgstr "解交錯"
 
-#: mediawidget.cpp:211
+#: mediawidget.cpp:223
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "disabled"
 msgstr "已停用"
 
-#: mediawidget.cpp:218
+#: mediawidget.cpp:230
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "discard"
 msgstr ""
 
-#: mediawidget.cpp:224
+#: mediawidget.cpp:236
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "bob"
 msgstr ""
 
-#: mediawidget.cpp:230
+#: mediawidget.cpp:242
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "linear"
 msgstr ""
 
-#: mediawidget.cpp:236
+#: mediawidget.cpp:248
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif"
 msgstr ""
 
-#: mediawidget.cpp:243
+#: mediawidget.cpp:255
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif2x"
 msgstr ""
 
-#: mediawidget.cpp:249
+#: mediawidget.cpp:261
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "phosphor"
 msgstr ""
 
-#: mediawidget.cpp:255
+#: mediawidget.cpp:267
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "x"
 msgstr ""
 
-#: mediawidget.cpp:261
+#: mediawidget.cpp:273
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "mean"
 msgstr ""
 
-#: mediawidget.cpp:267
+#: mediawidget.cpp:279
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "blend"
 msgstr ""
 
-#: mediawidget.cpp:273
+#: mediawidget.cpp:285
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "Inverse telecine"
 msgstr ""
 
-#: mediawidget.cpp:293
+#: mediawidget.cpp:305
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Aspect Ratio"
 msgstr "外觀比例"
 
-#: mediawidget.cpp:300
+#: mediawidget.cpp:312
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "Automatic"
 msgstr "自動"
 
-#: mediawidget.cpp:306
+#: mediawidget.cpp:318
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "1:1"
 msgstr "1:1"
 
-#: mediawidget.cpp:312
+#: mediawidget.cpp:324
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "4:3"
 msgstr "4:3"
 
-#: mediawidget.cpp:318
+#: mediawidget.cpp:330
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "5:4"
 msgstr "5:4"
 
-#: mediawidget.cpp:324
+#: mediawidget.cpp:336
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:9"
 msgstr "16:9"
 
-#: mediawidget.cpp:330
+#: mediawidget.cpp:342
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:10"
 msgstr "16:10"
 
-#: mediawidget.cpp:336
+#: mediawidget.cpp:348
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.21:1"
 msgstr "2.21:1"
 
-#: mediawidget.cpp:342
+#: mediawidget.cpp:354
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.35:1"
 msgstr "2.35:1"
 
-#: mediawidget.cpp:348
+#: mediawidget.cpp:360
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.39:1"
 msgstr "2.39:1"
 
-#: mediawidget.cpp:353
+#: mediawidget.cpp:365
 #, kde-format
 msgid "Video size"
 msgstr "影像大小"
 
-#: mediawidget.cpp:361
+#: mediawidget.cpp:373
 #, kde-format
 msgctxt "Video size"
 msgid "Automatic"
 msgstr "自動"
 
-#: mediawidget.cpp:367
+#: mediawidget.cpp:379
 #, kde-format
 msgctxt "Video size"
 msgid "25%"
 msgstr "25%"
 
-#: mediawidget.cpp:373
+#: mediawidget.cpp:385
 #, kde-format
 msgctxt "Video size"
 msgid "50%"
 msgstr "50%"
 
-#: mediawidget.cpp:380
+#: mediawidget.cpp:392
 #, kde-format
 msgctxt "Video size"
 msgid "75%"
 msgstr "75%"
 
-#: mediawidget.cpp:386
+#: mediawidget.cpp:398
 #, kde-format
 msgctxt "Video size"
 msgid "Original Size"
 msgstr "原始大小"
 
-#: mediawidget.cpp:392
+#: mediawidget.cpp:404
 #, kde-format
 msgctxt "Video size"
 msgid "150%"
 msgstr "150%"
 
-#: mediawidget.cpp:398
+#: mediawidget.cpp:410
 #, kde-format
 msgctxt "Video size"
 msgid "200%"
 msgstr "200%"
 
-#: mediawidget.cpp:404
+#: mediawidget.cpp:416
 #, kde-format
 msgctxt "Video size"
 msgid "250%"
 msgstr "250%"
 
-#: mediawidget.cpp:410
+#: mediawidget.cpp:422
 #, kde-format
 msgctxt "Video size"
 msgid "300%"
 msgstr "300%"
 
-#: mediawidget.cpp:433
+#: mediawidget.cpp:445
 #, kde-format
 msgid "Volume Slider"
 msgstr "音量滑動器"
 
-#: mediawidget.cpp:448
+#: mediawidget.cpp:460
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Jump to Position..."
 msgstr "跳到特定位置..."
 
-#: mediawidget.cpp:453
+#: mediawidget.cpp:465
 #, kde-format
 msgctxt "playback menu"
 msgid "Skip"
 msgstr "略過"
 
-#: mediawidget.cpp:467 mediawidget.cpp:476 mediawidget.cpp:1226
-#: mediawidget.cpp:1236
+#: mediawidget.cpp:479 mediawidget.cpp:488 mediawidget.cpp:1238
+#: mediawidget.cpp:1248
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Backward"
 msgstr "往前跳 %1 秒"
 
-#: mediawidget.cpp:485 mediawidget.cpp:494 mediawidget.cpp:1229
-#: mediawidget.cpp:1239
+#: mediawidget.cpp:497 mediawidget.cpp:506 mediawidget.cpp:1241
+#: mediawidget.cpp:1251
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Forward"
 msgstr "往後跳 %1 秒"
 
-#: mediawidget.cpp:500 mediawidget.cpp:503
+#: mediawidget.cpp:512 mediawidget.cpp:515
 #, kde-format
 msgid "Seek Slider"
 msgstr "搜尋滑動器"
 
-#: mediawidget.cpp:514
+#: mediawidget.cpp:526
 #, kde-format
 msgctxt "dvd navigation"
 msgid "DVD Menu"
 msgstr "DVD 選單"
 
-#: mediawidget.cpp:518
+#: mediawidget.cpp:530
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Title"
 msgstr "標題"
 
-#: mediawidget.cpp:524
+#: mediawidget.cpp:536
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Chapter"
 msgstr "章節"
 
-#: mediawidget.cpp:530
+#: mediawidget.cpp:542
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Angle"
 msgstr "角度"
 
-#: mediawidget.cpp:537
+#: mediawidget.cpp:549
 #, kde-format
 msgid "Switch between elapsed and remaining time display"
 msgstr "切換顯示已播放時間或剩餘時間"
 
-#: mediawidget.cpp:566
+#: mediawidget.cpp:578
 #, kde-format
 msgid ""
 "Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
@@ -2499,25 +2576,25 @@ msgstr ""
 "swf *.ts *.tta *.ult *.uni *.vdr *.vlc *.vob *.voc *.wav *.wax *.webm *.wma "
 "*.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *.iso);;所有檔案 (*)"
 
-#: mediawidget.cpp:675
+#: mediawidget.cpp:687
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Full Screen Mode"
 msgstr "離開全螢幕模式"
 
-#: mediawidget.cpp:688
+#: mediawidget.cpp:700
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Minimal Mode"
 msgstr "離開最小化模式"
 
-#: mediawidget.cpp:721
+#: mediawidget.cpp:733
 #, kde-format
 msgctxt "@title:window"
 msgid "Open subtitle"
 msgstr "開啟字幕"
 
-#: mediawidget.cpp:722
+#: mediawidget.cpp:734
 #, kde-format
 msgid ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
@@ -2526,55 +2603,55 @@ msgstr ""
 "字幕檔 (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt *."
 "smi *.txt *.smil *.stl *.usf *.dks *.pjs *.mpl2 *.mks *.vtt *.ttml *.dfxp"
 
-#: mediawidget.cpp:862 mediawidget.cpp:963
+#: mediawidget.cpp:876 mediawidget.cpp:975
 #, kde-format
 msgctxt "osd"
 msgid "Volume: %1%"
 msgstr "音量：%1%"
 
-#: mediawidget.cpp:893
+#: mediawidget.cpp:905
 #, kde-format
 msgctxt "osd"
 msgid "Stopped"
 msgstr "已停止"
 
-#: mediawidget.cpp:953
+#: mediawidget.cpp:965
 #, kde-format
 msgctxt "osd"
 msgid "Mute On"
 msgstr "靜音"
 
-#: mediawidget.cpp:956
+#: mediawidget.cpp:968
 #, kde-format
 msgctxt "osd"
 msgid "Mute Off"
 msgstr "解除靜音"
 
-#: mediawidget.cpp:1052
+#: mediawidget.cpp:1064
 #, kde-format
 msgctxt "osd message"
 msgid "Deinterlace %1"
 msgstr "解交錯 %1"
 
-#: mediawidget.cpp:1503
+#: mediawidget.cpp:1515
 #, kde-format
 msgctxt "osd"
 msgid "Playing"
 msgstr "播放中"
 
-#: mediawidget.cpp:1508
+#: mediawidget.cpp:1520
 #, kde-format
 msgctxt "osd"
 msgid "Paused"
 msgstr "已暫停"
 
-#: mediawidget.cpp:1686
+#: mediawidget.cpp:1698
 #, kde-format
 msgctxt "@title:window"
 msgid "Jump to Position"
 msgstr "跳到特定位置"
 
-#: mediawidget.cpp:1691
+#: mediawidget.cpp:1703
 #, kde-format
 msgid "Enter a position:"
 msgstr "輸入位置："
@@ -2679,6 +2756,9 @@ msgstr "請安裝 Qt SQLite 外掛程式。"
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "無法開啟 SQLite 資料庫。"
+
+#~ msgid "Cannot start mplayer process."
+#~ msgstr "無法啟動 mplayer 行程。"
 
 #~ msgid "Scan data update failed."
 #~ msgstr "掃描資料更新失敗。"

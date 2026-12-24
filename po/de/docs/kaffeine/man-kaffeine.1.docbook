@@ -8,15 +8,15 @@
 <title
 >Kaffeine-Benutzerhandbuch</title>
 <author
-><personname
-> <firstname
+><firstname
 >Burkhard</firstname
 > <surname
 >Lück</surname
-> </personname
+> <contrib
+>Man page author</contrib
 > <email
 >lueck@hube-lueck.de</email
-></author>
+> </author>
 
 <date
 >2018-05-01</date>
@@ -143,7 +143,11 @@
 >Kaffeine ist eine Anwendung zur Medienwiedergabe. Was sie von den anderen unterscheidet, ist die hervorragende Unterstützung von digitalem Fernsehen (DVB). Kaffeine hat eine benutzerfreundliche Oberfläche, so dass auch Erstbenutzer sofort mit der Wiedergabe ihrer Filme beginnen können: Von DVD (einschließlich DVD-Menüs, Titeln, Kapiteln, etc.), VCD oder einer Datei.</para>
 
 <para
->Kaffeine verwendet libVLC als Backend zur Wiedergabe von Video und Audio.</para>
+>Kaffeine uses LibVLC as the default video/audio playback backend. An experimental FFmpeg-based backend is also available; see the <emphasis
+>Media backend</emphasis
+> selector in the Configure Kaffeine dialog or the <envar
+>KAFFEINE_BACKEND</envar
+> environment variable described below.</para>
 
 </refsect1>
 
@@ -272,7 +276,7 @@
 ></term>
 <listitem
 ><para
->für VLC-Protokolle</para
+>for LibVLC logs</para
 ></listitem>
 </varlistentry>
 </variablelist>
@@ -441,6 +445,28 @@
 </listitem>
 </varlistentry>
 
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Environment Variables</title>
+
+<variablelist>
+<varlistentry>
+<term
+><envar
+>KAFFEINE_BACKEND</envar
+></term>
+<listitem
+><para
+>Overrides the media backend selected in the Configure Kaffeine dialog. Valid values are <option
+>vlc</option
+> (the default) and <option
+>ffmpeg</option
+> (the experimental FFmpeg-based backend). This variable takes precedence over the stored setting and is read once, at startup. </para
+></listitem>
+</varlistentry>
 </variablelist>
 </refsect1>
 
