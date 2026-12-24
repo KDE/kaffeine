@@ -934,12 +934,34 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 	DvbPmtSection pmtSection(channel->pmtSectionData);
 	DvbPmtParser pmtParser(pmtSection);
 
-	gridLayout->addWidget(new QLabel(i18n("Audio channel:")), row, 0);
-	if (pmtParser.audioPids.count() > 1) {
-		audioStreamBox = new QComboBox(groupBox);
+	/* The audio row only exists when the PMT carries audio PIDs; without
+	 * it the row must not be reserved, or the Scrambled label below
+	 * lands on top of the (empty) Audio channel row. */
+	if (!pmtParser.audioPids.isEmpty()) {
+		gridLayout->addWidget(new QLabel(i18n("Audio channel:")), row, 0);
+		if (pmtParser.audioPids.count() > 1) {
+			audioStreamBox = new QComboBox(groupBox);
 
-		for (int i = 0; i < pmtParser.audioPids.size(); ++i) {
-			const QPair<int, QString> &it = pmtParser.audioPids.at(i);
+			for (int i = 0; i < pmtParser.audioPids.size(); ++i) {
+				const QPair<int, QString> &it = pmtParser.audioPids.at(i);
+				QString text = QString::number(it.first);
+
+				if (!it.second.isEmpty()) {
+					QString languageString;
+
+					if (!IsoCodes::getLanguage(it.second, &languageString))
+						languageString = it.second;
+
+					text = text + QLatin1String(" (") + languageString + QLatin1Char(')');
+				}
+
+				audioStreamBox->addItem(text);
+				audioPids.append(it.first);
+			}
+			audioStreamBox->setCurrentIndex(audioPids.indexOf(channel->audioPid));
+			gridLayout->addWidget(audioStreamBox, row++, 1);
+		} else {
+			const QPair<int, QString> &it = pmtParser.audioPids.at(0);
 			QString text = QString::number(it.first);
 
 			if (!it.second.isEmpty()) {
@@ -950,25 +972,8 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 
 				text = text + QLatin1String(" (") + languageString + QLatin1Char(')');
 			}
-
-			audioStreamBox->addItem(text);
-			audioPids.append(it.first);
+			gridLayout->addWidget(new QLabel(text), row++, 1);
 		}
-		audioStreamBox->setCurrentIndex(audioPids.indexOf(channel->audioPid));
-		gridLayout->addWidget(audioStreamBox, row++, 1);
-	} else if (!pmtParser.audioPids.isEmpty()) {
-		const QPair<int, QString> &it = pmtParser.audioPids.at(0);
-		QString text = QString::number(it.first);
-
-		if (!it.second.isEmpty()) {
-			QString languageString;
-
-			if (!IsoCodes::getLanguage(it.second, &languageString))
-				languageString = it.second;
-
-			text = text + QLatin1String(" (") + languageString + QLatin1Char(')');
-		}
-		gridLayout->addWidget(new QLabel(text), row++, 1);
 	}
 
 	gridLayout->addWidget(new QLabel(i18n("Scrambled:")), row, 0);
