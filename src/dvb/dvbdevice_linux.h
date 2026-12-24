@@ -86,6 +86,7 @@ private:
 	void startDvr();
 	void stopDvr();
 	void run() override;
+	void returnBuffer();
 
 	bool ready;
 	QString deviceId;

@@ -1605,15 +1605,20 @@ void DvbLinuxDevice::stopDescrambling(int serviceId)
 	cam.stopDescrambling(serviceId);
 }
 
-void DvbLinuxDevice::release()
+void DvbLinuxDevice::returnBuffer()
 {
-	stopDvr();
-
 	if (dvrBuffer.data != NULL) {
 		dvrBuffer.dataSize = 0;
 		frontend->writeBuffer(dvrBuffer);
 		dvrBuffer.data = NULL;
 	}
+}
+
+void DvbLinuxDevice::release()
+{
+	stopDvr();
+
+	returnBuffer();
 
 	if (dvrPipe[0] >= 0) {
 		close(dvrPipe[0]);
@@ -1734,10 +1739,12 @@ void DvbLinuxDevice::run()
 			}
 
 			qCWarning(logDev, "Poll failed with error: %d", errno);
+			returnBuffer();
 			return;
 		}
 
 		if ((pollFds[0].revents & POLLIN) != 0) {
+			returnBuffer();
 			return;
 		}
 
@@ -1767,6 +1774,7 @@ void DvbLinuxDevice::run()
 					}
 
 					qCWarning(logDev, "Cannot read from dvr %s: error %d", qPrintable(dvrPath), errno);
+					returnBuffer();
 					return;
 				}
 			}
