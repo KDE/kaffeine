@@ -170,7 +170,7 @@ int DvbPreviewChannelTableModel::columnCount(const QModelIndex &parent) const
 		return 0;
 	}
 
-	return 3;
+	return 4;
 }
 
 int DvbPreviewChannelTableModel::rowCount(const QModelIndex &parent) const
@@ -210,8 +210,10 @@ QVariant DvbPreviewChannelTableModel::data(const QModelIndex &index, int role) c
 		case 0:
 			return channel.name;
 		case 1:
-			return channel.provider;
+			return channel.vchannel;
 		case 2:
+			return channel.provider;
+		case 3:
 			return channel.snr;
 		}
 
@@ -234,8 +236,10 @@ QVariant DvbPreviewChannelTableModel::headerData(int section, Qt::Orientation or
 	case 0:
 		return i18nc("@title:column tv show", "Channel");
 	case 1:
-		return i18n("Provider");
+		return i18n("VCN");
 	case 2:
+		return i18n("Provider");
+	case 3:
 		return i18n("SNR");
 	}
 
@@ -545,6 +549,16 @@ void DvbScanDialog::updateStatus()
 	}
 }
 
+/* Return the virtual channel number as the channel number to store, or 0
+ * when the broadcast does not provide one. */
+static int vchannelNumber(const DvbPreviewChannel &channel)
+{
+	bool ok;
+	const int number = channel.vchannel.toInt(&ok);
+
+	return ok && number >= 1 ? number : 0;
+}
+
 void DvbScanDialog::addSelectedChannels()
 {
 	QSet<int> selectedRows;
@@ -553,10 +567,11 @@ void DvbScanDialog::addSelectedChannels()
 		 scanResultsView->selectionModel()->selectedIndexes()) {
 		if (!selectedRows.contains(modelIndex.row())) {
 			selectedRows.insert(modelIndex.row());
-			const DvbChannel *channel = scanResultsView->model()->data(modelIndex,
+			const DvbPreviewChannel *channel = scanResultsView->model()->data(modelIndex,
 				DvbPreviewChannelTableModel::DvbPreviewChannelRole).
 				value<const DvbPreviewChannel *>();
 			DvbChannel newChannel(*channel);
+			newChannel.number = vchannelNumber(*channel);
 			channelModel->addChannel(newChannel);
 		}
 	}
@@ -596,6 +611,7 @@ void DvbScanDialog::addFilteredChannels()
 		}
 
 		DvbChannel newChannel(channel);
+		newChannel.number = vchannelNumber(channel);
 		channelModel->addChannel(newChannel);
 	}
 }

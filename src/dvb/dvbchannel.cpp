@@ -22,6 +22,7 @@
 
 #include <QDataStream>
 #include <QFile>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QVariant>
 
@@ -304,6 +305,19 @@ void DvbChannelModel::cloneFrom(DvbChannelModel *other)
 	}
 }
 
+// libdvbv5 synthesizes these fallback names when the SDT service name
+// could not be read: "#<sid>" (dvb-file.c), "<freq>.<2d>M|GHz#<sid>"
+// (dvb-file.c) and Kaffeine's own "#0 <tsid>:<sid>" (dvbscan.cpp).
+// findNextFreeChannelName() may append "-<n>" to any of them after a
+// rename. Match only those exact shapes, anchored at both ends.
+static bool isFallbackName(const QString &name)
+{
+	static const QRegularExpression fallbackName(
+		QStringLiteral("^(#\\d+(-\\d+)?|#0 -?\\d+:-?\\d+(-\\d+)?"
+						   "|\\d+\\.\\d{2}[MG]Hz#\\d+(-\\d+)?)$"));
+	return fallbackName.match(name).hasMatch();
+}
+
 void DvbChannelModel::addChannel(DvbChannel &channel)
 {
 	bool forceAdd;
@@ -312,7 +326,9 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 		channel.number = 1;
 		forceAdd = false;
 	} else {
-		forceAdd = true;
+		/* When the same service is already stored, keep the existing
+		 * channel instead of force-adding and renaming the old one. */
+		forceAdd = !channelIds.value(DvbChannelId(&channel)).isValid();
 	}
 
 	if (!channel.validate()) {
@@ -340,8 +356,24 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 		DvbSharedChannel existingChannel = channelIds.value(DvbChannelId(&channel));
 
 		if (existingChannel.isValid()) {
+			/* A scan that timed out while reading the service name stores
+			 * a generic fallback name ("#<id>" or "<freq>MHz#<id>"); a
+			 * later scan that gets the real name must update it, while a
+			 * later scan that fails again must not overwrite a real name
+			 * with a generic one. */
+			const bool incomingGeneric = isFallbackName(channel.name);
+			const bool existingGeneric = isFallbackName(existingChannel->name);
+
 			if (channel.name == extractBaseName(existingChannel->name)) {
 				channel.name = existingChannel->name;
+			} else if (incomingGeneric && !existingGeneric) {
+				channel.name = existingChannel->name;
+			} else if (!incomingGeneric && existingGeneric) {
+				/* Adopt the real name unless it is taken by another
+				 * channel, in which case the collision handling below
+				 * renames it. */
+				if (channelNames.contains(channel.name))
+					channel.name = findNextFreeChannelName(channel.name);
 			} else {
 				channel.name = findNextFreeChannelName(channel.name);
 			}
