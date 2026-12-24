@@ -2053,9 +2053,9 @@ void DvbLinuxDeviceManager::componentRemoved(QString node, int adapter, int inde
 	}
 	sprintf(adapterstring, "adapter%d", adapter);
 
-	QRegularExpressionMatch match;
 	QRegularExpression rejex = QRegularExpression("(frontend|dvr|demux|ca)\\d+");
-	if (node.contains(rejex))
+	QRegularExpressionMatch match = rejex.match(node);
+	if (!match.hasMatch())
 		return;
 	QString type = match.captured(1);
 
