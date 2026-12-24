@@ -991,7 +991,7 @@ void FfmpegPlayback::run()
 	 * Deinterlacing runs as an avfilter graph between the decoder and
 	 * the colour conversion.  The mode can change at any time; the
 	 * graph is rebuilt when it does, which is rare enough to be
-	 * cheap.  Mode 2 (bob) emits both fields as separate frames,
+	 * cheap.  Modes 2 (bob) and 5 (yadif2x) emit both fields as separate frames,
 	 * which doubles the frame rate and keeps field-accurate
 	 * presentation times; every other active mode uses yadif's
 	 * frame mode.  Mode 1 (discard) has no FFmpeg equivalent.
@@ -1012,10 +1012,10 @@ void FfmpegPlayback::run()
 	};
 
 	auto buildDeinterlaceGraph = [&](const AVFrame &sourceFrame) -> bool {
-		/* 2 is MediaWidget::DeinterlaceBob: emit both fields as
-		 * separate frames. */
+		/* Bob and yadif2x emit both fields as separate frames.
+		 * Use the mode captured when this graph was requested. */
 		const bool fieldMode =
-		    m_deinterlaceMode.load(std::memory_order_relaxed) == 2;
+		    appliedDeinterlaceMode == 2 || appliedDeinterlaceMode == 5;
 		const char *args = fieldMode ? "mode=send_field" : nullptr;
 		/* The buffer source needs the source geometry and time base
 		 * at creation time; take them from the first decoded
@@ -1124,8 +1124,9 @@ void FfmpegPlayback::run()
 		AVFrame *sinkFrame = av_frame_alloc();
 		while (!m_cancelRequested.load(std::memory_order_acquire) &&
 		       av_buffersink_get_frame(deinterlaceSink, sinkFrame) >= 0) {
-			/* Filter-graph frames carry no best-effort
-			 * timestamp; present them at their own pts. */
+			/* Yadif changes the time base. AVFrame::time_base may be
+			 * unset or retain the input value; use the sink's time base. */
+			sinkFrame->time_base = av_buffersink_get_time_base(deinterlaceSink);
 			sinkFrame->best_effort_timestamp = sinkFrame->pts;
 			convert(sinkFrame);
 			av_frame_unref(sinkFrame);
@@ -1185,6 +1186,8 @@ void FfmpegPlayback::run()
 				firstPtsUs.store(AV_NOPTS_VALUE, std::memory_order_relaxed);
 				if (codecContext)
 					avcodec_flush_buffers(codecContext);
+				/* Discard delayed filter frames from the old timeline. */
+				destroyDeinterlaceGraph();
 				av_packet_free(&packet);
 				continue;
 			}
@@ -1254,6 +1257,7 @@ void FfmpegPlayback::run()
 					qWarning() << "FFmpeg backend: cannot flush the deinterlace filter";
 				while (!m_cancelRequested.load(std::memory_order_acquire) &&
 				       av_buffersink_get_frame(deinterlaceSink, frame) >= 0) {
+					frame->time_base = av_buffersink_get_time_base(deinterlaceSink);
 					frame->best_effort_timestamp = frame->pts;
 					convert(frame);
 					av_frame_unref(frame);

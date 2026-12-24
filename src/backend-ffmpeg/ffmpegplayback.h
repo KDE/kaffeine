@@ -223,8 +223,8 @@ public:
 	 * Deinterlace mode for video frames; applies to the running
 	 * session and to the next one.  Values match
 	 * MediaWidget::DeinterlaceMode: 0 disables deinterlacing, 1 is
-	 * "discard" (no FFmpeg equivalent, reported once), 2 is bob
-	 * (field doubling), and every other active value selects yadif.
+	 * "discard" (no FFmpeg equivalent, reported once), 2 is bob and
+	 * 5 is yadif2x (field doubling); other active values select yadif.
 	 */
 	void setDeinterlacing(int mode);
 
