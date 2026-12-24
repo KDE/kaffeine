@@ -386,6 +386,17 @@ DvbScanDialog::DvbScanDialog(DvbManager *manager_, QWidget *parent) : QDialog(pa
 	scanResultsView->setSelectionMode(QAbstractItemView::ExtendedSelection);
 	scanResultsView->sortByColumn(0, Qt::AscendingOrder);
 	scanResultsView->setSortingEnabled(true);
+
+	/* Give the results view enough width for all its columns and keep the
+	 * virtual channel number narrow; the SNR column must stay visible. */
+	QHeaderView *previewHeader = scanResultsView->header();
+	previewHeader->setSectionResizeMode(QHeaderView::Interactive);
+	previewHeader->setStretchLastSection(false);
+	previewHeader->resizeSection(0, 250);
+	previewHeader->resizeSection(1, 60);
+	previewHeader->resizeSection(2, 160);
+	previewHeader->resizeSection(3, 90);
+	scanResultsView->setMinimumWidth(580);
 	groupLayout->addWidget(scanResultsView);
 	mainLayout->addWidget(groupBox);
 
