@@ -439,6 +439,17 @@ void DvbLinuxDevice::setDeviceEnabled(bool enabled_)
 
 bool DvbLinuxDevice::acquire()
 {
+	if (dvbv5_parms || dvrFd >= 0 || !enabled) {
+		qCWarning(logDev, "acquire(): stale backend state (enabled=%d, parms=%p, dvrFd=%d); recovering", (int)enabled, (void *)dvbv5_parms, dvrFd);
+		if (dvbv5_parms || dvrFd >= 0) {
+			release();
+		}
+
+		if (!enabled && ready) {
+			setDeviceEnabled(true);
+		}
+	}
+
 	Q_ASSERT(enabled && (!dvbv5_parms) && (dvrFd < 0));
 	if (adapter == -1) {
 		int rv;
