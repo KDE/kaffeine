@@ -1153,11 +1153,19 @@ public:
 
 	int programNumber() const
 	{
+		/* Truncated sections carry no program number. */
+		if (getLength() < 5)
+			return 0;
+
 		return (at(3) << 8) | at(4);
 	}
 
 	int pcrPid() const
 	{
+		/* Truncated sections carry no PCR PID; 0x1fff means "none". */
+		if (getLength() < 10)
+			return 0x1fff;
+
 		return ((at(8) & 0x1f) << 8) | at(9);
 	}
 
@@ -1168,7 +1176,13 @@ public:
 
 	DvbPmtSectionEntry entries() const
 	{
-		return DvbPmtSectionEntry(getData() + 12 + descriptorsLength, getLength() - (16 + descriptorsLength));
+		/* Scanned channels carry no PMT section; an entry computed from
+		 * an empty section would be garbage. */
+		if (getLength() < 16)
+			return DvbPmtSectionEntry(getData(), 0);
+
+		return DvbPmtSectionEntry(getData() + 12 + descriptorsLength,
+					       getLength() - (16 + descriptorsLength));
 	}
 
 private:

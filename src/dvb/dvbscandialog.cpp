@@ -414,9 +414,14 @@ DvbScanDialog::DvbScanDialog(DvbManager *manager_, QWidget *parent) : QDialog(pa
 
 DvbScanDialog::~DvbScanDialog()
 {
+	/* Stop the scan (and join its thread) before releasing the
+	 * device: the scan thread reads device->dvbv5_parms, which
+	 * releaseDevice() frees. */
+	delete internal;
+	internal = NULL;
+
 	if (!isLive && device)
 		manager->releaseDevice(device, DvbManager::Exclusive);
-	delete internal;
 }
 
 void DvbScanDialog::scanButtonClicked(bool checked)

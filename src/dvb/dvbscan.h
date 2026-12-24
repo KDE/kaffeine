@@ -21,18 +21,12 @@
 #ifndef DVBSCAN_H
 #define DVBSCAN_H
 
+#include <QThread>
+
 #include "dvbchannel.h"
 
-class AtscVctSection;
-class DvbDescriptor;
 class DvbDevice;
-class DvbNitSection;
-class DvbPatEntry;
-class DvbPatSection;
-class DvbPmtSection;
-class DvbScanFilter;
-class DvbSdtEntry;
-class DvbSdtSection;
+class DvbLinuxDevice;
 
 class DvbPreviewChannel : public DvbChannel
 {
@@ -65,15 +59,45 @@ public:
 	QString provider;
 
 	/*
+	 * virtual channel number, if present
+	 */
+	QString vchannel;
+
+	/*
 	 * assigned when adding channel to the main list
 	 */
 
 	// int number;
 };
 
+class DvbScanTableReader : public QObject
+{
+	Q_OBJECT
+
+public:
+	DvbScanTableReader(DvbLinuxDevice *device_, const QString &source_,
+			   const DvbTransponder &transponder_, bool useOtherNit_);
+
+	/* set before each queued readTables() call */
+	QString snrText;
+	DvbTransponder transponder;
+	bool readNit;
+	QList<DvbTransponder> nitTransponders;
+
+public slots:
+	void readTables();
+
+signals:
+	void tablesRead(const QList<DvbPreviewChannel> &channels);
+
+private:
+	DvbLinuxDevice *device;
+	QString source;
+	bool useOtherNit;
+};
+
 class DvbScan : public QObject
 {
-	friend class DvbScanFilter;
 	Q_OBJECT
 public:
 	DvbScan(DvbDevice *device_, const QString &source_, const DvbTransponder &transponder_, bool useOtherNit);
@@ -93,35 +117,17 @@ private slots:
 	void deviceStateChanged();
 
 private:
-	enum FilterType
-	{
-		PatFilter,
-		PmtFilter,
-		SdtFilter,
-		VctFilter,
-		NitFilter
-	};
-
 	enum State
 	{
-		ScanPat,
-		ScanNit,
-		ScanSdt,
-		ScanPmt,
 		ScanTune,
-		ScanTuning
+		ScanTuning,
+		ScanTables
 	};
 
-	bool startFilter(int pid, FilterType type);
 	void updateState();
-
-	void processPat(const DvbPatSection &section);
-	void processPmt(const DvbPmtSection &section, int pid);
-	void processSdt(const DvbSdtSection &section);
-	void processVct(const AtscVctSection &section);
-	void processNit(const DvbNitSection &section);
-	void processNitDescriptor(const DvbDescriptor &descriptor);
-	void filterFinished(DvbScanFilter *filter);
+	void startTableRead();
+	void onTablesRead(const QList<DvbPreviewChannel> &channels);
+	QString snrText() const;
 
 	DvbDevice *device;
 	QString source;
@@ -135,17 +141,12 @@ private:
 	int transponderIndex;
 
 	State state;
-	QList<DvbPatEntry> patEntries;
-	int patIndex;
-	QList<DvbSdtEntry> sdtEntries;
-	QList<DvbPreviewChannel> channels;
 
 	DvbBackendDevice::Scale scale;
 	float snr;
-	int transportStreamId;
 
-	QList<DvbScanFilter *> filters;
-	int activeFilters;
+	QThread *tableThread;
+	DvbScanTableReader *tableReader;
 };
 
 #endif /* DVBSCAN_H */

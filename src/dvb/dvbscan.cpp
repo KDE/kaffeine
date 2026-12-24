@@ -20,270 +20,27 @@
 
 #include "../log.h"
 
-#include <QBitArray>
-#include <QVector>
+#include <fcntl.h>
 #include <stdint.h>
+
+#include <QFile>
+#include <QThread>
 
 #include "dvbdevice.h"
 #include "dvbscan.h"
 #include "dvbsi.h"
+#include "dvbdevice_linux.h"
 
-class DvbPatEntry
-{
-public:
-	DvbPatEntry(int programNumber_, int pid_) : programNumber(programNumber_), pid(pid_) { }
-	~DvbPatEntry() { }
-
-	int programNumber;
-	int pid;
-};
-
-Q_DECLARE_TYPEINFO(DvbPatEntry, Q_MOVABLE_TYPE);
-
-class DvbSdtEntry
-{
-public:
-	DvbSdtEntry(int serviceId_, int networkId_, bool scrambled_) : serviceId(serviceId_),
-		networkId(networkId_), scrambled(scrambled_) { }
-	~DvbSdtEntry() { }
-
-	int serviceId;
-	int networkId;
-	bool scrambled;
-	QString name;
-	QString provider;
-};
-
-class DvbScanFilter : public DvbSectionFilter, QObject
-{
-public:
-	DvbScanFilter(DvbScan *scan_, bool useOtherNit_) : scan(scan_), pid(-1), useOtherNit(useOtherNit_) { }
-
-	~DvbScanFilter()
-	{
-		stopFilter();
-	}
-
-	bool isActive() const
-	{
-		return (pid != -1);
-	}
-
-	bool startFilter(int pid_, DvbScan::FilterType type_);
-	void stopFilter();
-
-private:
-	struct sectCheck {
-		int id;
-		QBitArray check;
-	};
-
-	bool checkMultipleSection(const DvbStandardSection &section);
-	bool isFinished();
-	void processSection(const char *data, int size) override;
-	void timerEvent(QTimerEvent *) override;
-
-	DvbScan *scan;
-
-	int pid;
-	DvbScan::FilterType type;
-	QVector<sectCheck> multipleSections;
-	int timerId;
-	bool useOtherNit;
-};
-
-bool DvbScanFilter::startFilter(int pid_, DvbScan::FilterType type_)
-{
-	Q_ASSERT(pid == -1);
-
-	pid = pid_;
-	type = type_;
-	multipleSections.clear();
-
-	if (!scan->device->addSectionFilter(pid, this)) {
-		pid = -1;
-		return false;
-	}
-
-	// FIXME check timings
-	if (type != DvbScan::NitFilter) {
-		timerId = startTimer(5000);
-	} else {
-		timerId = startTimer(20000);
-	}
-
-	return true;
-}
-
-void DvbScanFilter::stopFilter()
-{
-	if (pid != -1) {
-		killTimer(timerId);
-		scan->device->removeSectionFilter(pid, this);
-		multipleSections.clear();
-
-		pid = -1;
-	}
-}
-
-bool DvbScanFilter::checkMultipleSection(const DvbStandardSection &section)
-{
-	int sectionCount = section.lastSectionNumber() + 1;
-	int tableNumber = -1;
-	int id = section.tableId() << 16 | section.tableIdExtension();
-
-	for (int i = 0; i < multipleSections.size(); i++) {
-		if (multipleSections.at(i).id == id) {
-			tableNumber = i;
-			break;
-		}
-	}
-	if (tableNumber < 0) {
-		tableNumber = multipleSections.size();
-		multipleSections.resize(tableNumber + 1);
-		multipleSections[tableNumber].id = id;
-		multipleSections[tableNumber].check.resize(sectionCount);
-	}
-
-	if (section.sectionNumber() >= sectionCount) {
-		qCWarning(logDvb, "Current section is bigger than the last one");
-		sectionCount = section.sectionNumber() + 1;
-	}
-
-	QBitArray *check = &multipleSections[tableNumber].check;
-
-	if (check->isEmpty()) {
-		check->resize(sectionCount);
-	} else {
-		if (check->size() != sectionCount) {
-			qCWarning(logDvb, "Inconsistent number of sections");
-
-			if (check->size() < sectionCount)
-				check->resize(sectionCount);
-		}
-	}
-
-	if (check->testBit(section.sectionNumber())) {
-		return false;
-	}
-
-	check->setBit(section.sectionNumber());
-	return true;
-}
-
-bool DvbScanFilter::isFinished()
-{
-	for (int i = 0; i < multipleSections.size(); i++) {
-		if (multipleSections[i].check.count(false) != 0)
-			return false;
-	}
-	return true;
-}
-
-void DvbScanFilter::processSection(const char *data, int size)
-{
-	switch (type) {
-	case DvbScan::PatFilter: {
-		DvbPatSection patSection(data, size);
-
-		if (!patSection.isValid() || (patSection.tableId() != 0x0)) {
-			return;
-		}
-
-		if (!checkMultipleSection(patSection)) {
-			// already read this part
-			return;
-		}
-
-		scan->processPat(patSection);
-		break;
-	    }
-	case DvbScan::PmtFilter: {
-		DvbPmtSection pmtSection(data, size);
-
-		if (!pmtSection.isValid() || (pmtSection.tableId() != 0x2)) {
-			return;
-		}
-
-		if (!checkMultipleSection(pmtSection)) {
-			// already read this part
-			return;
-		}
-
-		scan->processPmt(pmtSection, pid);
-		break;
-	    }
-	case DvbScan::SdtFilter: {
-		// FIXME: should we also handle other SDT table?
-
-		DvbSdtSection sdtSection(data, size);
-
-
-		if (!sdtSection.isValid() || (sdtSection.tableId() != 0x42)) {
-			// there are also other tables in the SDT
-			return;
-		}
-
-		if (!checkMultipleSection(sdtSection)) {
-			// already read this part
-			return;
-		}
-
-		scan->processSdt(sdtSection);
-		break;
-	    }
-	case DvbScan::VctFilter: {
-		AtscVctSection vctSection(data, size);
-
-		if (!vctSection.isValid() ||
-		    ((vctSection.tableId() != 0xc8) && (vctSection.tableId() != 0xc9))) {
-			// there are also other tables in the VCT
-			return;
-		}
-
-		if (!checkMultipleSection(vctSection)) {
-			// already read this part
-			return;
-		}
-
-		scan->processVct(vctSection);
-		break;
-	    }
-	case DvbScan::NitFilter: {
-		DvbNitSection nitSection(data, size);
-
-
-		if (!nitSection.isValid())
-			return;
-
-		if (!((nitSection.tableId() == 0x40) || (useOtherNit && (nitSection.tableId() == 0x41))))
-			return;
-
-		qCDebug(logDvb, "Handling NIT table ID 0x%02x, extension 0x%04x", nitSection.tableId(), nitSection.tableIdExtension());
-
-		if (!checkMultipleSection(nitSection)) {
-			// already read this part
-			return;
-		}
-
-		scan->processNit(nitSection);
-		break;
-	    }
-	}
-
-	if (isFinished())
-		scan->filterFinished(this);
-}
-
-void DvbScanFilter::timerEvent(QTimerEvent *)
-{
-	qCWarning(logDvb, "Timeout while reading section; type = %d, PID = %d", type, pid);
-	scan->filterFinished(this);
-}
+#include <libdvbv5/desc_service.h>
+#include <libdvbv5/dvb-file.h>
+#include <libdvbv5/dvb-scan.h>
+#include <libdvbv5/nit.h>
+#include <libdvbv5/pat.h>
+#include <libdvbv5/sdt.h>
 
 DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const DvbTransponder &transponder_, bool useOtherNit_) :
 	device(device_), source(source_), transponder(transponder_), isLive(true), isAuto(false), useOtherNit(useOtherNit_),
-	transponderIndex(-1), state(ScanPat), patIndex(0), activeFilters(0)
+	transponderIndex(-1), state(ScanTune), tableThread(nullptr), tableReader(nullptr)
 {
 	qCDebug(logDvb, "Use other NIT is %s", useOtherNit ? "enabled" : "disabled");
 }
@@ -291,14 +48,14 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const DvbTransponde
 DvbScan::DvbScan(DvbDevice *device_, const QString &source_,
 	const QList<DvbTransponder> &transponders_, bool useOtherNit_) : device(device_), source(source_),
 	isLive(false), isAuto(false), useOtherNit(useOtherNit_), transponders(transponders_), transponderIndex(0),
-	state(ScanTune), patIndex(0), activeFilters(0)
+	state(ScanTune), tableThread(nullptr), tableReader(nullptr)
 {
 	qCDebug(logDvb, "Use other NIT is %s", useOtherNit ? "enabled" : "disabled");
 }
 
 DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &autoScanSource, bool useOtherNit_) :
 	device(device_), source(source_), isLive(false), isAuto(true), useOtherNit(useOtherNit_), transponderIndex(0),
-	state(ScanTune), patIndex(0), activeFilters(0)
+	state(ScanTune), tableThread(nullptr), tableReader(nullptr)
 {
 	qCDebug(logDvb, "Use other NIT is %s", useOtherNit ? "enabled" : "disabled");
 
@@ -648,9 +405,24 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 	}
 }
 
+static DvbLinuxDevice *linuxBackend(DvbDevice *device)
+{
+	return dynamic_cast<DvbLinuxDevice *>(
+		const_cast<DvbBackendDevice *>(device->getBackendDevice()));
+}
+
 DvbScan::~DvbScan()
 {
-	qDeleteAll(filters);
+	if (tableThread) {
+		DvbLinuxDevice *linuxDevice = linuxBackend(device);
+
+		if (linuxDevice && linuxDevice->dvbv5_parms) {
+			linuxDevice->dvbv5_parms->abort = 1;
+		}
+
+		tableThread->quit();
+		tableThread->wait();
+	}
 }
 
 void DvbScan::start()
@@ -672,134 +444,284 @@ void DvbScan::deviceStateChanged()
 	}
 }
 
-bool DvbScan::startFilter(int pid, FilterType type)
+static void processNitDescriptor(const DvbDescriptor &descriptor, DvbBackendDevice *device,
+				 DvbTransponderBase::TransmissionType transponderType,
+				 QList<DvbTransponder> &transponders);
+
+QString DvbScan::snrText() const
 {
-	if (activeFilters != filters.size()) {
-		foreach (DvbScanFilter *filter, filters) {
-			if (!filter->isActive()) {
-				if (!filter->startFilter(pid, type)) {
-					return false;
+	switch (scale) {
+	case DvbBackendDevice::dBuV:
+	case DvbBackendDevice::NotSupported:
+		return QString();
+	case DvbBackendDevice::Percentage:
+		return QString::number(snr, 'f', 0) + '%';
+	case DvbBackendDevice::Decibel:
+		return QString::number(snr, 'f', 2) + " dB";
+	};
+
+	return QString();
+}
+
+static uint32_t scanDeliverySystem(const DvbTransponder &transponder)
+{
+	switch (transponder.getTransmissionType()) {
+	case DvbTransponderBase::DvbC:
+		return SYS_DVBC_ANNEX_A;
+	case DvbTransponderBase::DvbS:
+		return SYS_DVBS;
+	case DvbTransponderBase::DvbS2:
+		return SYS_DVBS2;
+	case DvbTransponderBase::DvbT:
+		return SYS_DVBT;
+	case DvbTransponderBase::DvbT2:
+		return SYS_DVBT2;
+	case DvbTransponderBase::IsdbT:
+		return SYS_ISDBT;
+	case DvbTransponderBase::Atsc:
+		return SYS_ATSC;
+	default:
+		return SYS_UNDEFINED;
+	};
+}
+
+static void readNitTransponders(struct dvb_table_nit *nit,
+				 DvbTransponderBase::TransmissionType transponderType,
+				 DvbBackendDevice *device, QList<DvbTransponder> &transponders)
+{
+	if (!nit) {
+		return;
+	}
+
+	for (struct dvb_table_nit_transport *transport = nit->transport;
+	     transport; transport = transport->next) {
+		for (struct dvb_desc *desc = transport->descriptor;
+		     desc; desc = desc->next) {
+			DvbDescriptor wrapper((const char *)desc, desc->length + 2);
+
+			processNitDescriptor(wrapper, device, transponderType, transponders);
+		}
+	}
+}
+
+DvbScanTableReader::DvbScanTableReader(DvbLinuxDevice *device_, const QString &source_,
+	const DvbTransponder &transponder_, bool useOtherNit_) : transponder(transponder_), device(device_), source(source_), useOtherNit(useOtherNit_)
+{
+}
+
+void DvbScanTableReader::readTables()
+{
+	QList<DvbPreviewChannel> channels;
+
+	nitTransponders.clear();
+
+	int dmxFd = open(QFile::encodeName(device->demuxPath).constData(),
+			 O_RDONLY | O_NONBLOCK | O_CLOEXEC);
+
+	if (dmxFd < 0) {
+		qCWarning(logDvb, "Cannot open demux %s for scan", qPrintable(device->demuxPath));
+		emit tablesRead(channels);
+		return;
+	}
+
+	struct dvb_file *entries = NULL;
+
+	struct dvb_v5_descriptors *tables = dvb_get_ts_tables(device->dvbv5_parms, dmxFd,
+							    scanDeliverySystem(transponder), 0, 1);
+
+	/* On abort, libdvbv5 returns a partially-filled table whose last
+	 * PMT entry (or the PAT itself) is NULL; passing it to
+	 * dvb_store_channel() would dereference NULL. Treat any abort as
+	 * "no tables read". */
+	if (tables && !device->dvbv5_parms->abort) {
+		dvb_store_channel(&entries, device->dvbv5_parms, tables, 0, 0);
+
+		for (struct dvb_entry *entry = entries ? entries->first_entry : NULL;
+		     entry; entry = entry->next) {
+			DvbPreviewChannel channel;
+
+			channel.source = source;
+			channel.transponder = transponder;
+			channel.vchannel = entry->vchannel ?
+				QString::fromUtf8(entry->vchannel) : QString();
+			channel.name = entry->channel ?
+				QString::fromUtf8(entry->channel) : QString();
+			channel.networkId = entry->network_id;
+			channel.transportStreamId = entry->transport_id;
+			channel.serviceId = entry->service_id;
+			channel.hasVideo = entry->video_pid_len > 0;
+			channel.audioPid = entry->audio_pid_len ? entry->audio_pid[0] : -1;
+			channel.pmtPid = 0;
+
+			for (unsigned i = 0; i < tables->num_program; ++i) {
+				if (tables->program[i].pat_pgm->service_id == entry->service_id) {
+					channel.pmtPid = tables->program[i].pat_pgm->pid;
+					break;
+				}
+			}
+
+			for (struct dvb_table_sdt_service *service =
+			     tables->sdt ? tables->sdt->service : NULL;
+			     service; service = service->next) {
+				if (service->service_id != entry->service_id) {
+					continue;
 				}
 
-				++activeFilters;
-				return true;
+				channel.isScrambled = service->free_CA_mode != 0;
+
+				for (struct dvb_desc *desc = service->descriptor;
+				     desc; desc = desc->next) {
+					if (desc->type != service_descriptor) {
+						continue;
+					}
+
+					struct dvb_desc_service *serviceDesc =
+						(struct dvb_desc_service *)desc;
+
+					if (serviceDesc->provider) {
+						channel.provider =
+							QString::fromUtf8(serviceDesc->provider);
+					}
+				}
+
+				break;
+			}
+
+			if (channel.name.isEmpty()) {
+				channel.name = QString(QLatin1String("#0 %1:%2")).
+					       arg(channel.transportStreamId).
+					       arg(channel.serviceId);
+			}
+
+			channel.snr = snrText;
+
+			channels.append(channel);
+
+			qCDebug(logDvb, "Found channel %s", qPrintable(channel.name));
+		}
+
+		if (readNit && useOtherNit && !device->dvbv5_parms->abort) {
+			struct dvb_table_nit *otherNit = NULL;
+
+			if (dvb_read_section(device->dvbv5_parms, dmxFd, DVB_TABLE_NIT2,
+						 DVB_TABLE_NIT_PID, (void **)&otherNit, 10) == 0) {
+				readNitTransponders(otherNit, transponder.getTransmissionType(),
+						     device, nitTransponders);
+				dvb_table_nit_free(otherNit);
 			}
 		}
 
-		Q_ASSERT(false);
-	} else if (activeFilters < 10) {
-		DvbScanFilter *filter = new DvbScanFilter(this, useOtherNit);
+		dvb_file_free(entries);
+		dvb_scan_free_handler_table(tables);
+	} else {
+		if (device->dvbv5_parms->abort)
+			qCInfo(logDvb, "Scan aborted");
+		else
+			qCWarning(logDvb, "Cannot read TS tables");
 
-		if (!filter->startFilter(pid, type)) {
-			delete filter;
-			return false;
-		}
-
-		filters.append(filter);
-		++activeFilters;
-		return true;
+		/* tables is NULL or partially filled; freeing is safe. */
+		dvb_scan_free_handler_table(tables);
 	}
 
-	return false;
+	close(dmxFd);
+
+	emit tablesRead(channels);
+}
+
+void DvbScan::startTableRead()
+{
+	DvbLinuxDevice *linuxDevice = linuxBackend(device);
+
+	if (!linuxDevice) {
+		qCWarning(logDvb, "Scan requires the Linux DVB device");
+		emit scanFinished();
+		return;
+	}
+
+	/* Frontend statistics are only valid while tuned to the
+	 * transponder; read them once before starting the table read. */
+	snr = device->getSnr(scale);
+
+	if (!tableThread) {
+		tableThread = new QThread(this);
+		tableReader = new DvbScanTableReader(linuxDevice, source, transponder, useOtherNit);
+		tableReader->moveToThread(tableThread);
+		connect(tableThread, &QThread::finished, tableReader, &QObject::deleteLater);
+		connect(tableReader, &DvbScanTableReader::tablesRead,
+			this, &DvbScan::onTablesRead);
+		tableThread->start();
+	}
+
+	tableReader->transponder = transponder;
+	tableReader->snrText = snrText();
+	tableReader->readNit = (!isAuto &&
+			       transponder.getTransmissionType() != DvbTransponderBase::Atsc);
+
+	QMetaObject::invokeMethod(tableReader, "readTables", Qt::QueuedConnection);
+}
+
+void DvbScan::onTablesRead(const QList<DvbPreviewChannel> &channels)
+{
+	if (!tableReader->nitTransponders.isEmpty()) {
+		transponders.append(tableReader->nitTransponders);
+		tableReader->nitTransponders.clear();
+	}
+
+	if (!channels.isEmpty()) {
+		emit foundChannels(channels);
+	}
+
+	if (isLive) {
+		qCInfo(logDvb, "Scanning while live stream. Can't change the transponder");
+		emit scanFinished();
+		return;
+	}
+
+	state = ScanTune;
+	updateState();
 }
 
 void DvbScan::updateState()
 {
 	while (true) {
 		switch (state) {
-		case ScanPat: {
-			if (!startFilter(0x0, PatFilter)) {
+		case ScanTables:
+			return;
+
+		case ScanTuning: {
+			switch (device->getDeviceState()) {
+			case DvbDevice::DeviceIdle:
+				state = ScanTune;
+				break;
+
+			case DvbDevice::DeviceTuned:
+				if (isAuto) {
+					transponders[transponderIndex - 1] =
+						device->getAutoTransponder();
+				}
+
+				state = ScanTables;
+				startTableRead();
+				break;
+
+			default:
 				return;
 			}
 
-			snr = device->getSnr(scale);
-
-			state = ScanNit;
+			break;
 		    }
-			// fall through
-		case ScanNit: {
-			if (!isLive && !isAuto &&
-			    (transponder.getTransmissionType() != DvbTransponderBase::Atsc)) {
-				if (!startFilter(0x10, NitFilter)) {
-					return;
-				}
-			}
 
-			state = ScanSdt;
-		    }
-			// fall through
-		case ScanSdt: {
-			if (transponder.getTransmissionType() != DvbTransponderBase::Atsc) {
-				if (!startFilter(0x11, SdtFilter)) {
-					return;
-				}
-			} else {
-				if (!startFilter(0x1ffb, VctFilter)) {
-					return;
-				}
-			}
-
-			state = ScanPmt;
-		    }
-			// fall through
-		case ScanPmt: {
-			while (patIndex < patEntries.size()) {
-				if (!startFilter(patEntries.at(patIndex).pid, PmtFilter)) {
-					return;
-				}
-
-				++patIndex;
-			}
-
-			if (activeFilters != 0) {
-				return;
-			}
-
-			for (int i = 0; i < channels.size(); ++i) {
-				DvbPreviewChannel &channel = channels[i];
-
-				foreach (const DvbSdtEntry &sdtEntry, sdtEntries) {
-					if (channel.serviceId == sdtEntry.serviceId) {
-						channel.name = sdtEntry.name;
-						channel.networkId = sdtEntry.networkId;
-						channel.isScrambled = sdtEntry.scrambled;
-						channel.provider = sdtEntry.provider;
-						break;
-					}
-				}
-
-				if (channel.name.isEmpty()) {
-					channel.name = QString(QLatin1String("#0 %1:%2")).
-						       arg(channel.transportStreamId).
-						       arg(channel.serviceId);
-				}
-				qCDebug(logDvb, "Found channel %s", qPrintable(channel.name));
-			}
-
-			if (!channels.isEmpty()) {
-				emit foundChannels(channels);
-			}
-
-			if (isLive) {
-				qCInfo(logDvb, "Scanning while live stream. Can't change the transponder");
-				emit scanFinished();
-				return;
-			}
-
-			patEntries.clear();
-			patIndex = 0;
-			sdtEntries.clear();
-			channels.clear();
-
-			state = ScanTune;
-		    }
-			// fall through
 		case ScanTune: {
+			if (isLive) {
+				state = ScanTables;
+				startTableRead();
+				return;
+		    }
+
 			if (transponders.size() > 0) {
 				emit scanProgress((100 * transponderIndex) / transponders.size());
 			}
 
-			qCDebug(logDvb, "Transponder %d/%lld", transponderIndex, transponders.size());
 			if (transponderIndex >= transponders.size()) {
 				emit scanFinished();
 				return;
@@ -818,169 +740,6 @@ void DvbScan::updateState()
 
 			return;
 		    }
-
-		case ScanTuning: {
-			switch (device->getDeviceState()) {
-			case DvbDevice::DeviceIdle:
-				state = ScanTune;
-				break;
-
-			case DvbDevice::DeviceTuned:
-				if (isAuto) {
-					transponders[transponderIndex - 1] =
-						device->getAutoTransponder();
-				}
-
-				state = ScanPat;
-				break;
-
-			default:
-				return;
-			}
-
-			break;
-		    }
-		}
-	}
-}
-
-void DvbScan::processPat(const DvbPatSection &section)
-{
-	transportStreamId = section.transportStreamId();
-
-	for (DvbPatSectionEntry entry = section.entries(); entry.isValid(); entry.advance()) {
-		if (entry.programNumber() != 0x0) {
-			// skip 0x0 which has a special meaning
-			patEntries.append(DvbPatEntry(entry.programNumber(), entry.pid()));
-
-			qCDebug(logDvb, "New PAT entry: pid %d, program %d", entry.pid(), entry.programNumber());
-		}
-	}
-}
-
-void DvbScan::processPmt(const DvbPmtSection &section, int pid)
-{
-	DvbPreviewChannel channel;
-
-	DvbPmtParser parser(section);
-	channel.hasVideo = (parser.videoPid >= 0);
-
-	if (!parser.audioPids.isEmpty()) {
-		channel.audioPid = parser.audioPids.at(0).first;
-	}
-
-	if (channel.hasVideo || (channel.audioPid >= 0)) {
-		channel.source = source;
-		channel.transponder = transponder;
-		channel.transportStreamId = transportStreamId;
-		channel.pmtPid = pid;
-		channel.pmtSectionData = section.toByteArray();
-		channel.serviceId = section.programNumber();
-		switch (scale) {
-		case DvbBackendDevice::dBuV:
-		case DvbBackendDevice::NotSupported: {
-			channel.snr = "";
-			break;
-		}
-		case DvbBackendDevice::Percentage: {
-			channel.snr = QString::number(snr, 'f', 0) + '%';
-			break;
-		}
-		case DvbBackendDevice::Decibel: {
-			channel.snr = QString::number(snr, 'f', 2) + " dB";
-			break;
-		}
-		};
-		channels.append(channel);
-
-		qCDebug(logDvb, "New channel: PID %d, service ID %d", pid, section.programNumber());
-	}
-}
-
-void DvbScan::processSdt(const DvbSdtSection &section)
-{
-	for (DvbSdtSectionEntry entry = section.entries(); entry.isValid(); entry.advance()) {
-		DvbSdtEntry sdtEntry(entry.serviceId(), section.originalNetworkId(),
-				     entry.isScrambled());
-
-		for (DvbDescriptor descriptor = entry.descriptors(); descriptor.isValid();
-		     descriptor.advance()) {
-			if (descriptor.descriptorTag() != 0x48) {
-				continue;
-			}
-
-			DvbServiceDescriptor serviceDescriptor(descriptor);
-
-			if (!serviceDescriptor.isValid()) {
-				continue;
-			}
-
-			sdtEntry.name = serviceDescriptor.serviceName();
-			sdtEntry.provider = serviceDescriptor.providerName();
-
-			qCDebug(logDvb, "New SDT entry: service ID 0x%04x, name '%s', provider '%s'", entry.serviceId(), qPrintable(sdtEntry.name), qPrintable(sdtEntry.provider));
-			sdtEntries.append(sdtEntry);
-		}
-	}
-}
-
-void DvbScan::processVct(const AtscVctSection &section)
-{
-	AtscVctSectionEntry entry = section.entries();
-	int entryCount = section.entryCount();
-
-	for (int i = 0; i < entryCount && (entry.isValid()); i++) {
-		QString majorminor = QString(QLatin1String("%1-%2 ")).
-			arg(entry.majorNumber(), 3, 10, QLatin1Char('0')).arg(entry.minorNumber());
-
-		DvbSdtEntry sdtEntry(entry.programNumber(), entry.sourceId(), entry.isScrambled());
-
-		// Each VCT section has it's own list of descriptors
-		// See A/65C table 6.25a for the list of descriptors
-		for (DvbDescriptor descriptor = entry.descriptors(); descriptor.isValid();
-		     descriptor.advance()) {
-			if (descriptor.descriptorTag() == 0xa0) {
-				// Extended Channel Name Descriptor
-				AtscChannelNameDescriptor nameDescriptor(descriptor);
-				if (!nameDescriptor.isValid()) {
-					continue;
-				}
-				sdtEntry.name = majorminor + nameDescriptor.name();
-			}
-		}
-
-		if (sdtEntry.name.isEmpty()) {
-			// Extended Channel name not available, fall back
-			// to the short name
-			QChar shortName[] = { QChar(entry.shortName1()),
-						QChar(entry.shortName2()),
-						QChar(entry.shortName3()),
-						QChar(entry.shortName4()),
-						QChar(entry.shortName5()),
-						QChar(entry.shortName6()),
-						QChar(entry.shortName7()),
-						QChar(0) };
-			int nameLength = 0;
-			while (shortName[nameLength] != 0) {
-				++nameLength;
-			}
-			sdtEntry.name = majorminor + QString(shortName, nameLength);
-		}
-
-		qCDebug(logDvb, "New SDT entry: name %s", qPrintable(sdtEntry.name));
-		sdtEntries.append(sdtEntry);
-
-		if (i < entryCount - 1)
-			entry.advance();
-	}
-}
-
-void DvbScan::processNit(const DvbNitSection &section)
-{
-	for (DvbNitSectionEntry entry = section.entries(); entry.isValid(); entry.advance()) {
-		for (DvbDescriptor descriptor = entry.descriptors(); descriptor.isValid();
-		     descriptor.advance()) {
-			processNitDescriptor(descriptor);
 		}
 	}
 }
@@ -1212,11 +971,13 @@ static DvbTTransponder::Hierarchy extractDvbTHierarchy(const DvbTerrestrialDescr
 
 // FIXME: Implement DvbT2Descriptor
 
-void DvbScan::processNitDescriptor(const DvbDescriptor &descriptor)
+static void processNitDescriptor(const DvbDescriptor &descriptor, DvbBackendDevice *device,
+				 DvbTransponderBase::TransmissionType transponderType,
+				 QList<DvbTransponder> &transponders)
 {
-	DvbTransponder newTransponder(transponder.getTransmissionType());
+	DvbTransponder newTransponder(transponderType);
 
-	switch (transponder.getTransmissionType()) {
+	switch (transponderType) {
 	case DvbTransponderBase::Invalid:
 		qCWarning(logDvb, "Invalid transponder type");
 		return;
@@ -1373,13 +1134,6 @@ void DvbScan::processNitDescriptor(const DvbDescriptor &descriptor)
 	}
 
 	transponders.append(newTransponder);
-}
-
-void DvbScan::filterFinished(DvbScanFilter *filter)
-{
-	filter->stopFilter();
-	--activeFilters;
-	updateState();
 }
 
 #include "moc_dvbscan.cpp"

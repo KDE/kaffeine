@@ -1071,7 +1071,11 @@ void DvbSectionGenerator::initPat(int transportStreamId, int programNumber, int 
 
 void DvbSectionGenerator::initPmt(int pmtPid, const DvbPmtSection &section, const QList<int> &pids)
 {
-	Q_ASSERT(section.isValid());
+	/* Channels coming from a scan carry no stored PMT section; there is
+	 * nothing to generate from it. The live PMT filter picks the real
+	 * section up from the stream shortly after tuning. */
+	if (!section.isValid())
+		return;
 
 	char *data = startSection(section.getSectionLength());
 

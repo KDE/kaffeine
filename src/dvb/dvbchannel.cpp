@@ -347,6 +347,13 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 			}
 
 			channel.number = existingChannel->number;
+
+			/* Scans do not carry PMT section data; keep the section stored
+			 * for the existing channel instead of replacing it with the
+			 * empty one coming from the scan. */
+			if (channel.pmtSectionData.size() < 16)
+				channel.pmtSectionData = existingChannel->pmtSectionData;
+
 			DvbPmtSection pmtSection(channel.pmtSectionData);
 			DvbPmtParser pmtParser(pmtSection);
 

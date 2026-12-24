@@ -228,7 +228,12 @@ static void dvbv5_log(int level, const char *fmt, ...)
 		qCDebug(logDev, "%s", log);
 		break;
 	case LOG_NOTICE:
-		qCInfo(logDev, "%s", log);
+		/*
+		 * libdvbv5 logs its TS table and scan dumps at NOTICE level.
+		 * Those are only interesting when debugging, so show them
+		 * as debug messages instead of by default.
+		 */
+		qCDebug(logDev, "%s", log);
 		break;
 	case LOG_WARNING:
 		qCWarning(logDev, "%s", log);
