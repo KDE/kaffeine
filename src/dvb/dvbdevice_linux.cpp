@@ -457,6 +457,7 @@ bool DvbLinuxDevice::acquire()
 		rv = dvb_fe_open_fname(dvbv5_parms, strdup((char*)frontendPath.toStdString().c_str()), O_RDWR);
 		if (rv) {
 			free (dvbv5_parms);
+			dvbv5_parms = NULL;
 			qCWarning(logDev, "Cannot open frontend %s", qPrintable(frontendPath));
 			return false;
 		}
