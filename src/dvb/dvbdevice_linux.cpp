@@ -39,6 +39,7 @@ extern "C" {
 }
 
 #include <QDebug>
+#include <QDir>
 #include <QFile>
 #include <QCheckBox>
 #include <QMessageLogger>
@@ -1873,9 +1874,35 @@ void DvbLinuxDeviceManager::componentAdded(QString node, int adapter, int index)
 
 void DvbLinuxDeviceManager::doColdPlug()
 {
-	foreach (const Solid::Device &device, Solid::Device::allDevices()) {
-		componentAdded(device.udi());
+	// Enumerate /dev/dvb directly instead of going through
+	// Solid::Device::allDevices(): the Solid enumeration was observed
+	// reading out of bounds inside KF6Solid, corrupting the heap, and
+	// the DVB nodes carry no useful UDI for the componentAdded() slot
+	// anyway.  The hotplug monitor above uses the same direct
+	// enumeration, so keep the node-name convention of componentAdded().
+	DIR *dir = opendir("/dev/dvb");
+	if (!dir)
+		return;
+	while (dirent *entry = readdir(dir)) {
+		if (strncmp(entry->d_name, "adapter", 7) != 0)
+			continue;
+		bool ok;
+		const int adapter = QString::fromLatin1(entry->d_name + 7).toInt(&ok);
+		if (!ok || adapter < 0 || adapter > 0x7fff)
+			continue;
+		const QString adapterDir = QString("/dev/dvb/%1").arg(QString::fromLatin1(entry->d_name));
+		DIR *adapterdirp = opendir(adapterDir.toLatin1().constData());
+		if (!adapterdirp)
+			continue;
+		while (dirent *node = readdir(adapterdirp)) {
+			if (strcmp(node->d_name, "frontend0") == 0 ||
+			    strcmp(node->d_name, "demux0") == 0 ||
+			    strcmp(node->d_name, "dvr0") == 0)
+				componentAdded(QString::fromLatin1(node->d_name), adapter, 0);
+		}
+		closedir(adapterdirp);
 	}
+	closedir(dir);
 }
 
 void DvbLinuxDeviceManager::componentAdded(const QString &udi)
