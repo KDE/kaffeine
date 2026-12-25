@@ -582,11 +582,14 @@ TV standard:
 
 <para>
 The <guilabel>Scan timeout</guilabel> is expressed as a percentage of
-the default signal-lock wait (100% = 1000&nbsp;ms, the PAT/PMT table
-timeout used by libdvbv5). It scales both the wait for the tuner to
-lock and the per-table reception timeouts applied by libdvbv5; the
-default is 150%. Increase it if the device or the network is slow to
-lock and to deliver the tables.
+the default signal-lock wait used by libdvbv5. There, the default
+is to wait up to 1000ms for the PAT/PMT table to be decoded.
+As the frequency of other tables within the mpeg-ts stream are lower
+than PAT/PMT, libdvbv5 set different timeouts for each table.
+
+Kaffeine's default is 150%. Increase it if the device or the network
+is slow to lock and to deliver the tables. You may try decreasing
+it as well, up to 100%, if you have a good signal to make scan faster.
 </para>
 
 <para>
