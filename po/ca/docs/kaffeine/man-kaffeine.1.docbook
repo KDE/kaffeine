@@ -8,15 +8,15 @@
 <title
 >Manual d'usuari del Kaffeine</title>
 <author
-><personname
-> <firstname
+><firstname
 >Burkhard</firstname
 > <surname
 >Lück</surname
-> </personname
+> <contrib
+>Autor de la pàgina «man»</contrib
 > <email
 >lueck@hube-lueck.de</email
-></author>
+> </author>
 
 <date
 >1 de maig de 2018</date>
@@ -143,7 +143,11 @@
 >El Kaffeine és un reproductor multimèdia. El que el fa diferent dels altres és el seu excel·lent suport de la televisió digital (DVB). El Kaffeine té una interfície fàcil d'utilitzar, de manera que fins i tot els usuaris principiants poden començar immediatament a reproduir les seves pel·lícules: des d'un DVD (incloent-hi els menús del DVD, títols, capítols, etc.), VCD o un fitxer.</para>
 
 <para
->El Kaffeine empra la libVLC com a dorsal de reproducció de vídeo/àudio.</para>
+>El Kaffeine usa la LibVLC com a dorsal de reproducció predeterminat de vídeo/àudio. També hi ha disponible un dorsal experimental basat en FFmpeg; vegeu el selector de <emphasis
+>Dorsal multimèdia</emphasis
+> en el diàleg de configuració del Kaffeine o la variable d'entorn <envar
+>KAFFEINE_BACKEND</envar
+> descrit a continuació.</para>
 
 </refsect1>
 
@@ -272,7 +276,7 @@
 ></term>
 <listitem
 ><para
->pels registres de la libVlc</para
+>pels registres de la LibVLC</para
 ></listitem>
 </varlistentry>
 </variablelist>
@@ -441,6 +445,28 @@
 </listitem>
 </varlistentry>
 
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Variables d'entorn</title>
+
+<variablelist>
+<varlistentry>
+<term
+><envar
+>KAFFEINE_BACKEND</envar
+></term>
+<listitem
+><para
+>Sobreescriu el dorsal multimèdia seleccionat al diàleg de configuració del Kaffeine. Els valors vàlids són <option
+>vlc</option
+> (predeterminat) i <option
+>ffmpeg</option
+> (el dorsal experimental basat en FFmpeg). Aquesta variable té prioritat sobre la configuració emmagatzemada i es llegeix una vegada, a l'inici. </para
+></listitem>
+</varlistentry>
 </variablelist>
 </refsect1>
 

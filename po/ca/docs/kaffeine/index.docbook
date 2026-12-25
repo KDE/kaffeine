@@ -73,9 +73,9 @@
 >&FDLNotice;</legalnotice>
 
 <date
->1 de maig de 2019</date>
+>23 de desembre de 2026</date>
 <releaseinfo
->&kaffeine; 2.0.17</releaseinfo>
+>&kaffeine; 2.2</releaseinfo>
 
 <!-- Abstract about this handbook -->
 
@@ -133,7 +133,8 @@
 > (Digital Video Broadcast -DVB-) connectat. </para>
 <para
 >Una vegada s'inicia el &kaffeine;, es presenta una pantalla amb les funcions principals enmig, i és possible canviar a altres funcions, ja sigui a través de la barra de menús o de la barra lateral esquerra: </para>
-
+<para
+>El &kaffeine; recorda com heu organitzat la seva finestra: les barres d'eines i els plafons laterals es desaran quan el tanqueu i es restauraran quan l'inicieu de nou. </para>
 <screenshot>
 <screeninfo
 >La finestra d'inici</screeninfo>
@@ -154,24 +155,38 @@
 <title
 >Reproduir un fitxer</title>
 <para
->La reproducció d'un fitxer de vídeo o d'àudio és tan simple com fer clic al botó <guibutton
+>Reproduir un fitxer de vídeo o d'àudio és tan senzill com fer clic al botó <guibutton
 >Reprodueix un fitxer</guibutton
->. Se us demanarà que seleccioneu el que voleu veure, i començarà a reproduir-lo. Des que el &kaffeine; utilitza el dorsal de la LibVLC, és compatible amb els mateixos <ulink url="https://www.videolan.org/vlc/features.html"
+>. Se us demanarà que seleccioneu el fitxer a reproduir, i començarà a reproduir-lo. </para>
+<para
+>Des que el dorsal predeterminat del &kaffeine; és la LibVLC, és compatible amb els mateixos <ulink url="https://www.videolan.org/vlc/features.html"
 >formats de fitxer</ulink
 > que el VLC. També és compatible amb l'obertura d'una llista de fitxers per a crear i gestionar les <ulink url="https://wiki.videolan.org/Playlist/"
 >llistes de reproducció</ulink
 >. </para>
+<para
+>El dorsal del FFmpeg nou actualment és experimental i pot tenir alguns buits en comparació amb el dorsal estable de la LibVLC</para>
+<note>
+<title
+>Dorsal FFmpeg experimental</title>
+<para
+>Des de la versió 2.2 del &kaffeine; també hi ha disponible un dorsal experimental de reproducció basat en el <application
+>FFmpeg</application
+>, que es pot seleccionar en el diàleg <guimenu
+>Configura el &kaffeine;...</guimenu
+>. Vegeu el capítol anomenat «El dorsal del FFmpeg (experimental)» per als detalls. </para>
+</note>
 
 <screenshot>
 <screeninfo
->Reproduint un fitxer</screeninfo>
+>Reproducció d'un fitxer</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="kaffeine_play_file.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->Reproduint un fitxer</phrase>
+>Reproducció d'un fitxer</phrase>
 </textobject>
 </mediaobject>
 </screenshot>
@@ -184,7 +199,9 @@
 <para
 >El &kaffeine; admet múltiples llistes de reproducció. Escolliu la que estarà activa amb el selector <guilabel
 >Llista de reproducció</guilabel
-> a la barra lateral esquerra. Hi podeu arrossegar alguns fitxers o carpetes amb facilitat des de l'explorador de fitxers i deixar-los anar a la llista de reproducció per a posar-los a la cua o deixar-los anar a la finestra del reproductor per a crear una llista de reproducció. Per a canviar un nom de la llista de reproducció, editeu-lo i confirmeu amb la tecla <keycap
+> a la barra lateral esquerra. Hi podeu arrossegar alguns fitxers o carpetes amb facilitat des de l'explorador de fitxers i deixar-los anar a la llista de reproducció per a posar-los a la cua o deixar-los anar a la finestra del reproductor per a crear una llista de reproducció. Quan s'afegeix una carpeta, també s'escanegen les seves subcarpetes, de manera que qualsevol fitxer multimèdia que hi hagi dins s'afegeix a la llista de reproducció. En lloc d'arrossegar, també podeu seleccionar un fitxer al navegador de fitxers i prémer <keycap
+>Retorn</keycap
+> per afegir-lo a la llista de reproducció i començar a reproduir-lo. Deixar anar un fitxer amb una extensió de subtítol a la finestra del reproductor el carregarà com a subtítol de la reproducció actual, en lloc de crear una llista de reproducció nova. Per a canviar un nom de llista de reproducció editeu-lo i confirmeu amb <keycap
 >Retorn</keycap
 >. </para>
 <screenshot>
@@ -205,6 +222,187 @@
 >Podeu trobar totes les funcions relacionades amb la reproducció a l'element <guimenu
 >Llista de reproducció</guimenu
 > des de la barra de menús i al menú contextual (fent clic dret sobre la llista de reproducció). </para>
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-ffmpeg-backend">
+<title
+>El dorsal del FFmpeg (experimental)</title>
+
+<para
+>De manera predeterminada, el &kaffeine; utilitza la LibVLC per a descodificar i reproduir vídeo i àudio. Des de la versió 2.2 del &kaffeine; hi ha un dorsal de reproducció alternatiu basat en les <application
+>biblioteques del FFmpeg</application
+>. Aquest dorsal és <emphasis
+>experimental</emphasis
+>: no està habilitat de manera predeterminada i algunes característiques i comportaments encara poden canviar o ser incomplets.</para>
+<para
+>Un dels avantatges del connector FFmpeg és que no utilitza la superposició de la LibVLC, de manera que funciona de la mateixa manera en X11 i Wayland (i en altres dorsals de les Qt6). </para>
+
+<sect1 id="ffmpeg-backend-config">
+<title
+>Configuració del dorsal FFmpeg</title>
+
+<para
+>El dorsal multimèdia està seleccionat en el diàleg <guimenu
+>Configura el &kaffeine;...</guimenu
+>, a la pàgina <guilabel
+>General</guilabel
+>, utilitzant el selector del <guilabel
+>dorsal multimèdia</guilabel
+>. Trieu <guilabel
+>ffmpeg (EXPERIMENTAL)</guilabel
+> per utilitzar el dorsal del FFmpeg en lloc del <guilabel
+>vlc</guilabel
+> predeterminat. </para>
+
+<para
+><emphasis
+>Tingueu en compte que la configuració del dorsal multimèdia nou només s'aplica després de reiniciar el &kaffeine;.</emphasis
+> &kaffeine;. La raó és que la LibVLC requereix una correcció per funcionar amb el Wayland, forçant la plataforma Qt a utilitzar el dorsal <emphasis
+>xcb</emphasis
+>, que força un gestor X11. </para>
+
+<para
+>El dorsal també es pot substituir a l'inici amb la variable d'entorn <envar
+>KAFFEINE_BACKEND</envar
+>, que té prioritat sobre la configuració emmagatzemada, p. ex.: </para>
+
+<programlisting
+>KAFFEINE_BACKEND=ffmpeg kaffeine
+</programlisting>
+
+<para
+>Forçaria el dorsal del FFmpeg.</para>
+
+<para
+>Quan el dorsal del FFmpeg està actiu, el diàleg de configuració exposa una pàgina extra del <guilabel
+>FFmpeg</guilabel
+> amb les opcions següents: </para>
+
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>Acceleració de GPU</guilabel
+></term>
+<listitem
+><para
+>Selecciona el dispositiu de sortida de vídeo utilitzat per a la descodificació de maquinari. De manera predeterminada, s'utilitza <guilabel
+>Automàtica (tots els dispositius de vídeo)</guilabel
+>. Explora automàticament tots els nodes de renderització disponibles, optant per utilitzar el que té la pantalla connectada, si n'hi ha; <guilabel
+>Desactivada</guilabel
+> força la descodificació de programari; <guilabel
+>GPU0, GPU1, ...</guilabel
+> permet seleccionar quina GPU farà la descodificació. Això és interessant en sistemes que tenen diverses GPU. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Temps màxim de visualització dels subtítols</guilabel
+></term>
+<listitem
+><para
+>Una pàgina de subtítols deixa la pantalla després d'aquest temps, fins i tot quan cap pàgina més nova la substitueix. Establiu-lo a <guilabel
+>0</guilabel
+> per a fer que l'últim subtítol duri per sempre (fins que aparegui el següent). </para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="ffmpeg-teletext">
+<title
+>Teletext</title>
+
+<para
+>Quan el flux d'emissió transporta teletext, el dorsal del FFmpeg pot mostrar-lo en lloc del vídeo. El visualitzador és interactiu molt bàsic: els números de pàgina, <acronym
+>FLOF</acronym
+>, <acronym
+>TOP</acronym
+> enllaços de color i subpàgines actualment <emphasis
+>no s'admeten</emphasis
+>. </para>
+
+<para
+>El visualitzador de teletext s'obre de dues maneres:</para>
+
+<itemizedlist>
+<listitem
+><para
+>Premeu la tecla <keycap
+>T</keycap
+> mentre es mostra el vídeo (això només funciona quan el flux actual realment proporciona teletext). </para
+></listitem>
+<listitem
+><para
+>Seleccioneu una pista de subtítols el nom de la qual comenci per «Teletext» des del selector de subtítols; això canviarà la visualització al visualitzador de teletext. </para
+></listitem>
+</itemizedlist>
+
+<para
+>Mentre el visualitzador està obert, la pàgina de teletext es dibuixa en lloc del vídeo i hi ha disponibles els controls següents:</para>
+
+<informaltable>
+<tgroup cols="2">
+<thead>
+<row>
+<entry
+>Entrada</entry>
+<entry
+>Acció</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry
+><keycap
+>Up</keycap
+> arrow</entry>
+<entry
+>Mostra una pàgina antiga de la memòria cau</entry>
+</row>
+<row>
+<entry
+><keycap
+>Down</keycap
+> arrow</entry>
+<entry
+>Mostra una pàgina nova de la memòria cau</entry>
+</row>
+<row>
+<entry
+>Botó esquerre del ratolí</entry>
+<entry
+>Mostra una pàgina nova de la memòria cau</entry>
+</row>
+<row>
+<entry
+>Botó dret del ratolí</entry>
+<entry
+>Mostra una pàgina antiga de la memòria cau</entry>
+</row>
+<row>
+<entry
+><keycap
+>Esc</keycap
+></entry>
+<entry
+>Tanca el visualitzador i torna a la visualització normal del vídeo</entry>
+</row>
+</tbody>
+</tgroup>
+</informaltable>
+
+<para
+>These keys can be reassigned in the <emphasis
+>Teletext</emphasis
+> category of the Configure Keyboard Shortcuts dialog; the entries exist only when the FFmpeg backend is enabled. </para>
+
+<para
+>The viewer walks through the pages that have been received and cached so far; it does not request specific page numbers from the transmitter. Selecting any non-teletext subtitle track, or pressing the teletext close key (<keycap
+>Esc</keycap
+> by default), returns to the regular video display. </para>
 </sect1>
 </chapter>
 
@@ -1709,7 +1907,7 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > Una casella de selecció per a <action
 >reproduir en un bucle el/s fitxer/s</action
-> que es troben a la llista de reproducció. </para
+> que es troben a la llista de reproducció. El mode es recorda entre sessions. </para
 ></listitem>
 </varlistentry>
 
@@ -1730,7 +1928,7 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > Una casella de selecció per a <action
 >reproduir aleatòriament els fitxers</action
-> que es troben a la llista de reproducció fins que s'hagin reproduït tots. </para
+> que es troben a la llista de reproducció fins que s'hagin reproduït tots. El mode es recorda entre sessions. </para
 ></listitem>
 </varlistentry>
 
@@ -1841,6 +2039,14 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > <action
 >Desa la llista de reproducció actual</action
+>. La llista de reproducció s'emmagatzema en el format definit per l'extensió del fitxer (<filename
+>.m3u</filename
+>, <filename
+>.pls</filename
+> o <filename
+>.xspf</filename
+>); quan no es dona cap extensió coneguda, la llista de reproducció es desa com a <filename
+>.xspf</filename
 >. </para
 ></listitem>
 </varlistentry>
@@ -2108,6 +2314,58 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 >El menú Ajuda</ulink
 > en els Fonaments del &kde;. </para>
 </sect1>
+</chapter>
+
+<chapter id="keyboard-shortcuts">
+<title
+>Keyboard Shortcuts</title>
+
+<para
+>The following key combinations work in the &kaffeine; main window, no matter which menu is focused. </para>
+
+<variablelist>
+  <varlistentry>
+    <term>
+      <keycombo action="simul"
+><keycap
+>Ctrl</keycap
+> <keycap
+>M</keycap
+> </keycombo>
+    </term>
+    <listitem>
+      <para
+>Toggles the visibility of the menubar. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>F</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Toggles full screen mode. This key is also listed in the <xref linkend="playback-menu"/>. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>Esc</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Exits full screen mode. The entry is only enabled while full screen mode is active. When the teletext viewer is open and this entry shares its key with <emphasis
+>Close Teletext</emphasis
+>, the first press closes the teletext and a second press exits full screen mode. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
 </chapter>
 
 <chapter id="credits">

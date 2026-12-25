@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-25 01:01+0000\n"
 "PO-Revision-Date: 2024-04-23 19:30\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -207,8 +207,8 @@ msgctxt "@title:window"
 msgid "dmesg"
 msgstr "dmesg"
 
-#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:375
-#: dvb/dvbepgdialog.cpp:489 dvb/dvbrecordingdialog.cpp:256
+#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
+#: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
 #: dvb/dvbscandialog.cpp:235
 #, kde-format
 msgctxt "@title:column tv show"
@@ -228,8 +228,7 @@ msgid "Edit"
 msgstr "编辑"
 
 #: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:739
-#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:424
-#: playlist/playlisttab.cpp:444
+#: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
@@ -1455,52 +1454,52 @@ msgstr "国家 %1：评级：%2%3\n"
 msgid "Country %1: rating: %2 years.\n"
 msgstr "国家 %1：评级：%2 年。\n"
 
-#: dvb/dvbepgdialog.cpp:46
+#: dvb/dvbepgdialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Program Guide"
 msgstr "节目导航"
 
-#: dvb/dvbepgdialog.cpp:73
+#: dvb/dvbepgdialog.cpp:77
 #, kde-format
 msgid "EPG language:"
 msgstr "选择EPG的语言:"
 
-#: dvb/dvbepgdialog.cpp:105 dvb/dvbepgdialog.cpp:206
+#: dvb/dvbepgdialog.cpp:109 dvb/dvbepgdialog.cpp:230
 #, kde-format
 msgid "Any language"
 msgstr "任意语言"
 
-#: dvb/dvbepgdialog.cpp:112
+#: dvb/dvbepgdialog.cpp:116
 #, kde-format
 msgid "Show channels with empty EPG data"
 msgstr "显示带EPG数据为空的频道"
 
-#: dvb/dvbepgdialog.cpp:119
+#: dvb/dvbepgdialog.cpp:123
 #, kde-format
 msgctxt "@action:inmenu tv show"
 msgid "Record Show"
 msgstr "录制节目"
 
-#: dvb/dvbepgdialog.cpp:127
+#: dvb/dvbepgdialog.cpp:131
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Search:"
 msgstr "搜索："
 
-#: dvb/dvbepgdialog.cpp:483 dvb/dvbrecordingdialog.cpp:258
+#: dvb/dvbepgdialog.cpp:507 dvb/dvbrecordingdialog.cpp:258
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Start"
 msgstr "开始"
 
-#: dvb/dvbepgdialog.cpp:485
+#: dvb/dvbepgdialog.cpp:509
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Duration"
 msgstr "持续时间"
 
-#: dvb/dvbepgdialog.cpp:487
+#: dvb/dvbepgdialog.cpp:511
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Title"
@@ -1639,12 +1638,12 @@ msgstr "提供者"
 msgid "SNR"
 msgstr "SNR"
 
-#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:91
+#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:92
 #, kde-format
 msgid "Channels"
 msgstr "频道"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:428
+#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:429
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
@@ -1743,45 +1742,45 @@ msgstr "当前应答器"
 msgid "Stop Scan"
 msgstr "停止扫描"
 
-#: dvb/dvbtab.cpp:96
+#: dvb/dvbtab.cpp:97
 #, kde-format
 msgid "Program Guide"
 msgstr "节目导航"
 
-#: dvb/dvbtab.cpp:101
+#: dvb/dvbtab.cpp:102
 #, kde-format
 msgid "OSD"
 msgstr "OSD"
 
-#: dvb/dvbtab.cpp:107
+#: dvb/dvbtab.cpp:108
 #, kde-format
 msgctxt "dialog"
 msgid "Recording Schedule"
 msgstr "录制时间表"
 
-#: dvb/dvbtab.cpp:114
+#: dvb/dvbtab.cpp:115
 #, kde-format
 msgid "Instant Record"
 msgstr "即时录制"
 
-#: dvb/dvbtab.cpp:122
+#: dvb/dvbtab.cpp:123
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure Television..."
 msgstr "配置电视..."
 
-#: dvb/dvbtab.cpp:142
+#: dvb/dvbtab.cpp:143
 #, kde-format
 msgid "Search:"
 msgstr "搜索："
 
-#: dvb/dvbtab.cpp:373
+#: dvb/dvbtab.cpp:374
 #, kde-format
 msgctxt "osd"
 msgid "Channel: %1_"
 msgstr "频道：%1_"
 
-#: dvb/dvbtab.cpp:386
+#: dvb/dvbtab.cpp:387
 #, kde-format
 msgctxt "message box"
 msgid ""
@@ -1791,7 +1790,7 @@ msgstr ""
 "Kaffeine 正在录制节目。\n"
 "您确实想要关闭应用程序吗？"
 
-#: dvb/dvbtab.cpp:401
+#: dvb/dvbtab.cpp:402
 #, kde-format
 msgctxt "message box"
 msgid ""
@@ -1801,13 +1800,13 @@ msgstr ""
 "Kaffeine 已安排了录制任务。\n"
 "您确实想要关闭应用程序吗？"
 
-#: dvb/dvbtab.cpp:470
+#: dvb/dvbtab.cpp:471
 #, kde-format
 msgctxt "osd"
 msgid "Instant Record Started"
 msgstr "即时录制已启动"
 
-#: dvb/dvbtab.cpp:476 dvb/dvbtab.cpp:487
+#: dvb/dvbtab.cpp:477 dvb/dvbtab.cpp:488
 #, kde-format
 msgctxt "osd"
 msgid "Instant Record Stopped"
@@ -1925,7 +1924,7 @@ msgstr "原始语言：%1"
 msgid "Country: %1"
 msgstr "国家：%1"
 
-#: main.cpp:138 mainwindow.cpp:347 mainwindow.cpp:379
+#: main.cpp:138 mainwindow.cpp:357 mainwindow.cpp:389
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
@@ -1962,161 +1961,166 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "shuizhuyuanluo@126.com"
 
-#: mainwindow.cpp:113
+#: mainwindow.cpp:114
 #, kde-format
 msgid "&1 Play File"
 msgstr "播放文件(&1)"
 
-#: mainwindow.cpp:115
+#: mainwindow.cpp:116
 #, kde-format
 msgid "Open dialog to play a file"
 msgstr "打开对话框以播放文件"
 
-#: mainwindow.cpp:119
+#: mainwindow.cpp:120
 #, kde-format
 msgid "&2 Play Audio CD"
 msgstr "播放音频 CD(&2)"
 
-#: mainwindow.cpp:121
+#: mainwindow.cpp:122
 #, kde-format
 msgid ""
 "Start playing an audio CD. It assumes that the CD is already there at the CD "
 "drive"
 msgstr "开始播放音频 CD。它假定 CD 光盘已经放入 CD 驱动器中"
 
-#: mainwindow.cpp:125
+#: mainwindow.cpp:126
 #, kde-format
 msgid "&3 Play Video CD"
 msgstr "播放视频 CD(&3)"
 
-#: mainwindow.cpp:127
+#: mainwindow.cpp:128
 #, kde-format
 msgid ""
 "Start playing a Video CD. It assumes that the CD is already there at the CD "
 "drive"
 msgstr "开始播放视频 CD。它假定 CD 光盘已经放入 CD 驱动器中"
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:132
 #, kde-format
 msgid "&4 Play DVD"
 msgstr "播放 DVD(&4)"
 
-#: mainwindow.cpp:133
+#: mainwindow.cpp:134
 #, kde-format
 msgid ""
 "Start playing a DVD. It assumes that the DVD is already there at the DVD "
 "drive"
 msgstr "开始播放 DVD。它假定 DVD 光盘已经放入 DVD 驱动器中"
 
-#: mainwindow.cpp:138
+#: mainwindow.cpp:139
 #, kde-format
 msgid "&5 Digital TV"
 msgstr "数字电视(&5)"
 
-#: mainwindow.cpp:207
+#: mainwindow.cpp:208
 #, kde-format
 msgid "&File"
 msgstr "文件(&F)"
 
-#: mainwindow.cpp:214
+#: mainwindow.cpp:215
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open URL..."
 msgstr "打开 URL..."
 
-#: mainwindow.cpp:225 mainwindow.cpp:488
+#: mainwindow.cpp:226 mainwindow.cpp:501
 #, kde-format
 msgid "Play Audio CD"
 msgstr "播放音频 CD"
 
-#: mainwindow.cpp:229 mainwindow.cpp:489
+#: mainwindow.cpp:230 mainwindow.cpp:502
 #, kde-format
 msgid "Play Video CD"
 msgstr "播放视频 CD"
 
-#: mainwindow.cpp:233 mainwindow.cpp:490
+#: mainwindow.cpp:234 mainwindow.cpp:503
 #, kde-format
 msgid "Play DVD"
 msgstr "播放 DVD"
 
-#: mainwindow.cpp:237
+#: mainwindow.cpp:238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Play DVD Folder"
 msgstr "播放 DVD 文件夹"
 
-#: mainwindow.cpp:247
+#: mainwindow.cpp:248
 #, kde-format
 msgid "&Playback"
 msgstr "播放(&P)"
 
-#: mainwindow.cpp:250
+#: mainwindow.cpp:251
 #, kde-format
 msgctxt "menu bar"
 msgid "Play&list"
 msgstr "播放列表(&L)"
 
-#: mainwindow.cpp:254
+#: mainwindow.cpp:255
 #, kde-format
 msgid "&Television"
 msgstr "电视(&T)"
 
-#: mainwindow.cpp:258
+#: mainwindow.cpp:259
 #, kde-format
 msgid "&Settings"
 msgstr "设置(&S)"
 
-#: mainwindow.cpp:280
+#: mainwindow.cpp:269
+#, kde-format
+msgid "Toggle Menu Bar"
+msgstr ""
+
+#: mainwindow.cpp:290
 #, kde-format
 msgid "Start"
 msgstr "开始"
 
-#: mainwindow.cpp:281
+#: mainwindow.cpp:291
 #, kde-format
 msgid "Playback"
 msgstr "播放"
 
-#: mainwindow.cpp:282
+#: mainwindow.cpp:292
 #, kde-format
 msgid "Playlist"
 msgstr "播放列表"
 
-#: mainwindow.cpp:284
+#: mainwindow.cpp:294
 #, kde-format
 msgid "Television"
 msgstr "电视"
 
-#: mainwindow.cpp:349
+#: mainwindow.cpp:359
 #, kde-format
 msgid "Play &File"
 msgstr "播放文件(&F)"
 
-#: mainwindow.cpp:353
+#: mainwindow.cpp:363
 #, kde-format
 msgid "Play &Audio CD"
 msgstr "播放音频 CD(&A)"
 
-#: mainwindow.cpp:357
+#: mainwindow.cpp:367
 #, kde-format
 msgid "Play &Video CD"
 msgstr "播放 &VCD"
 
-#: mainwindow.cpp:361
+#: mainwindow.cpp:371
 #, kde-format
 msgid "Play &DVD"
 msgstr "播放 &DVD"
 
-#: mainwindow.cpp:366
+#: mainwindow.cpp:376
 #, kde-format
 msgid "&Watch Digital TV"
 msgstr "观看数字电视(&W)"
 
-#: mainwindow.cpp:370
+#: mainwindow.cpp:380
 #, kde-format
 msgid "&Quit"
 msgstr "退出(&Q)"
 
-#: mainwindow.cpp:483
+#: mainwindow.cpp:496
 #, kde-format
 msgid ""
 "Enable all debug messages. Please notice that Kaffeine also allows enabling "
@@ -2129,426 +2133,454 @@ msgstr ""
 "QT_LOGGING_RULES=kaffeine.category.debug=true\n"
 "其中的“category”可以是：\n"
 
-#: mainwindow.cpp:484
+#: mainwindow.cpp:497
 #, kde-format
 msgid "The files/URLs opened by the application will be deleted after use"
 msgstr "由此程序打开的文件/URL 将会在使用后删除"
 
-#: mainwindow.cpp:485
+#: mainwindow.cpp:498
 #, kde-format
 msgid "Start in full screen mode"
 msgstr "以全屏模式启动"
 
-#: mainwindow.cpp:486
+#: mainwindow.cpp:499
 #, kde-format
 msgid "Start in minimal mode"
 msgstr "以最小化模式启动"
 
-#: mainwindow.cpp:487
+#: mainwindow.cpp:500
 #, kde-format
 msgid "Start with always on top"
 msgstr "以始终前置窗口模式启动"
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:507
 #, kde-format
 msgctxt "command line option"
 msgid "Dump dvb data (debug option)"
 msgstr "输出 dvb 数据(调试选项)"
 
-#: mainwindow.cpp:495
+#: mainwindow.cpp:508
 #, kde-format
 msgctxt "command line option"
 msgid "Play TV channel"
 msgstr "播放电视频道"
 
-#: mainwindow.cpp:496
+#: mainwindow.cpp:509
 #, kde-format
 msgctxt "command line option"
 msgid "(deprecated option)"
 msgstr "(不建议使用的选项)"
 
-#: mainwindow.cpp:497
+#: mainwindow.cpp:510
 #, kde-format
 msgctxt "command line option"
 msgid "Play last tuned TV channel"
 msgstr "播放上次调谐的电视频道"
 
-#: mainwindow.cpp:499
+#: mainwindow.cpp:512
 #, kde-format
 msgid "Files or URLs to play"
 msgstr "要播放的文件或 URL"
 
-#: mainwindow.cpp:721
+#: mainwindow.cpp:734
 #, kde-format
 msgctxt "@title:window"
 msgid "Open files"
 msgstr "打开文件"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:747
 #, kde-format
 msgctxt "@title:window"
 msgid "Open URL"
 msgstr "打开 URL"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:747
 #, kde-format
 msgid "Enter a URL:"
 msgstr "输入 URL："
 
-#: mediawidget.cpp:102
+#: mediawidget.cpp:125
 #, kde-format
 msgid "Previous"
 msgstr "上一首"
 
-#: mediawidget.cpp:110
+#: mediawidget.cpp:133
 #, kde-format
 msgid "Play"
 msgstr "播放"
 
-#: mediawidget.cpp:111
+#: mediawidget.cpp:134
 #, kde-format
 msgid "Pause"
 msgstr "暂停"
 
-#: mediawidget.cpp:120
+#: mediawidget.cpp:143
 #, kde-format
 msgid "Stop"
 msgstr "停止"
 
-#: mediawidget.cpp:128
+#: mediawidget.cpp:151
 #, kde-format
 msgid "Next"
 msgstr "下一首"
 
-#: mediawidget.cpp:137 mediawidget.cpp:681
+#: mediawidget.cpp:160 mediawidget.cpp:765
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Full Screen Mode"
 msgstr "全屏模式"
 
-#: mediawidget.cpp:144 mediawidget.cpp:696
+#: mediawidget.cpp:167 mediawidget.cpp:780
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Minimal Mode"
 msgstr "迷你模式"
 
-#: mediawidget.cpp:157
+#: mediawidget.cpp:174 mediawidget.cpp:771
+#, kde-format
+msgctxt "'Playback' menu"
+msgid "Exit Full Screen Mode"
+msgstr "退出全屏模式"
+
+#: mediawidget.cpp:187
+#, fuzzy, kde-format
+#| msgid "Teletext PID:"
+msgid "Open Teletext"
+msgstr "电视电报 PID："
+
+#: mediawidget.cpp:193
+#, kde-format
+msgid "Close Teletext"
+msgstr ""
+
+#: mediawidget.cpp:220
+#, kde-format
+msgid "Teletext Previous Page"
+msgstr ""
+
+#: mediawidget.cpp:226
+#, fuzzy, kde-format
+#| msgid "Teletext PID:"
+msgid "Teletext Next Page"
+msgstr "电视电报 PID："
+
+#: mediawidget.cpp:240
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Subtitle"
 msgstr "子标题"
 
-#: mediawidget.cpp:161
+#: mediawidget.cpp:244
 #, kde-format
 msgctxt "subtitle selection entry"
 msgid "off"
 msgstr "关闭"
 
-#: mediawidget.cpp:169
+#: mediawidget.cpp:252
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Add subtitle file"
 msgstr "添加字幕文件"
 
-#: mediawidget.cpp:176
+#: mediawidget.cpp:260
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio"
 msgstr "音频"
 
-#: mediawidget.cpp:179
+#: mediawidget.cpp:263
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Audio Device"
 msgstr "音频设备"
 
-#: mediawidget.cpp:181
+#: mediawidget.cpp:265
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio Device"
 msgstr "音频设备"
 
-#: mediawidget.cpp:188
+#: mediawidget.cpp:272
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Increase Volume"
 msgstr "增大音量"
 
-#: mediawidget.cpp:195
+#: mediawidget.cpp:279
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Decrease Volume"
 msgstr "减小音量"
 
-#: mediawidget.cpp:201
+#: mediawidget.cpp:285
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Mute Volume"
 msgstr "静音"
 
-#: mediawidget.cpp:211
+#: mediawidget.cpp:295
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Video"
 msgstr "视频"
 
-#: mediawidget.cpp:215
+#: mediawidget.cpp:299
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Deinterlace"
 msgstr "反交错"
 
-#: mediawidget.cpp:223
+#: mediawidget.cpp:307
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "disabled"
 msgstr "已禁用"
 
-#: mediawidget.cpp:230
+#: mediawidget.cpp:314
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "discard"
 msgstr "忽略"
 
-#: mediawidget.cpp:236
+#: mediawidget.cpp:320
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "bob"
 msgstr "李四"
 
-#: mediawidget.cpp:242
+#: mediawidget.cpp:326
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "linear"
 msgstr "线性"
 
-#: mediawidget.cpp:248
+#: mediawidget.cpp:332
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif"
 msgstr "yadif"
 
-#: mediawidget.cpp:255
+#: mediawidget.cpp:339
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif2x"
 msgstr "yadif2x"
 
-#: mediawidget.cpp:261
+#: mediawidget.cpp:345
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "phosphor"
 msgstr "phosphor"
 
-#: mediawidget.cpp:267
+#: mediawidget.cpp:351
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "x"
 msgstr "x"
 
-#: mediawidget.cpp:273
+#: mediawidget.cpp:357
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "mean"
 msgstr "均值"
 
-#: mediawidget.cpp:279
+#: mediawidget.cpp:363
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "blend"
 msgstr "合并"
 
-#: mediawidget.cpp:285
+#: mediawidget.cpp:369
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "Inverse telecine"
 msgstr "反胶卷过带"
 
-#: mediawidget.cpp:305
+#: mediawidget.cpp:389
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Aspect Ratio"
 msgstr "纵横比"
 
-#: mediawidget.cpp:312
+#: mediawidget.cpp:396
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "Automatic"
 msgstr "自动"
 
-#: mediawidget.cpp:318
+#: mediawidget.cpp:402
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "1:1"
 msgstr "1:1"
 
-#: mediawidget.cpp:324
+#: mediawidget.cpp:408
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "4:3"
 msgstr "4:3"
 
-#: mediawidget.cpp:330
+#: mediawidget.cpp:414
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "5:4"
 msgstr "5:4"
 
-#: mediawidget.cpp:336
+#: mediawidget.cpp:420
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:9"
 msgstr "16:9"
 
-#: mediawidget.cpp:342
+#: mediawidget.cpp:426
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:10"
 msgstr "16:10"
 
-#: mediawidget.cpp:348
+#: mediawidget.cpp:432
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.21:1"
 msgstr "2.21:1"
 
-#: mediawidget.cpp:354
+#: mediawidget.cpp:438
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.35:1"
 msgstr "2.35:1"
 
-#: mediawidget.cpp:360
+#: mediawidget.cpp:444
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.39:1"
 msgstr "2.39:1"
 
-#: mediawidget.cpp:365
+#: mediawidget.cpp:449
 #, kde-format
 msgid "Video size"
 msgstr "视频大小"
 
-#: mediawidget.cpp:373
+#: mediawidget.cpp:457
 #, kde-format
 msgctxt "Video size"
-msgid "Automatic"
-msgstr "自动"
+msgid "None"
+msgstr ""
 
-#: mediawidget.cpp:379
+#: mediawidget.cpp:463
 #, kde-format
 msgctxt "Video size"
 msgid "25%"
 msgstr "25%"
 
-#: mediawidget.cpp:385
+#: mediawidget.cpp:469
 #, kde-format
 msgctxt "Video size"
 msgid "50%"
 msgstr "50%"
 
-#: mediawidget.cpp:392
+#: mediawidget.cpp:476
 #, kde-format
 msgctxt "Video size"
 msgid "75%"
 msgstr "75%"
 
-#: mediawidget.cpp:398
+#: mediawidget.cpp:482
 #, kde-format
 msgctxt "Video size"
 msgid "Original Size"
 msgstr "原始大小"
 
-#: mediawidget.cpp:404
+#: mediawidget.cpp:488
 #, kde-format
 msgctxt "Video size"
 msgid "150%"
 msgstr "150%"
 
-#: mediawidget.cpp:410
+#: mediawidget.cpp:494
 #, kde-format
 msgctxt "Video size"
 msgid "200%"
 msgstr "200%"
 
-#: mediawidget.cpp:416
+#: mediawidget.cpp:500
 #, kde-format
 msgctxt "Video size"
 msgid "250%"
 msgstr "250%"
 
-#: mediawidget.cpp:422
+#: mediawidget.cpp:506
 #, kde-format
 msgctxt "Video size"
 msgid "300%"
 msgstr "300%"
 
-#: mediawidget.cpp:445
+#: mediawidget.cpp:529
 #, kde-format
 msgid "Volume Slider"
 msgstr "音量滑块"
 
-#: mediawidget.cpp:460
+#: mediawidget.cpp:544
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Jump to Position..."
 msgstr "跳转到位置..."
 
-#: mediawidget.cpp:465
+#: mediawidget.cpp:549
 #, kde-format
 msgctxt "playback menu"
 msgid "Skip"
 msgstr "跳过"
 
-#: mediawidget.cpp:479 mediawidget.cpp:488 mediawidget.cpp:1238
-#: mediawidget.cpp:1248
+#: mediawidget.cpp:563 mediawidget.cpp:572 mediawidget.cpp:1329
+#: mediawidget.cpp:1339
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Backward"
 msgstr "向后跳过 %1 秒"
 
-#: mediawidget.cpp:497 mediawidget.cpp:506 mediawidget.cpp:1241
-#: mediawidget.cpp:1251
+#: mediawidget.cpp:581 mediawidget.cpp:590 mediawidget.cpp:1332
+#: mediawidget.cpp:1342
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Forward"
 msgstr "向前跳过 %1 秒"
 
-#: mediawidget.cpp:512 mediawidget.cpp:515
+#: mediawidget.cpp:596 mediawidget.cpp:599
 #, kde-format
 msgid "Seek Slider"
 msgstr "定位滑块"
 
-#: mediawidget.cpp:526
+#: mediawidget.cpp:610
 #, kde-format
 msgctxt "dvd navigation"
 msgid "DVD Menu"
 msgstr "DVD 菜单"
 
-#: mediawidget.cpp:530
+#: mediawidget.cpp:614
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Title"
 msgstr "标题"
 
-#: mediawidget.cpp:536
+#: mediawidget.cpp:620
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Chapter"
 msgstr "章节"
 
-#: mediawidget.cpp:542
+#: mediawidget.cpp:626
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Angle"
 msgstr "角度"
 
-#: mediawidget.cpp:549
+#: mediawidget.cpp:633
 #, kde-format
 msgid "Switch between elapsed and remaining time display"
 msgstr "切换已用时间和剩余时间的显示"
 
-#: mediawidget.cpp:578
+#: mediawidget.cpp:662
 #, kde-format
 msgid ""
 "Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
@@ -2574,25 +2606,19 @@ msgstr ""
 "swf *.ts *.tta *.ult *.uni *.vdr *.vlc *.vob *.voc *.wav *.wax *.webm *.wma "
 "*.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *.iso);;所有文件 (*)"
 
-#: mediawidget.cpp:687
-#, kde-format
-msgctxt "'Playback' menu"
-msgid "Exit Full Screen Mode"
-msgstr "退出全屏模式"
-
-#: mediawidget.cpp:700
+#: mediawidget.cpp:784
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Minimal Mode"
 msgstr "退出迷你模式"
 
-#: mediawidget.cpp:733
+#: mediawidget.cpp:817
 #, kde-format
 msgctxt "@title:window"
 msgid "Open subtitle"
 msgstr "打开字幕"
 
-#: mediawidget.cpp:734
+#: mediawidget.cpp:818
 #, kde-format
 msgid ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
@@ -2601,55 +2627,55 @@ msgstr ""
 "字幕 (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt *.smi "
 "*.txt *.smil *.stl *.usf *.dks *.pjs *.mpl2 *.mks *.vtt *.ttml *.dfxp"
 
-#: mediawidget.cpp:876 mediawidget.cpp:975
+#: mediawidget.cpp:960 mediawidget.cpp:1059
 #, kde-format
 msgctxt "osd"
 msgid "Volume: %1%"
 msgstr "音量：%1%"
 
-#: mediawidget.cpp:905
+#: mediawidget.cpp:989
 #, kde-format
 msgctxt "osd"
 msgid "Stopped"
 msgstr "已停止"
 
-#: mediawidget.cpp:965
+#: mediawidget.cpp:1049
 #, kde-format
 msgctxt "osd"
 msgid "Mute On"
 msgstr "静音"
 
-#: mediawidget.cpp:968
+#: mediawidget.cpp:1052
 #, kde-format
 msgctxt "osd"
 msgid "Mute Off"
 msgstr "未静音"
 
-#: mediawidget.cpp:1064
+#: mediawidget.cpp:1155
 #, kde-format
 msgctxt "osd message"
 msgid "Deinterlace %1"
 msgstr "反交错 %1"
 
-#: mediawidget.cpp:1515
+#: mediawidget.cpp:1606
 #, kde-format
 msgctxt "osd"
 msgid "Playing"
 msgstr "播放中"
 
-#: mediawidget.cpp:1520
+#: mediawidget.cpp:1611
 #, kde-format
 msgctxt "osd"
 msgid "Paused"
 msgstr "已暂停"
 
-#: mediawidget.cpp:1698
+#: mediawidget.cpp:1789
 #, kde-format
 msgctxt "@title:window"
 msgid "Jump to Position"
 msgstr "跳转到位置"
 
-#: mediawidget.cpp:1703
+#: mediawidget.cpp:1794
 #, kde-format
 msgid "Enter a position:"
 msgstr "输入位置："
@@ -2684,54 +2710,70 @@ msgctxt "playlist track"
 msgid "Length"
 msgstr "长度"
 
-#: playlist/playlisttab.cpp:378
+#: playlist/playlisttab.cpp:379
 #, kde-format
 msgctxt "playlist browser"
 msgid "Temporary Playlist"
 msgstr "临时播放列表"
 
-#: playlist/playlisttab.cpp:402
+#: playlist/playlisttab.cpp:403
 #, kde-format
 msgctxt "playlist menu"
 msgid "Repeat"
 msgstr "重复"
 
-#: playlist/playlisttab.cpp:407
+#: playlist/playlisttab.cpp:408
 #, kde-format
 msgctxt "playlist menu"
 msgid "Random"
 msgstr "随机"
 
-#: playlist/playlisttab.cpp:420
+#: playlist/playlisttab.cpp:421
 #, kde-format
 msgid "Add Subtitle"
 msgstr "添加字幕"
 
-#: playlist/playlisttab.cpp:434
+#: playlist/playlisttab.cpp:425
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Remove"
+msgctxt "@action"
+msgid "Remove Track"
+msgstr "删除"
+
+#: playlist/playlisttab.cpp:435
 #, kde-format
 msgctxt "@action:inmenu playlist"
 msgid "New"
 msgstr "新"
 
-#: playlist/playlisttab.cpp:439
+#: playlist/playlisttab.cpp:440
 #, kde-format
 msgctxt "rename an entry in a list"
 msgid "Rename"
 msgstr "重命名"
 
-#: playlist/playlisttab.cpp:702
+#: playlist/playlisttab.cpp:445
+#, fuzzy, kde-format
+#| msgctxt "playlist browser"
+#| msgid "Temporary Playlist"
+msgctxt "@action"
+msgid "Remove Playlist"
+msgstr "临时播放列表"
+
+#: playlist/playlisttab.cpp:703
 #, kde-format
 msgctxt "playlist browser"
 msgid "Unnamed Playlist"
 msgstr "未命名播放列表"
 
-#: playlist/playlisttab.cpp:916
+#: playlist/playlisttab.cpp:917
 #, kde-format
 msgctxt "file filter"
 msgid "Subtitle Files"
 msgstr "字幕文件"
 
-#: playlist/playlisttab.cpp:933
+#: playlist/playlisttab.cpp:934
 #, kde-format
 msgctxt "file filter"
 msgid ""
@@ -2754,6 +2796,10 @@ msgstr "请安装 Qt SQLite 插件。"
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "无法打开 SQLite 数据库。"
+
+#~ msgctxt "Video size"
+#~ msgid "Automatic"
+#~ msgstr "自动"
 
 #~ msgid "Cannot start mplayer process."
 #~ msgstr "无法启动 mplayer 进程。"

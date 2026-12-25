@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-25 01:01+0000\n"
 "PO-Revision-Date: 2021-06-12 14:25+0100\n"
 "Last-Translator: Steve Allewell <steve.allewell@gmail.com>\n"
 "Language-Team: British English <kde-l10n-en_gb@kde.org>\n"
@@ -209,8 +209,8 @@ msgctxt "@title:window"
 msgid "dmesg"
 msgstr "dmesg"
 
-#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:375
-#: dvb/dvbepgdialog.cpp:489 dvb/dvbrecordingdialog.cpp:256
+#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
+#: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
 #: dvb/dvbscandialog.cpp:235
 #, kde-format
 msgctxt "@title:column tv show"
@@ -230,8 +230,7 @@ msgid "Edit"
 msgstr "Edit"
 
 #: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:739
-#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:424
-#: playlist/playlisttab.cpp:444
+#: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
@@ -1459,52 +1458,52 @@ msgstr "Country %1: rating: %2%3\n"
 msgid "Country %1: rating: %2 years.\n"
 msgstr "Country %1: rating: %2 years.\n"
 
-#: dvb/dvbepgdialog.cpp:46
+#: dvb/dvbepgdialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Program Guide"
 msgstr "Programme Guide"
 
-#: dvb/dvbepgdialog.cpp:73
+#: dvb/dvbepgdialog.cpp:77
 #, kde-format
 msgid "EPG language:"
 msgstr "EPG language:"
 
-#: dvb/dvbepgdialog.cpp:105 dvb/dvbepgdialog.cpp:206
+#: dvb/dvbepgdialog.cpp:109 dvb/dvbepgdialog.cpp:230
 #, kde-format
 msgid "Any language"
 msgstr "Any language"
 
-#: dvb/dvbepgdialog.cpp:112
+#: dvb/dvbepgdialog.cpp:116
 #, kde-format
 msgid "Show channels with empty EPG data"
 msgstr "Show channels with empty EPG data"
 
-#: dvb/dvbepgdialog.cpp:119
+#: dvb/dvbepgdialog.cpp:123
 #, kde-format
 msgctxt "@action:inmenu tv show"
 msgid "Record Show"
 msgstr "Record Show"
 
-#: dvb/dvbepgdialog.cpp:127
+#: dvb/dvbepgdialog.cpp:131
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Search:"
 msgstr "Search:"
 
-#: dvb/dvbepgdialog.cpp:483 dvb/dvbrecordingdialog.cpp:258
+#: dvb/dvbepgdialog.cpp:507 dvb/dvbrecordingdialog.cpp:258
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Start"
 msgstr "Start"
 
-#: dvb/dvbepgdialog.cpp:485
+#: dvb/dvbepgdialog.cpp:509
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Duration"
 msgstr "Duration"
 
-#: dvb/dvbepgdialog.cpp:487
+#: dvb/dvbepgdialog.cpp:511
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Title"
@@ -1645,12 +1644,12 @@ msgstr "Provider"
 msgid "SNR"
 msgstr "SNR"
 
-#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:91
+#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:92
 #, kde-format
 msgid "Channels"
 msgstr "Channels"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:428
+#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:429
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
@@ -1751,45 +1750,45 @@ msgstr "Current Transponder"
 msgid "Stop Scan"
 msgstr "Stop Scan"
 
-#: dvb/dvbtab.cpp:96
+#: dvb/dvbtab.cpp:97
 #, kde-format
 msgid "Program Guide"
 msgstr "Programme Guide"
 
-#: dvb/dvbtab.cpp:101
+#: dvb/dvbtab.cpp:102
 #, kde-format
 msgid "OSD"
 msgstr "OSD"
 
-#: dvb/dvbtab.cpp:107
+#: dvb/dvbtab.cpp:108
 #, kde-format
 msgctxt "dialog"
 msgid "Recording Schedule"
 msgstr "Recording Schedule"
 
-#: dvb/dvbtab.cpp:114
+#: dvb/dvbtab.cpp:115
 #, kde-format
 msgid "Instant Record"
 msgstr "Instant Record"
 
-#: dvb/dvbtab.cpp:122
+#: dvb/dvbtab.cpp:123
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure Television..."
 msgstr "Configure Television..."
 
-#: dvb/dvbtab.cpp:142
+#: dvb/dvbtab.cpp:143
 #, kde-format
 msgid "Search:"
 msgstr "Search:"
 
-#: dvb/dvbtab.cpp:373
+#: dvb/dvbtab.cpp:374
 #, kde-format
 msgctxt "osd"
 msgid "Channel: %1_"
 msgstr "Channel: %1_"
 
-#: dvb/dvbtab.cpp:386
+#: dvb/dvbtab.cpp:387
 #, kde-format
 msgctxt "message box"
 msgid ""
@@ -1799,7 +1798,7 @@ msgstr ""
 "Kaffeine is currently recording programmes.\n"
 "Do you really want to close the application?"
 
-#: dvb/dvbtab.cpp:401
+#: dvb/dvbtab.cpp:402
 #, kde-format
 msgctxt "message box"
 msgid ""
@@ -1809,13 +1808,13 @@ msgstr ""
 "Kaffeine has scheduled recordings.\n"
 "Do you really want to close the application?"
 
-#: dvb/dvbtab.cpp:470
+#: dvb/dvbtab.cpp:471
 #, kde-format
 msgctxt "osd"
 msgid "Instant Record Started"
 msgstr "Instant Record Started"
 
-#: dvb/dvbtab.cpp:476 dvb/dvbtab.cpp:487
+#: dvb/dvbtab.cpp:477 dvb/dvbtab.cpp:488
 #, kde-format
 msgctxt "osd"
 msgid "Instant Record Stopped"
@@ -1933,7 +1932,7 @@ msgstr "Original language: %1"
 msgid "Country: %1"
 msgstr "Country: %1"
 
-#: main.cpp:138 mainwindow.cpp:347 mainwindow.cpp:379
+#: main.cpp:138 mainwindow.cpp:357 mainwindow.cpp:389
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
@@ -1970,22 +1969,22 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "andrew_coles@yahoo.co.uk, steve.allewell@gmail.com"
 
-#: mainwindow.cpp:113
+#: mainwindow.cpp:114
 #, kde-format
 msgid "&1 Play File"
 msgstr "&1 Play File"
 
-#: mainwindow.cpp:115
+#: mainwindow.cpp:116
 #, kde-format
 msgid "Open dialog to play a file"
 msgstr "Open dialogue to play a file"
 
-#: mainwindow.cpp:119
+#: mainwindow.cpp:120
 #, kde-format
 msgid "&2 Play Audio CD"
 msgstr "&2 Play Audio CD"
 
-#: mainwindow.cpp:121
+#: mainwindow.cpp:122
 #, kde-format
 msgid ""
 "Start playing an audio CD. It assumes that the CD is already there at the CD "
@@ -1994,12 +1993,12 @@ msgstr ""
 "Start playing an audio CD. It assumes that the CD is already there at the CD "
 "drive"
 
-#: mainwindow.cpp:125
+#: mainwindow.cpp:126
 #, kde-format
 msgid "&3 Play Video CD"
 msgstr "&3 Play Video CD"
 
-#: mainwindow.cpp:127
+#: mainwindow.cpp:128
 #, kde-format
 msgid ""
 "Start playing a Video CD. It assumes that the CD is already there at the CD "
@@ -2008,12 +2007,12 @@ msgstr ""
 "Start playing a Video CD. It assumes that the CD is already there at the CD "
 "drive"
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:132
 #, kde-format
 msgid "&4 Play DVD"
 msgstr "&4 Play DVD"
 
-#: mainwindow.cpp:133
+#: mainwindow.cpp:134
 #, kde-format
 msgid ""
 "Start playing a DVD. It assumes that the DVD is already there at the DVD "
@@ -2022,115 +2021,122 @@ msgstr ""
 "Start playing a DVD. It assumes that the DVD is already there at the DVD "
 "drive"
 
-#: mainwindow.cpp:138
+#: mainwindow.cpp:139
 #, kde-format
 msgid "&5 Digital TV"
 msgstr "&5 Digital TV"
 
-#: mainwindow.cpp:207
+#: mainwindow.cpp:208
 #, kde-format
 msgid "&File"
 msgstr "&File"
 
-#: mainwindow.cpp:214
+#: mainwindow.cpp:215
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open URL..."
 msgstr "Open URL..."
 
-#: mainwindow.cpp:225 mainwindow.cpp:488
+#: mainwindow.cpp:226 mainwindow.cpp:501
 #, kde-format
 msgid "Play Audio CD"
 msgstr "Play Audio CD"
 
-#: mainwindow.cpp:229 mainwindow.cpp:489
+#: mainwindow.cpp:230 mainwindow.cpp:502
 #, kde-format
 msgid "Play Video CD"
 msgstr "Play Video CD"
 
-#: mainwindow.cpp:233 mainwindow.cpp:490
+#: mainwindow.cpp:234 mainwindow.cpp:503
 #, kde-format
 msgid "Play DVD"
 msgstr "Play DVD"
 
-#: mainwindow.cpp:237
+#: mainwindow.cpp:238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Play DVD Folder"
 msgstr "Play DVD Folder"
 
-#: mainwindow.cpp:247
+#: mainwindow.cpp:248
 #, kde-format
 msgid "&Playback"
 msgstr "&Playback"
 
-#: mainwindow.cpp:250
+#: mainwindow.cpp:251
 #, kde-format
 msgctxt "menu bar"
 msgid "Play&list"
 msgstr "Play&list"
 
-#: mainwindow.cpp:254
+#: mainwindow.cpp:255
 #, kde-format
 msgid "&Television"
 msgstr "&Television"
 
-#: mainwindow.cpp:258
+#: mainwindow.cpp:259
 #, kde-format
 msgid "&Settings"
 msgstr "&Settings"
 
-#: mainwindow.cpp:280
+#: mainwindow.cpp:269
+#, fuzzy, kde-format
+#| msgctxt "dvd navigation"
+#| msgid "Toggle Menu"
+msgid "Toggle Menu Bar"
+msgstr "Toggle Menu"
+
+#: mainwindow.cpp:290
 #, kde-format
 msgid "Start"
 msgstr "Start"
 
-#: mainwindow.cpp:281
+#: mainwindow.cpp:291
 #, kde-format
 msgid "Playback"
 msgstr "Playback"
 
-#: mainwindow.cpp:282
+#: mainwindow.cpp:292
 #, kde-format
 msgid "Playlist"
 msgstr "Playlist"
 
-#: mainwindow.cpp:284
+#: mainwindow.cpp:294
 #, kde-format
 msgid "Television"
 msgstr "Television"
 
-#: mainwindow.cpp:349
+#: mainwindow.cpp:359
 #, kde-format
 msgid "Play &File"
 msgstr "Play &File"
 
-#: mainwindow.cpp:353
+#: mainwindow.cpp:363
 #, kde-format
 msgid "Play &Audio CD"
 msgstr "Play &Audio CD"
 
-#: mainwindow.cpp:357
+#: mainwindow.cpp:367
 #, kde-format
 msgid "Play &Video CD"
 msgstr "Play &Video CD"
 
-#: mainwindow.cpp:361
+#: mainwindow.cpp:371
 #, kde-format
 msgid "Play &DVD"
 msgstr "Play &DVD"
 
-#: mainwindow.cpp:366
+#: mainwindow.cpp:376
 #, kde-format
 msgid "&Watch Digital TV"
 msgstr "&Watch Digital TV"
 
-#: mainwindow.cpp:370
+#: mainwindow.cpp:380
 #, kde-format
 msgid "&Quit"
 msgstr "&Quit"
 
-#: mainwindow.cpp:483
+#: mainwindow.cpp:496
 #, kde-format
 msgid ""
 "Enable all debug messages. Please notice that Kaffeine also allows enabling "
@@ -2143,471 +2149,493 @@ msgstr ""
 "QT_LOGGING_RULES=kaffeine.category.debug=true\n"
 "where 'category' can be:\n"
 
-#: mainwindow.cpp:484
+#: mainwindow.cpp:497
 #, kde-format
 msgid "The files/URLs opened by the application will be deleted after use"
 msgstr "The files/URLs opened by the application will be deleted after use"
 
-#: mainwindow.cpp:485
+#: mainwindow.cpp:498
 #, kde-format
 msgid "Start in full screen mode"
 msgstr "Start in full screen mode"
 
-#: mainwindow.cpp:486
+#: mainwindow.cpp:499
 #, kde-format
 msgid "Start in minimal mode"
 msgstr "Start in minimal mode"
 
-#: mainwindow.cpp:487
+#: mainwindow.cpp:500
 #, kde-format
 msgid "Start with always on top"
 msgstr "Start with always on top"
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:507
 #, kde-format
 msgctxt "command line option"
 msgid "Dump dvb data (debug option)"
 msgstr "Dump dvb data (debug option)"
 
-#: mainwindow.cpp:495
+#: mainwindow.cpp:508
 #, kde-format
 msgctxt "command line option"
 msgid "Play TV channel"
 msgstr "Play TV channel"
 
-#: mainwindow.cpp:496
+#: mainwindow.cpp:509
 #, kde-format
 msgctxt "command line option"
 msgid "(deprecated option)"
 msgstr "(deprecated option)"
 
-#: mainwindow.cpp:497
+#: mainwindow.cpp:510
 #, kde-format
 msgctxt "command line option"
 msgid "Play last tuned TV channel"
 msgstr "Play last tuned TV channel"
 
-#: mainwindow.cpp:499
+#: mainwindow.cpp:512
 #, kde-format
 msgid "Files or URLs to play"
 msgstr "Files or URLs to play"
 
-#: mainwindow.cpp:721
+#: mainwindow.cpp:734
 #, kde-format
 msgctxt "@title:window"
 msgid "Open files"
 msgstr "Open files"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:747
 #, kde-format
 msgctxt "@title:window"
 msgid "Open URL"
 msgstr "Open URL"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:747
 #, kde-format
 msgid "Enter a URL:"
 msgstr "Enter a URL:"
 
-#: mediawidget.cpp:102
+#: mediawidget.cpp:125
 #, kde-format
 msgid "Previous"
 msgstr "Previous"
 
-#: mediawidget.cpp:110
+#: mediawidget.cpp:133
 #, kde-format
 msgid "Play"
 msgstr "Play"
 
-#: mediawidget.cpp:111
+#: mediawidget.cpp:134
 #, kde-format
 msgid "Pause"
 msgstr "Pause"
 
-#: mediawidget.cpp:120
+#: mediawidget.cpp:143
 #, kde-format
 msgid "Stop"
 msgstr "Stop"
 
-#: mediawidget.cpp:128
+#: mediawidget.cpp:151
 #, kde-format
 msgid "Next"
 msgstr "Next"
 
-#: mediawidget.cpp:137 mediawidget.cpp:681
+#: mediawidget.cpp:160 mediawidget.cpp:765
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Full Screen Mode"
 msgstr "Full Screen Mode"
 
-#: mediawidget.cpp:144 mediawidget.cpp:696
+#: mediawidget.cpp:167 mediawidget.cpp:780
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Minimal Mode"
 msgstr "Minimal Mode"
 
-#: mediawidget.cpp:157
-#, kde-format
-msgctxt "'Subtitle' menu"
-msgid "Subtitle"
-msgstr "Subtitle"
-
-#: mediawidget.cpp:161
-#, kde-format
-msgctxt "subtitle selection entry"
-msgid "off"
-msgstr "off"
-
-#: mediawidget.cpp:169
-#, kde-format
-msgctxt "'Subtitle' menu"
-msgid "Add subtitle file"
-msgstr "Add subtitle file"
-
-#: mediawidget.cpp:176
-#, kde-format
-msgctxt "'Playback' menu"
-msgid "Audio"
-msgstr "Audio"
-
-#: mediawidget.cpp:179
-#, kde-format
-msgctxt "'Audio' menu"
-msgid "Audio Device"
-msgstr "Audio Device"
-
-#: mediawidget.cpp:181
-#, kde-format
-msgctxt "'Playback' menu"
-msgid "Audio Device"
-msgstr "Audio Device"
-
-#: mediawidget.cpp:188
-#, kde-format
-msgctxt "'Audio' menu"
-msgid "Increase Volume"
-msgstr "Increase Volume"
-
-#: mediawidget.cpp:195
-#, kde-format
-msgctxt "'Audio' menu"
-msgid "Decrease Volume"
-msgstr "Decrease Volume"
-
-#: mediawidget.cpp:201
-#, kde-format
-msgctxt "'Audio' menu"
-msgid "Mute Volume"
-msgstr "Mute Volume"
-
-#: mediawidget.cpp:211
-#, kde-format
-msgctxt "'Playback' menu"
-msgid "Video"
-msgstr "Video"
-
-#: mediawidget.cpp:215
-#, kde-format
-msgctxt "'Video' menu"
-msgid "Deinterlace"
-msgstr "Deinterlace"
-
-#: mediawidget.cpp:223
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "disabled"
-msgstr "disabled"
-
-#: mediawidget.cpp:230
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "discard"
-msgstr "discard"
-
-#: mediawidget.cpp:236
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "bob"
-msgstr "bob"
-
-#: mediawidget.cpp:242
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "linear"
-msgstr "linear"
-
-#: mediawidget.cpp:248
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "yadif"
-msgstr "yadif"
-
-#: mediawidget.cpp:255
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "yadif2x"
-msgstr "yadif2x"
-
-#: mediawidget.cpp:261
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "phosphor"
-msgstr "phosphor"
-
-#: mediawidget.cpp:267
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "x"
-msgstr "x"
-
-#: mediawidget.cpp:273
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "mean"
-msgstr "mean"
-
-#: mediawidget.cpp:279
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "blend"
-msgstr "blend"
-
-#: mediawidget.cpp:285
-#, kde-format
-msgctxt "'Deinterlace' menu"
-msgid "Inverse telecine"
-msgstr "Inverse telecine"
-
-#: mediawidget.cpp:305
-#, kde-format
-msgctxt "'Video' menu"
-msgid "Aspect Ratio"
-msgstr "Aspect Ratio"
-
-#: mediawidget.cpp:312
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "Automatic"
-msgstr "Automatic"
-
-#: mediawidget.cpp:318
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "1:1"
-msgstr "1:1"
-
-#: mediawidget.cpp:324
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "4:3"
-msgstr "4:3"
-
-#: mediawidget.cpp:330
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "5:4"
-msgstr "5:4"
-
-#: mediawidget.cpp:336
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "16:9"
-msgstr "16:9"
-
-#: mediawidget.cpp:342
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "16:10"
-msgstr "16:10"
-
-#: mediawidget.cpp:348
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "2.21:1"
-msgstr "2.21:1"
-
-#: mediawidget.cpp:354
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "2.35:1"
-msgstr "2.35:1"
-
-#: mediawidget.cpp:360
-#, kde-format
-msgctxt "'Aspect Ratio' menu"
-msgid "2.39:1"
-msgstr "2.39:1"
-
-#: mediawidget.cpp:365
-#, kde-format
-msgid "Video size"
-msgstr "Video size"
-
-#: mediawidget.cpp:373
-#, kde-format
-msgctxt "Video size"
-msgid "Automatic"
-msgstr "Automatic"
-
-#: mediawidget.cpp:379
-#, kde-format
-msgctxt "Video size"
-msgid "25%"
-msgstr "25%"
-
-#: mediawidget.cpp:385
-#, kde-format
-msgctxt "Video size"
-msgid "50%"
-msgstr "50%"
-
-#: mediawidget.cpp:392
-#, kde-format
-msgctxt "Video size"
-msgid "75%"
-msgstr "75%"
-
-#: mediawidget.cpp:398
-#, kde-format
-msgctxt "Video size"
-msgid "Original Size"
-msgstr "Original Size"
-
-#: mediawidget.cpp:404
-#, kde-format
-msgctxt "Video size"
-msgid "150%"
-msgstr "150%"
-
-#: mediawidget.cpp:410
-#, kde-format
-msgctxt "Video size"
-msgid "200%"
-msgstr "200%"
-
-#: mediawidget.cpp:416
-#, kde-format
-msgctxt "Video size"
-msgid "250%"
-msgstr "250%"
-
-#: mediawidget.cpp:422
-#, kde-format
-msgctxt "Video size"
-msgid "300%"
-msgstr "300%"
-
-#: mediawidget.cpp:445
-#, kde-format
-msgid "Volume Slider"
-msgstr "Volume Slider"
-
-#: mediawidget.cpp:460
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Jump to Position..."
-msgstr "Jump to Position..."
-
-#: mediawidget.cpp:465
-#, kde-format
-msgctxt "playback menu"
-msgid "Skip"
-msgstr "Skip"
-
-#: mediawidget.cpp:479 mediawidget.cpp:488 mediawidget.cpp:1238
-#: mediawidget.cpp:1248
-#, no-c-format, kde-format
-msgctxt "submenu of 'Skip'"
-msgid "Skip %1s Backward"
-msgstr "Skip %1s Backwards"
-
-#: mediawidget.cpp:497 mediawidget.cpp:506 mediawidget.cpp:1241
-#: mediawidget.cpp:1251
-#, no-c-format, kde-format
-msgctxt "submenu of 'Skip'"
-msgid "Skip %1s Forward"
-msgstr "Skip %1s Forwards"
-
-#: mediawidget.cpp:512 mediawidget.cpp:515
-#, kde-format
-msgid "Seek Slider"
-msgstr "Seek Slider"
-
-#: mediawidget.cpp:526
-#, kde-format
-msgctxt "dvd navigation"
-msgid "DVD Menu"
-msgstr "DVD Menu"
-
-#: mediawidget.cpp:530
-#, kde-format
-msgctxt "dvd navigation"
-msgid "Title"
-msgstr "Title"
-
-#: mediawidget.cpp:536
-#, kde-format
-msgctxt "dvd navigation"
-msgid "Chapter"
-msgstr "Chapter"
-
-#: mediawidget.cpp:542
-#, kde-format
-msgctxt "dvd navigation"
-msgid "Angle"
-msgstr "Angle"
-
-#: mediawidget.cpp:549
-#, kde-format
-msgid "Switch between elapsed and remaining time display"
-msgstr "Switch between elapsed and remaining time display"
-
-#: mediawidget.cpp:578
-#, kde-format
-msgid ""
-"Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
-"anim2 *.anim3 *.anim4 *.anim5 *.anim6 *.anim7 *.anim8 *.anim9 *.animj *.asf "
-"*.asx *.au *.avf *.avi *.bdm *.bdmv *.clpi *.cpi *.divx *.dv *.f4a *.f4b *."
-"f4v *.flac *.flc *.fli *.flv *.it *.lrv *.m15 *.m2t *.m2ts *.m3u *.m3u8 *."
-"m4a *.m4b *.m4v *.med *.mka *.mkv *.mng *.mod *.moov *.mov *.mp+ *.mp2 *.mp3 "
-"*.mp4 *.mpc *.mpe *.mpeg *.mpg *.mpga *.mpl *.mpls *.mpp *.mtm *.mts *.nsv *."
-"oga *.ogg *.ogm *.ogv *.ogx *.opus *.pls *.qt *.qtl *.qtvr *.ra *.ram *.rax "
-"*.rm *.rmj *.rmm *.rms *.rmvb *.rmx *.rp *.rv *.rvx *.s3m *.shn *.snd *.spl "
-"*.stm *.swf *.ts *.tta *.ult *.uni *.vdr *.vlc *.vob *.voc *.wav *.wax *."
-"webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *.iso);;All "
-"Files (*)"
-msgstr ""
-"Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
-"anim2 *.anim3 *.anim4 *.anim5 *.anim6 *.anim7 *.anim8 *.anim9 *.animj *.asf "
-"*.asx *.au *.avf *.avi *.bdm *.bdmv *.clpi *.cpi *.divx *.dv *.f4a *.f4b *."
-"f4v *.flac *.flc *.fli *.flv *.it *.lrv *.m15 *.m2t *.m2ts *.m3u *.m3u8 *."
-"m4a *.m4b *.m4v *.med *.mka *.mkv *.mng *.mod *.moov *.mov *.mp+ *.mp2 *.mp3 "
-"*.mp4 *.mpc *.mpe *.mpeg *.mpg *.mpga *.mpl *.mpls *.mpp *.mtm *.mts *.nsv *."
-"oga *.ogg *.ogm *.ogv *.ogx *.opus *.pls *.qt *.qtl *.qtvr *.ra *.ram *.rax "
-"*.rm *.rmj *.rmm *.rms *.rmvb *.rmx *.rp *.rv *.rvx *.s3m *.shn *.snd *.spl "
-"*.stm *.swf *.ts *.tta *.ult *.uni *.vdr *.vlc *.vob *.voc *.wav *.wax *."
-"webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *.iso);;All "
-"Files (*)"
-
-#: mediawidget.cpp:687
+#: mediawidget.cpp:174 mediawidget.cpp:771
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Full Screen Mode"
 msgstr "Exit Full Screen Mode"
 
-#: mediawidget.cpp:700
+#: mediawidget.cpp:187
+#, fuzzy, kde-format
+#| msgid "Teletext PID:"
+msgid "Open Teletext"
+msgstr "Teletext PID:"
+
+#: mediawidget.cpp:193
+#, kde-format
+msgid "Close Teletext"
+msgstr ""
+
+#: mediawidget.cpp:220
+#, kde-format
+msgid "Teletext Previous Page"
+msgstr ""
+
+#: mediawidget.cpp:226
+#, fuzzy, kde-format
+#| msgid "Teletext PID:"
+msgid "Teletext Next Page"
+msgstr "Teletext PID:"
+
+#: mediawidget.cpp:240
+#, kde-format
+msgctxt "'Subtitle' menu"
+msgid "Subtitle"
+msgstr "Subtitle"
+
+#: mediawidget.cpp:244
+#, kde-format
+msgctxt "subtitle selection entry"
+msgid "off"
+msgstr "off"
+
+#: mediawidget.cpp:252
+#, kde-format
+msgctxt "'Subtitle' menu"
+msgid "Add subtitle file"
+msgstr "Add subtitle file"
+
+#: mediawidget.cpp:260
+#, kde-format
+msgctxt "'Playback' menu"
+msgid "Audio"
+msgstr "Audio"
+
+#: mediawidget.cpp:263
+#, kde-format
+msgctxt "'Audio' menu"
+msgid "Audio Device"
+msgstr "Audio Device"
+
+#: mediawidget.cpp:265
+#, kde-format
+msgctxt "'Playback' menu"
+msgid "Audio Device"
+msgstr "Audio Device"
+
+#: mediawidget.cpp:272
+#, kde-format
+msgctxt "'Audio' menu"
+msgid "Increase Volume"
+msgstr "Increase Volume"
+
+#: mediawidget.cpp:279
+#, kde-format
+msgctxt "'Audio' menu"
+msgid "Decrease Volume"
+msgstr "Decrease Volume"
+
+#: mediawidget.cpp:285
+#, kde-format
+msgctxt "'Audio' menu"
+msgid "Mute Volume"
+msgstr "Mute Volume"
+
+#: mediawidget.cpp:295
+#, kde-format
+msgctxt "'Playback' menu"
+msgid "Video"
+msgstr "Video"
+
+#: mediawidget.cpp:299
+#, kde-format
+msgctxt "'Video' menu"
+msgid "Deinterlace"
+msgstr "Deinterlace"
+
+#: mediawidget.cpp:307
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "disabled"
+msgstr "disabled"
+
+#: mediawidget.cpp:314
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "discard"
+msgstr "discard"
+
+#: mediawidget.cpp:320
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "bob"
+msgstr "bob"
+
+#: mediawidget.cpp:326
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "linear"
+msgstr "linear"
+
+#: mediawidget.cpp:332
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "yadif"
+msgstr "yadif"
+
+#: mediawidget.cpp:339
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "yadif2x"
+msgstr "yadif2x"
+
+#: mediawidget.cpp:345
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "phosphor"
+msgstr "phosphor"
+
+#: mediawidget.cpp:351
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "x"
+msgstr "x"
+
+#: mediawidget.cpp:357
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "mean"
+msgstr "mean"
+
+#: mediawidget.cpp:363
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "blend"
+msgstr "blend"
+
+#: mediawidget.cpp:369
+#, kde-format
+msgctxt "'Deinterlace' menu"
+msgid "Inverse telecine"
+msgstr "Inverse telecine"
+
+#: mediawidget.cpp:389
+#, kde-format
+msgctxt "'Video' menu"
+msgid "Aspect Ratio"
+msgstr "Aspect Ratio"
+
+#: mediawidget.cpp:396
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "Automatic"
+msgstr "Automatic"
+
+#: mediawidget.cpp:402
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "1:1"
+msgstr "1:1"
+
+#: mediawidget.cpp:408
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "4:3"
+msgstr "4:3"
+
+#: mediawidget.cpp:414
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "5:4"
+msgstr "5:4"
+
+#: mediawidget.cpp:420
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "16:9"
+msgstr "16:9"
+
+#: mediawidget.cpp:426
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "16:10"
+msgstr "16:10"
+
+#: mediawidget.cpp:432
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "2.21:1"
+msgstr "2.21:1"
+
+#: mediawidget.cpp:438
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "2.35:1"
+msgstr "2.35:1"
+
+#: mediawidget.cpp:444
+#, kde-format
+msgctxt "'Aspect Ratio' menu"
+msgid "2.39:1"
+msgstr "2.39:1"
+
+#: mediawidget.cpp:449
+#, kde-format
+msgid "Video size"
+msgstr "Video size"
+
+#: mediawidget.cpp:457
+#, kde-format
+msgctxt "Video size"
+msgid "None"
+msgstr ""
+
+#: mediawidget.cpp:463
+#, kde-format
+msgctxt "Video size"
+msgid "25%"
+msgstr "25%"
+
+#: mediawidget.cpp:469
+#, kde-format
+msgctxt "Video size"
+msgid "50%"
+msgstr "50%"
+
+#: mediawidget.cpp:476
+#, kde-format
+msgctxt "Video size"
+msgid "75%"
+msgstr "75%"
+
+#: mediawidget.cpp:482
+#, kde-format
+msgctxt "Video size"
+msgid "Original Size"
+msgstr "Original Size"
+
+#: mediawidget.cpp:488
+#, kde-format
+msgctxt "Video size"
+msgid "150%"
+msgstr "150%"
+
+#: mediawidget.cpp:494
+#, kde-format
+msgctxt "Video size"
+msgid "200%"
+msgstr "200%"
+
+#: mediawidget.cpp:500
+#, kde-format
+msgctxt "Video size"
+msgid "250%"
+msgstr "250%"
+
+#: mediawidget.cpp:506
+#, kde-format
+msgctxt "Video size"
+msgid "300%"
+msgstr "300%"
+
+#: mediawidget.cpp:529
+#, kde-format
+msgid "Volume Slider"
+msgstr "Volume Slider"
+
+#: mediawidget.cpp:544
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Jump to Position..."
+msgstr "Jump to Position..."
+
+#: mediawidget.cpp:549
+#, kde-format
+msgctxt "playback menu"
+msgid "Skip"
+msgstr "Skip"
+
+#: mediawidget.cpp:563 mediawidget.cpp:572 mediawidget.cpp:1329
+#: mediawidget.cpp:1339
+#, no-c-format, kde-format
+msgctxt "submenu of 'Skip'"
+msgid "Skip %1s Backward"
+msgstr "Skip %1s Backwards"
+
+#: mediawidget.cpp:581 mediawidget.cpp:590 mediawidget.cpp:1332
+#: mediawidget.cpp:1342
+#, no-c-format, kde-format
+msgctxt "submenu of 'Skip'"
+msgid "Skip %1s Forward"
+msgstr "Skip %1s Forwards"
+
+#: mediawidget.cpp:596 mediawidget.cpp:599
+#, kde-format
+msgid "Seek Slider"
+msgstr "Seek Slider"
+
+#: mediawidget.cpp:610
+#, kde-format
+msgctxt "dvd navigation"
+msgid "DVD Menu"
+msgstr "DVD Menu"
+
+#: mediawidget.cpp:614
+#, kde-format
+msgctxt "dvd navigation"
+msgid "Title"
+msgstr "Title"
+
+#: mediawidget.cpp:620
+#, kde-format
+msgctxt "dvd navigation"
+msgid "Chapter"
+msgstr "Chapter"
+
+#: mediawidget.cpp:626
+#, kde-format
+msgctxt "dvd navigation"
+msgid "Angle"
+msgstr "Angle"
+
+#: mediawidget.cpp:633
+#, kde-format
+msgid "Switch between elapsed and remaining time display"
+msgstr "Switch between elapsed and remaining time display"
+
+#: mediawidget.cpp:662
+#, kde-format
+msgid ""
+"Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
+"anim2 *.anim3 *.anim4 *.anim5 *.anim6 *.anim7 *.anim8 *.anim9 *.animj *.asf "
+"*.asx *.au *.avf *.avi *.bdm *.bdmv *.clpi *.cpi *.divx *.dv *.f4a *.f4b *."
+"f4v *.flac *.flc *.fli *.flv *.it *.lrv *.m15 *.m2t *.m2ts *.m3u *.m3u8 *."
+"m4a *.m4b *.m4v *.med *.mka *.mkv *.mng *.mod *.moov *.mov *.mp+ *.mp2 *.mp3 "
+"*.mp4 *.mpc *.mpe *.mpeg *.mpg *.mpga *.mpl *.mpls *.mpp *.mtm *.mts *.nsv *."
+"oga *.ogg *.ogm *.ogv *.ogx *.opus *.pls *.qt *.qtl *.qtvr *.ra *.ram *.rax "
+"*.rm *.rmj *.rmm *.rms *.rmvb *.rmx *.rp *.rv *.rvx *.s3m *.shn *.snd *.spl "
+"*.stm *.swf *.ts *.tta *.ult *.uni *.vdr *.vlc *.vob *.voc *.wav *.wax *."
+"webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *.iso);;All "
+"Files (*)"
+msgstr ""
+"Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
+"anim2 *.anim3 *.anim4 *.anim5 *.anim6 *.anim7 *.anim8 *.anim9 *.animj *.asf "
+"*.asx *.au *.avf *.avi *.bdm *.bdmv *.clpi *.cpi *.divx *.dv *.f4a *.f4b *."
+"f4v *.flac *.flc *.fli *.flv *.it *.lrv *.m15 *.m2t *.m2ts *.m3u *.m3u8 *."
+"m4a *.m4b *.m4v *.med *.mka *.mkv *.mng *.mod *.moov *.mov *.mp+ *.mp2 *.mp3 "
+"*.mp4 *.mpc *.mpe *.mpeg *.mpg *.mpga *.mpl *.mpls *.mpp *.mtm *.mts *.nsv *."
+"oga *.ogg *.ogm *.ogv *.ogx *.opus *.pls *.qt *.qtl *.qtvr *.ra *.ram *.rax "
+"*.rm *.rmj *.rmm *.rms *.rmvb *.rmx *.rp *.rv *.rvx *.s3m *.shn *.snd *.spl "
+"*.stm *.swf *.ts *.tta *.ult *.uni *.vdr *.vlc *.vob *.voc *.wav *.wax *."
+"webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *.iso);;All "
+"Files (*)"
+
+#: mediawidget.cpp:784
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Minimal Mode"
 msgstr "Exit Minimal Mode"
 
-#: mediawidget.cpp:733
+#: mediawidget.cpp:817
 #, kde-format
 msgctxt "@title:window"
 msgid "Open subtitle"
 msgstr "Open subtitle"
 
-#: mediawidget.cpp:734
+#: mediawidget.cpp:818
 #, kde-format
 msgid ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
@@ -2616,55 +2644,55 @@ msgstr ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
 "*.smi *.txt *.smil *.stl *.usf *.dks *.pjs *.mpl2 *.mks *.vtt *.ttml *.dfxp"
 
-#: mediawidget.cpp:876 mediawidget.cpp:975
+#: mediawidget.cpp:960 mediawidget.cpp:1059
 #, kde-format
 msgctxt "osd"
 msgid "Volume: %1%"
 msgstr "Volume: %1%"
 
-#: mediawidget.cpp:905
+#: mediawidget.cpp:989
 #, kde-format
 msgctxt "osd"
 msgid "Stopped"
 msgstr "Stopped"
 
-#: mediawidget.cpp:965
+#: mediawidget.cpp:1049
 #, kde-format
 msgctxt "osd"
 msgid "Mute On"
 msgstr "Mute On"
 
-#: mediawidget.cpp:968
+#: mediawidget.cpp:1052
 #, kde-format
 msgctxt "osd"
 msgid "Mute Off"
 msgstr "Mute Off"
 
-#: mediawidget.cpp:1064
+#: mediawidget.cpp:1155
 #, kde-format
 msgctxt "osd message"
 msgid "Deinterlace %1"
 msgstr "Deinterlace %1"
 
-#: mediawidget.cpp:1515
+#: mediawidget.cpp:1606
 #, kde-format
 msgctxt "osd"
 msgid "Playing"
 msgstr "Playing"
 
-#: mediawidget.cpp:1520
+#: mediawidget.cpp:1611
 #, kde-format
 msgctxt "osd"
 msgid "Paused"
 msgstr "Paused"
 
-#: mediawidget.cpp:1698
+#: mediawidget.cpp:1789
 #, kde-format
 msgctxt "@title:window"
 msgid "Jump to Position"
 msgstr "Jump to Position"
 
-#: mediawidget.cpp:1703
+#: mediawidget.cpp:1794
 #, kde-format
 msgid "Enter a position:"
 msgstr "Enter a position:"
@@ -2699,54 +2727,70 @@ msgctxt "playlist track"
 msgid "Length"
 msgstr "Length"
 
-#: playlist/playlisttab.cpp:378
+#: playlist/playlisttab.cpp:379
 #, kde-format
 msgctxt "playlist browser"
 msgid "Temporary Playlist"
 msgstr "Temporary Playlist"
 
-#: playlist/playlisttab.cpp:402
+#: playlist/playlisttab.cpp:403
 #, kde-format
 msgctxt "playlist menu"
 msgid "Repeat"
 msgstr "Repeat"
 
-#: playlist/playlisttab.cpp:407
+#: playlist/playlisttab.cpp:408
 #, kde-format
 msgctxt "playlist menu"
 msgid "Random"
 msgstr "Random"
 
-#: playlist/playlisttab.cpp:420
+#: playlist/playlisttab.cpp:421
 #, kde-format
 msgid "Add Subtitle"
 msgstr "Add Subtitle"
 
-#: playlist/playlisttab.cpp:434
+#: playlist/playlisttab.cpp:425
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Remove"
+msgctxt "@action"
+msgid "Remove Track"
+msgstr "Remove"
+
+#: playlist/playlisttab.cpp:435
 #, kde-format
 msgctxt "@action:inmenu playlist"
 msgid "New"
 msgstr "New"
 
-#: playlist/playlisttab.cpp:439
+#: playlist/playlisttab.cpp:440
 #, kde-format
 msgctxt "rename an entry in a list"
 msgid "Rename"
 msgstr "Rename"
 
-#: playlist/playlisttab.cpp:702
+#: playlist/playlisttab.cpp:445
+#, fuzzy, kde-format
+#| msgctxt "playlist browser"
+#| msgid "Temporary Playlist"
+msgctxt "@action"
+msgid "Remove Playlist"
+msgstr "Temporary Playlist"
+
+#: playlist/playlisttab.cpp:703
 #, kde-format
 msgctxt "playlist browser"
 msgid "Unnamed Playlist"
 msgstr "Unnamed Playlist"
 
-#: playlist/playlisttab.cpp:916
+#: playlist/playlisttab.cpp:917
 #, kde-format
 msgctxt "file filter"
 msgid "Subtitle Files"
 msgstr "Subtitle Files"
 
-#: playlist/playlisttab.cpp:933
+#: playlist/playlisttab.cpp:934
 #, kde-format
 msgctxt "file filter"
 msgid ""
@@ -2769,6 +2813,10 @@ msgstr "Please install the Qt SQLite plugin."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "Cannot open the SQLite database."
+
+#~ msgctxt "Video size"
+#~ msgid "Automatic"
+#~ msgstr "Automatic"
 
 #~ msgid "Cannot start mplayer process."
 #~ msgstr "Cannot start mplayer process."
@@ -3370,10 +3418,6 @@ msgstr "Cannot open the SQLite database."
 
 #~ msgid "Automatically schedules recordings for matching titles."
 #~ msgstr "Automatically schedules recordings for matching titles."
-
-#~ msgctxt "dvd navigation"
-#~ msgid "Toggle Menu"
-#~ msgstr "Toggle Menu"
 
 #~ msgctxt "program description"
 #~ msgid "Internal utility for Kaffeine."

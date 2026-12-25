@@ -73,9 +73,9 @@
 >&FDLNotice;</legalnotice>
 
 <date
->2019-05-01</date>
+>2026-12-23</date>
 <releaseinfo
->&kaffeine; 2.0.17</releaseinfo>
+>&kaffeine; 2.2</releaseinfo>
 
 <!-- Abstract about this handbook -->
 
@@ -131,7 +131,8 @@
 >Zoals vele andere mediaspelers ondersteunt &kaffeine; een brede reeks van video- en audioformaten evenals afspelen van audio en video vanaf dvd en &CD;. Daarnaast ondersteunt het live digitale tv afspelen als er in uw machine een Digital Video Broadcast (DVB) apparaat is ingeplugd. </para>
 <para
 >Nadat &kaffeine; is gestart presenteert het een scherm met de hoofdfuncties in het midden en is het mogelijk om andere functies in te schakelen via ofwel de menubalk of de linker zijbalk: </para>
-
+<para
+>&kaffeine; onthoudt hoe u het venster hebt ingedeeld: de werkbalken en zijpanelen worden opgeslagen wanneer u het programma afsluit en weer hersteld zodra u het opnieuw opstart. </para>
 <screenshot>
 <screeninfo
 >Startvenster</screeninfo>
@@ -152,13 +153,27 @@
 <title
 >Een bestand afspelen</title>
 <para
->Afspelen van een video- of audio-bestand is zo eenvoudig als het klikken op de knop <guibutton
+>Het afspelen van een video- of audiobestand is net zo eenvoudig als op de knop <guibutton
 >Bestand afspelen</guibutton
->. Het zal u vragen om het af te spelen bestand te selecteren en zal beginnen met het af te spelen. Omdat &kaffeine; LibVLC gebruikt als de backend, ondersteunt het dezelfde <ulink url="https://www.videolan.org/vlc/features.html"
+> klikken. Er wordt gevraagd welk bestand u wilt afspelen, waarna het afspelen direct begint. </para>
+<para
+>Omdat &kaffeine; standaard LibVLC gebruikt als de backend, ondersteunt het dezelfde <ulink url="https://www.videolan.org/vlc/features.html"
 >bestandsformaten</ulink
 > als VLC. Het ondersteunt ook het openen van een lijst met bestanden om <ulink url="https://wiki.videolan.org/Playlist/"
 >afspeellijsten</ulink
 > te maken en te beheren. </para>
+<para
+>De nieuwe FFmpeg-backend is momenteel experimenteel en kan enkele tekortkomingen vertonen in vergelijking met de stabiele LibVLC-backend.</para>
+<note>
+<title
+>Experimentele FFmpeg-backend</title>
+<para
+>Sinds &kaffeine; versie 2.2 is er ook een experimentele, op <application
+>FFmpeg</application
+> gebaseerde afspeel-backend beschikbaar, die kan worden geselecteerd in het dialoogvenster <guimenu
+>&kaffeine; configureren...</guimenu
+>. Zie het hoofdstuk “De FFmpeg-backend (experimenteel)” voor meer informatie. </para>
+</note>
 
 <screenshot>
 <screeninfo
@@ -182,7 +197,9 @@
 <para
 >&kaffeine; ondersteunt meerdere afspeellijsten. Kies de actieve met de kiezer van een <guilabel
 >Afspeellijst</guilabel
-> in de linker zijbalk. U kunt gemakkelijk enige bestanden of mappen verslepen vanuit de browser van bestanden en deze op de afspeellijst laten vallen om ze in de wachtrij te zetten of laten vallen op het afspeelvenster om een nieuwe afspeellijst te maken. Om een naam van een afspeellijst te bewerken en bevestigen met <keycap
+> in de linker zijbalk. U kunt gemakkelijk enige bestanden of mappen verslepen vanuit de browser van bestanden en deze op de afspeellijst laten vallen om ze in de wachtrij te zetten of laten vallen op het afspeelvenster om een nieuwe afspeellijst te maken. Wanneer een map wordt toegevoegd, worden ook de submappen ervan gescand, waardoor alle mediabestanden in die mappen aan de afspeellijst worden toegevoegd. In plaats van te slepen, kunt u ook een bestand in de bestandsverkenner selecteren en op <keycap
+>Return</keycap
+> drukken om het aan de afspeellijst toe te voegen en direct af te spelen. Als u een bestand met een ondertitel-extensie naar het venster van de mediaspeler sleept, wordt dit geladen als ondertitel voor het bestand dat op dat moment wordt afgespeeld, in plaats van dat er een nieuwe afspeellijst wordt aangemaakt. Om een naam van een afspeellijst te wijzigen bewerk het en bevestig met <keycap
 >Return</keycap
 >. </para>
 <screenshot>
@@ -203,6 +220,189 @@
 >Alle functies gerelateerd aan een afspeellijst zijn te vinden in het menu-item <guimenu
 >Afspeellijst</guimenu
 > in de menubalk en het context-menu (rechts-klikken op afspeellijst). </para>
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-ffmpeg-backend">
+<title
+>De FFmpeg-backend (experimenteel)</title>
+
+<para
+>Standaard gebruikt &kaffeine; LibVLC voor het decoderen en afspelen van video en audio. Sinds &kaffeine; versie 2.2 is er een alternatieve afspeel-backend beschikbaar die gebaseerd is op <application
+>FFmpeg</application
+>-bibliotheken. Deze backend is <emphasis
+>experimenteel</emphasis
+>: hij is niet standaard ingeschakeld en sommige functies en gedragingen kunnen nog veranderen of onvolledig zijn.</para>
+<para
+>Een van de voordelen van de FFmpeg-plugin is dat deze geen gebruikmaakt van de LibVLC-overlay; daardoor werkt de plugin op dezelfde wijze onder X11 en Wayland (en op andere Qt6-backends). </para>
+
+<sect1 id="ffmpeg-backend-config">
+<title
+>De FFmpeg-backend configureren</title>
+
+<para
+>De media-backend wordt geselecteerd in het dialoogvenster <guimenu
+>&kaffeine; configureren...</guimenu
+> op de pagina <guilabel
+>Algemeen</guilabel
+> via de optie <guilabel
+>Media-backend</guilabel
+>. Kies <guilabel
+>ffmpeg (EXPERIMENTEEL)</guilabel
+> om de FFmpeg-backend te gebruiken in plaats van de standaard <guilabel
+>vlc</guilabel
+>-backend. </para>
+
+<para
+><emphasis
+>Merk op dat de nieuwe instelling voor de media-backend pas wordt toegepast nadat u &kaffeine; opnieuw hebt opgestart.</emphasis
+> De reden hiervoor is dat LibVLC een aanpassing vereist om te kunnen werken met Wayland; hierdoor wordt het Qt-platform gedwongen om de <emphasis
+>xcb</emphasis
+>-backend te gebruiken, wat op zijn beurt een X11-afhandeling noodzakelijk maakt. </para>
+
+<para
+>De backend kan bij het opstarten ook worden overschreven met de omgevingsvariabele <envar
+>KAFFEINE_BACKEND</envar
+>; deze krijgt voorrang op de opgeslagen instelling, bijvoorbeeld: </para>
+
+<programlisting
+>KAFFEINE_BACKEND=ffmpeg kaffeine
+</programlisting>
+
+<para
+>Zou FFmpeg-backend afdwingen.</para>
+
+<para
+>Wanneer de FFmpeg-backend actief is, toont het configuratievenster een extra pagina <guilabel
+>FFmpeg</guilabel
+> met de volgende opties: </para>
+
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>GUI-versnelling</guilabel
+></term>
+<listitem
+><para
+>Hiermee selecteert u het video-uitvoerapparaat dat wordt gebruikt voor hardwarematige decodering. De standaardinstelling is <guilabel
+>Auto (alle video-apparaten)</guilabel
+>. Bij Auto worden alle beschikbare render-nodes gecontroleerd; indien mogelijk wordt het exemplaar gekozen waaraan een beeldscherm is gekoppeld. De optie <guilabel
+>Uitgeschakeld</guilabel
+> dwingt softwarematige decodering af. Met <guilabel
+>GPU0, GPU1, ...</guilabel
+> kunt u aangeven welke GPU de decodering moet uitvoeren. Dit is nuttig op systemen die over meerdere GPU's beschikken. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Maximale tijd van tonen van ondertitel</guilabel
+></term>
+<listitem
+><para
+>Een ondertitelpagina verdwijnt na deze tijd van het scherm, zelfs als er geen nieuwere pagina voor in de plaats komt. Stel deze waarde in op <guilabel
+>0</guilabel
+> om de laatste ondertitel permanent in beeld te houden (totdat de volgende verschijnt). </para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="ffmpeg-teletext">
+<title
+>Teletext</title>
+
+<para
+>Wanneer de uitzend-stream teletekst bevat, kan de FFmpeg-backend deze in plaats van de video weergeven. De weergave is zeer basaal en interactief: paginanummers, kleurenkoppelingen <acronym
+>FLOF</acronym
+>-, <acronym
+>TOP</acronym
+> en subpagina's worden momenteel <emphasis
+>niet</emphasis
+> ondersteund. </para>
+
+<para
+>De teletext weergave wordt op twee manieren geopend:</para>
+
+<itemizedlist>
+<listitem
+><para
+>Druk op de toets <keycap
+>T</keycap
+> terwijl de video wordt weergegeven (dit werkt alleen als de huidige stream daadwerkelijk teletekst aanbiedt). </para
+></listitem>
+<listitem
+><para
+>Selecteer in de ondertitelingskeuzelijst een ondertitelingsspoor waarvan de naam begint met <quote
+>Teletext</quote
+>; hiermee schakelt de weergave over naar de teletekstweergave. </para
+></listitem>
+</itemizedlist>
+
+<para
+>Terwijl de weergave geopend is, wordt de teletekstpagina in plaats van de video weergegeven en zijn de volgende bedieningselementen beschikbaar:</para>
+
+<informaltable>
+<tgroup cols="2">
+<thead>
+<row>
+<entry
+>Invoer</entry>
+<entry
+>Actie</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry
+><keycap
+>Up</keycap
+> arrow</entry>
+<entry
+>Toon een oudere opgeslagen pagina</entry>
+</row>
+<row>
+<entry
+><keycap
+>Down</keycap
+> arrow</entry>
+<entry
+>Toon een nieuwere opgeslagen pagina</entry>
+</row>
+<row>
+<entry
+>Linker muisknop</entry>
+<entry
+>Toon een nieuwere opgeslagen pagina</entry>
+</row>
+<row>
+<entry
+>Rechter muisknop</entry>
+<entry
+>Toon een oudere opgeslagen pagina</entry>
+</row>
+<row>
+<entry
+><keycap
+>Esc</keycap
+></entry>
+<entry
+>Sluit de weergave en keer terug naar de normale videoweergave</entry>
+</row>
+</tbody>
+</tgroup>
+</informaltable>
+
+<para
+>These keys can be reassigned in the <emphasis
+>Teletext</emphasis
+> category of the Configure Keyboard Shortcuts dialog; the entries exist only when the FFmpeg backend is enabled. </para>
+
+<para
+>The viewer walks through the pages that have been received and cached so far; it does not request specific page numbers from the transmitter. Selecting any non-teletext subtitle track, or pressing the teletext close key (<keycap
+>Esc</keycap
+> by default), returns to the regular video display. </para>
 </sect1>
 </chapter>
 
@@ -1711,7 +1911,7 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > Een keuzevakje om <action
 >het/de bestand(en) herhaald af te spelen</action
-> die in de afspeellijst zitten. </para
+> die in de afspeellijst zitten. De modus wordt onthouden tussen sessies. </para
 ></listitem>
 </varlistentry>
 
@@ -1732,7 +1932,7 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > Een keuzevakje om <action
 >de bestanden willekeurig af te spelen</action
-> die in de afspeellijst zitten totdat ze allemaal zijn afgespeeld. </para
+> die in de afspeellijst zitten totdat ze allemaal zijn afgespeeld. De modus wordt onthouden tussen sessies. </para
 ></listitem>
 </varlistentry>
 
@@ -1843,6 +2043,14 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > <action
 >De huidige afspeellijst opslaan</action
+>. De afspeellijst wordt opgeslagen in de indeling die door de bestandsextensie wordt bepaald (<filename
+>.m3u</filename
+>, <filename
+>.pls</filename
+> of <filename
+>.xspf</filename
+>); als er geen bekende extensie wordt opgegeven, wordt de afspeellijst opgeslagen als <filename
+>.xspf</filename
 >. </para
 ></listitem>
 </varlistentry>
@@ -2112,6 +2320,58 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 >Menu Help</ulink
 > van de basisinformatie van &kde;. </para>
 </sect1>
+</chapter>
+
+<chapter id="keyboard-shortcuts">
+<title
+>Keyboard Shortcuts</title>
+
+<para
+>The following key combinations work in the &kaffeine; main window, no matter which menu is focused. </para>
+
+<variablelist>
+  <varlistentry>
+    <term>
+      <keycombo action="simul"
+><keycap
+>Ctrl</keycap
+> <keycap
+>M</keycap
+> </keycombo>
+    </term>
+    <listitem>
+      <para
+>Toggles the visibility of the menubar. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>F</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Toggles full screen mode. This key is also listed in the <xref linkend="playback-menu"/>. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>Esc</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Exits full screen mode. The entry is only enabled while full screen mode is active. When the teletext viewer is open and this entry shares its key with <emphasis
+>Close Teletext</emphasis
+>, the first press closes the teletext and a second press exits full screen mode. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
 </chapter>
 
 <chapter id="credits">

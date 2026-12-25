@@ -8,15 +8,15 @@
 <title
 >Руководство пользователя Kaffeine</title>
 <author
-><personname
-> <firstname
+><firstname
 >Burkhard</firstname
 > <surname
 >Lück</surname
-> </personname
+> <contrib
+>Автор man-страницы</contrib
 > <email
 >lueck@hube-lueck.de</email
-></author>
+> </author>
 
 <date
 >1 мая 2018 г.</date>
@@ -143,7 +143,11 @@
 >Kaffeine — проигрыватель мультимедиа. Его отличие от других — превосходная поддержка цифрового телевидения (DVB). Благодаря удобному интерфейсу Kaffeine даже впервые запустившие его пользователи сразу приступают к воспроизведению фильмов: с DVD (включая меню DVD, названия, главы и т. д.), VCD или файла.</para>
 
 <para
->Kaffeine использует libVLC в качестве механизма воспроизведения видео и звука.</para>
+>По умолчанию Kaffeine воспроизводит видео и звук с помощью модуля LibVLC. Доступен также экспериментальный модуль на основе FFmpeg; см. описание списка <emphasis
+>Модуль воспроизведения</emphasis
+> в окне настройки Kaffeine и переменной среды <envar
+>KAFFEINE_BACKEND</envar
+> ниже.</para>
 
 </refsect1>
 
@@ -228,7 +232,7 @@
 <varlistentry>
 <term
 ><option
->файл настроек</option
+>config</option
 ></term>
 <listitem
 ><para
@@ -248,7 +252,7 @@
 <varlistentry>
 <term
 ><option
->Список воспроизведения</option
+>playlist</option
 ></term>
 <listitem
 ><para
@@ -272,7 +276,7 @@
 ></term>
 <listitem
 ><para
->для журналов libVLC</para
+>для журналов LibVLC</para
 ></listitem>
 </varlistentry>
 </variablelist>
@@ -441,6 +445,28 @@
 </listitem>
 </varlistentry>
 
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Переменные среды</title>
+
+<variablelist>
+<varlistentry>
+<term
+><envar
+>KAFFEINE_BACKEND</envar
+></term>
+<listitem
+><para
+>Переопределяет модуль воспроизведения, выбранный в окне настройки Kaffeine. Допустимые значения: <option
+>vlc</option
+> (по умолчанию) и <option
+>ffmpeg</option
+> (экспериментальный модуль на основе FFmpeg). Эта переменная имеет приоритет над сохранённым параметром и считывается один раз, при запуске. </para
+></listitem>
+</varlistentry>
 </variablelist>
 </refsect1>
 

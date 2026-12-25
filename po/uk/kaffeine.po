@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:58+0000\n"
+"POT-Creation-Date: 2026-12-25 01:01+0000\n"
 "PO-Revision-Date: 2026-12-19 09:54+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
@@ -212,8 +212,8 @@ msgctxt "@title:window"
 msgid "dmesg"
 msgstr "dmesg"
 
-#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:375
-#: dvb/dvbepgdialog.cpp:489 dvb/dvbrecordingdialog.cpp:256
+#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
+#: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
 #: dvb/dvbscandialog.cpp:235
 #, kde-format
 msgctxt "@title:column tv show"
@@ -233,8 +233,7 @@ msgid "Edit"
 msgstr "Змінити"
 
 #: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:739
-#: dvb/dvbrecordingdialog.cpp:84 playlist/playlisttab.cpp:424
-#: playlist/playlisttab.cpp:444
+#: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
@@ -1466,52 +1465,52 @@ msgstr "Країна %1: рейтинг: %2%3\n"
 msgid "Country %1: rating: %2 years.\n"
 msgstr "Країна %1: рейтинг: %2 років\n"
 
-#: dvb/dvbepgdialog.cpp:46
+#: dvb/dvbepgdialog.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Program Guide"
 msgstr "Розклад передач"
 
-#: dvb/dvbepgdialog.cpp:73
+#: dvb/dvbepgdialog.cpp:77
 #, kde-format
 msgid "EPG language:"
 msgstr "Мова EPG:"
 
-#: dvb/dvbepgdialog.cpp:105 dvb/dvbepgdialog.cpp:206
+#: dvb/dvbepgdialog.cpp:109 dvb/dvbepgdialog.cpp:230
 #, kde-format
 msgid "Any language"
 msgstr "будь-яка мова"
 
-#: dvb/dvbepgdialog.cpp:112
+#: dvb/dvbepgdialog.cpp:116
 #, kde-format
 msgid "Show channels with empty EPG data"
 msgstr "Показати канали із порожніми даними EPG"
 
-#: dvb/dvbepgdialog.cpp:119
+#: dvb/dvbepgdialog.cpp:123
 #, kde-format
 msgctxt "@action:inmenu tv show"
 msgid "Record Show"
 msgstr "Записати передачу"
 
-#: dvb/dvbepgdialog.cpp:127
+#: dvb/dvbepgdialog.cpp:131
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Search:"
 msgstr "Шукати:"
 
-#: dvb/dvbepgdialog.cpp:483 dvb/dvbrecordingdialog.cpp:258
+#: dvb/dvbepgdialog.cpp:507 dvb/dvbrecordingdialog.cpp:258
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Start"
 msgstr "Початок"
 
-#: dvb/dvbepgdialog.cpp:485
+#: dvb/dvbepgdialog.cpp:509
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Duration"
 msgstr "Тривалість"
 
-#: dvb/dvbepgdialog.cpp:487
+#: dvb/dvbepgdialog.cpp:511
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Title"
@@ -1651,12 +1650,12 @@ msgstr "Провайдер"
 msgid "SNR"
 msgstr "Відношення сигнал/шум"
 
-#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:91
+#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:92
 #, kde-format
 msgid "Channels"
 msgstr "Канали"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:428
+#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:429
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
@@ -1757,45 +1756,45 @@ msgstr "Поточний ретранслятор"
 msgid "Stop Scan"
 msgstr "Зупинити сканування"
 
-#: dvb/dvbtab.cpp:96
+#: dvb/dvbtab.cpp:97
 #, kde-format
 msgid "Program Guide"
 msgstr "Розклад передач"
 
-#: dvb/dvbtab.cpp:101
+#: dvb/dvbtab.cpp:102
 #, kde-format
 msgid "OSD"
 msgstr "Екранна панель"
 
-#: dvb/dvbtab.cpp:107
+#: dvb/dvbtab.cpp:108
 #, kde-format
 msgctxt "dialog"
 msgid "Recording Schedule"
 msgstr "Розклад запису"
 
-#: dvb/dvbtab.cpp:114
+#: dvb/dvbtab.cpp:115
 #, kde-format
 msgid "Instant Record"
 msgstr "Негайний запис"
 
-#: dvb/dvbtab.cpp:122
+#: dvb/dvbtab.cpp:123
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Configure Television..."
 msgstr "Налаштувати телебачення…"
 
-#: dvb/dvbtab.cpp:142
+#: dvb/dvbtab.cpp:143
 #, kde-format
 msgid "Search:"
 msgstr "Пошук:"
 
-#: dvb/dvbtab.cpp:373
+#: dvb/dvbtab.cpp:374
 #, kde-format
 msgctxt "osd"
 msgid "Channel: %1_"
 msgstr "Канал: %1_"
 
-#: dvb/dvbtab.cpp:386
+#: dvb/dvbtab.cpp:387
 #, kde-format
 msgctxt "message box"
 msgid ""
@@ -1805,7 +1804,7 @@ msgstr ""
 "Kaffeine зараз виконує запис телепрограм.\n"
 "Ви справді бажаєте завершити роботу програми?"
 
-#: dvb/dvbtab.cpp:401
+#: dvb/dvbtab.cpp:402
 #, kde-format
 msgctxt "message box"
 msgid ""
@@ -1815,13 +1814,13 @@ msgstr ""
 "У розкладі Kaffeine залишилися пункти запису телепрограм.\n"
 "Ви справді бажаєте завершити роботу програми?"
 
-#: dvb/dvbtab.cpp:470
+#: dvb/dvbtab.cpp:471
 #, kde-format
 msgctxt "osd"
 msgid "Instant Record Started"
 msgstr "Почато негайний запис"
 
-#: dvb/dvbtab.cpp:476 dvb/dvbtab.cpp:487
+#: dvb/dvbtab.cpp:477 dvb/dvbtab.cpp:488
 #, kde-format
 msgctxt "osd"
 msgid "Instant Record Stopped"
@@ -1939,7 +1938,7 @@ msgstr "Початкова мова: %1"
 msgid "Country: %1"
 msgstr "Країна: %1"
 
-#: main.cpp:138 mainwindow.cpp:347 mainwindow.cpp:379
+#: main.cpp:138 mainwindow.cpp:357 mainwindow.cpp:389
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
@@ -1977,22 +1976,22 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "ivanpetrouchtchak@yahoo.com,yakim@yakim.org.ua"
 
-#: mainwindow.cpp:113
+#: mainwindow.cpp:114
 #, kde-format
 msgid "&1 Play File"
 msgstr "&1 Відтворити файл"
 
-#: mainwindow.cpp:115
+#: mainwindow.cpp:116
 #, kde-format
 msgid "Open dialog to play a file"
 msgstr "Відкрити діалогове вікно для відтворення файла"
 
-#: mainwindow.cpp:119
+#: mainwindow.cpp:120
 #, kde-format
 msgid "&2 Play Audio CD"
 msgstr "&2 Відтворити аудіо-КД"
 
-#: mainwindow.cpp:121
+#: mainwindow.cpp:122
 #, kde-format
 msgid ""
 "Start playing an audio CD. It assumes that the CD is already there at the CD "
@@ -2001,12 +2000,12 @@ msgstr ""
 "Розпочати відтворення звукового компакт-диска. Програма припускає, що диск "
 "уже на місці, у лотку пристрою для зчитування."
 
-#: mainwindow.cpp:125
+#: mainwindow.cpp:126
 #, kde-format
 msgid "&3 Play Video CD"
 msgstr "&3 Відтворити відео-КД"
 
-#: mainwindow.cpp:127
+#: mainwindow.cpp:128
 #, kde-format
 msgid ""
 "Start playing a Video CD. It assumes that the CD is already there at the CD "
@@ -2015,12 +2014,12 @@ msgstr ""
 "Розпочати відтворення компакт-диска із відео. Програма припускає, що диск "
 "уже на місці, у лотку пристрою для зчитування."
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:132
 #, kde-format
 msgid "&4 Play DVD"
 msgstr "&4 Відтворити DVD"
 
-#: mainwindow.cpp:133
+#: mainwindow.cpp:134
 #, kde-format
 msgid ""
 "Start playing a DVD. It assumes that the DVD is already there at the DVD "
@@ -2029,115 +2028,122 @@ msgstr ""
 "Розпочати відтворення DVD. Програма припускає, що диск уже на місці, у лотку "
 "пристрою для зчитування DVD."
 
-#: mainwindow.cpp:138
+#: mainwindow.cpp:139
 #, kde-format
 msgid "&5 Digital TV"
 msgstr "&5 Цифрове ТБ"
 
-#: mainwindow.cpp:207
+#: mainwindow.cpp:208
 #, kde-format
 msgid "&File"
 msgstr "&Файл"
 
-#: mainwindow.cpp:214
+#: mainwindow.cpp:215
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Open URL..."
 msgstr "Відкрити адресу…"
 
-#: mainwindow.cpp:225 mainwindow.cpp:488
+#: mainwindow.cpp:226 mainwindow.cpp:501
 #, kde-format
 msgid "Play Audio CD"
 msgstr "Відтворити аудіо-КД"
 
-#: mainwindow.cpp:229 mainwindow.cpp:489
+#: mainwindow.cpp:230 mainwindow.cpp:502
 #, kde-format
 msgid "Play Video CD"
 msgstr "Відтворити відео-КД"
 
-#: mainwindow.cpp:233 mainwindow.cpp:490
+#: mainwindow.cpp:234 mainwindow.cpp:503
 #, kde-format
 msgid "Play DVD"
 msgstr "Відтворити DVD"
 
-#: mainwindow.cpp:237
+#: mainwindow.cpp:238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Play DVD Folder"
 msgstr "Відтворити теку DVD"
 
-#: mainwindow.cpp:247
+#: mainwindow.cpp:248
 #, kde-format
 msgid "&Playback"
 msgstr "Від&творення"
 
-#: mainwindow.cpp:250
+#: mainwindow.cpp:251
 #, kde-format
 msgctxt "menu bar"
 msgid "Play&list"
 msgstr "Сп&исок відтворення"
 
-#: mainwindow.cpp:254
+#: mainwindow.cpp:255
 #, kde-format
 msgid "&Television"
 msgstr "Теле&бачення"
 
-#: mainwindow.cpp:258
+#: mainwindow.cpp:259
 #, kde-format
 msgid "&Settings"
 msgstr "П&араметри"
 
-#: mainwindow.cpp:280
+#: mainwindow.cpp:269
+#, fuzzy, kde-format
+#| msgctxt "dvd navigation"
+#| msgid "Toggle Menu"
+msgid "Toggle Menu Bar"
+msgstr "Увімкнути/Вимкнути меню"
+
+#: mainwindow.cpp:290
 #, kde-format
 msgid "Start"
 msgstr "Почати"
 
-#: mainwindow.cpp:281
+#: mainwindow.cpp:291
 #, kde-format
 msgid "Playback"
 msgstr "Відтворення"
 
-#: mainwindow.cpp:282
+#: mainwindow.cpp:292
 #, kde-format
 msgid "Playlist"
 msgstr "Список відтворення"
 
-#: mainwindow.cpp:284
+#: mainwindow.cpp:294
 #, kde-format
 msgid "Television"
 msgstr "Телебачення"
 
-#: mainwindow.cpp:349
+#: mainwindow.cpp:359
 #, kde-format
 msgid "Play &File"
 msgstr "Відтворити &файл"
 
-#: mainwindow.cpp:353
+#: mainwindow.cpp:363
 #, kde-format
 msgid "Play &Audio CD"
 msgstr "Відтворити &аудіо-КД"
 
-#: mainwindow.cpp:357
+#: mainwindow.cpp:367
 #, kde-format
 msgid "Play &Video CD"
 msgstr "В&ідтворити відео-КД"
 
-#: mainwindow.cpp:361
+#: mainwindow.cpp:371
 #, kde-format
 msgid "Play &DVD"
 msgstr "&Відтворити DVD"
 
-#: mainwindow.cpp:366
+#: mainwindow.cpp:376
 #, kde-format
 msgid "&Watch Digital TV"
 msgstr "&Дивитися цифрове ТБ"
 
-#: mainwindow.cpp:370
+#: mainwindow.cpp:380
 #, kde-format
 msgid "&Quit"
 msgstr "Ви&йти"
 
-#: mainwindow.cpp:483
+#: mainwindow.cpp:496
 #, kde-format
 msgid ""
 "Enable all debug messages. Please notice that Kaffeine also allows enabling "
@@ -2151,428 +2157,456 @@ msgstr ""
 "QT_LOGGING_RULES=kaffeine.категорія.debug=true\n"
 "де значенням параметра «категорія» можуть бути такі рядки:\n"
 
-#: mainwindow.cpp:484
+#: mainwindow.cpp:497
 #, kde-format
 msgid "The files/URLs opened by the application will be deleted after use"
 msgstr ""
 "Файли або адреси, відкриті за допомогою програми, буде вилучено після "
 "використання"
 
-#: mainwindow.cpp:485
+#: mainwindow.cpp:498
 #, kde-format
 msgid "Start in full screen mode"
 msgstr "Запускати в повноекранному режимі"
 
-#: mainwindow.cpp:486
+#: mainwindow.cpp:499
 #, kde-format
 msgid "Start in minimal mode"
 msgstr "Запускати у мінімальному режимі"
 
-#: mainwindow.cpp:487
+#: mainwindow.cpp:500
 #, kde-format
 msgid "Start with always on top"
 msgstr "Запускати, утримуючи над іншими вікнами"
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:507
 #, kde-format
 msgctxt "command line option"
 msgid "Dump dvb data (debug option)"
 msgstr "Створити знімок даних dvb (параметр для усування вад)"
 
-#: mainwindow.cpp:495
+#: mainwindow.cpp:508
 #, kde-format
 msgctxt "command line option"
 msgid "Play TV channel"
 msgstr "Відтворити канал ТБ"
 
-#: mainwindow.cpp:496
+#: mainwindow.cpp:509
 #, kde-format
 msgctxt "command line option"
 msgid "(deprecated option)"
 msgstr "(застарілий параметр)"
 
-#: mainwindow.cpp:497
+#: mainwindow.cpp:510
 #, kde-format
 msgctxt "command line option"
 msgid "Play last tuned TV channel"
 msgstr "Розпочати відтворення останнього налаштованого каналу ТБ"
 
-#: mainwindow.cpp:499
+#: mainwindow.cpp:512
 #, kde-format
 msgid "Files or URLs to play"
 msgstr "Файли або адреси url, які слід відтворити"
 
-#: mainwindow.cpp:721
+#: mainwindow.cpp:734
 #, kde-format
 msgctxt "@title:window"
 msgid "Open files"
 msgstr "Відкриття файлів"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:747
 #, kde-format
 msgctxt "@title:window"
 msgid "Open URL"
 msgstr "Відкриття адреси URL"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:747
 #, kde-format
 msgid "Enter a URL:"
 msgstr "Введіть URL:"
 
-#: mediawidget.cpp:102
+#: mediawidget.cpp:125
 #, kde-format
 msgid "Previous"
 msgstr "Попередній"
 
-#: mediawidget.cpp:110
+#: mediawidget.cpp:133
 #, kde-format
 msgid "Play"
 msgstr "Пуск"
 
-#: mediawidget.cpp:111
+#: mediawidget.cpp:134
 #, kde-format
 msgid "Pause"
 msgstr "Пауза"
 
-#: mediawidget.cpp:120
+#: mediawidget.cpp:143
 #, kde-format
 msgid "Stop"
 msgstr "Зупинити"
 
-#: mediawidget.cpp:128
+#: mediawidget.cpp:151
 #, kde-format
 msgid "Next"
 msgstr "Далі"
 
-#: mediawidget.cpp:137 mediawidget.cpp:681
+#: mediawidget.cpp:160 mediawidget.cpp:765
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Full Screen Mode"
 msgstr "Повноекранний режим"
 
-#: mediawidget.cpp:144 mediawidget.cpp:696
+#: mediawidget.cpp:167 mediawidget.cpp:780
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Minimal Mode"
 msgstr "Мінімальний режим"
 
-#: mediawidget.cpp:157
+#: mediawidget.cpp:174 mediawidget.cpp:771
+#, kde-format
+msgctxt "'Playback' menu"
+msgid "Exit Full Screen Mode"
+msgstr "Вийти з повноекранного режиму"
+
+#: mediawidget.cpp:187
+#, fuzzy, kde-format
+#| msgid "Teletext PID:"
+msgid "Open Teletext"
+msgstr "PID телетексту:"
+
+#: mediawidget.cpp:193
+#, kde-format
+msgid "Close Teletext"
+msgstr ""
+
+#: mediawidget.cpp:220
+#, kde-format
+msgid "Teletext Previous Page"
+msgstr ""
+
+#: mediawidget.cpp:226
+#, fuzzy, kde-format
+#| msgid "Teletext PID:"
+msgid "Teletext Next Page"
+msgstr "PID телетексту:"
+
+#: mediawidget.cpp:240
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Subtitle"
 msgstr "Субтитри"
 
-#: mediawidget.cpp:161
+#: mediawidget.cpp:244
 #, kde-format
 msgctxt "subtitle selection entry"
 msgid "off"
 msgstr "вимкнено"
 
-#: mediawidget.cpp:169
+#: mediawidget.cpp:252
 #, kde-format
 msgctxt "'Subtitle' menu"
 msgid "Add subtitle file"
 msgstr "Додати файл субтитрів"
 
-#: mediawidget.cpp:176
+#: mediawidget.cpp:260
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio"
 msgstr "Звук"
 
-#: mediawidget.cpp:179
+#: mediawidget.cpp:263
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Audio Device"
 msgstr "Звуковий пристрій"
 
-#: mediawidget.cpp:181
+#: mediawidget.cpp:265
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Audio Device"
 msgstr "Звуковий пристрій"
 
-#: mediawidget.cpp:188
+#: mediawidget.cpp:272
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Increase Volume"
 msgstr "Збільшити гучність"
 
-#: mediawidget.cpp:195
+#: mediawidget.cpp:279
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Decrease Volume"
 msgstr "Зменшити гучність"
 
-#: mediawidget.cpp:201
+#: mediawidget.cpp:285
 #, kde-format
 msgctxt "'Audio' menu"
 msgid "Mute Volume"
 msgstr "Вимкнути звук"
 
-#: mediawidget.cpp:211
+#: mediawidget.cpp:295
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Video"
 msgstr "Відео"
 
-#: mediawidget.cpp:215
+#: mediawidget.cpp:299
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Deinterlace"
 msgstr "Усунути черезрядковість"
 
-#: mediawidget.cpp:223
+#: mediawidget.cpp:307
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "disabled"
 msgstr "вимкнено"
 
-#: mediawidget.cpp:230
+#: mediawidget.cpp:314
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "discard"
 msgstr "відкинути"
 
-#: mediawidget.cpp:236
+#: mediawidget.cpp:320
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "bob"
 msgstr "розкачування"
 
-#: mediawidget.cpp:242
+#: mediawidget.cpp:326
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "linear"
 msgstr "лінійне"
 
-#: mediawidget.cpp:248
+#: mediawidget.cpp:332
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif"
 msgstr "yadif"
 
-#: mediawidget.cpp:255
+#: mediawidget.cpp:339
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "yadif2x"
 msgstr "yadif2x"
 
-#: mediawidget.cpp:261
+#: mediawidget.cpp:345
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "phosphor"
 msgstr "phosphor"
 
-#: mediawidget.cpp:267
+#: mediawidget.cpp:351
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "x"
 msgstr "x"
 
-#: mediawidget.cpp:273
+#: mediawidget.cpp:357
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "mean"
 msgstr "середнє"
 
-#: mediawidget.cpp:279
+#: mediawidget.cpp:363
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "blend"
 msgstr "змішування"
 
-#: mediawidget.cpp:285
+#: mediawidget.cpp:369
 #, kde-format
 msgctxt "'Deinterlace' menu"
 msgid "Inverse telecine"
 msgstr "Обернене телебачення"
 
-#: mediawidget.cpp:305
+#: mediawidget.cpp:389
 #, kde-format
 msgctxt "'Video' menu"
 msgid "Aspect Ratio"
 msgstr "Співвідношення розмірів"
 
-#: mediawidget.cpp:312
+#: mediawidget.cpp:396
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: mediawidget.cpp:318
+#: mediawidget.cpp:402
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "1:1"
 msgstr "1:1"
 
-#: mediawidget.cpp:324
+#: mediawidget.cpp:408
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "4:3"
 msgstr "4:3"
 
-#: mediawidget.cpp:330
+#: mediawidget.cpp:414
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "5:4"
 msgstr "5:4"
 
-#: mediawidget.cpp:336
+#: mediawidget.cpp:420
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:9"
 msgstr "16:9"
 
-#: mediawidget.cpp:342
+#: mediawidget.cpp:426
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "16:10"
 msgstr "16:10"
 
-#: mediawidget.cpp:348
+#: mediawidget.cpp:432
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.21:1"
 msgstr "2,21:1"
 
-#: mediawidget.cpp:354
+#: mediawidget.cpp:438
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.35:1"
 msgstr "2,35:1"
 
-#: mediawidget.cpp:360
+#: mediawidget.cpp:444
 #, kde-format
 msgctxt "'Aspect Ratio' menu"
 msgid "2.39:1"
 msgstr "2,39:1"
 
-#: mediawidget.cpp:365
+#: mediawidget.cpp:449
 #, kde-format
 msgid "Video size"
 msgstr "Розмір зображення"
 
-#: mediawidget.cpp:373
+#: mediawidget.cpp:457
 #, kde-format
 msgctxt "Video size"
-msgid "Automatic"
-msgstr "Автоматично"
+msgid "None"
+msgstr ""
 
-#: mediawidget.cpp:379
+#: mediawidget.cpp:463
 #, kde-format
 msgctxt "Video size"
 msgid "25%"
 msgstr "25%"
 
-#: mediawidget.cpp:385
+#: mediawidget.cpp:469
 #, kde-format
 msgctxt "Video size"
 msgid "50%"
 msgstr "50%"
 
-#: mediawidget.cpp:392
+#: mediawidget.cpp:476
 #, kde-format
 msgctxt "Video size"
 msgid "75%"
 msgstr "75%"
 
-#: mediawidget.cpp:398
+#: mediawidget.cpp:482
 #, kde-format
 msgctxt "Video size"
 msgid "Original Size"
 msgstr "Початковий розмір"
 
-#: mediawidget.cpp:404
+#: mediawidget.cpp:488
 #, kde-format
 msgctxt "Video size"
 msgid "150%"
 msgstr "150%"
 
-#: mediawidget.cpp:410
+#: mediawidget.cpp:494
 #, kde-format
 msgctxt "Video size"
 msgid "200%"
 msgstr "200%"
 
-#: mediawidget.cpp:416
+#: mediawidget.cpp:500
 #, kde-format
 msgctxt "Video size"
 msgid "250%"
 msgstr "250%"
 
-#: mediawidget.cpp:422
+#: mediawidget.cpp:506
 #, kde-format
 msgctxt "Video size"
 msgid "300%"
 msgstr "300%"
 
-#: mediawidget.cpp:445
+#: mediawidget.cpp:529
 #, kde-format
 msgid "Volume Slider"
 msgstr "Повзунок гучності"
 
-#: mediawidget.cpp:460
+#: mediawidget.cpp:544
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Jump to Position..."
 msgstr "Перейти до позиції…"
 
-#: mediawidget.cpp:465
+#: mediawidget.cpp:549
 #, kde-format
 msgctxt "playback menu"
 msgid "Skip"
 msgstr "Перемотування"
 
-#: mediawidget.cpp:479 mediawidget.cpp:488 mediawidget.cpp:1238
-#: mediawidget.cpp:1248
+#: mediawidget.cpp:563 mediawidget.cpp:572 mediawidget.cpp:1329
+#: mediawidget.cpp:1339
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Backward"
 msgstr "Повернутися на %1 сек."
 
-#: mediawidget.cpp:497 mediawidget.cpp:506 mediawidget.cpp:1241
-#: mediawidget.cpp:1251
+#: mediawidget.cpp:581 mediawidget.cpp:590 mediawidget.cpp:1332
+#: mediawidget.cpp:1342
 #, no-c-format, kde-format
 msgctxt "submenu of 'Skip'"
 msgid "Skip %1s Forward"
 msgstr "Перейти на %1 сек. вперед"
 
-#: mediawidget.cpp:512 mediawidget.cpp:515
+#: mediawidget.cpp:596 mediawidget.cpp:599
 #, kde-format
 msgid "Seek Slider"
 msgstr "Повзунок позиції"
 
-#: mediawidget.cpp:526
+#: mediawidget.cpp:610
 #, kde-format
 msgctxt "dvd navigation"
 msgid "DVD Menu"
 msgstr "Меню DVD"
 
-#: mediawidget.cpp:530
+#: mediawidget.cpp:614
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Title"
 msgstr "Назва"
 
-#: mediawidget.cpp:536
+#: mediawidget.cpp:620
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Chapter"
 msgstr "Частина"
 
-#: mediawidget.cpp:542
+#: mediawidget.cpp:626
 #, kde-format
 msgctxt "dvd navigation"
 msgid "Angle"
 msgstr "Кут"
 
-#: mediawidget.cpp:549
+#: mediawidget.cpp:633
 #, kde-format
 msgid "Switch between elapsed and remaining time display"
 msgstr "Перемкнутися між показом часу, що минув, і часу, що залишився"
 
-#: mediawidget.cpp:578
+#: mediawidget.cpp:662
 #, kde-format
 msgid ""
 "Supported Media Files (*.3ga *.3gp *.3gpp *.669 *.ac3 *.aif *.aiff *.anim1 *."
@@ -2599,25 +2633,19 @@ msgstr ""
 "*.wax *.webm *.wma *.wmv *.wmx *.wv *.wvp *.wvx *.xm *.xspf *.kaffeine *."
 "iso);;усі файли (*)"
 
-#: mediawidget.cpp:687
-#, kde-format
-msgctxt "'Playback' menu"
-msgid "Exit Full Screen Mode"
-msgstr "Вийти з повноекранного режиму"
-
-#: mediawidget.cpp:700
+#: mediawidget.cpp:784
 #, kde-format
 msgctxt "'Playback' menu"
 msgid "Exit Minimal Mode"
 msgstr "Вийти з мінімального режиму"
 
-#: mediawidget.cpp:733
+#: mediawidget.cpp:817
 #, kde-format
 msgctxt "@title:window"
 msgid "Open subtitle"
 msgstr "Відкриття субтитрів"
 
-#: mediawidget.cpp:734
+#: mediawidget.cpp:818
 #, kde-format
 msgid ""
 "Subtitles (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt "
@@ -2626,55 +2654,55 @@ msgstr ""
 "субтитри (*.cdg *.idx *.srt *.sub *.utf *.ass *.ssa *.aqt *.jss *.psb *.rt *."
 "smi *.txt *.smil *.stl *.usf *.dks *.pjs *.mpl2 *.mks *.vtt *.ttml *.dfxp"
 
-#: mediawidget.cpp:876 mediawidget.cpp:975
+#: mediawidget.cpp:960 mediawidget.cpp:1059
 #, kde-format
 msgctxt "osd"
 msgid "Volume: %1%"
 msgstr "Гучність: %1"
 
-#: mediawidget.cpp:905
+#: mediawidget.cpp:989
 #, kde-format
 msgctxt "osd"
 msgid "Stopped"
 msgstr "Зупинено"
 
-#: mediawidget.cpp:965
+#: mediawidget.cpp:1049
 #, kde-format
 msgctxt "osd"
 msgid "Mute On"
 msgstr "Звук вимкнено"
 
-#: mediawidget.cpp:968
+#: mediawidget.cpp:1052
 #, kde-format
 msgctxt "osd"
 msgid "Mute Off"
 msgstr "Звук увімкнено"
 
-#: mediawidget.cpp:1064
+#: mediawidget.cpp:1155
 #, kde-format
 msgctxt "osd message"
 msgid "Deinterlace %1"
 msgstr "Усунути черезрядковість %1"
 
-#: mediawidget.cpp:1515
+#: mediawidget.cpp:1606
 #, kde-format
 msgctxt "osd"
 msgid "Playing"
 msgstr "Відтворення"
 
-#: mediawidget.cpp:1520
+#: mediawidget.cpp:1611
 #, kde-format
 msgctxt "osd"
 msgid "Paused"
 msgstr "Призупинено"
 
-#: mediawidget.cpp:1698
+#: mediawidget.cpp:1789
 #, kde-format
 msgctxt "@title:window"
 msgid "Jump to Position"
 msgstr "Перехід до позиції"
 
-#: mediawidget.cpp:1703
+#: mediawidget.cpp:1794
 #, kde-format
 msgid "Enter a position:"
 msgstr "Введіть позицію:"
@@ -2709,54 +2737,70 @@ msgctxt "playlist track"
 msgid "Length"
 msgstr "Тривалість"
 
-#: playlist/playlisttab.cpp:378
+#: playlist/playlisttab.cpp:379
 #, kde-format
 msgctxt "playlist browser"
 msgid "Temporary Playlist"
 msgstr "Тимчасовий список відтворення"
 
-#: playlist/playlisttab.cpp:402
+#: playlist/playlisttab.cpp:403
 #, kde-format
 msgctxt "playlist menu"
 msgid "Repeat"
 msgstr "Повторити"
 
-#: playlist/playlisttab.cpp:407
+#: playlist/playlisttab.cpp:408
 #, kde-format
 msgctxt "playlist menu"
 msgid "Random"
 msgstr "Випадковий порядок"
 
-#: playlist/playlisttab.cpp:420
+#: playlist/playlisttab.cpp:421
 #, kde-format
 msgid "Add Subtitle"
 msgstr "Додати субтитри"
 
-#: playlist/playlisttab.cpp:434
+#: playlist/playlisttab.cpp:425
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Remove"
+msgctxt "@action"
+msgid "Remove Track"
+msgstr "Вилучити"
+
+#: playlist/playlisttab.cpp:435
 #, kde-format
 msgctxt "@action:inmenu playlist"
 msgid "New"
 msgstr "Створити"
 
-#: playlist/playlisttab.cpp:439
+#: playlist/playlisttab.cpp:440
 #, kde-format
 msgctxt "rename an entry in a list"
 msgid "Rename"
 msgstr "Перейменувати"
 
-#: playlist/playlisttab.cpp:702
+#: playlist/playlisttab.cpp:445
+#, fuzzy, kde-format
+#| msgctxt "playlist browser"
+#| msgid "Temporary Playlist"
+msgctxt "@action"
+msgid "Remove Playlist"
+msgstr "Тимчасовий список відтворення"
+
+#: playlist/playlisttab.cpp:703
 #, kde-format
 msgctxt "playlist browser"
 msgid "Unnamed Playlist"
 msgstr "Список відтворення без назви"
 
-#: playlist/playlisttab.cpp:916
+#: playlist/playlisttab.cpp:917
 #, kde-format
 msgctxt "file filter"
 msgid "Subtitle Files"
 msgstr "Файли субтитрів"
 
-#: playlist/playlisttab.cpp:933
+#: playlist/playlisttab.cpp:934
 #, kde-format
 msgctxt "file filter"
 msgid ""
@@ -2779,6 +2823,10 @@ msgstr "Будь ласка, встановіть додаток SQLite Qt."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "Не вдалося відкрити базу даних SQLite."
+
+#~ msgctxt "Video size"
+#~ msgid "Automatic"
+#~ msgstr "Автоматично"
 
 #~ msgid "Cannot start mplayer process."
 #~ msgstr "Не вдалося запустити процес mplayer."
@@ -4698,10 +4746,6 @@ msgstr "Не вдалося відкрити базу даних SQLite."
 
 #~ msgid "Automatically schedules recordings for matching titles."
 #~ msgstr "Автоматично планувати запис для відповідних заголовків."
-
-#~ msgctxt "dvd navigation"
-#~ msgid "Toggle Menu"
-#~ msgstr "Увімкнути/Вимкнути меню"
 
 #~ msgctxt "program description"
 #~ msgid "Internal utility for Kaffeine."

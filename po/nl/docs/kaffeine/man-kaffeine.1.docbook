@@ -8,15 +8,15 @@
 <title
 >Gebruikershandleiding voor Kaffeine</title>
 <author
-><personname
-> <firstname
+><firstname
 >Burkhard</firstname
 > <surname
 >Lück</surname
-> </personname
+> <contrib
+>Auteur van manpagina</contrib
 > <email
 >lueck@hube-lueck.de</email
-></author>
+> </author>
 
 <date
 >2018-05-01</date>
@@ -143,7 +143,11 @@
 >Kaffeine is een mediaspeler. Wat het anders maakt ten opzichte van de anderen is zijn uitmuntende ondersteuning van digitale TV (DVB). Kaffeine heeft een gebruikersvriendelijk interface, zodat zelfs gebruikers de eerste keer onmiddellijk kunnen beginnen met het afspelen van hun films: van dvd's (inclusief dvd-menu's, titels, hoofdstukken, etc.), vcd of een bestand.</para>
 
 <para
->Kaffeine gebruikt libVLC als video/audio afspeel-backend.</para>
+>Kaffeine gebruikt LibVLC als de standaard-backend voor het afspelen van video en audio. Er is ook een experimentele backend op basis van FFmpeg beschikbaar; zie de keuzeoptie <emphasis
+>Media-backend</emphasis
+> in het dialoogvenster Kaffeine configureren of raadpleeg de hieronder beschreven omgevingsvariabele <envar
+>KAFFEINE_BACKEND</envar
+>.</para>
 
 </refsect1>
 
@@ -272,7 +276,7 @@
 ></term>
 <listitem
 ><para
->voor libVlc-logs</para
+>voor LibVLC-logs</para
 ></listitem>
 </varlistentry>
 </variablelist>
@@ -441,6 +445,28 @@
 </listitem>
 </varlistentry>
 
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Omgevingsvariabelen</title>
+
+<variablelist>
+<varlistentry>
+<term
+><envar
+>KAFFEINE_BACKEND</envar
+></term>
+<listitem
+><para
+>Overschrijft de media-backend die is geselecteerd in het dialoogvenster Kaffeine configureren. Geldige waarden zijn <option
+>vlc</option
+> (de standaard) en <option
+>ffmpeg</option
+> (de experimentele, op FFmpeg gebaseerde backend). Deze variabele krijgt voorrang op de opgeslagen instelling en wordt eenmalig gelezen bij het opstarten. </para
+></listitem>
+</varlistentry>
 </variablelist>
 </refsect1>
 
