@@ -41,6 +41,9 @@ extern "C" {
 #include <QDebug>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
+#include <QSet>
+#include <QStringList>
 #include <QCheckBox>
 #include <QMessageLogger>
 #include <QRegularExpressionMatch>
@@ -55,6 +58,12 @@ extern "C" {
 #else
   #define IS_EAGAIN(e) (e == EAGAIN || e == EWOULDBLOCK)
 #endif
+
+/* Names of the DVB device nodes under /dev/dvb/adapterN/. */
+#define DVB_ADAPTER_NAME  "adapter"
+#define DVB_FRONTEND_NAME "frontend"
+#define DVB_DEMUX_NAME    "demux"
+#define DVB_DVR_NAME      "dvr"
 
 // krazy:excludeall=syscalls
 
@@ -200,8 +209,10 @@ private:
 #endif
 
 
-DvbLinuxDevice::DvbLinuxDevice(QObject *parent) : QThread(parent), dvbv5_parms(NULL), ready(false), frontend(NULL),
-	enabled(false), dvrFd(-1), dvrBuffer(NULL, 0), cam(parent)
+DvbLinuxDevice::DvbLinuxDevice(QObject *parent) : QThread(parent),
+			       dvbv5_parms(NULL), ready(false), frontend(NULL),
+			       enabled(false), dvrFd(-1), dvrBuffer(NULL, 0),
+			       cam(parent)
 {
 	verbose = 1;
 	numDemux = 0;
@@ -226,14 +237,7 @@ static void dvbv5_log(int level, const char *fmt, ...)
 	switch(LOG_PRI(level)) {
 	case LOG_DEBUG:
 	case LOG_INFO:
-		qCDebug(logDev, "%s", log);
-		break;
-	case LOG_NOTICE:
-		/*
-		 * libdvbv5 logs its TS table and scan dumps at NOTICE level.
-		 * Those are only interesting when debugging, so show them
-		 * as debug messages instead of by default.
-		 */
+	case LOG_NOTICE: // libdvbv5 logs its TS table and scan dumps at NOTICE level.
 		qCDebug(logDev, "%s", log);
 		break;
 	case LOG_WARNING:
@@ -386,8 +390,6 @@ void DvbLinuxDevice::stopCa()
 
 void DvbLinuxDevice::stopDevice()
 {
-	// A device that was never acquired (or already stopped) has nothing to
-	// stop, and setDeviceEnabled() asserts on the ready flag.
 	if (!ready)
 		return;
 
@@ -445,7 +447,9 @@ void DvbLinuxDevice::setDeviceEnabled(bool enabled_)
 bool DvbLinuxDevice::acquire()
 {
 	if (dvbv5_parms || dvrFd >= 0 || !enabled) {
-		qCWarning(logDev, "acquire(): stale backend state (enabled=%d, parms=%p, dvrFd=%d); recovering", (int)enabled, (void *)dvbv5_parms, dvrFd);
+		qCWarning(logDev,
+			  "acquire(): stale backend state (enabled=%d, parms=%p, dvrFd=%d); recovering",
+			  (int)enabled, (void *)dvbv5_parms, dvrFd);
 		if (dvbv5_parms || dvrFd >= 0) {
 			release();
 		}
@@ -461,8 +465,10 @@ bool DvbLinuxDevice::acquire()
 		dvbv5_parms = dvb_fe_dummy();
 		rv = dvb_fe_open_fname(dvbv5_parms, strdup((char*)frontendPath.toStdString().c_str()), O_RDWR);
 		if (rv) {
-			free (dvbv5_parms);
+			char *old_parms = (char *)dvbv5_parms;
+
 			dvbv5_parms = NULL;
+			free (old_parms);
 			qCWarning(logDev, "Cannot open frontend %s", qPrintable(frontendPath));
 			return false;
 		}
@@ -619,8 +625,8 @@ static fe_code_rate toDvbFecRate(DvbTransponderBase::FecRate fecRate)
 	switch (fecRate) {
 	case DvbTransponderBase::FecNone: return FEC_NONE;
 	case DvbTransponderBase::Fec1_2: return FEC_1_2;
-	case DvbTransponderBase::Fec1_3: return FEC_AUTO; // FIXME
-	case DvbTransponderBase::Fec1_4: return FEC_AUTO; // FIXME
+	case DvbTransponderBase::Fec1_3: return FEC_1_3;
+	case DvbTransponderBase::Fec1_4: return FEC_1_4;
 	case DvbTransponderBase::Fec2_3: return FEC_2_3;
 	case DvbTransponderBase::Fec2_5: return FEC_2_5;
 	case DvbTransponderBase::Fec3_4: return FEC_3_4;
@@ -914,8 +920,8 @@ static DvbTransponderBase::FecRate DvbtoFecRate(uint32_t fecRate)
 	switch (fecRate) {
 	case FEC_NONE: return DvbTransponderBase::FecNone;
 	case FEC_1_2:  return DvbTransponderBase::Fec1_2;
-//	case FEC_AUTO: return DvbTransponderBase::Fec1_3; // FIXME
-//	case FEC_AUTO: return DvbTransponderBase::Fec1_4; // FIXME
+	case FEC_1_3:  return DvbTransponderBase::Fec1_3;
+	case FEC_1_4:  return DvbTransponderBase::Fec1_4;
 	case FEC_2_3:  return DvbTransponderBase::Fec2_3;
 	case FEC_2_5:  return DvbTransponderBase::Fec2_5;
 	case FEC_3_4:  return DvbTransponderBase::Fec3_4;
@@ -1823,6 +1829,9 @@ DvbLinuxDeviceManager::DvbLinuxDeviceManager(QObject *parent) : QObject(parent)
         int len;
         int ret;
         struct sockaddr_un saun;
+	devWatcher = new QFileSystemWatcher(this);
+	connect(devWatcher, &QFileSystemWatcher::directoryChanged,
+		this, &DvbLinuxDeviceManager::devDirChanged);
 	QObject *notifier = Solid::DeviceNotifier::instance();
 	connect(notifier, SIGNAL(deviceAdded(QString)), this, SLOT(componentAdded(QString)));
 	connect(notifier, SIGNAL(deviceRemoved(QString)), this, SLOT(componentRemoved(QString)));
@@ -1891,35 +1900,156 @@ void DvbLinuxDeviceManager::componentAdded(QString node, int adapter, int index)
 
 void DvbLinuxDeviceManager::doColdPlug()
 {
-	// Enumerate /dev/dvb directly instead of going through
-	// Solid::Device::allDevices(): the Solid enumeration was observed
-	// reading out of bounds inside KF6Solid, corrupting the heap, and
-	// the DVB nodes carry no useful UDI for the componentAdded() slot
-	// anyway.  The hotplug monitor above uses the same direct
-	// enumeration, so keep the node-name convention of componentAdded().
+	/*
+	 * Instead of using Solid::Device::allDevices(), let's enumerate
+	 * the devices directly.
+	 *
+	 * The reason is that using Solid enumeration was causing out-of-bounds
+	 * access and crashes. We double-checked such behavior by doing lots
+	 * of unplug/replug events to be sure.
+	 *
+	 * So, let's play safe and do the device enumeration ourselves.
+	 */
 	DIR *dir = opendir("/dev/dvb");
 	if (!dir)
 		return;
+
 	while (dirent *entry = readdir(dir)) {
-		if (strncmp(entry->d_name, "adapter", 7) != 0)
-			continue;
 		bool ok;
-		const int adapter = QString::fromLatin1(entry->d_name + 7).toInt(&ok);
+
+		if (strncmp(entry->d_name, DVB_ADAPTER_NAME, sizeof(DVB_ADAPTER_NAME) - 1) != 0)
+			continue;
+
+		const int adapter = QString::fromLatin1(entry->d_name + sizeof(DVB_ADAPTER_NAME) - 1).toInt(&ok);
+
 		if (!ok || adapter < 0 || adapter > 0x7fff)
 			continue;
+
 		const QString adapterDir = QString("/dev/dvb/%1").arg(QString::fromLatin1(entry->d_name));
+
 		DIR *adapterdirp = opendir(adapterDir.toLatin1().constData());
 		if (!adapterdirp)
 			continue;
+
 		while (dirent *node = readdir(adapterdirp)) {
-			if (strcmp(node->d_name, "frontend0") == 0 ||
-			    strcmp(node->d_name, "demux0") == 0 ||
-			    strcmp(node->d_name, "dvr0") == 0)
+			if (strncmp(node->d_name, DVB_FRONTEND_NAME, sizeof(DVB_FRONTEND_NAME) - 1) == 0 ||
+			    strncmp(node->d_name, DVB_DEMUX_NAME, sizeof(DVB_DEMUX_NAME) - 1) == 0 ||
+			    strncmp(node->d_name, DVB_DVR_NAME, sizeof(DVB_DVR_NAME) - 1) == 0)
 				componentAdded(QString::fromLatin1(node->d_name), adapter, 0);
 		}
 		closedir(adapterdirp);
 	}
+
 	closedir(dir);
+
+	/*
+	 * The registry is now consistent, so watch /dev/dvb and the adapter
+	 * directories with inotify, to detect node insertions and removals
+	 * without polling.
+	 */
+	watchDevDirs();
+}
+
+void DvbLinuxDeviceManager::devDirChanged(const QString &path)
+{
+	Q_UNUSED(path);
+
+	rescanDevDir();
+	watchDevDirs();
+}
+
+void DvbLinuxDeviceManager::watchDevDirs()
+{
+	devWatcher->addPath("/dev/dvb");
+
+	const QStringList watched = devWatcher->directories();
+	for (const QString &path : watched) {
+		QFileInfo info(path);
+		if (!info.exists() || !info.isDir())
+			devWatcher->removePath(path);
+	}
+
+	DIR *dir = opendir("/dev/dvb");
+	if (!dir)
+		return;
+
+	while (dirent *entry = readdir(dir)) {
+		if (strncmp(entry->d_name, DVB_ADAPTER_NAME, sizeof(DVB_ADAPTER_NAME) - 1) != 0)
+			continue;
+		devWatcher->addPath(QString("/dev/dvb/%1").arg(QString::fromLatin1(entry->d_name)));
+	}
+
+	closedir(dir);
+}
+
+void DvbLinuxDeviceManager::rescanDevDir()
+{
+	/*
+	 * Compare the nodes currently present under /dev/dvb against the
+	 * device registry and emit componentAdded()/componentRemoved() for
+	 * every difference. This is what detects hot-plugged and hot-
+	 * unplugged cards, including the disappearance of a whole adapter.
+	 */
+	QSet<QString> present;
+	QSet<QString> known;
+
+	DIR *dir = opendir("/dev/dvb");
+	if (dir) {
+		while (dirent *entry = readdir(dir)) {
+			bool ok;
+
+			if (strncmp(entry->d_name, DVB_ADAPTER_NAME, sizeof(DVB_ADAPTER_NAME) - 1) != 0)
+				continue;
+
+			const QString adapterName = QString::fromLatin1(entry->d_name);
+			const int adapter = adapterName.mid(sizeof(DVB_ADAPTER_NAME) - 1).toInt(&ok);
+			if (!ok || adapter < 0 || adapter > 0x7fff)
+				continue;
+
+			const QString adapterDir = QString("/dev/dvb/%1").arg(adapterName);
+			DIR *adapterdirp = opendir(adapterDir.toLatin1().constData());
+			if (!adapterdirp)
+				continue;
+
+			while (dirent *node = readdir(adapterdirp)) {
+				if (strncmp(node->d_name, DVB_FRONTEND_NAME, sizeof(DVB_FRONTEND_NAME) - 1) == 0 ||
+				    strncmp(node->d_name, DVB_DEMUX_NAME, sizeof(DVB_DEMUX_NAME) - 1) == 0 ||
+				    strncmp(node->d_name, DVB_DVR_NAME, sizeof(DVB_DVR_NAME) - 1) == 0)
+					present.insert(adapterName + QLatin1Char('/') +
+						       QString::fromLatin1(node->d_name));
+			}
+
+			closedir(adapterdirp);
+		}
+
+		closedir(dir);
+	}
+
+	for (auto it = devices.constBegin(); it != devices.constEnd(); ++it) {
+		const DvbLinuxDevice *device = it.value();
+		const QString baseNode = QString("adapter%1").arg(it.key() >> 16);
+
+		if (!device->frontendPath.isEmpty())
+			known.insert(baseNode + "/frontend0");
+		if (!device->dvrPath.isEmpty())
+			known.insert(baseNode + "/dvr0");
+		if (!device->demuxPath.isEmpty())
+			known.insert(baseNode + "/demux0");
+	}
+
+	for (const QString &node : known) {
+		if (present.contains(node))
+			continue;
+		const int slash = node.indexOf(QLatin1Char('/'));
+		componentRemoved(node.mid(slash + 1), node.left(slash).mid(7).toInt(), 0);
+	}
+
+	for (const QString &node : present) {
+		if (known.contains(node))
+			continue;
+		const int slash = node.indexOf(QLatin1Char('/'));
+		componentAdded(node.mid(slash + 1), node.left(slash).mid(7).toInt(), 0);
+	}
 }
 
 void DvbLinuxDeviceManager::componentAdded(const QString &udi)
@@ -2051,6 +2181,7 @@ void DvbLinuxDeviceManager::componentAdded(const QString &udi)
 }
 
 void DvbLinuxDeviceManager::componentRemoved(QString node, int adapter, int index) {
+	qDebug() << "component removed" << node << adapter << index;
 	int deviceIndex = (adapter << 16) | index;
 	char adapterstring[10];
 	DvbLinuxDevice *device = devices.value(deviceIndex, NULL);

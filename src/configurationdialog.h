@@ -45,10 +45,6 @@ public:
 		return log;
 	}
 private:
-	// Heap-allocated and deliberately never destroyed: the message
-	// handler can run at any point of the program life, including during
-	// static initialization and destruction, where a static QMutex object
-	// would not yet be constructed (or would already be destroyed).
 	static QMutex *mutex()
 	{
 		static QMutex *m = new QMutex();

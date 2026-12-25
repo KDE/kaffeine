@@ -407,8 +407,7 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 
 static DvbLinuxDevice *linuxBackend(DvbDevice *device)
 {
-	return dynamic_cast<DvbLinuxDevice *>(
-		const_cast<DvbBackendDevice *>(device->getBackendDevice()));
+	return dynamic_cast<DvbLinuxDevice *>(const_cast<DvbBackendDevice *>(device->getBackendDevice()));
 }
 
 DvbScan::~DvbScan()
@@ -530,10 +529,12 @@ void DvbScanTableReader::readTables()
 	struct dvb_v5_descriptors *tables = dvb_get_ts_tables(device->dvbv5_parms, dmxFd,
 							    scanDeliverySystem(transponder), 0, timeoutMultiply);
 
-	/* On abort, libdvbv5 returns a partially-filled table whose last
+	/*
+	 * On abort, libdvbv5 returns a partially-filled table whose last
 	 * PMT entry (or the PAT itself) is NULL; passing it to
-	 * dvb_store_channel() would dereference NULL. Treat any abort as
-	 * "no tables read". */
+	 * dvb_store_channel() would dereference NULL.
+	 * Treat any abort as "no tables read".
+	 */
 	if (tables && !device->dvbv5_parms->abort) {
 		dvb_store_channel(&entries, device->dvbv5_parms, tables, 0, 0);
 
@@ -576,8 +577,7 @@ void DvbScanTableReader::readTables()
 						continue;
 					}
 
-					struct dvb_desc_service *serviceDesc =
-						(struct dvb_desc_service *)desc;
+					struct dvb_desc_service *serviceDesc = (struct dvb_desc_service *)desc;
 
 					if (serviceDesc->provider) {
 						channel.provider =
@@ -639,8 +639,10 @@ void DvbScan::startTableRead()
 		return;
 	}
 
-	/* Frontend statistics are only valid while tuned to the
-	 * transponder; read them once before starting the table read. */
+	/*
+	 * Frontend stats are only valid while channel is tuned.
+	 * Read them once before starting the table read.
+	 */
 	snr = device->getSnr(scale);
 
 	if (!tableThread) {

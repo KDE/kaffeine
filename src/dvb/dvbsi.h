@@ -1176,8 +1176,7 @@ public:
 
 	DvbPmtSectionEntry entries() const
 	{
-		/* Scanned channels carry no PMT section; an entry computed from
-		 * an empty section would be garbage. */
+		/* libdvbv5 scans don't return a PMT section */
 		if (getLength() < 16)
 			return DvbPmtSectionEntry(getData(), 0);
 

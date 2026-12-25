@@ -57,8 +57,6 @@ void verboseMessageHandler(QtMsgType type, const QMessageLogContext &context, co
 	if (!s_messageHandlerEnabled.load(std::memory_order_relaxed))
 		return;
 
-	// Heap-allocated (never destroyed): the handler can also run from
-	// __cxa_finalize(), after static destructors have torn these down.
 	static const QString *const typeStr = new QString[5]{
 		"[Debug   ] ",
 		"[Warning ] ",

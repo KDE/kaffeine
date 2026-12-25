@@ -49,7 +49,7 @@ public:
 
 	QString name;
 	QString scanSource;
-	int timeout; // tuning timeout (ms); the scan dialog shows it as a percentage (ms / 10)
+	int timeout; // tuning timeout (ms) for PAT/PMT tables
 	int numberOfTuners;
 
 	// only used for Satellite

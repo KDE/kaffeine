@@ -305,16 +305,16 @@ void DvbChannelModel::cloneFrom(DvbChannelModel *other)
 	}
 }
 
-// libdvbv5 synthesizes these fallback names when the SDT service name
-// could not be read: "#<sid>" (dvb-file.c), "<freq>.<2d>M|GHz#<sid>"
-// (dvb-file.c) and Kaffeine's own "#0 <tsid>:<sid>" (dvbscan.cpp).
-// findNextFreeChannelName() may append "-<n>" to any of them after a
-// rename. Match only those exact shapes, anchored at both ends.
+/*
+ * when libdvbv5 cant get the SDT service name it creates a name
+ * as "#<sid>" (dvb-file.c) or "<freq>.<2d>M|GHz#<sid>".
+ * Kaffeine may create it as "#0 <tsid>:<sid>"
+ * Add a helper to detect such case.
+ */
 static bool isFallbackName(const QString &name)
 {
-	static const QRegularExpression fallbackName(
-		QStringLiteral("^(#\\d+(-\\d+)?|#0 -?\\d+:-?\\d+(-\\d+)?"
-						   "|\\d+\\.\\d{2}[MG]Hz#\\d+(-\\d+)?)$"));
+	static const QRegularExpression fallbackName(QStringLiteral("^(#\\d+(-\\d+)?|#0 -?\\d+:-?\\d+(-\\d+)?"
+								    "|\\d+\\.\\d{2}[MG]Hz#\\d+(-\\d+)?)$"));
 	return fallbackName.match(name).hasMatch();
 }
 
@@ -326,8 +326,10 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 		channel.number = 1;
 		forceAdd = false;
 	} else {
-		/* When the same service is already stored, keep the existing
-		 * channel instead of force-adding and renaming the old one. */
+		/*
+		 * When the same service is already stored, keep the existing
+		 * channel instead of force-adding and renaming the old one.
+		 */
 		forceAdd = !channelIds.value(DvbChannelId(&channel)).isValid();
 	}
 
@@ -356,11 +358,13 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 		DvbSharedChannel existingChannel = channelIds.value(DvbChannelId(&channel));
 
 		if (existingChannel.isValid()) {
-			/* A scan that timed out while reading the service name stores
-			 * a generic fallback name ("#<id>" or "<freq>MHz#<id>"); a
-			 * later scan that gets the real name must update it, while a
-			 * later scan that fails again must not overwrite a real name
-			 * with a generic one. */
+			/*
+			 * A timed out scan may store names with a generic name
+			 * ("#<id>" or "<freq>MHz#<id>"); a later scan may get its
+			 * real name, thous requiring an update.
+			 * The opposite may happen: the second scan might not get the name.
+			 * On such case, don't override it.
+			 */
 			const bool incomingGeneric = isFallbackName(channel.name);
 			const bool existingGeneric = isFallbackName(existingChannel->name);
 
@@ -369,9 +373,6 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 			} else if (incomingGeneric && !existingGeneric) {
 				channel.name = existingChannel->name;
 			} else if (!incomingGeneric && existingGeneric) {
-				/* Adopt the real name unless it is taken by another
-				 * channel, in which case the collision handling below
-				 * renames it. */
 				if (channelNames.contains(channel.name))
 					channel.name = findNextFreeChannelName(channel.name);
 			} else {
@@ -380,9 +381,11 @@ void DvbChannelModel::addChannel(DvbChannel &channel)
 
 			channel.number = existingChannel->number;
 
-			/* Scans do not carry PMT section data; keep the section stored
-			 * for the existing channel instead of replacing it with the
-			 * empty one coming from the scan. */
+			/*
+			 * libdvbv5 scans don't return PMT section data.
+			 * Preserve the existing one if already there instead of
+			 * filling with an empty one
+			 */
 			if (channel.pmtSectionData.size() < 16)
 				channel.pmtSectionData = existingChannel->pmtSectionData;
 

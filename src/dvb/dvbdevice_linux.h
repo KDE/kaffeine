@@ -22,6 +22,7 @@
 #define DVBDEVICE_LINUX_H
 
 #include <QThread>
+#include <QFileSystemWatcher>
 #include "dvbbackenddevice.h"
 #include "dvbcam_linux.h"
 
@@ -128,13 +129,17 @@ signals:
 private slots:
 	void componentAdded(const QString &udi);
 	void componentRemoved(const QString &udi);
+	void devDirChanged(const QString &path);
 
 private:
 	int readSysAttr(const QString &path);
+	void watchDevDirs();
+	void rescanDevDir();
 
 	QMap<int, DvbLinuxDevice *> devices;
 	QMap<QString, DvbLinuxDevice *> udis;
 	class DvbDeviceMonitor *monitor;
+	QFileSystemWatcher *devWatcher;
 };
 
 #endif /* DVBDEVICE_LINUX_H */

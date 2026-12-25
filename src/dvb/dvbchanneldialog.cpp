@@ -934,9 +934,6 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 	DvbPmtSection pmtSection(channel->pmtSectionData);
 	DvbPmtParser pmtParser(pmtSection);
 
-	/* The audio row only exists when the PMT carries audio PIDs; without
-	 * it the row must not be reserved, or the Scrambled label below
-	 * lands on top of the (empty) Audio channel row. */
 	if (!pmtParser.audioPids.isEmpty()) {
 		gridLayout->addWidget(new QLabel(i18n("Audio channel:")), row, 0);
 		if (pmtParser.audioPids.count() > 1) {
