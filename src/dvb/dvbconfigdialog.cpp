@@ -957,35 +957,58 @@ void ScanTimeoutSlider::setPercent(int percent)
 
 void ScanTimeoutSlider::paintEvent(QPaintEvent *event)
 {
-	/* Mark the default value: a label and a highlight dash right above
-	 * its tick, aligned with the handle that value produces. */
+	/* Label band above the groove (its height is the top contents margin
+	 * reserved for it in the ctor): endpoint values and the default
+	 * marker, each centered over the handle position its value maps to.
+	 * No hardcoded coordinates: font metrics, contents margins and the
+	 * style provide every number. */
+	const int band = contentsMargins().top();
+
 	QStyleOptionSlider opt;
 	initStyleOption(&opt);
-	opt.sliderPosition = DefaultPercent;
-	const QRect handle = style()->subControlRect(QStyle::CC_Slider, &opt,
+	const QRect groove = style()->subControlRect(QStyle::CC_Slider, &opt,
+					QStyle::SC_SliderGroove, this);
+
+	/* X coordinate of the handle center for a given slider value. */
+	const auto valueToX = [this, &opt](int percent) {
+		opt.sliderPosition = percent;
+		const QRect handle = style()->subControlRect(QStyle::CC_Slider, &opt,
 					QStyle::SC_SliderHandle, this);
-	const int defaultX = handle.center().x();
+		return handle.center().x();
+	};
 
 	{
 		QPainter painter(this);
-		QFontMetrics metrics(painter.font());
 		painter.setRenderHint(QPainter::Antialiasing);
 
-		painter.setPen(palette().color(QPalette::Text));
-		painter.drawText(4, 14, QLatin1String("100%"));
-		painter.drawText(width() - metrics.horizontalAdvance(QLatin1String("500%")) - 4,
-				      14, QLatin1String("500%"));
+		/* Draw text centered over x, clamped to stay inside the widget. */
+		const auto drawCentered = [&](const QString &text,
+					      const QFontMetrics &metrics, int x) {
+			const int textWidth = metrics.horizontalAdvance(text);
+			const int left = qBound(0, x - textWidth / 2, width() - textWidth);
+			painter.drawText(QRect(left, 0, textWidth, band),
+					 Qt::AlignCenter, text);
+		};
 
-		QFont font = painter.font();
-		font.setPointSizeF(font.pointSizeF() * 0.85);
-		painter.setFont(font);
+		/* Endpoint labels, in the regular font. */
+		const QFontMetrics metrics(painter.font());
+		painter.setPen(palette().color(QPalette::Text));
+		drawCentered(QString::number(MinPercent), metrics, valueToX(MinPercent));
+		drawCentered(QString::number(MaxPercent), metrics, valueToX(MaxPercent));
+
+		/* Default label (slightly smaller, placeholder color) and a
+		 * highlight dash pointing from the label band down to the
+		 * groove, i.e. right above its tick. */
+		QFont defaultFont = painter.font();
+		defaultFont.setPointSizeF(defaultFont.pointSizeF() * 0.85);
+		painter.setFont(defaultFont);
+		const QFontMetrics defaultMetrics(defaultFont);
 		painter.setPen(palette().color(QPalette::PlaceholderText));
-		painter.drawText(QRect(defaultX - 30, 0, 60, 16),
-				      Qt::AlignCenter,
-				      QString::number(DefaultPercent) + QLatin1String("%"));
+		const int defaultX = valueToX(DefaultPercent);
+		drawCentered(QString::number(DefaultPercent), defaultMetrics, defaultX);
 
 		painter.setPen(QPen(palette().color(QPalette::Highlight), 2));
-		painter.drawLine(defaultX, 17, defaultX, 23);
+		painter.drawLine(defaultX, band, defaultX, groove.top());
 	}
 
 	QSlider::paintEvent(event);
