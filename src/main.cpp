@@ -57,13 +57,15 @@ void verboseMessageHandler(QtMsgType type, const QMessageLogContext &context, co
 	if (!s_messageHandlerEnabled.load(std::memory_order_relaxed))
 		return;
 
-	static const QString typeStr[] = {
+	// Heap-allocated (never destroyed): the handler can also run from
+	// __cxa_finalize(), after static destructors have torn these down.
+	static const QString *const typeStr = new QString[5]{
 		"[Debug   ] ",
 		"[Warning ] ",
 		"[Critical] ",
 		"[Fatal   ] ",
 		"[Info    ] "};
-	static const QString color[] {
+	static const QString *const color = new QString[5]{
 		"\x1b[0;32m",	// Debug
 		"\x1b[0;33m",	// Warning
 		"\x1b[0;31m",	// Critical
