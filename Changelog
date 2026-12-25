@@ -1,6 +1,25 @@
 Kaffeine Changelog
 ==================
 
+Version 2.1.0 (2026-12-23):
+
+-   Add an experimental FFmpeg playback backend
+-   Port Kaffeine to Qt 6 and KDE Frameworks 6
+-   Add recursive folder import to playlists
+-   Persist playlist repeat and random modes
+-   Save playlists without known extensions as XSPF
+-   Open files from the file browser by pressing Enter
+-   Save and restore toolbar and panel layout
+-   Load dropped subtitles without interrupting playback
+-   Link new EPG entries to scheduled recordings
+-   Support ISO 6937 text in EPG data
+-   Prevent startup hangs on damaged EPG data
+-   Fix crash closing the EPG dialog
+-   Fix crash editing channels without audio
+-   Fix crash adding channels after a scan
+-   Fix heap corruption when removing filtered EPG entries
+-   Fix volume scrolling at 0% and 100%
+
 Version 2.0.19 (2024-11-06):
 
 -   Add a Dockerfile to allow building Kaffeine inside a container
