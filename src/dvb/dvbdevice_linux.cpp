@@ -67,11 +67,6 @@ extern "C" {
 
 // krazy:excludeall=syscalls
 
-#if defined(__FreeBSD__)
-#  define FEC_1_3 FEC_AUTO
-#  define FEC_1_4 FEC_AUTO
-#endif
-
 
 struct dvbdev {
         time_t stctime;

@@ -61,6 +61,7 @@ endif()
 configure_file(config-kaffeine.h.cmake ${CMAKE_BINARY_DIR}/config-kaffeine.h)
 
 add_executable(kaffeine ${kaffeinedvb_SRCS} ${kaffeine_SRCS})
+target_include_directories(kaffeine BEFORE PRIVATE "${PROJECT_SOURCE_DIR}/include")
 target_link_libraries(kaffeine Qt6::Sql KF6::XmlGui KF6::I18n KF6::Solid
 		      KF6::KIOCore KF6::KIOFileWidgets KF6::WindowSystem
 		      KF6::DBusAddons)
@@ -74,7 +75,7 @@ if (HAVE_FFMPEG_BACKEND)
 endif(HAVE_FFMPEG_BACKEND)
 
 if(HAVE_DVB)
-    target_link_libraries(kaffeine ${Libdvbv5_LIBRARIES})
+  target_link_libraries(kaffeine ${Libdvbv5_LIBRARIES})
 endif(HAVE_DVB)
 
 if (CMAKE_SYSTEM_NAME STREQUAL "FreeBSD")
