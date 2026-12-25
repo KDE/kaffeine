@@ -134,8 +134,8 @@
     <p xml:lang="sl">Kaffeine je predstavnostni predvajalnik. Od drugih se razlikuje po odlični podpori za digitalno televizijo (DVB). Kaffeine ima uporabniku prijazen vmesnik, ki poenostavi predvajanje filmov iz DVD-jev (vključno z meniji in poglavji), VCD-jev ali datotek .</p>
     <p xml:lang="sr">Кафеин је медија плејер. Од осталих плејера издваја се изврсном подршком за дигиталну телевизију (ДВБ). Поседује предусретљиво сучеље, тако да и нови корисници могу одмах да пусте своје филмове: са ДВД‑а (укључујући ДВД меније, наслове, поглавља, итд), ВЦД‑а, или из фајла.</p>
     <p xml:lang="sr-Latn">Kaffeine je medija plejer. Od ostalih plejera izdvaja se izvrsnom podrškom za digitalnu televiziju (DVB). Poseduje predusretljivo sučelje, tako da i novi korisnici mogu odmah da puste svoje filmove: sa DVD‑a (uključujući DVD menije, naslove, poglavlja, itd), VCD‑a, ili iz fajla.</p>
-    <p xml:lang="sr-ijekavian">Кафеин је медија плејер. Од осталих плејера издваја се изврсном подршком за дигиталну телевизију (ДВБ). Поседује предусретљиво сучеље, тако да и нови корисници могу одмах да пусте своје филмове: са ДВД‑а (укључујући ДВД меније, наслове, поглавља, итд), ВЦД‑а, или из фајла.</p>
-    <p xml:lang="sr-ijekavianlatin">Kaffeine je medija plejer. Od ostalih plejera izdvaja se izvrsnom podrškom za digitalnu televiziju (DVB). Poseduje predusretljivo sučelje, tako da i novi korisnici mogu odmah da puste svoje filmove: sa DVD‑a (uključujući DVD menije, naslove, poglavlja, itd), VCD‑a, ili iz fajla.</p>
+    <p xml:lang="sr-ijekavian">Кафеин је медија плејер. Од осталих плејера издваја се изврсном подршком за дигиталну телевизију (ДВБ). Посједује предусретљиво сучеље, тако да и нови корисници могу одмах да пусте своје филмове: са ДВД‑а (укључујући ДВД меније, наслове, поглавља, итд), ВЦД‑а, или из фајла.</p>
+    <p xml:lang="sr-ijekavianlatin">Kaffeine je medija plejer. Od ostalih plejera izdvaja se izvrsnom podrškom za digitalnu televiziju (DVB). Posjeduje predusretljivo sučelje, tako da i novi korisnici mogu odmah da puste svoje filmove: sa DVD‑a (uključujući DVD menije, naslove, poglavlja, itd), VCD‑a, ili iz fajla.</p>
     <p xml:lang="sv">Kaffeine är en mediaspelare. Vad som skiljer den från övriga är dess utmärkta stöd för digital-tv (DVB). Kaffeine har ett användarvänligt gränssnitt, så att även förstagångsanvändare kan omedelbart börja spela sina filmer: från dvd (inklusive dvd-menyer, titlar, kapitel, etc.), vcd, eller en fil.</p>
     <p xml:lang="tr">Kafein birçoklu ortam oynatıcısıdır. Onu diğerlerinden farklı kılan özellik, sayısal TV'nin (DVB) mükemmel bir şekilde desteklenmesidir. Kafein, kullanıcı dostu bir arayüze sahiptir, böylece ilk kez tanışan kullanıcılar bile filmlerini hemen DVD’den (DVD menüleri, alt yazılar, bölümler vb.), VCD’den veya herhangi bir dosyadan oynatmaya başlayabilirler.</p>
     <p xml:lang="uk">Kaffeine — мультимедійний програвач. Від інших програвачів його відрізняє чудова підтримка цифрового телебачення (DVB). У Kaffeine передбачено зручний для користувачів інтерфейс: насолодитися фільмами у ньому зможуть навіть початківці. Можна переглянути будь-що: від DVD (з використанням меню DVD, субтитрів, частин тощо) до VCD або окремого файла.</p>
@@ -179,6 +179,10 @@
       <caption xml:lang="sa">कैफीन मुख्य खिडकी</caption>
       <caption xml:lang="sk">Hlavné okno Kaffeine</caption>
       <caption xml:lang="sl">Glavno okno Kaffeine</caption>
+      <caption xml:lang="sr">Главни прозор Кафеина</caption>
+      <caption xml:lang="sr-Latn">Glavni prozor Kaffeinea</caption>
+      <caption xml:lang="sr-ijekavian">Главни прозор Кафеина</caption>
+      <caption xml:lang="sr-ijekavianlatin">Glavni prozor Kaffeinea</caption>
       <caption xml:lang="sv">Huvudfönstret i Kaffeine</caption>
       <caption xml:lang="tr">Kafein ana penceresi</caption>
       <caption xml:lang="ug">Kaffeine ئاساسى كۆزنىكى</caption>
