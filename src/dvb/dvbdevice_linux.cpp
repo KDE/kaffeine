@@ -386,6 +386,11 @@ void DvbLinuxDevice::stopCa()
 
 void DvbLinuxDevice::stopDevice()
 {
+	// A device that was never acquired (or already stopped) has nothing to
+	// stop, and setDeviceEnabled() asserts on the ready flag.
+	if (!ready)
+		return;
+
 	setDeviceEnabled(false);
 	ready = false;
 }
