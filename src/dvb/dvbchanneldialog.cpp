@@ -34,6 +34,8 @@
 #include <QMimeData>
 #include <QSpinBox>
 
+#include <libdvbv5/dvb-fe.h>
+
 #include "dvbchanneldialog.h"
 #include "dvbchanneldialog_p.h"
 #include "dvbsi.h"
@@ -368,336 +370,134 @@ void DvbChannelView::removeAllChannels()
 	}
 }
 
-static QLatin1String enumToString(DvbTransponderBase::FecRate fecRate)
+static QLatin1String enumToStringFecRate(uint32_t fecRate)
 {
-	const char *text = "";
-
-	switch (fecRate) {
-	case DvbTransponderBase::FecNone: text = "NONE"; break;
-	case DvbTransponderBase::Fec1_2: text = "1/2"; break;
-	case DvbTransponderBase::Fec1_3: text = "1/3"; break;
-	case DvbTransponderBase::Fec1_4: text = "1/4"; break;
-	case DvbTransponderBase::Fec2_3: text = "2/3"; break;
-	case DvbTransponderBase::Fec2_5: text = "2/5"; break;
-	case DvbTransponderBase::Fec3_4: text = "3/4"; break;
-	case DvbTransponderBase::Fec3_5: text = "3/5"; break;
-	case DvbTransponderBase::Fec4_5: text = "4/5"; break;
-	case DvbTransponderBase::Fec5_6: text = "5/6"; break;
-	case DvbTransponderBase::Fec6_7: text = "6/7"; break;
-	case DvbTransponderBase::Fec7_8: text = "7/8"; break;
-	case DvbTransponderBase::Fec8_9: text = "8/9"; break;
-	case DvbTransponderBase::Fec9_10: text = "9/10"; break;
-	case DvbTransponderBase::FecAuto: text = "AUTO"; break;
+	if ((fecRate < (sizeof(fe_code_rate_name) / sizeof(*fe_code_rate_name))) &&
+	    (fe_code_rate_name[fecRate] != NULL)) {
+		return QLatin1String(fe_code_rate_name[fecRate]);
 	}
 
-	return QLatin1String(text);
+	return QLatin1String("");
 }
 
-static QLatin1String enumToString(DvbCTransponder::Modulation modulation)
+static QString enumToStringModulation(uint32_t modulation)
 {
 	const char *text = "";
 
 	switch (modulation) {
-	case DvbCTransponder::Qam16: text = "16-QAM"; break;
-	case DvbCTransponder::Qam32: text = "32-QAM"; break;
-	case DvbCTransponder::Qam64: text = "64-QAM"; break;
-	case DvbCTransponder::Qam128: text = "128-QAM"; break;
-	case DvbCTransponder::Qam256: text = "256-QAM"; break;
-	case DvbCTransponder::ModulationAuto: text = "AUTO"; break;
+	case QAM_16: text = "16-QAM"; break;
+	case QAM_32: text = "32-QAM"; break;
+	case QAM_64: text = "64-QAM"; break;
+	case QAM_128: text = "128-QAM"; break;
+	case QAM_256: text = "256-QAM"; break;
+	case QPSK: text = "QPSK"; break;
+	case PSK_8: text = "8-PSK"; break;
+	case APSK_16: text = "16-APSK"; break;
+	case APSK_32: text = "32-APSK"; break;
+	case VSB_8: text = "8-VSB"; break;
+	case VSB_16: text = "16-VSB"; break;
+	case QAM_AUTO: text = "AUTO"; break;
+	default:
+		if ((modulation < (sizeof(fe_modulation_name) / sizeof(*fe_modulation_name))) &&
+		    (fe_modulation_name[modulation] != NULL)) {
+			text = fe_modulation_name[modulation];
+		} else {
+			return QString::number(modulation);
+		}
+		break;
 	}
 
 	return QLatin1String(text);
 }
 
-static QString enumToString(DvbSTransponder::Polarization polarization)
+static QString enumToStringPolarization(uint32_t polarization)
 {
 	switch (polarization) {
-	case DvbSTransponder::Horizontal: return i18n("Horizontal");
-	case DvbSTransponder::Vertical: return i18n("Vertical");
-	case DvbSTransponder::CircularLeft: return i18n("Circular left");
-	case DvbSTransponder::CircularRight: return i18n("Circular right");
-	case DvbSTransponder::Off: return i18n("Off");
+	case POLARIZATION_H: return i18n("Horizontal");
+	case POLARIZATION_V: return i18n("Vertical");
+	case POLARIZATION_L: return i18n("Circular left");
+	case POLARIZATION_R: return i18n("Circular right");
+	case POLARIZATION_OFF: return i18n("Off");
 	}
 
 	return QString();
 }
 
-static QLatin1String enumToString(DvbS2Transponder::Modulation modulation)
-{
-	const char *text = "";
-
-	switch (modulation) {
-	case DvbS2Transponder::Qpsk: text = "QPSK"; break;
-	case DvbS2Transponder::Psk8: text = "8-PSK"; break;
-	case DvbS2Transponder::Apsk16: text = "16-APSK"; break;
-	case DvbS2Transponder::Apsk32: text = "32-APSK"; break;
-	case DvbS2Transponder::ModulationAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbS2Transponder::RollOff rollOff)
+static QLatin1String enumToStringRollOff(uint32_t rollOff)
 {
 	const char *text = "";
 
 	switch (rollOff) {
-	case DvbS2Transponder::RollOff20: text = "0.20"; break;
-	case DvbS2Transponder::RollOff25: text = "0.25"; break;
-	case DvbS2Transponder::RollOff35: text = "0.35"; break;
-	case DvbS2Transponder::RollOffAuto: text = "AUTO"; break;
+	case ROLLOFF_5: text = "0.05"; break;
+	case ROLLOFF_10: text = "0.10"; break;
+	case ROLLOFF_15: text = "0.15"; break;
+	case ROLLOFF_20: text = "0.20"; break;
+	case ROLLOFF_25: text = "0.25"; break;
+	case ROLLOFF_35: text = "0.35"; break;
+	case ROLLOFF_AUTO: text = "AUTO"; break;
 	}
 
 	return QLatin1String(text);
 }
 
-static QLatin1String enumToString(DvbTTransponder::Bandwidth bandwidth)
-{
-	const char *text = "";
-
-	switch (bandwidth) {
-	case DvbTTransponder::Bandwidth5MHz: text = "5MHz"; break;
-	case DvbTTransponder::Bandwidth6MHz: text = "6MHz"; break;
-	case DvbTTransponder::Bandwidth7MHz: text = "7MHz"; break;
-	case DvbTTransponder::Bandwidth8MHz: text = "8MHz"; break;
-	case DvbTTransponder::BandwidthAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbT2Transponder::Bandwidth bandwidth)
-{
-	const char *text = "";
-
-	switch (bandwidth) {
-	case DvbT2Transponder::Bandwidth1_7MHz:	text = "1.7MHz"; break;
-	case DvbT2Transponder::Bandwidth5MHz:	text = "5MHz"; break;
-	case DvbT2Transponder::Bandwidth6MHz:	text = "6MHz"; break;
-	case DvbT2Transponder::Bandwidth7MHz:	text = "7MHz"; break;
-	case DvbT2Transponder::Bandwidth8MHz:	text = "8MHz"; break;
-	case DvbT2Transponder::Bandwidth10MHz:	text = "10MHz"; break;
-	case DvbT2Transponder::BandwidthAuto:	text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-static QLatin1String enumToString(DvbTTransponder::Modulation modulation)
-{
-	const char *text = "";
-
-	switch (modulation) {
-	case DvbTTransponder::Qpsk: text = "QPSK"; break;
-	case DvbTTransponder::Qam16: text = "16-QAM"; break;
-	case DvbTTransponder::Qam64: text = "64-QAM"; break;
-	case DvbTTransponder::ModulationAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbT2Transponder::Modulation modulation)
-{
-	const char *text = "";
-
-	switch (modulation) {
-	case DvbT2Transponder::Qpsk: text = "QPSK"; break;
-	case DvbT2Transponder::Qam16: text = "16-QAM"; break;
-	case DvbT2Transponder::Qam64: text = "64-QAM"; break;
-	case DvbT2Transponder::Qam256: text = "256-QAM"; break;
-	case DvbT2Transponder::ModulationAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbTTransponder::TransmissionMode transmissionMode)
+static QLatin1String enumToStringTransmissionMode(uint32_t transmissionMode)
 {
 	const char *text = "";
 
 	switch (transmissionMode) {
-	case DvbTTransponder::TransmissionMode2k: text = "2k"; break;
-	case DvbTTransponder::TransmissionMode4k: text = "4k"; break;
-	case DvbTTransponder::TransmissionMode8k: text = "8k"; break;
-	case DvbTTransponder::TransmissionModeAuto: text = "AUTO"; break;
+	case TRANSMISSION_MODE_1K: text = "1k"; break;
+	case TRANSMISSION_MODE_2K: text = "2k"; break;
+	case TRANSMISSION_MODE_4K: text = "4k"; break;
+	case TRANSMISSION_MODE_8K: text = "8k"; break;
+	case TRANSMISSION_MODE_16K: text = "16k"; break;
+	case TRANSMISSION_MODE_32K: text = "32k"; break;
+	case TRANSMISSION_MODE_AUTO: text = "AUTO"; break;
 	}
 
 	return QLatin1String(text);
 }
 
-static QLatin1String enumToString(DvbT2Transponder::TransmissionMode transmissionMode)
+static QLatin1String enumToStringGuardInterval(uint32_t guardInterval)
 {
-	const char *text = "";
-
-	switch (transmissionMode) {
-	case DvbT2Transponder::TransmissionMode1k: text = "1k"; break;
-	case DvbT2Transponder::TransmissionMode2k: text = "2k"; break;
-	case DvbT2Transponder::TransmissionMode4k: text = "4k"; break;
-	case DvbT2Transponder::TransmissionMode8k: text = "8k"; break;
-	case DvbT2Transponder::TransmissionMode16k: text = "16k"; break;
-	case DvbT2Transponder::TransmissionMode32k: text = "32k"; break;
-	case DvbT2Transponder::TransmissionModeAuto: text = "AUTO"; break;
+	if ((guardInterval < (sizeof(fe_guard_interval_name) / sizeof(*fe_guard_interval_name))) &&
+	    (fe_guard_interval_name[guardInterval] != NULL)) {
+		return QLatin1String(fe_guard_interval_name[guardInterval]);
 	}
 
-	return QLatin1String(text);
+	return QLatin1String("");
 }
 
-static QLatin1String enumToString(IsdbTTransponder::TransmissionMode transmissionMode)
+static QLatin1String enumToStringHierarchy(uint32_t hierarchy)
 {
-	const char *text = "";
-
-	switch (transmissionMode) {
-	case IsdbTTransponder::TransmissionMode2k: text = "2k"; break;
-	case IsdbTTransponder::TransmissionMode4k: text = "4k"; break;
-	case IsdbTTransponder::TransmissionMode8k: text = "8k"; break;
-	case IsdbTTransponder::TransmissionModeAuto: text = "AUTO"; break;
+	if ((hierarchy < (sizeof(fe_hierarchy_name) / sizeof(*fe_hierarchy_name))) &&
+	    (fe_hierarchy_name[hierarchy] != NULL)) {
+		return QLatin1String(fe_hierarchy_name[hierarchy]);
 	}
 
-	return QLatin1String(text);
+	return QLatin1String("");
 }
 
-static QLatin1String enumToString(DvbTTransponder::GuardInterval guardInterval)
-{
-	const char *text = "";
-
-	switch (guardInterval) {
-	case DvbTTransponder::GuardInterval1_4: text = "1/4"; break;
-	case DvbTTransponder::GuardInterval1_8: text = "1/8"; break;
-	case DvbTTransponder::GuardInterval1_16: text = "1/16"; break;
-	case DvbTTransponder::GuardInterval1_32: text = "1/32"; break;
-	case DvbTTransponder::GuardIntervalAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbT2Transponder::GuardInterval guardInterval)
-{
-	const char *text = "";
-
-	switch (guardInterval) {
-	case DvbT2Transponder::GuardInterval1_4:	text = "1/4"; break;
-	case DvbT2Transponder::GuardInterval19_128:	text = "19/128"; break;
-	case DvbT2Transponder::GuardInterval1_8:	text = "1/8"; break;
-	case DvbT2Transponder::GuardInterval19_256:	text = "19/256"; break;
-	case DvbT2Transponder::GuardInterval1_16:	text = "1/16"; break;
-	case DvbT2Transponder::GuardInterval1_32:	text = "1/32"; break;
-	case DvbT2Transponder::GuardInterval1_128:	text = "1/128"; break;
-	case DvbT2Transponder::GuardIntervalAuto:	text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbTTransponder::Hierarchy hierarchy)
-{
-	const char *text = "";
-
-	switch (hierarchy) {
-	case DvbTTransponder::HierarchyNone: text = "NONE"; break;
-	case DvbTTransponder::Hierarchy1: text = "1"; break;
-	case DvbTTransponder::Hierarchy2: text = "2"; break;
-	case DvbTTransponder::Hierarchy4: text = "4"; break;
-	case DvbTTransponder::HierarchyAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(DvbT2Transponder::Hierarchy hierarchy)
-{
-	const char *text = "";
-
-	switch (hierarchy) {
-	case DvbT2Transponder::HierarchyNone: text = "NONE"; break;
-	case DvbT2Transponder::Hierarchy1: text = "1"; break;
-	case DvbT2Transponder::Hierarchy2: text = "2"; break;
-	case DvbT2Transponder::Hierarchy4: text = "4"; break;
-	case DvbT2Transponder::HierarchyAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(AtscTransponder::Modulation modulation)
-{
-	const char *text = "";
-
-	switch (modulation) {
-	case AtscTransponder::Qam64: text = "64-QAM"; break;
-	case AtscTransponder::Qam256: text = "256-QAM"; break;
-	case AtscTransponder::Vsb8: text = "8-VSB"; break;
-	case AtscTransponder::Vsb16: text = "16-VSB"; break;
-	case AtscTransponder::ModulationAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(IsdbTTransponder::Bandwidth bandwidth)
-{
-	const char *text = "";
-
-	switch (bandwidth) {
-	case IsdbTTransponder::Bandwidth6MHz: text = "6MHz"; break;
-	case IsdbTTransponder::Bandwidth7MHz: text = "7MHz"; break;
-	case IsdbTTransponder::Bandwidth8MHz: text = "8MHz"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(IsdbTTransponder::Modulation modulation)
-{
-	const char *text = "";
-
-	switch (modulation) {
-	case IsdbTTransponder::Dqpsk: text = "DQPSK"; break;
-	case IsdbTTransponder::Qpsk: text = "QPSK"; break;
-	case IsdbTTransponder::Qam16: text = "16-QAM"; break;
-	case IsdbTTransponder::Qam64: text = "64-QAM"; break;
-	case IsdbTTransponder::ModulationAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(IsdbTTransponder::GuardInterval guardInterval)
-{
-	const char *text = "";
-
-	switch (guardInterval) {
-	case IsdbTTransponder::GuardInterval1_4: text = "1/4"; break;
-	case IsdbTTransponder::GuardInterval1_8: text = "1/8"; break;
-	case IsdbTTransponder::GuardInterval1_16: text = "1/16"; break;
-	case IsdbTTransponder::GuardInterval1_32: text = "1/32"; break;
-	case IsdbTTransponder::GuardIntervalAuto: text = "AUTO"; break;
-	}
-
-	return QLatin1String(text);
-}
-
-static QLatin1String enumToString(IsdbTTransponder::PartialReception partialReception)
+static QLatin1String enumToStringPartialReception(uint32_t partialReception)
 {
 	const char *text = "";
 
 	switch (partialReception) {
-	case IsdbTTransponder::PR_disabled: text = "No"; break;
-	case IsdbTTransponder::PR_enabled: text = "Yes"; break;
-	case IsdbTTransponder::PR_AUTO: text = "AUTO"; break;
+	case 0: text = "No"; break;
+	case 1: text = "Yes"; break;
+	case AUTO_PARTIAL_RECEPTION: text = "AUTO"; break;
 	}
 
 	return QLatin1String(text);
 }
 
-static QLatin1String enumToString(IsdbTTransponder::SoundBroadcasting soundBroadcasting)
+static QLatin1String enumToStringSoundBroadcasting(uint32_t soundBroadcasting)
 {
 	const char *text = "";
 
 	switch (soundBroadcasting) {
-	case IsdbTTransponder::SB_disabled: text = "No"; break;
-	case IsdbTTransponder::SB_enabled: text = "Yes"; break;
-	case IsdbTTransponder::SB_AUTO: text = "AUTO"; break;
+	case 0: text = "No"; break;
+	case 1: text = "Yes"; break;
+	case AUTO_SOUND_BROADCASTING: text = "AUTO"; break;
 	}
 
 	return QLatin1String(text);
@@ -752,9 +552,9 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		gridLayout->addWidget(new QLabel(i18n("Symbol rate (kS/s):")), 2, 0);
 		gridLayout->addWidget(new QLabel(QString::number(tp->symbolRate / 1000.0)), 2, 1);
 		gridLayout->addWidget(new QLabel(i18n("Modulation:")), 3, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->modulation)), 3, 1);
+		gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation)), 3, 1);
 		gridLayout->addWidget(new QLabel(i18n("FEC rate:")), 4, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->fecRate)), 4, 1);
+		gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRate)), 4, 1);
 		break;
 	    }
 	case DvbTransponderBase::DvbS:
@@ -767,19 +567,19 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		}
 
 		gridLayout->addWidget(new QLabel(i18n("Polarization:")), 1, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->polarization)), 1, 1);
+		gridLayout->addWidget(new QLabel(enumToStringPolarization(tp->polarization)), 1, 1);
 		gridLayout->addWidget(new QLabel(i18n("Frequency (MHz):")), 2, 0);
 		gridLayout->addWidget(new QLabel(QString::number(tp->frequency / 1000.0)), 2, 1);
 		gridLayout->addWidget(new QLabel(i18n("Symbol rate (kS/s):")), 3, 0);
 		gridLayout->addWidget(new QLabel(QString::number(tp->symbolRate / 1000.0)), 3, 1);
 		gridLayout->addWidget(new QLabel(i18n("FEC rate:")), 4, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->fecRate)), 4, 1);
+		gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRate)), 4, 1);
 
 		if (tp2 != NULL) {
 			gridLayout->addWidget(new QLabel(i18n("Modulation:")), 5, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp2->modulation)), 5, 1);
+			gridLayout->addWidget(new QLabel(enumToStringModulation(tp2->modulation)), 5, 1);
 			gridLayout->addWidget(new QLabel(i18n("Roll-off:")), 6, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp2->rollOff)), 6, 1);
+			gridLayout->addWidget(new QLabel(enumToStringRollOff(tp2->rollOff)), 6, 1);
 		}
 
 		break;
@@ -790,19 +590,19 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		gridLayout->addWidget(
 			new QLabel(QString::number(tp->frequency / 1000000.0)), 1, 1);
 		gridLayout->addWidget(new QLabel(i18n("Bandwidth:")), 2, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->bandwidth)), 2, 1);
+		gridLayout->addWidget(new QLabel(DvbTransponderBase::bandwidthToString(tp->bandwidthHz)), 2, 1);
 		gridLayout->addWidget(new QLabel(i18n("Modulation:")), 3, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->modulation)), 3, 1);
+		gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation)), 3, 1);
 		gridLayout->addWidget(new QLabel(i18n("FEC rate:")), 4, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->fecRateHigh)), 4, 1);
+		gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRateHigh)), 4, 1);
 		gridLayout->addWidget(new QLabel(i18n("FEC rate LP:")), 5, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->fecRateLow)), 5, 1);
+		gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRateLow)), 5, 1);
 		gridLayout->addWidget(new QLabel(i18n("Transmission mode:")), 6, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->transmissionMode)), 6, 1);
+		gridLayout->addWidget(new QLabel(enumToStringTransmissionMode(tp->transmissionMode)), 6, 1);
 		gridLayout->addWidget(new QLabel(i18n("Guard interval:")), 7, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->guardInterval)), 7, 1);
+		gridLayout->addWidget(new QLabel(enumToStringGuardInterval(tp->guardInterval)), 7, 1);
 		gridLayout->addWidget(new QLabel(i18n("Hierarchy:")), 8, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->hierarchy)), 8, 1);
+		gridLayout->addWidget(new QLabel(enumToStringHierarchy(tp->hierarchy)), 8, 1);
 		break;
 	    }
 	case DvbTransponderBase::DvbT2: {
@@ -811,19 +611,19 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		gridLayout->addWidget(
 			new QLabel(QString::number(tp->frequency / 1000000.0)), 1, 1);
 		gridLayout->addWidget(new QLabel(i18n("Bandwidth:")), 2, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->bandwidth)), 2, 1);
+		gridLayout->addWidget(new QLabel(DvbTransponderBase::bandwidthToString(tp->bandwidthHz)), 2, 1);
 		gridLayout->addWidget(new QLabel(i18n("Modulation:")), 3, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->modulation)), 3, 1);
+		gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation)), 3, 1);
 		gridLayout->addWidget(new QLabel(i18n("FEC rate:")), 4, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->fecRateHigh)), 4, 1);
+		gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRateHigh)), 4, 1);
 		gridLayout->addWidget(new QLabel(i18n("FEC rate LP:")), 5, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->fecRateLow)), 5, 1);
+		gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRateLow)), 5, 1);
 		gridLayout->addWidget(new QLabel(i18n("Transmission mode:")), 6, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->transmissionMode)), 6, 1);
+		gridLayout->addWidget(new QLabel(enumToStringTransmissionMode(tp->transmissionMode)), 6, 1);
 		gridLayout->addWidget(new QLabel(i18n("Guard interval:")), 7, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->guardInterval)), 7, 1);
+		gridLayout->addWidget(new QLabel(enumToStringGuardInterval(tp->guardInterval)), 7, 1);
 		gridLayout->addWidget(new QLabel(i18n("Hierarchy:")), 8, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->hierarchy)), 8, 1);
+		gridLayout->addWidget(new QLabel(enumToStringHierarchy(tp->hierarchy)), 8, 1);
 		gridLayout->addWidget(new QLabel(i18n("PLP (stream ID):")), 9, 0);
 		gridLayout->addWidget(
 			new QLabel(QString::number(tp->streamId)), 9, 1);
@@ -836,16 +636,16 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		gridLayout->addWidget(
 			new QLabel(QString::number(tp->frequency / 1000000.0)), row++, 1);
 		gridLayout->addWidget(new QLabel(i18n("Bandwidth:")), row, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->bandwidth)), row++, 1);
+		gridLayout->addWidget(new QLabel(DvbTransponderBase::bandwidthToString(tp->bandwidthHz)), row++, 1);
 		gridLayout->addWidget(new QLabel(i18n("Transmission mode:")), row, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->transmissionMode)), row++, 1);
+		gridLayout->addWidget(new QLabel(enumToStringTransmissionMode(tp->transmissionMode)), row++, 1);
 		gridLayout->addWidget(new QLabel(i18n("Guard interval:")), row, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->guardInterval)), row++, 1);
+		gridLayout->addWidget(new QLabel(enumToStringGuardInterval(tp->guardInterval)), row++, 1);
 
 		gridLayout->addWidget(new QLabel(i18n("Partial reception:")), row, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->partialReception)), row++, 1);
+		gridLayout->addWidget(new QLabel(enumToStringPartialReception(tp->partialReception)), row++, 1);
 		gridLayout->addWidget(new QLabel(i18n("Sound broadcasting:")), row, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->soundBroadcasting)), row++, 1);
+		gridLayout->addWidget(new QLabel(enumToStringSoundBroadcasting(tp->soundBroadcasting)), row++, 1);
 
 		if (tp->soundBroadcasting == 1) {
 			gridLayout->addWidget(new QLabel(i18n("SB channel ID:")), row, 0);
@@ -858,9 +658,9 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 
 		if (tp->layerEnabled[0]) {
 			gridLayout->addWidget(new QLabel(i18n("Layer A Modulation:")), row, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp->modulation[0])), row++, 1);
+			gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation[0])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer A FEC rate:")), row, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp->fecRate[0])), row++, 1);
+			gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRate[0])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer A segments:")), row, 0);
 			gridLayout->addWidget(new QLabel(QString::number(tp->segmentCount[0])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer A interleaving:")), row, 0);
@@ -868,9 +668,9 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		}
 		if (tp->layerEnabled[1]) {
 			gridLayout->addWidget(new QLabel(i18n("Layer B Modulation:")), row, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp->modulation[1])), row++, 1);
+			gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation[1])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer B FEC rate:")), row, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp->fecRate[1])), row++, 1);
+			gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRate[1])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer B segments:")), row, 0);
 			gridLayout->addWidget(new QLabel(QString::number(tp->segmentCount[1])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer B interleaving:")), row, 0);
@@ -878,9 +678,9 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		}
 		if (tp->layerEnabled[2]) {
 			gridLayout->addWidget(new QLabel(i18n("Layer C Modulation:")), row, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp->modulation[2])), row++, 1);
+			gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation[2])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer C FEC rate:")), row, 0);
-			gridLayout->addWidget(new QLabel(enumToString(tp->fecRate[2])), row++, 1);
+			gridLayout->addWidget(new QLabel(enumToStringFecRate(tp->fecRate[2])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer C segments:")), row, 0);
 			gridLayout->addWidget(new QLabel(QString::number(tp->segmentCount[2])), row++, 1);
 			gridLayout->addWidget(new QLabel(i18n("Layer C interleaving:")), row, 0);
@@ -895,7 +695,7 @@ DvbChannelEditor::DvbChannelEditor(DvbChannelTableModel *model_, const DvbShared
 		gridLayout->addWidget(
 			new QLabel(QString::number(tp->frequency / 1000000.0)), 1, 1);
 		gridLayout->addWidget(new QLabel(i18n("Modulation:")), 2, 0);
-		gridLayout->addWidget(new QLabel(enumToString(tp->modulation)), 2, 1);
+		gridLayout->addWidget(new QLabel(enumToStringModulation(tp->modulation)), 2, 1);
 		break;
 	    }
 	}

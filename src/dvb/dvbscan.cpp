@@ -71,13 +71,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			DvbTransponder currentTransponder(DvbTransponderBase::DvbT);
 			DvbTTransponder *dvbTTransponder = currentTransponder.as<DvbTTransponder>();
 			dvbTTransponder->frequency = frequency;
-			dvbTTransponder->bandwidth = DvbTTransponder::Bandwidth7MHz;
-			dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-			dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-			dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
-			dvbTTransponder->transmissionMode = DvbTTransponder::TransmissionModeAuto;
-			dvbTTransponder->guardInterval = DvbTTransponder::GuardIntervalAuto;
-			dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+			dvbTTransponder->bandwidthHz = 7000000;
+			dvbTTransponder->modulation = QAM_AUTO;
+			dvbTTransponder->fecRateHigh = FEC_AUTO;
+			dvbTTransponder->fecRateLow = FEC_NONE;
+			dvbTTransponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			dvbTTransponder->guardInterval = GUARD_INTERVAL_AUTO;
+			dvbTTransponder->hierarchy = HIERARCHY_NONE;
 			transponders.append(currentTransponder);
 		}
 
@@ -99,15 +99,15 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbTTransponder *dvbTTransponder =
 					currentTransponder.as<DvbTTransponder>();
 				dvbTTransponder->frequency = frequency + offset;
-				dvbTTransponder->bandwidth = DvbTTransponder::Bandwidth8MHz;
-				dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-				dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-				dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
+				dvbTTransponder->bandwidthHz = 8000000;
+				dvbTTransponder->modulation = QAM_AUTO;
+				dvbTTransponder->fecRateHigh = FEC_AUTO;
+				dvbTTransponder->fecRateLow = FEC_NONE;
 				dvbTTransponder->transmissionMode =
-					DvbTTransponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbTTransponder->guardInterval =
-					DvbTTransponder::GuardIntervalAuto;
-				dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbTTransponder->hierarchy = HIERARCHY_NONE;
 				transponders.append(currentTransponder);
 			}
 		}
@@ -125,15 +125,15 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbTTransponder *dvbTTransponder =
 					currentTransponder.as<DvbTTransponder>();
 				dvbTTransponder->frequency = frequency + offset;
-				dvbTTransponder->bandwidth = DvbTTransponder::Bandwidth7MHz;
-				dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-				dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-				dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
+				dvbTTransponder->bandwidthHz = 7000000;
+				dvbTTransponder->modulation = QAM_AUTO;
+				dvbTTransponder->fecRateHigh = FEC_AUTO;
+				dvbTTransponder->fecRateLow = FEC_NONE;
 				dvbTTransponder->transmissionMode =
-					DvbTTransponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbTTransponder->guardInterval =
-					DvbTTransponder::GuardIntervalAuto;
-				dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbTTransponder->hierarchy = HIERARCHY_NONE;
 				transponders.append(currentTransponder);
 			}
 		}
@@ -150,15 +150,15 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbTTransponder *dvbTTransponder =
 					currentTransponder.as<DvbTTransponder>();
 				dvbTTransponder->frequency = frequency + offset;
-				dvbTTransponder->bandwidth = DvbTTransponder::Bandwidth7MHz;
-				dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-				dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-				dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
+				dvbTTransponder->bandwidthHz = 7000000;
+				dvbTTransponder->modulation = QAM_AUTO;
+				dvbTTransponder->fecRateHigh = FEC_AUTO;
+				dvbTTransponder->fecRateLow = FEC_NONE;
 				dvbTTransponder->transmissionMode =
-					DvbTTransponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbTTransponder->guardInterval =
-					DvbTTransponder::GuardIntervalAuto;
-				dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbTTransponder->hierarchy = HIERARCHY_NONE;
 				transponders.append(currentTransponder);
 			}
 		}
@@ -173,17 +173,17 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbTTransponder *dvbTTransponder =
 					currentTransponder.as<DvbTTransponder>();
 				dvbTTransponder->frequency = italyVhf[i];
-				dvbTTransponder->bandwidth = ((j == 0) ?
-					DvbTTransponder::Bandwidth7MHz :
-					DvbTTransponder::Bandwidth8MHz);
-				dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-				dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-				dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
+				dvbTTransponder->bandwidthHz = ((j == 0) ?
+					7000000 :
+					8000000);
+				dvbTTransponder->modulation = QAM_AUTO;
+				dvbTTransponder->fecRateHigh = FEC_AUTO;
+				dvbTTransponder->fecRateLow = FEC_NONE;
 				dvbTTransponder->transmissionMode =
-					DvbTTransponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbTTransponder->guardInterval =
-					DvbTTransponder::GuardIntervalAuto;
-				dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbTTransponder->hierarchy = HIERARCHY_NONE;
 				transponders.append(currentTransponder);
 			}
 		}
@@ -193,13 +193,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			DvbTTransponder *dvbTTransponder =
 				currentTransponder.as<DvbTTransponder>();
 			dvbTTransponder->frequency = frequency;
-			dvbTTransponder->bandwidth = DvbTTransponder::Bandwidth8MHz;
-			dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-			dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-			dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
-			dvbTTransponder->transmissionMode = DvbTTransponder::TransmissionModeAuto;
-			dvbTTransponder->guardInterval = DvbTTransponder::GuardIntervalAuto;
-			dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+			dvbTTransponder->bandwidthHz = 8000000;
+			dvbTTransponder->modulation = QAM_AUTO;
+			dvbTTransponder->fecRateHigh = FEC_AUTO;
+			dvbTTransponder->fecRateLow = FEC_NONE;
+			dvbTTransponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			dvbTTransponder->guardInterval = GUARD_INTERVAL_AUTO;
+			dvbTTransponder->hierarchy = HIERARCHY_NONE;
 			transponders.append(currentTransponder);
 		}
 	} else if ((autoScanSource == QLatin1String("AUTO-T-Taiwan"))||
@@ -209,13 +209,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			DvbTTransponder *dvbTTransponder =
 				currentTransponder.as<DvbTTransponder>();
 			dvbTTransponder->frequency = frequency;
-			dvbTTransponder->bandwidth = DvbTTransponder::Bandwidth6MHz;
-			dvbTTransponder->modulation = DvbTTransponder::ModulationAuto;
-			dvbTTransponder->fecRateHigh = DvbTTransponder::FecAuto;
-			dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
-			dvbTTransponder->transmissionMode = DvbTTransponder::TransmissionModeAuto;
-			dvbTTransponder->guardInterval = DvbTTransponder::GuardIntervalAuto;
-			dvbTTransponder->hierarchy = DvbTTransponder::HierarchyNone;
+			dvbTTransponder->bandwidthHz = 6000000;
+			dvbTTransponder->modulation = QAM_AUTO;
+			dvbTTransponder->fecRateHigh = FEC_AUTO;
+			dvbTTransponder->fecRateLow = FEC_NONE;
+			dvbTTransponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			dvbTTransponder->guardInterval = GUARD_INTERVAL_AUTO;
+			dvbTTransponder->hierarchy = HIERARCHY_NONE;
 			transponders.append(currentTransponder);
 		}
 	}
@@ -230,13 +230,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			DvbTransponder currentTransponder(DvbTransponderBase::DvbT2);
 			DvbT2Transponder *dvbT2Transponder = currentTransponder.as<DvbT2Transponder>();
 			dvbT2Transponder->frequency = frequency;
-			dvbT2Transponder->bandwidth = DvbT2Transponder::Bandwidth7MHz;
-			dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-			dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-			dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
-			dvbT2Transponder->transmissionMode = DvbT2Transponder::TransmissionModeAuto;
-			dvbT2Transponder->guardInterval = DvbT2Transponder::GuardIntervalAuto;
-			dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+			dvbT2Transponder->bandwidthHz = 7000000;
+			dvbT2Transponder->modulation = QAM_AUTO;
+			dvbT2Transponder->fecRateHigh = FEC_AUTO;
+			dvbT2Transponder->fecRateLow = FEC_NONE;
+			dvbT2Transponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			dvbT2Transponder->guardInterval = GUARD_INTERVAL_AUTO;
+			dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 			dvbT2Transponder->streamId = 0;
 			transponders.append(currentTransponder);
 		}
@@ -258,13 +258,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbTransponder currentTransponder(DvbTransponderBase::DvbT2);
 				DvbT2Transponder *dvbT2Transponder = currentTransponder.as<DvbT2Transponder>();
 				dvbT2Transponder->frequency = frequency + offset;
-				dvbT2Transponder->bandwidth = DvbT2Transponder::Bandwidth8MHz;
-				dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-				dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-				dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
-				dvbT2Transponder->transmissionMode = DvbT2Transponder::TransmissionModeAuto;
-				dvbT2Transponder->guardInterval = DvbT2Transponder::GuardIntervalAuto;
-				dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+				dvbT2Transponder->bandwidthHz = 8000000;
+				dvbT2Transponder->modulation = QAM_AUTO;
+				dvbT2Transponder->fecRateHigh = FEC_AUTO;
+				dvbT2Transponder->fecRateLow = FEC_NONE;
+				dvbT2Transponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+				dvbT2Transponder->guardInterval = GUARD_INTERVAL_AUTO;
+				dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 				dvbT2Transponder->streamId = 0;
 				transponders.append(currentTransponder);
 			}
@@ -282,15 +282,15 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbT2Transponder *dvbT2Transponder =
 					currentTransponder.as<DvbT2Transponder>();
 				dvbT2Transponder->frequency = frequency + offset;
-				dvbT2Transponder->bandwidth = DvbT2Transponder::Bandwidth7MHz;
-				dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-				dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-				dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
+				dvbT2Transponder->bandwidthHz = 7000000;
+				dvbT2Transponder->modulation = QAM_AUTO;
+				dvbT2Transponder->fecRateHigh = FEC_AUTO;
+				dvbT2Transponder->fecRateLow = FEC_NONE;
 				dvbT2Transponder->transmissionMode =
-					DvbT2Transponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbT2Transponder->guardInterval =
-					DvbT2Transponder::GuardIntervalAuto;
-				dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 				dvbT2Transponder->streamId = 0;
 				transponders.append(currentTransponder);
 			}
@@ -308,15 +308,15 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbT2Transponder *dvbT2Transponder =
 					currentTransponder.as<DvbT2Transponder>();
 				dvbT2Transponder->frequency = frequency + offset;
-				dvbT2Transponder->bandwidth = DvbT2Transponder::Bandwidth7MHz;
-				dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-				dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-				dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
+				dvbT2Transponder->bandwidthHz = 7000000;
+				dvbT2Transponder->modulation = QAM_AUTO;
+				dvbT2Transponder->fecRateHigh = FEC_AUTO;
+				dvbT2Transponder->fecRateLow = FEC_NONE;
 				dvbT2Transponder->transmissionMode =
-					DvbT2Transponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbT2Transponder->guardInterval =
-					DvbT2Transponder::GuardIntervalAuto;
-				dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 				dvbT2Transponder->streamId = 0;
 				transponders.append(currentTransponder);
 			}
@@ -331,17 +331,17 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 				DvbT2Transponder *dvbT2Transponder =
 					currentTransponder.as<DvbT2Transponder>();
 				dvbT2Transponder->frequency = italyVhf[i];
-				dvbT2Transponder->bandwidth = ((j == 0) ?
-					DvbT2Transponder::Bandwidth7MHz :
-					DvbT2Transponder::Bandwidth8MHz);
-				dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-				dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-				dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
+				dvbT2Transponder->bandwidthHz = ((j == 0) ?
+					7000000 :
+					8000000);
+				dvbT2Transponder->modulation = QAM_AUTO;
+				dvbT2Transponder->fecRateHigh = FEC_AUTO;
+				dvbT2Transponder->fecRateLow = FEC_NONE;
 				dvbT2Transponder->transmissionMode =
-					DvbT2Transponder::TransmissionModeAuto;
+					TRANSMISSION_MODE_AUTO;
 				dvbT2Transponder->guardInterval =
-					DvbT2Transponder::GuardIntervalAuto;
-				dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+					GUARD_INTERVAL_AUTO;
+				dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 				dvbT2Transponder->streamId = 0;
 				transponders.append(currentTransponder);
 			}
@@ -352,13 +352,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			DvbT2Transponder *dvbT2Transponder =
 				currentTransponder.as<DvbT2Transponder>();
 			dvbT2Transponder->frequency = frequency;
-			dvbT2Transponder->bandwidth = DvbT2Transponder::Bandwidth8MHz;
-			dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-			dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-			dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
-			dvbT2Transponder->transmissionMode = DvbT2Transponder::TransmissionModeAuto;
-			dvbT2Transponder->guardInterval = DvbT2Transponder::GuardIntervalAuto;
-			dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+			dvbT2Transponder->bandwidthHz = 8000000;
+			dvbT2Transponder->modulation = QAM_AUTO;
+			dvbT2Transponder->fecRateHigh = FEC_AUTO;
+			dvbT2Transponder->fecRateLow = FEC_NONE;
+			dvbT2Transponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			dvbT2Transponder->guardInterval = GUARD_INTERVAL_AUTO;
+			dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 			dvbT2Transponder->streamId = 0;
 			transponders.append(currentTransponder);
 		}
@@ -368,13 +368,13 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			DvbT2Transponder *dvbT2Transponder =
 				currentTransponder.as<DvbT2Transponder>();
 			dvbT2Transponder->frequency = frequency;
-			dvbT2Transponder->bandwidth = DvbT2Transponder::Bandwidth6MHz;
-			dvbT2Transponder->modulation = DvbT2Transponder::ModulationAuto;
-			dvbT2Transponder->fecRateHigh = DvbT2Transponder::FecAuto;
-			dvbT2Transponder->fecRateLow = DvbT2Transponder::FecNone;
-			dvbT2Transponder->transmissionMode = DvbT2Transponder::TransmissionModeAuto;
-			dvbT2Transponder->guardInterval = DvbT2Transponder::GuardIntervalAuto;
-			dvbT2Transponder->hierarchy = DvbT2Transponder::HierarchyNone;
+			dvbT2Transponder->bandwidthHz = 6000000;
+			dvbT2Transponder->modulation = QAM_AUTO;
+			dvbT2Transponder->fecRateHigh = FEC_AUTO;
+			dvbT2Transponder->fecRateLow = FEC_NONE;
+			dvbT2Transponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			dvbT2Transponder->guardInterval = GUARD_INTERVAL_AUTO;
+			dvbT2Transponder->hierarchy = HIERARCHY_NONE;
 			dvbT2Transponder->streamId = 0;
 			transponders.append(currentTransponder);
 		}
@@ -388,16 +388,16 @@ DvbScan::DvbScan(DvbDevice *device_, const QString &source_, const QString &auto
 			IsdbTTransponder *isdbTTransponder =
 				currentTransponder.as<IsdbTTransponder>();
 			isdbTTransponder->frequency = frequency;
-			isdbTTransponder->bandwidth = IsdbTTransponder::Bandwidth6MHz;
-			isdbTTransponder->transmissionMode = IsdbTTransponder::TransmissionModeAuto;
-			isdbTTransponder->guardInterval = IsdbTTransponder::GuardIntervalAuto;
-			isdbTTransponder->partialReception = IsdbTTransponder::PR_AUTO;
-			isdbTTransponder->soundBroadcasting = IsdbTTransponder::SB_disabled;
+			isdbTTransponder->bandwidthHz = 6000000;
+			isdbTTransponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			isdbTTransponder->guardInterval = GUARD_INTERVAL_AUTO;
+			isdbTTransponder->partialReception = AUTO_PARTIAL_RECEPTION;
+			isdbTTransponder->soundBroadcasting = 0;
 			for (int i = 0; i < 3; i++) {
 				isdbTTransponder->layerEnabled[i] = true;
-				isdbTTransponder->modulation[i] = IsdbTTransponder::ModulationAuto;
-				isdbTTransponder->fecRate[i] = IsdbTTransponder::FecAuto;
-				isdbTTransponder->interleaving[i] = IsdbTTransponder::I_AUTO;
+				isdbTTransponder->modulation[i] = QAM_AUTO;
+				isdbTTransponder->fecRate[i] = FEC_AUTO;
+				isdbTTransponder->interleaving[i] = AUTO_INTERLEAVE;
 				isdbTTransponder->segmentCount[i] = 15;
 			}
 			transponders.append(currentTransponder);
@@ -751,228 +751,225 @@ void DvbScan::updateState()
 	}
 }
 
-static DvbCTransponder::Modulation extractDvbCModulation(const DvbCableDescriptor &descriptor)
+static uint32_t extractDvbCModulation(const DvbCableDescriptor &descriptor)
 {
 	switch (descriptor.modulation()) {
 	case 1:
-		return DvbCTransponder::Qam16;
+		return QAM_16;
 	case 2:
-		return DvbCTransponder::Qam32;
+		return QAM_32;
 	case 3:
-		return DvbCTransponder::Qam64;
+		return QAM_64;
 	case 4:
-		return DvbCTransponder::Qam128;
+		return QAM_128;
 	case 5:
-		return DvbCTransponder::Qam256;
+		return QAM_256;
 	default:
-		return DvbCTransponder::ModulationAuto;
+		return QAM_AUTO;
 	}
 }
 
-static DvbCTransponder::FecRate extractDvbCFecRate(const DvbCableDescriptor &descriptor)
+static uint32_t extractDvbCFecRate(const DvbCableDescriptor &descriptor)
 {
 	switch (descriptor.fecRate()) {
 	case 1:
-		return DvbTransponderBase::Fec1_2;
+		return FEC_1_2;
 	case 2:
-		return DvbTransponderBase::Fec2_3;
+		return FEC_2_3;
 	case 3:
-		return DvbTransponderBase::Fec3_4;
+		return FEC_3_4;
 	case 4:
-		return DvbTransponderBase::Fec5_6;
+		return FEC_5_6;
 	case 5:
-		return DvbTransponderBase::Fec7_8;
+		return FEC_7_8;
 	case 6:
-		return DvbTransponderBase::Fec8_9;
+		return FEC_8_9;
 	case 7:
-		return DvbTransponderBase::Fec3_5;
+		return FEC_3_5;
 	case 8:
-		return DvbTransponderBase::Fec4_5;
+		return FEC_4_5;
 	case 9:
-		return DvbTransponderBase::Fec9_10;
+		return FEC_9_10;
 	case 15:
-		return DvbTransponderBase::FecNone;
+		return FEC_NONE;
 	default:
-		return DvbTransponderBase::FecAuto;
+		return FEC_AUTO;
 	}
 }
 
-static DvbSTransponder::Polarization extractDvbSPolarization(
-	const DvbSatelliteDescriptor &descriptor)
+static uint32_t extractDvbSPolarization(const DvbSatelliteDescriptor &descriptor)
 {
 	switch (descriptor.polarization()) {
 	case 0:
-		return DvbSTransponder::Horizontal;
+		return POLARIZATION_H;
 	case 1:
-		return DvbSTransponder::Vertical;
+		return POLARIZATION_V;
 	case 2:
-		return DvbSTransponder::CircularLeft;
+		return POLARIZATION_L;
 	default:
-		return DvbSTransponder::CircularRight;
+		return POLARIZATION_R;
 	}
 }
 
-static DvbSTransponder::FecRate extractDvbSFecRate(const DvbSatelliteDescriptor &descriptor)
+static uint32_t extractDvbSFecRate(const DvbSatelliteDescriptor &descriptor)
 {
 	switch (descriptor.fecRate()) {
 	case 1:
-		return DvbTransponderBase::Fec1_2;
+		return FEC_1_2;
 	case 2:
-		return DvbTransponderBase::Fec2_3;
+		return FEC_2_3;
 	case 3:
-		return DvbTransponderBase::Fec3_4;
+		return FEC_3_4;
 	case 4:
-		return DvbTransponderBase::Fec5_6;
+		return FEC_5_6;
 	case 5:
-		return DvbTransponderBase::Fec7_8;
+		return FEC_7_8;
 	case 6:
-		return DvbTransponderBase::Fec8_9;
+		return FEC_8_9;
 	case 7:
-		return DvbTransponderBase::Fec3_5;
+		return FEC_3_5;
 	case 8:
-		return DvbTransponderBase::Fec4_5;
+		return FEC_4_5;
 	case 9:
-		return DvbTransponderBase::Fec9_10;
+		return FEC_9_10;
 	default:
-		return DvbTransponderBase::FecAuto;
+		return FEC_AUTO;
 	}
 }
 
-static DvbS2Transponder::Modulation extractDvbS2Modulation(
+static uint32_t extractDvbS2Modulation(
 	const DvbSatelliteDescriptor &descriptor)
 {
 	switch (descriptor.modulation()) {
 	case 1:
-		return DvbS2Transponder::Qpsk;
+		return QPSK;
 	case 2:
-		return DvbS2Transponder::Psk8;
+		return PSK_8;
 	default:
-		return DvbS2Transponder::ModulationAuto;
+		return QAM_AUTO;
 	}
 }
 
-static DvbS2Transponder::RollOff extractDvbS2RollOff(const DvbSatelliteDescriptor &descriptor)
+static uint32_t extractDvbS2RollOff(const DvbSatelliteDescriptor &descriptor)
 {
 	switch (descriptor.rollOff()) {
 	case 0:
-		return DvbS2Transponder::RollOff35;
+		return ROLLOFF_35;
 	case 1:
-		return DvbS2Transponder::RollOff25;
+		return ROLLOFF_25;
 	case 2:
-		return DvbS2Transponder::RollOff20;
+		return ROLLOFF_20;
 	default:
-		return DvbS2Transponder::RollOffAuto;
+		return ROLLOFF_AUTO;
 	}
 }
 
-static DvbTTransponder::Bandwidth extractDvbTBandwidth(const DvbTerrestrialDescriptor &descriptor)
+static uint32_t extractDvbTBandwidth(const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.bandwidth()) {
 	case 0:
-		return DvbTTransponder::Bandwidth8MHz;
+		return 8000000;
 	case 1:
-		return DvbTTransponder::Bandwidth7MHz;
+		return 7000000;
 	case 2:
-		return DvbTTransponder::Bandwidth6MHz;
+		return 6000000;
 	case 3:
-		return DvbTTransponder::Bandwidth5MHz;
+		return 5000000;
 	default:
-		return DvbTTransponder::BandwidthAuto;
+		return 0;
 	}
 }
 
-static DvbTTransponder::Modulation extractDvbTModulation(
+static uint32_t extractDvbTModulation(
 	const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.constellation()) {
 	case 0:
-		return DvbTTransponder::Qpsk;
+		return QPSK;
 	case 1:
-		return DvbTTransponder::Qam16;
+		return QAM_16;
 	case 2:
-		return DvbTTransponder::Qam64;
+		return QAM_64;
 	default:
-		return DvbTTransponder::ModulationAuto;
+		return QAM_AUTO;
 	}
 }
 
-static DvbTTransponder::FecRate extractDvbTFecRateHigh(const DvbTerrestrialDescriptor &descriptor)
+static uint32_t extractDvbTFecRateHigh(const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.fecRateHigh()) {
 	case 0:
-		return DvbTTransponder::Fec1_2;
+		return FEC_1_2;
 	case 1:
-		return DvbTTransponder::Fec2_3;
+		return FEC_2_3;
 	case 2:
-		return DvbTTransponder::Fec3_4;
+		return FEC_3_4;
 	case 3:
-		return DvbTTransponder::Fec5_6;
+		return FEC_5_6;
 	case 4:
-		return DvbTTransponder::Fec7_8;
+		return FEC_7_8;
 	default:
-		return DvbTTransponder::FecAuto;
+		return FEC_AUTO;
 	}
 }
 
-static DvbTTransponder::FecRate extractDvbTFecRateLow(const DvbTerrestrialDescriptor &descriptor)
+static uint32_t extractDvbTFecRateLow(const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.fecRateLow()) {
 	case 0:
-		return DvbTTransponder::Fec1_2;
+		return FEC_1_2;
 	case 1:
-		return DvbTTransponder::Fec2_3;
+		return FEC_2_3;
 	case 2:
-		return DvbTTransponder::Fec3_4;
+		return FEC_3_4;
 	case 3:
-		return DvbTTransponder::Fec5_6;
+		return FEC_5_6;
 	case 4:
-		return DvbTTransponder::Fec7_8;
+		return FEC_7_8;
 	default:
-		return DvbTTransponder::FecAuto;
+		return FEC_AUTO;
 	}
 }
 
-static DvbTTransponder::TransmissionMode extractDvbTTransmissionMode(
-	const DvbTerrestrialDescriptor &descriptor)
+static uint32_t extractDvbTTransmissionMode(const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.transmissionMode()) {
 	case 0:
-		return DvbTTransponder::TransmissionMode2k;
+		return TRANSMISSION_MODE_2K;
 	case 1:
-		return DvbTTransponder::TransmissionMode8k;
+		return TRANSMISSION_MODE_8K;
 	case 2:
-		return DvbTTransponder::TransmissionMode4k;
+		return TRANSMISSION_MODE_4K;
 	default:
-		return DvbTTransponder::TransmissionModeAuto;
+		return TRANSMISSION_MODE_AUTO;
 	}
 }
 
-static DvbTTransponder::GuardInterval extractDvbTGuardInterval(
-	const DvbTerrestrialDescriptor &descriptor)
+static uint32_t extractDvbTGuardInterval(const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.guardInterval()) {
 	case 0:
-		return DvbTTransponder::GuardInterval1_32;
+		return GUARD_INTERVAL_1_32;
 	case 1:
-		return DvbTTransponder::GuardInterval1_16;
+		return GUARD_INTERVAL_1_16;
 	case 2:
-		return DvbTTransponder::GuardInterval1_8;
+		return GUARD_INTERVAL_1_8;
 	default:
-		return DvbTTransponder::GuardInterval1_4;
+		return GUARD_INTERVAL_1_4;
 	}
 }
 
-static DvbTTransponder::Hierarchy extractDvbTHierarchy(const DvbTerrestrialDescriptor &descriptor)
+static uint32_t extractDvbTHierarchy(const DvbTerrestrialDescriptor &descriptor)
 {
 	switch (descriptor.hierarchy() & 0x3) {
 	case 0:
-		return DvbTTransponder::HierarchyNone;
+		return HIERARCHY_NONE;
 	case 1:
-		return DvbTTransponder::Hierarchy1;
+		return HIERARCHY_1;
 	case 2:
-		return DvbTTransponder::Hierarchy2;
+		return HIERARCHY_2;
 	default:
-		return DvbTTransponder::Hierarchy4;
+		return HIERARCHY_4;
 	}
 }
 
@@ -1068,7 +1065,7 @@ static void processNitDescriptor(const DvbDescriptor &descriptor, DvbBackendDevi
 		newTransponder = DvbTransponder(DvbTransponderBase::DvbT);
 		DvbTTransponder *dvbTTransponder = newTransponder.as<DvbTTransponder>();
 		dvbTTransponder->frequency = terrestrialDescriptor.frequency() * 10;
-		dvbTTransponder->bandwidth = extractDvbTBandwidth(terrestrialDescriptor);
+		dvbTTransponder->bandwidthHz = extractDvbTBandwidth(terrestrialDescriptor);
 		dvbTTransponder->modulation = extractDvbTModulation(terrestrialDescriptor);
 		dvbTTransponder->fecRateHigh = extractDvbTFecRateHigh(terrestrialDescriptor);
 		dvbTTransponder->fecRateLow = extractDvbTFecRateLow(terrestrialDescriptor);
@@ -1077,8 +1074,8 @@ static void processNitDescriptor(const DvbDescriptor &descriptor, DvbBackendDevi
 		dvbTTransponder->guardInterval = extractDvbTGuardInterval(terrestrialDescriptor);
 		dvbTTransponder->hierarchy = extractDvbTHierarchy(terrestrialDescriptor);
 
-		if (dvbTTransponder->hierarchy == DvbTTransponder::HierarchyNone) {
-			dvbTTransponder->fecRateLow = DvbTTransponder::FecNone;
+		if (dvbTTransponder->hierarchy == HIERARCHY_NONE) {
+			dvbTTransponder->fecRateLow = FEC_NONE;
 		}
 
 		qCDebug(logDvb, "Added transponder: %.2f MHz", dvbTTransponder->frequency / 1000000.);
@@ -1103,16 +1100,16 @@ static void processNitDescriptor(const DvbDescriptor &descriptor, DvbBackendDevi
 
 			isdbTTransponder->frequency =
 				(uint32_t)((((uint64_t)IsdbTDescriptor.frequency(i)) * 1000000ul) / 7);
-			isdbTTransponder->bandwidth = IsdbTTransponder::Bandwidth6MHz;
-			isdbTTransponder->transmissionMode = IsdbTTransponder::TransmissionModeAuto;
-			isdbTTransponder->guardInterval = IsdbTTransponder::GuardIntervalAuto;
-			isdbTTransponder->partialReception = IsdbTTransponder::PR_AUTO;
-			isdbTTransponder->soundBroadcasting = IsdbTTransponder::SB_disabled;
+			isdbTTransponder->bandwidthHz = 6000000;
+			isdbTTransponder->transmissionMode = TRANSMISSION_MODE_AUTO;
+			isdbTTransponder->guardInterval = GUARD_INTERVAL_AUTO;
+			isdbTTransponder->partialReception = AUTO_PARTIAL_RECEPTION;
+			isdbTTransponder->soundBroadcasting = 0;
 			for (int i = 0; i < 3; i++) {
 				isdbTTransponder->layerEnabled[i] = true;
-				isdbTTransponder->modulation[i] = IsdbTTransponder::ModulationAuto;
-				isdbTTransponder->fecRate[i] = IsdbTTransponder::FecAuto;
-				isdbTTransponder->interleaving[i] = IsdbTTransponder::I_AUTO;
+				isdbTTransponder->modulation[i] = QAM_AUTO;
+				isdbTTransponder->fecRate[i] = FEC_AUTO;
+				isdbTTransponder->interleaving[i] = AUTO_INTERLEAVE;
 				isdbTTransponder->segmentCount[i] = 15;
 			}
 

@@ -22,6 +22,14 @@
 #define DVBTRANSPONDER_H
 
 #include <string.h>
+#include <stdint.h>
+
+#include <frontend.h>
+
+#define AUTO_BANDWIDTH 0
+#define AUTO_PARTIAL_RECEPTION (uint32_t)-1
+#define AUTO_SOUND_BROADCASTING (uint32_t)-1
+#define AUTO_INTERLEAVE (uint32_t)-1
 
 class QDataStream;
 class QString;
@@ -41,23 +49,7 @@ public:
 		IsdbT = 5,
 	};
 
-	enum FecRate {
-		FecNone = 0,
-		Fec1_2 = 1,
-		Fec1_3 = 10,
-		Fec1_4 = 11,
-		Fec2_3 = 2,
-		Fec2_5 = 12,
-		Fec3_4 = 3,
-		Fec3_5 = 13,
-		Fec4_5 = 4,
-		Fec5_6 = 5,
-		Fec6_7 = 6,
-		Fec7_8 = 7,
-		Fec8_9 = 8,
-		Fec9_10 = 14,
-		FecAuto = 9
-	};
+	static QString bandwidthToString(uint32_t bandwidthHz);
 
 protected:
 	TransmissionType transmissionType : 8;
@@ -66,21 +58,13 @@ protected:
 class DvbCTransponder : public DvbTransponderBase
 {
 public:
-	enum Modulation {
-		Qam16 = 0,
-		Qam32 = 1,
-		Qam64 = 2,
-		Qam128 = 3,
-		Qam256 = 4,
-		ModulationAuto = 5
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Modulation modulation : 8;
-	FecRate fecRate : 8;
+	uint32_t modulation;
+	uint32_t fecRate;
 	int frequency; // Hz
 	int symbolRate; // symbols per second
 };
@@ -88,20 +72,13 @@ public:
 class DvbSTransponder : public DvbTransponderBase
 {
 public:
-	enum Polarization {
-		Horizontal = 0,
-		Vertical = 1,
-		CircularLeft = 2,
-		CircularRight = 3,
-		Off = 4,
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Polarization polarization : 8;
-	FecRate fecRate : 8;
+	uint32_t polarization;
+	uint32_t fecRate;
 	int frequency; // kHz
 	int symbolRate; // symbols per second
 };
@@ -109,146 +86,49 @@ public:
 class DvbS2Transponder : public DvbSTransponder
 {
 public:
-	enum Modulation {
-		Qpsk = 0,
-		Psk8 = 1,
-		Apsk16 = 2,
-		Apsk32 = 3,
-		ModulationAuto = 4
-	};
-
-	enum RollOff {
-		RollOff20 = 0,
-		RollOff25 = 1,
-		RollOff35 = 2,
-		RollOffAuto = 3
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Modulation modulation : 8;
-	RollOff rollOff : 8;
+	uint32_t modulation;
+	uint32_t rollOff;
 	// FIXME: add stream ID
 };
 
 class DvbTTransponder : public DvbTransponderBase
 {
 public:
-	enum Bandwidth {
-		Bandwidth6MHz = 0,
-		Bandwidth7MHz = 1,
-		Bandwidth8MHz = 2,
-		Bandwidth5MHz = 3,	// Used only on DVB-T2, but present on Terrestrial descriptor
-		BandwidthAuto = 4
-	};
-
-	enum Modulation {
-		Qpsk = 0,
-		Qam16 = 1,
-		Qam64 = 2,
-		ModulationAuto = 3
-	};
-
-	enum TransmissionMode {
-		TransmissionMode2k = 0,
-		TransmissionMode4k = 3,
-		TransmissionMode8k = 1,
-		TransmissionModeAuto = 2
-	};
-
-	enum GuardInterval {
-		GuardInterval1_4 = 0,
-		GuardInterval1_8 = 1,
-		GuardInterval1_16 = 2,
-		GuardInterval1_32 = 3,
-		GuardIntervalAuto = 4
-	};
-
-	enum Hierarchy {
-		HierarchyNone = 0,
-		Hierarchy1 = 1,
-		Hierarchy2 = 2,
-		Hierarchy4 = 3,
-		HierarchyAuto = 4
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Bandwidth bandwidth : 8;
-	Modulation modulation : 8;
-	FecRate fecRateHigh : 8; // high priority stream
-	FecRate fecRateLow : 8; // low priority stream
-	TransmissionMode transmissionMode : 8;
-	GuardInterval guardInterval : 8;
-	Hierarchy hierarchy : 8;
+	uint32_t bandwidthHz;
+	uint32_t modulation;
+	uint32_t fecRateHigh;
+	uint32_t fecRateLow;
+	uint32_t transmissionMode;
+	uint32_t guardInterval;
+	uint32_t hierarchy;
 	int frequency; // Hz
 };
 
 class DvbT2Transponder : public DvbTransponderBase
 {
 public:
-	enum Bandwidth {
-		Bandwidth6MHz = 0,
-		Bandwidth7MHz = 1,
-		Bandwidth8MHz = 2,
-		Bandwidth5MHz = 3,
-		Bandwidth1_7MHz = 4,
-		Bandwidth10MHz = 5,
-		BandwidthAuto = 6
-	};
-
-	enum Modulation {
-		Qpsk = 0,
-		Qam16 = 1,
-		Qam64 = 2,
-		Qam256 = 3,
-		ModulationAuto = 4
-	};
-
-	enum TransmissionMode {
-		TransmissionMode1k = 0,
-		TransmissionMode2k = 1,
-		TransmissionMode4k = 2,
-		TransmissionMode8k = 3,
-		TransmissionMode16k = 4,
-		TransmissionMode32k = 5,
-		TransmissionModeAuto = 6
-	};
-
-	enum GuardInterval {
-		GuardInterval1_4 = 0,
-		GuardInterval19_128 = 1,
-		GuardInterval1_8 = 2,
-		GuardInterval19_256 = 3,
-		GuardInterval1_16 = 4,
-		GuardInterval1_32 = 5,
-		GuardInterval1_128 = 6,
-		GuardIntervalAuto = 7
-	};
-
-	enum Hierarchy {
-		HierarchyNone = 0,
-		Hierarchy1 = 1,
-		Hierarchy2 = 2,
-		Hierarchy4 = 3,
-		HierarchyAuto = 4
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Bandwidth bandwidth : 8;
-	Modulation modulation : 8;
-	FecRate fecRateHigh : 8; // high priority stream
-	FecRate fecRateLow : 8; // low priority stream
-	TransmissionMode transmissionMode : 8;
-	GuardInterval guardInterval : 8;
-	Hierarchy hierarchy : 8;
+	uint32_t bandwidthHz;
+	uint32_t modulation;
+	uint32_t fecRateHigh;
+	uint32_t fecRateLow;
+	uint32_t transmissionMode;
+	uint32_t guardInterval;
+	uint32_t hierarchy;
 	int streamId;	// called as PLP at the DVB-T2 standard specs
 	int frequency; // Hz
 };
@@ -256,95 +136,38 @@ public:
 class AtscTransponder : public DvbTransponderBase
 {
 public:
-	enum Modulation {
-		Qam64 = 0,
-		Qam256 = 1,
-		Vsb8 = 2,
-		Vsb16 = 3,
-		ModulationAuto = 4
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Modulation modulation : 8;
+	uint32_t modulation;
 	int frequency; // Hz
 };
 
 class IsdbTTransponder : public DvbTransponderBase
 {
 public:
-	enum Bandwidth {
-		Bandwidth6MHz = 0,
-		Bandwidth7MHz = 1,
-		Bandwidth8MHz = 2,
-	};
-
-	enum Modulation {
-		Qpsk = 0,
-		Dqpsk = 1,
-		Qam16 = 2,
-		Qam64 = 3,
-		ModulationAuto = 4
-	};
-
-	enum TransmissionMode {
-		TransmissionMode2k = 0,
-		TransmissionMode4k = 1,
-		TransmissionMode8k = 2,
-		TransmissionModeAuto = 3,
-	};
-
-	enum GuardInterval {
-		GuardInterval1_4 = 0,
-		GuardInterval1_8 = 1,
-		GuardInterval1_16 = 2,
-		GuardInterval1_32 = 3,
-		GuardIntervalAuto = 4
-	};
-
-	enum Interleaving {
-		I_0 = 0,
-		I_1 = 1,
-		I_2 = 2,
-		I_4 = 4,
-		I_8 = 8,
-		I_16 = 16,	/* Only on SB */
-		I_AUTO = 3
-	};
-
-	enum PartialReception {
-		PR_disabled = 0,
-		PR_enabled = 1,
-		PR_AUTO = 2
-	};
-
-	enum SoundBroadcasting {
-		SB_disabled = 0,
-		SB_enabled = 1,
-		SB_AUTO = 2
-	};
 
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
 
-	Bandwidth bandwidth : 8;
-	TransmissionMode transmissionMode : 8;
-	GuardInterval guardInterval : 8;
-	PartialReception partialReception : 2;
-	SoundBroadcasting soundBroadcasting : 2;
+	uint32_t bandwidthHz;
+	uint32_t transmissionMode;
+	uint32_t guardInterval;
+	uint32_t partialReception;
+	uint32_t soundBroadcasting;
 	int subChannelId;
 	int sbSegmentCount;
 	int sbSegmentIdx;
 
 	/* Per-Layer parameters */
 	bool layerEnabled[3];
-	FecRate fecRate[3];
-	Modulation modulation[3];
+	uint32_t fecRate[3];
+	uint32_t modulation[3];
 	int segmentCount[3];
-	Interleaving interleaving[3];
+	uint32_t interleaving[3];
 
 	int frequency; // Hz
 };

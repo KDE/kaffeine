@@ -529,565 +529,26 @@ bool DvbLinuxDevice::sendBurst(SecBurst burst)
 	return true;
 }
 
-static fe_modulation_t toDvbModulation(DvbCTransponder::Modulation modulation)
+static bool isNamedModulation(uint32_t modulation)
 {
-	switch (modulation) {
-	case DvbCTransponder::Qam16: return QAM_16;
-	case DvbCTransponder::Qam32: return QAM_32;
-	case DvbCTransponder::Qam64: return QAM_64;
-	case DvbCTransponder::Qam128: return QAM_128;
-	case DvbCTransponder::Qam256: return QAM_256;
-	case DvbCTransponder::ModulationAuto: return QAM_AUTO;
-	}
-
-	return QAM_AUTO;
+	return (modulation < (sizeof(fe_modulation_name) / sizeof(*fe_modulation_name))) &&
+		(fe_modulation_name[modulation] != NULL);
 }
 
-static fe_modulation_t toDvbModulation(DvbS2Transponder::Modulation modulation)
+static uint32_t retrieveModulation(struct dvb_v5_fe_parms *dvbv5_parms, unsigned cmd)
 {
-	switch (modulation) {
-	case DvbS2Transponder::Qpsk: return QPSK;
-	case DvbS2Transponder::Psk8: return PSK_8;
-	case DvbS2Transponder::Apsk16: return APSK_16;
-	case DvbS2Transponder::Apsk32: return APSK_32;
-	case DvbS2Transponder::ModulationAuto: return QAM_AUTO;
+	uint32_t modulation = QAM_AUTO;
+
+	if (dvb_fe_retrieve_parm(dvbv5_parms, cmd, &modulation) != 0) {
+		qCWarning(logDev, "frontend did not report modulation property %u", cmd);
+		return modulation;
 	}
 
-	return QAM_AUTO;
-}
-
-static fe_rolloff toDvbRollOff(DvbS2Transponder::RollOff rollOff)
-{
-	switch (rollOff) {
-	case DvbS2Transponder::RollOff20: return ROLLOFF_20;
-	case DvbS2Transponder::RollOff25: return ROLLOFF_25;
-	case DvbS2Transponder::RollOff35: return ROLLOFF_35;
-	case DvbS2Transponder::RollOffAuto: return ROLLOFF_AUTO;
+	if (!isNamedModulation(modulation)) {
+		qCWarning(logDev, "frontend reported modulation %u without a known name", modulation);
 	}
 
-	return ROLLOFF_AUTO;
-}
-
-static fe_modulation_t toDvbModulation(DvbTTransponder::Modulation modulation)
-{
-	switch (modulation) {
-	case DvbTTransponder::Qpsk: return QPSK;
-	case DvbTTransponder::Qam16: return QAM_16;
-	case DvbTTransponder::Qam64: return QAM_64;
-	case DvbTTransponder::ModulationAuto: return QAM_AUTO;
-	}
-
-	return QAM_AUTO;
-}
-
-static fe_modulation_t toDvbModulation(DvbT2Transponder::Modulation modulation)
-{
-	switch (modulation) {
-	case DvbT2Transponder::Qpsk: return QPSK;
-	case DvbT2Transponder::Qam16: return QAM_16;
-	case DvbT2Transponder::Qam64: return QAM_64;
-	case DvbT2Transponder::Qam256: return QAM_256;
-	case DvbT2Transponder::ModulationAuto: return QAM_AUTO;
-	}
-
-	return QAM_AUTO;
-}
-
-static fe_modulation_t toDvbModulation(IsdbTTransponder::Modulation modulation)
-{
-	switch (modulation) {
-	case IsdbTTransponder::Qpsk: return QPSK;
-	case IsdbTTransponder::Dqpsk: return DQPSK;
-	case IsdbTTransponder::Qam16: return QAM_16;
-	case IsdbTTransponder::Qam64: return QAM_64;
-	case IsdbTTransponder::ModulationAuto: return QAM_AUTO;
-	}
-
-	return QAM_AUTO;
-}
-
-static fe_modulation_t toDvbModulation(AtscTransponder::Modulation modulation)
-{
-	switch (modulation) {
-	case AtscTransponder::Qam64: return QAM_64;
-	case AtscTransponder::Qam256: return QAM_256;
-	case AtscTransponder::Vsb8: return VSB_8;
-	case AtscTransponder::Vsb16: return VSB_16;
-	case AtscTransponder::ModulationAuto: return QAM_AUTO;
-	}
-
-	return QAM_AUTO;
-}
-
-static fe_code_rate toDvbFecRate(DvbTransponderBase::FecRate fecRate)
-{
-	switch (fecRate) {
-	case DvbTransponderBase::FecNone: return FEC_NONE;
-	case DvbTransponderBase::Fec1_2: return FEC_1_2;
-	case DvbTransponderBase::Fec1_3: return FEC_1_3;
-	case DvbTransponderBase::Fec1_4: return FEC_1_4;
-	case DvbTransponderBase::Fec2_3: return FEC_2_3;
-	case DvbTransponderBase::Fec2_5: return FEC_2_5;
-	case DvbTransponderBase::Fec3_4: return FEC_3_4;
-	case DvbTransponderBase::Fec3_5: return FEC_3_5;
-	case DvbTransponderBase::Fec4_5: return FEC_4_5;
-	case DvbTransponderBase::Fec5_6: return FEC_5_6;
-	case DvbTransponderBase::Fec6_7: return FEC_6_7;
-	case DvbTransponderBase::Fec7_8: return FEC_7_8;
-	case DvbTransponderBase::Fec8_9: return FEC_8_9;
-	case DvbTransponderBase::Fec9_10: return FEC_9_10;
-	case DvbTransponderBase::FecAuto: return FEC_AUTO;
-	}
-
-	return FEC_AUTO;
-}
-
-static uint32_t toDvbBandwidth(DvbTTransponder::Bandwidth bandwidth)
-{
-	switch (bandwidth) {
-	case DvbTTransponder::Bandwidth5MHz: return 5000000;
-	case DvbTTransponder::Bandwidth6MHz: return 6000000;
-	case DvbTTransponder::Bandwidth7MHz: return 7000000;
-	case DvbTTransponder::Bandwidth8MHz: return 8000000;
-	case DvbTTransponder::BandwidthAuto: return 0;
-	}
-
-	return BANDWIDTH_AUTO;
-}
-
-static uint32_t toDvbBandwidth(DvbT2Transponder::Bandwidth bandwidth)
-{
-	switch (bandwidth) {
-	case DvbT2Transponder::Bandwidth1_7MHz:	return 1700000;
-	case DvbT2Transponder::Bandwidth5MHz:	return 5000000;
-	case DvbT2Transponder::Bandwidth6MHz:	return 6000000;
-	case DvbT2Transponder::Bandwidth7MHz:	return 7000000;
-	case DvbT2Transponder::Bandwidth8MHz:	return 8000000;
-	case DvbT2Transponder::Bandwidth10MHz:	return 10000000;
-	case DvbT2Transponder::BandwidthAuto:	return 0;
-	}
-
-	return BANDWIDTH_AUTO;
-}
-
-static uint32_t toDvbBandwidth(IsdbTTransponder::Bandwidth bandwidth)
-{
-	switch (bandwidth) {
-	case IsdbTTransponder::Bandwidth6MHz: return 6000000;
-	case IsdbTTransponder::Bandwidth7MHz: return 7000000;
-	case IsdbTTransponder::Bandwidth8MHz: return 8000000;
-	}
-
-	return BANDWIDTH_AUTO;
-}
-
-static fe_transmit_mode toDvbTransmissionMode(DvbTTransponder::TransmissionMode mode)
-{
-	switch (mode) {
-	case DvbTTransponder::TransmissionMode2k: return TRANSMISSION_MODE_2K;
-	case DvbTTransponder::TransmissionMode4k: return TRANSMISSION_MODE_4K;
-	case DvbTTransponder::TransmissionMode8k: return TRANSMISSION_MODE_8K;
-	case DvbTTransponder::TransmissionModeAuto: return TRANSMISSION_MODE_AUTO;
-	}
-
-	return TRANSMISSION_MODE_AUTO;
-}
-
-static fe_transmit_mode toDvbTransmissionMode(DvbT2Transponder::TransmissionMode mode)
-{
-	switch (mode) {
-	case DvbT2Transponder::TransmissionMode1k:  return TRANSMISSION_MODE_1K;
-	case DvbT2Transponder::TransmissionMode2k:  return TRANSMISSION_MODE_2K;
-	case DvbT2Transponder::TransmissionMode4k:  return TRANSMISSION_MODE_4K;
-	case DvbT2Transponder::TransmissionMode8k:  return TRANSMISSION_MODE_8K;
-	case DvbT2Transponder::TransmissionMode16k: return TRANSMISSION_MODE_16K;
-	case DvbT2Transponder::TransmissionMode32k: return TRANSMISSION_MODE_32K;
-	case DvbT2Transponder::TransmissionModeAuto: return TRANSMISSION_MODE_AUTO;
-	}
-
-	return TRANSMISSION_MODE_AUTO;
-}
-
-static fe_transmit_mode toDvbTransmissionMode(IsdbTTransponder::TransmissionMode mode)
-{
-	switch (mode) {
-	case IsdbTTransponder::TransmissionMode2k: return TRANSMISSION_MODE_2K;
-	case IsdbTTransponder::TransmissionMode4k: return TRANSMISSION_MODE_4K;
-	case IsdbTTransponder::TransmissionMode8k: return TRANSMISSION_MODE_8K;
-	case IsdbTTransponder::TransmissionModeAuto: return TRANSMISSION_MODE_AUTO;
-	}
-
-	return TRANSMISSION_MODE_AUTO;
-}
-
-static fe_guard_interval toDvbGuardInterval(DvbTTransponder::GuardInterval guardInterval)
-{
-	switch (guardInterval) {
-	case DvbTTransponder::GuardInterval1_4: return GUARD_INTERVAL_1_4;
-	case DvbTTransponder::GuardInterval1_8: return GUARD_INTERVAL_1_8;
-	case DvbTTransponder::GuardInterval1_16: return GUARD_INTERVAL_1_16;
-	case DvbTTransponder::GuardInterval1_32: return GUARD_INTERVAL_1_32;
-	case DvbTTransponder::GuardIntervalAuto: return GUARD_INTERVAL_AUTO;
-	}
-
-	return GUARD_INTERVAL_AUTO;
-}
-
-static fe_guard_interval toDvbGuardInterval(DvbT2Transponder::GuardInterval guardInterval)
-{
-	switch (guardInterval) {
-	case DvbT2Transponder::GuardInterval1_4:	return GUARD_INTERVAL_1_4;
-	case DvbT2Transponder::GuardInterval19_128:	return GUARD_INTERVAL_19_128;
-	case DvbT2Transponder::GuardInterval1_8:	return GUARD_INTERVAL_1_8;
-	case DvbT2Transponder::GuardInterval19_256:	return GUARD_INTERVAL_19_256;
-	case DvbT2Transponder::GuardInterval1_16:	return GUARD_INTERVAL_1_16;
-	case DvbT2Transponder::GuardInterval1_32:	return GUARD_INTERVAL_1_32;
-	case DvbT2Transponder::GuardInterval1_128:	return GUARD_INTERVAL_1_128;
-	case DvbT2Transponder::GuardIntervalAuto:	return GUARD_INTERVAL_AUTO;
-	}
-
-	return GUARD_INTERVAL_AUTO;
-}
-
-static fe_guard_interval toDvbGuardInterval(IsdbTTransponder::GuardInterval guardInterval)
-{
-	switch (guardInterval) {
-	case IsdbTTransponder::GuardInterval1_4: return GUARD_INTERVAL_1_4;
-	case IsdbTTransponder::GuardInterval1_8: return GUARD_INTERVAL_1_8;
-	case IsdbTTransponder::GuardInterval1_16: return GUARD_INTERVAL_1_16;
-	case IsdbTTransponder::GuardInterval1_32: return GUARD_INTERVAL_1_32;
-	case IsdbTTransponder::GuardIntervalAuto: return GUARD_INTERVAL_AUTO;
-	}
-
-	return GUARD_INTERVAL_AUTO;
-}
-
-static uint32_t toDvbPartialReception(IsdbTTransponder::PartialReception partialReception)
-{
-	switch (partialReception) {
-	case IsdbTTransponder::PR_disabled: return 0;
-	case IsdbTTransponder::PR_enabled: return 1;
-	case IsdbTTransponder::PR_AUTO: return (uint32_t)-1;
-	}
-
-	return (uint32_t)-1;
-}
-
-static uint32_t toDvbSoundBroadcasting(IsdbTTransponder::SoundBroadcasting partialReception)
-{
-	switch (partialReception) {
-	case IsdbTTransponder::SB_disabled: return 0;
-	case IsdbTTransponder::SB_enabled: return 1;
-	case IsdbTTransponder::SB_AUTO: return (uint32_t)-1;
-	}
-
-	return (uint32_t)-1;
-}
-
-static uint32_t toDvbInterleaving(IsdbTTransponder::Interleaving interleaving)
-{
-	switch (interleaving) {
-	case IsdbTTransponder::I_0: return 0;
-	case IsdbTTransponder::I_1: return 1;
-	case IsdbTTransponder::I_2: return 2;
-	case IsdbTTransponder::I_4: return 4;
-	case IsdbTTransponder::I_8: return 8;
-	case IsdbTTransponder::I_16: return 16;
-	case IsdbTTransponder::I_AUTO: return (uint32_t)-1;
-	}
-
-	return (uint32_t)-1;
-}
-
-static uint32_t toDvbPolarization(DvbSTransponder::Polarization polarization)
-{
-	switch (polarization) {
-	case DvbSTransponder::Off:		return POLARIZATION_OFF;
-	case DvbSTransponder::Horizontal:	return POLARIZATION_H;
-	case DvbSTransponder::Vertical:		return POLARIZATION_V;
-	case DvbSTransponder::CircularLeft:	return POLARIZATION_L;
-	case DvbSTransponder::CircularRight:	return POLARIZATION_R;
-	}
-
-	return (uint32_t)-1;
-}
-
-static fe_hierarchy toDvbHierarchy(DvbTTransponder::Hierarchy hierarchy)
-{
-	switch (hierarchy) {
-	case DvbTTransponder::HierarchyNone: return HIERARCHY_NONE;
-	case DvbTTransponder::Hierarchy1: return HIERARCHY_1;
-	case DvbTTransponder::Hierarchy2: return HIERARCHY_2;
-	case DvbTTransponder::Hierarchy4: return HIERARCHY_4;
-	case DvbTTransponder::HierarchyAuto: return HIERARCHY_AUTO;
-	}
-
-	return HIERARCHY_AUTO;
-}
-
-static fe_hierarchy toDvbHierarchy(DvbT2Transponder::Hierarchy hierarchy)
-{
-	switch (hierarchy) {
-	case DvbT2Transponder::HierarchyNone: return HIERARCHY_NONE;
-	case DvbT2Transponder::Hierarchy1: return HIERARCHY_1;
-	case DvbT2Transponder::Hierarchy2: return HIERARCHY_2;
-	case DvbT2Transponder::Hierarchy4: return HIERARCHY_4;
-	case DvbT2Transponder::HierarchyAuto: return HIERARCHY_AUTO;
-	}
-
-	return HIERARCHY_AUTO;
-}
-
-static DvbCTransponder::Modulation DvbCtoModulation(uint32_t modulation)
-{
-	switch (modulation) {
-	case QAM_16:   return DvbCTransponder::Qam16;
-	case QAM_32:   return DvbCTransponder::Qam32;
-	case QAM_64:   return DvbCTransponder::Qam64;
-	case QAM_128:  return DvbCTransponder::Qam128;
-	case QAM_256:  return DvbCTransponder::Qam256;
-	default:       return DvbCTransponder::ModulationAuto;
-	}
-}
-
-static DvbS2Transponder::Modulation DvbS2toModulation(uint32_t modulation)
-{
-	switch (modulation) {
-	case QPSK:     return DvbS2Transponder::Qpsk;
-	case PSK_8:    return DvbS2Transponder::Psk8;
-	case APSK_16:  return DvbS2Transponder::Apsk16;
-	case APSK_32:  return DvbS2Transponder::Apsk32;
-	default:       return DvbS2Transponder::ModulationAuto;
-	}
-}
-
-static DvbS2Transponder::RollOff DvbS2toRollOff(uint32_t rollOff)
-{
-	switch (rollOff) {
-	case ROLLOFF_20:   return DvbS2Transponder::RollOff20;
-	case ROLLOFF_25:   return DvbS2Transponder::RollOff25;
-	case ROLLOFF_35:   return DvbS2Transponder::RollOff35;
-	default: return DvbS2Transponder::RollOffAuto;
-	}
-}
-
-static DvbTTransponder::Modulation DvbTtoModulation(uint32_t modulation)
-{
-	switch (modulation) {
-	case QPSK:     return DvbTTransponder::Qpsk;
-	case QAM_16:   return DvbTTransponder::Qam16;
-	case QAM_64:   return DvbTTransponder::Qam64;
-	default:       return DvbTTransponder::ModulationAuto;
-	}
-}
-
-static DvbT2Transponder::Modulation DvbT2toModulation(uint32_t modulation)
-{
-	switch (modulation) {
-	case QPSK:     return DvbT2Transponder::Qpsk;
-	case QAM_16:   return DvbT2Transponder::Qam16;
-	case QAM_64:   return DvbT2Transponder::Qam64;
-	case QAM_256:  return DvbT2Transponder::Qam256;
-	default:       return DvbT2Transponder::ModulationAuto;
-	}
-}
-
-static IsdbTTransponder::Modulation IsdbTtoModulation(uint32_t modulation)
-{
-	switch (modulation) {
-	case QPSK:     return IsdbTTransponder::Qpsk;
-	case DQPSK:    return IsdbTTransponder::Dqpsk;
-	case QAM_16:   return IsdbTTransponder::Qam16;
-	case QAM_64:   return IsdbTTransponder::Qam64;
-	default:       return IsdbTTransponder::ModulationAuto;
-	}
-}
-
-static AtscTransponder::Modulation AtsctoModulation(uint32_t modulation)
-{
-	switch (modulation) {
-	case QAM_64:   return AtscTransponder::Qam64;
-	case QAM_256:  return AtscTransponder::Qam256;
-	case VSB_8:    return AtscTransponder::Vsb8;
-	case VSB_16:   return AtscTransponder::Vsb16;
-	default:       return AtscTransponder::ModulationAuto;
-	}
-}
-
-static DvbTransponderBase::FecRate DvbtoFecRate(uint32_t fecRate)
-{
-	switch (fecRate) {
-	case FEC_NONE: return DvbTransponderBase::FecNone;
-	case FEC_1_2:  return DvbTransponderBase::Fec1_2;
-	case FEC_1_3:  return DvbTransponderBase::Fec1_3;
-	case FEC_1_4:  return DvbTransponderBase::Fec1_4;
-	case FEC_2_3:  return DvbTransponderBase::Fec2_3;
-	case FEC_2_5:  return DvbTransponderBase::Fec2_5;
-	case FEC_3_4:  return DvbTransponderBase::Fec3_4;
-	case FEC_3_5:  return DvbTransponderBase::Fec3_5;
-	case FEC_4_5:  return DvbTransponderBase::Fec4_5;
-	case FEC_5_6:  return DvbTransponderBase::Fec5_6;
-	case FEC_6_7:  return DvbTransponderBase::Fec6_7;
-	case FEC_7_8:  return DvbTransponderBase::Fec7_8;
-	case FEC_8_9:  return DvbTransponderBase::Fec8_9;
-	case FEC_9_10: return DvbTransponderBase::Fec9_10;
-	default:       return DvbTransponderBase::FecAuto;
-	}
-}
-
-static DvbTTransponder::Bandwidth DvbTtoBandwidth(uint32_t bandwidth)
-{
-	switch (bandwidth) {
-	case 5000000: return DvbTTransponder::Bandwidth5MHz;
-	case 6000000: return DvbTTransponder::Bandwidth6MHz;
-	case 7000000: return DvbTTransponder::Bandwidth7MHz;
-	case 8000000: return DvbTTransponder::Bandwidth8MHz;
-	default:      return DvbTTransponder::BandwidthAuto;
-	}
-}
-
-static DvbT2Transponder::Bandwidth DvbT2toBandwidth(uint32_t bandwidth)
-{
-	switch (bandwidth) {
-	case 1700000:  return DvbT2Transponder::Bandwidth1_7MHz;
-	case 5000000:  return DvbT2Transponder::Bandwidth5MHz;
-	case 6000000:  return DvbT2Transponder::Bandwidth6MHz;
-	case 7000000:  return DvbT2Transponder::Bandwidth7MHz;
-	case 8000000:  return DvbT2Transponder::Bandwidth8MHz;
-	case 10000000: return DvbT2Transponder::Bandwidth10MHz;
-	default:       return DvbT2Transponder::BandwidthAuto;
-	}
-}
-
-static IsdbTTransponder::Bandwidth IsdbTtoBandwidth(uint32_t bandwidth)
-{
-	switch (bandwidth) {
-	default:      return IsdbTTransponder::Bandwidth6MHz;
-	case 7000000: return IsdbTTransponder::Bandwidth7MHz;
-	case 8000000: return IsdbTTransponder::Bandwidth8MHz;
-	}
-}
-
-static DvbTTransponder::TransmissionMode DvbTtoTransmissionMode(uint32_t mode)
-{
-	switch (mode) {
-	case TRANSMISSION_MODE_2K: return DvbTTransponder::TransmissionMode2k;
-	case TRANSMISSION_MODE_4K: return DvbTTransponder::TransmissionMode4k;
-	case TRANSMISSION_MODE_8K: return DvbTTransponder::TransmissionMode8k;
-	default:                   return DvbTTransponder::TransmissionModeAuto;
-	}
-}
-
-static DvbT2Transponder::TransmissionMode DvbT2toTransmissionMode(uint32_t mode)
-{
-	switch (mode) {
-	case TRANSMISSION_MODE_1K: return DvbT2Transponder::TransmissionMode1k;
-	case TRANSMISSION_MODE_2K: return DvbT2Transponder::TransmissionMode2k;
-	case TRANSMISSION_MODE_4K: return DvbT2Transponder::TransmissionMode4k;
-	case TRANSMISSION_MODE_8K: return DvbT2Transponder::TransmissionMode8k;
-	case TRANSMISSION_MODE_16K: return DvbT2Transponder::TransmissionMode16k;
-	case TRANSMISSION_MODE_32K: return DvbT2Transponder::TransmissionMode32k;
-	default:                   return DvbT2Transponder::TransmissionModeAuto;
-	}
-}
-
-static IsdbTTransponder::TransmissionMode IsdbTtoTransmissionMode(uint32_t mode)
-{
-	switch (mode) {
-	case TRANSMISSION_MODE_2K: return IsdbTTransponder::TransmissionMode2k;
-	case TRANSMISSION_MODE_4K: return IsdbTTransponder::TransmissionMode4k;
-	case TRANSMISSION_MODE_8K: return IsdbTTransponder::TransmissionMode8k;
-	default:                   return IsdbTTransponder::TransmissionModeAuto;
-	}
-}
-
-static DvbTTransponder::GuardInterval DvbTtoGuardInterval(uint32_t guardInterval)
-{
-	switch (guardInterval) {
-	case GUARD_INTERVAL_1_4:  return DvbTTransponder::GuardInterval1_4;
-	case GUARD_INTERVAL_1_8:  return DvbTTransponder::GuardInterval1_8;
-	case GUARD_INTERVAL_1_16: return DvbTTransponder::GuardInterval1_16;
-	case GUARD_INTERVAL_1_32: return DvbTTransponder::GuardInterval1_32;
-	default:                  return DvbTTransponder::GuardIntervalAuto;
-	}
-}
-
-static DvbT2Transponder::GuardInterval DvbT2toGuardInterval(uint32_t guardInterval)
-{
-	switch (guardInterval) {
-	case GUARD_INTERVAL_1_4:	return DvbT2Transponder::GuardInterval1_4;
-	case GUARD_INTERVAL_19_128:	return DvbT2Transponder::GuardInterval19_128;
-	case GUARD_INTERVAL_1_8:	return DvbT2Transponder::GuardInterval1_8;
-	case GUARD_INTERVAL_19_256:	return DvbT2Transponder::GuardInterval19_256;
-	case GUARD_INTERVAL_1_16:	return DvbT2Transponder::GuardInterval1_16;
-	case GUARD_INTERVAL_1_32:	return DvbT2Transponder::GuardInterval1_32;
-	case GUARD_INTERVAL_1_128:	return DvbT2Transponder::GuardInterval1_128;
-	default:			return DvbT2Transponder::GuardIntervalAuto;
-	}
-}
-
-static IsdbTTransponder::GuardInterval IsdbTtoGuardInterval(uint32_t guardInterval)
-{
-	switch (guardInterval) {
-	case GUARD_INTERVAL_1_4:  return IsdbTTransponder::GuardInterval1_4;
-	case GUARD_INTERVAL_1_8:  return IsdbTTransponder::GuardInterval1_8;
-	case GUARD_INTERVAL_1_16: return IsdbTTransponder::GuardInterval1_16;
-	case GUARD_INTERVAL_1_32: return IsdbTTransponder::GuardInterval1_32;
-	default:                  return IsdbTTransponder::GuardIntervalAuto;
-	}
-}
-
-static IsdbTTransponder::PartialReception IsdbTtoPartialReception(uint32_t partialReception)
-{
-	switch (partialReception) {
-	case 0:  return IsdbTTransponder::PR_disabled;
-	case 1:  return IsdbTTransponder::PR_enabled;
-	default: return IsdbTTransponder::PR_AUTO;
-	}
-}
-
-static IsdbTTransponder::SoundBroadcasting IsdbTtoSoundBroadcasting(uint32_t partialReception)
-{
-	switch (partialReception) {
-	case 0:  return IsdbTTransponder::SB_disabled;
-	case 1:  return IsdbTTransponder::SB_enabled;
-	default: return IsdbTTransponder::SB_AUTO;
-	}
-}
-
-static IsdbTTransponder::Interleaving IsdbTtoInterleaving(uint32_t interleaving)
-{
-	switch (interleaving) {
-	case 0:  return IsdbTTransponder::I_0;
-	case 1:  return IsdbTTransponder::I_1;
-	case 2:  return IsdbTTransponder::I_2;
-	case 4:  return IsdbTTransponder::I_4;
-	case 8:  return IsdbTTransponder::I_8;
-	case 16: return IsdbTTransponder::I_16;
-	default: return IsdbTTransponder::I_AUTO;
-	}
-}
-
-static DvbTTransponder::Hierarchy DvbTtoHierarchy(uint32_t hierarchy)
-{
-	switch (hierarchy) {
-	case HIERARCHY_NONE: return DvbTTransponder::HierarchyNone;
-	case HIERARCHY_1:    return DvbTTransponder::Hierarchy1;
-	case HIERARCHY_2:    return DvbTTransponder::Hierarchy2;
-	case HIERARCHY_4:    return DvbTTransponder::Hierarchy4;
-	default:             return DvbTTransponder::HierarchyAuto;
-	}
-}
-
-static DvbT2Transponder::Hierarchy DvbT2toHierarchy(uint32_t hierarchy)
-{
-	switch (hierarchy) {
-	case HIERARCHY_NONE: return DvbT2Transponder::HierarchyNone;
-	case HIERARCHY_1:    return DvbT2Transponder::Hierarchy1;
-	case HIERARCHY_2:    return DvbT2Transponder::Hierarchy2;
-	case HIERARCHY_4:    return DvbT2Transponder::Hierarchy4;
-	default:             return DvbT2Transponder::HierarchyAuto;
-	}
+	return modulation;
 }
 
 bool DvbLinuxDevice::satSetup(QString lnbModel, int satNumber, int bpf)
@@ -1126,11 +587,11 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		delsys = SYS_DVBS;
 		dvb_set_sys(dvbv5_parms, delsys);
 
-		dvb_fe_store_parm(dvbv5_parms, DTV_POLARIZATION, toDvbPolarization(dvbSTransponder->polarization));
+		dvb_fe_store_parm(dvbv5_parms, DTV_POLARIZATION, dvbSTransponder->polarization);
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, dvbSTransponder->frequency);
 		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO);
 		dvb_fe_store_parm(dvbv5_parms, DTV_SYMBOL_RATE, dvbSTransponder->symbolRate);
-		dvb_fe_store_parm(dvbv5_parms, DTV_INNER_FEC, toDvbFecRate(dvbSTransponder->fecRate));
+		dvb_fe_store_parm(dvbv5_parms, DTV_INNER_FEC, dvbSTransponder->fecRate);
 		freqMHz = dvbSTransponder->frequency / 1000.;
 
 		/// FIXME
@@ -1143,14 +604,14 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		delsys = SYS_DVBS2;
 		dvb_set_sys(dvbv5_parms, delsys);
 
-		dvb_fe_store_parm(dvbv5_parms, DTV_POLARIZATION, toDvbPolarization(dvbS2Transponder->polarization));
+		dvb_fe_store_parm(dvbv5_parms, DTV_POLARIZATION, dvbS2Transponder->polarization);
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, dvbS2Transponder->frequency);
 		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO);
 		dvb_fe_store_parm(dvbv5_parms, DTV_SYMBOL_RATE, dvbS2Transponder->symbolRate);
-		dvb_fe_store_parm(dvbv5_parms, DTV_INNER_FEC, toDvbFecRate(dvbS2Transponder->fecRate));
-		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, toDvbModulation(dvbS2Transponder->modulation));
+		dvb_fe_store_parm(dvbv5_parms, DTV_INNER_FEC, dvbS2Transponder->fecRate);
+		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, dvbS2Transponder->modulation);
 		dvb_fe_store_parm(dvbv5_parms, DTV_PILOT, PILOT_AUTO);
-		dvb_fe_store_parm(dvbv5_parms, DTV_ROLLOFF, toDvbRollOff(dvbS2Transponder->rollOff));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ROLLOFF, dvbS2Transponder->rollOff);
 		freqMHz = dvbS2Transponder->frequency / 1000.;
 		break;
 	    }
@@ -1161,10 +622,10 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		dvb_set_sys(dvbv5_parms, delsys);
 
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, dvbCTransponder->frequency);
-		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, toDvbModulation(dvbCTransponder->modulation));
+		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, dvbCTransponder->modulation);
 		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO);
 		dvb_fe_store_parm(dvbv5_parms, DTV_SYMBOL_RATE, dvbCTransponder->symbolRate);
-		dvb_fe_store_parm(dvbv5_parms, DTV_INNER_FEC, toDvbFecRate(dvbCTransponder->fecRate));
+		dvb_fe_store_parm(dvbv5_parms, DTV_INNER_FEC, dvbCTransponder->fecRate);
 		freqMHz = dvbCTransponder->frequency / 1000000.;
 
 		break;
@@ -1176,14 +637,14 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		dvb_set_sys(dvbv5_parms, delsys);
 
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, dvbTTransponder->frequency);
-		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, toDvbModulation(dvbTTransponder->modulation));
-		dvb_fe_store_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, toDvbBandwidth(dvbTTransponder->bandwidth));
+		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, dvbTTransponder->modulation);
+		dvb_fe_store_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, dvbTTransponder->bandwidthHz);
 		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO);
-		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_HP, toDvbFecRate(dvbTTransponder->fecRateHigh));
-		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_LP, toDvbFecRate(dvbTTransponder->fecRateLow));
-		dvb_fe_store_parm(dvbv5_parms, DTV_GUARD_INTERVAL, toDvbGuardInterval(dvbTTransponder->guardInterval));
-		dvb_fe_store_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, toDvbTransmissionMode(dvbTTransponder->transmissionMode));
-		dvb_fe_store_parm(dvbv5_parms, DTV_HIERARCHY, toDvbHierarchy(dvbTTransponder->hierarchy));
+		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_HP, dvbTTransponder->fecRateHigh);
+		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_LP, dvbTTransponder->fecRateLow);
+		dvb_fe_store_parm(dvbv5_parms, DTV_GUARD_INTERVAL, dvbTTransponder->guardInterval);
+		dvb_fe_store_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, dvbTTransponder->transmissionMode);
+		dvb_fe_store_parm(dvbv5_parms, DTV_HIERARCHY, dvbTTransponder->hierarchy);
 		freqMHz = dvbTTransponder->frequency / 1000000.;
 		break;
 	    }
@@ -1194,14 +655,14 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		dvb_set_sys(dvbv5_parms, delsys);
 
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, dvbT2Transponder->frequency);
-		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, toDvbModulation(dvbT2Transponder->modulation));
-		dvb_fe_store_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, toDvbBandwidth(dvbT2Transponder->bandwidth));
+		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, dvbT2Transponder->modulation);
+		dvb_fe_store_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, dvbT2Transponder->bandwidthHz);
 		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO);
-		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_HP, toDvbFecRate(dvbT2Transponder->fecRateHigh));
-		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_LP, toDvbFecRate(dvbT2Transponder->fecRateLow));
-		dvb_fe_store_parm(dvbv5_parms, DTV_GUARD_INTERVAL, toDvbGuardInterval(dvbT2Transponder->guardInterval));
-		dvb_fe_store_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, toDvbTransmissionMode(dvbT2Transponder->transmissionMode));
-		dvb_fe_store_parm(dvbv5_parms, DTV_HIERARCHY, toDvbHierarchy(dvbT2Transponder->hierarchy));
+		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_HP, dvbT2Transponder->fecRateHigh);
+		dvb_fe_store_parm(dvbv5_parms, DTV_CODE_RATE_LP, dvbT2Transponder->fecRateLow);
+		dvb_fe_store_parm(dvbv5_parms, DTV_GUARD_INTERVAL, dvbT2Transponder->guardInterval);
+		dvb_fe_store_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, dvbT2Transponder->transmissionMode);
+		dvb_fe_store_parm(dvbv5_parms, DTV_HIERARCHY, dvbT2Transponder->hierarchy);
 		dvb_fe_store_parm(dvbv5_parms, DTV_STREAM_ID, dvbT2Transponder->streamId);
 		freqMHz = dvbT2Transponder->frequency / 1000000.;
 		break;
@@ -1210,8 +671,8 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		const AtscTransponder *atscTransponder = transponder.as<AtscTransponder>();
 
 		switch (atscTransponder->modulation) {
-		case AtscTransponder::Vsb8:
-		case AtscTransponder::Vsb16:
+		case VSB_8:
+		case VSB_16:
 			delsys = SYS_ATSC;
 			break;
 		default:
@@ -1220,7 +681,7 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		dvb_set_sys(dvbv5_parms, delsys);
 
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, atscTransponder->frequency);
-		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, toDvbModulation(atscTransponder->modulation));
+		dvb_fe_store_parm(dvbv5_parms, DTV_MODULATION, atscTransponder->modulation);
 /*		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO); */
 		freqMHz = atscTransponder->frequency / 1000000.;
 		break;
@@ -1234,13 +695,13 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		dvb_set_sys(dvbv5_parms, delsys);
 
 		dvb_fe_store_parm(dvbv5_parms, DTV_FREQUENCY, isdbTTransponder->frequency);
-		dvb_fe_store_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, toDvbBandwidth(isdbTTransponder->bandwidth));
+		dvb_fe_store_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, isdbTTransponder->bandwidthHz);
 		dvb_fe_store_parm(dvbv5_parms, DTV_INVERSION, INVERSION_AUTO);
-		dvb_fe_store_parm(dvbv5_parms, DTV_GUARD_INTERVAL, toDvbGuardInterval(isdbTTransponder->guardInterval));
-		dvb_fe_store_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, toDvbTransmissionMode(isdbTTransponder->transmissionMode));
+		dvb_fe_store_parm(dvbv5_parms, DTV_GUARD_INTERVAL, isdbTTransponder->guardInterval);
+		dvb_fe_store_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, isdbTTransponder->transmissionMode);
 
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_PARTIAL_RECEPTION, toDvbPartialReception(isdbTTransponder->partialReception));
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_SOUND_BROADCASTING, toDvbSoundBroadcasting(isdbTTransponder->soundBroadcasting));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_PARTIAL_RECEPTION, isdbTTransponder->partialReception);
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_SOUND_BROADCASTING, isdbTTransponder->soundBroadcasting);
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_SB_SUBCHANNEL_ID, isdbTTransponder->subChannelId);
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_SB_SEGMENT_IDX, isdbTTransponder->sbSegmentIdx);
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_SB_SEGMENT_COUNT, isdbTTransponder->sbSegmentCount);
@@ -1251,20 +712,20 @@ bool DvbLinuxDevice::tune(const DvbTransponder &transponder)
 		}
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYER_ENABLED, layers);
 
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_FEC, toDvbFecRate(isdbTTransponder->fecRate[0]));
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_MODULATION, toDvbModulation(isdbTTransponder->modulation[0]));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_FEC, isdbTTransponder->fecRate[0]);
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_MODULATION, isdbTTransponder->modulation[0]);
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_SEGMENT_COUNT, isdbTTransponder->segmentCount[0]);
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, toDvbInterleaving(isdbTTransponder->interleaving[0]));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, isdbTTransponder->interleaving[0]);
 
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERB_FEC, toDvbFecRate(isdbTTransponder->fecRate[1]));
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERB_MODULATION, toDvbModulation(isdbTTransponder->modulation[1]));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERB_FEC, isdbTTransponder->fecRate[1]);
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERB_MODULATION, isdbTTransponder->modulation[1]);
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERB_SEGMENT_COUNT, isdbTTransponder->segmentCount[1]);
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, toDvbInterleaving(isdbTTransponder->interleaving[1]));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, isdbTTransponder->interleaving[1]);
 
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERC_FEC, toDvbFecRate(isdbTTransponder->fecRate[2]));
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERC_MODULATION, toDvbModulation(isdbTTransponder->modulation[2]));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERC_FEC, isdbTTransponder->fecRate[2]);
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERC_MODULATION, isdbTTransponder->modulation[2]);
 		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERC_SEGMENT_COUNT, isdbTTransponder->segmentCount[2]);
-		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, toDvbInterleaving(isdbTTransponder->interleaving[2]));
+		dvb_fe_store_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, isdbTTransponder->interleaving[2]);
 
 		freqMHz = isdbTTransponder->frequency / 1000000.;
 
@@ -1310,7 +771,7 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_SYMBOL_RATE, &value);
 		dvbSTransponder->symbolRate  = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_INNER_FEC, &value);
-		dvbSTransponder->fecRate = DvbtoFecRate(value);
+		dvbSTransponder->fecRate = value;
 		break;
 	    }
 	case DvbTransponderBase::DvbS2: {
@@ -1321,11 +782,10 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_SYMBOL_RATE, &value);
 		dvbS2Transponder->symbolRate = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_INNER_FEC, &value);
-		dvbS2Transponder->fecRate = DvbtoFecRate(value);
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_MODULATION, &value);
-		dvbS2Transponder->modulation = DvbS2toModulation(value);
+		dvbS2Transponder->fecRate = value;
+		dvbS2Transponder->modulation = retrieveModulation(dvbv5_parms, DTV_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ROLLOFF, &value);
-		dvbS2Transponder->rollOff = DvbS2toRollOff(value);
+		dvbS2Transponder->rollOff = value;
 		break;
 	    }
 	case DvbTransponderBase::DvbC: {
@@ -1333,12 +793,11 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_FREQUENCY, &value);
 		dvbCTransponder->frequency = (int)value;
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_MODULATION, &value);
-		dvbCTransponder->modulation = DvbCtoModulation(value);
+		dvbCTransponder->modulation = retrieveModulation(dvbv5_parms, DTV_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_SYMBOL_RATE, &value);
 		dvbCTransponder->symbolRate = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_INNER_FEC, &value);
-		dvbCTransponder->fecRate = DvbtoFecRate(value);
+		dvbCTransponder->fecRate = value;
 
 		break;
 	    }
@@ -1347,20 +806,19 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_FREQUENCY, &value);
 		dvbTTransponder->frequency = (int)value;
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_MODULATION, &value);
-		dvbTTransponder->modulation = DvbTtoModulation(value);
+		dvbTTransponder->modulation = retrieveModulation(dvbv5_parms, DTV_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, &value);
-		dvbTTransponder->bandwidth = DvbTtoBandwidth(value);
+		dvbTTransponder->bandwidthHz = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_CODE_RATE_HP, &value);
-		dvbTTransponder->fecRateHigh = DvbtoFecRate(value);
+		dvbTTransponder->fecRateHigh = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_CODE_RATE_LP, &value);
-		dvbTTransponder->fecRateLow = DvbtoFecRate(value);
+		dvbTTransponder->fecRateLow = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_GUARD_INTERVAL, &value);
-		dvbTTransponder->guardInterval = DvbTtoGuardInterval(value);
+		dvbTTransponder->guardInterval = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, &value);
-		dvbTTransponder->transmissionMode = DvbTtoTransmissionMode(value);
+		dvbTTransponder->transmissionMode = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_HIERARCHY, &value);
-		dvbTTransponder->hierarchy = DvbTtoHierarchy(value);
+		dvbTTransponder->hierarchy = value;
 		break;
 	    }
 	case DvbTransponderBase::DvbT2: {
@@ -1368,20 +826,19 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_FREQUENCY, &value);
 		dvbT2Transponder->frequency = (int)value;
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_MODULATION, &value);
-		dvbT2Transponder->modulation = DvbT2toModulation(value);
+		dvbT2Transponder->modulation = retrieveModulation(dvbv5_parms, DTV_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, &value);
-		dvbT2Transponder->bandwidth = DvbT2toBandwidth(value);
+		dvbT2Transponder->bandwidthHz = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_CODE_RATE_HP, &value);
-		dvbT2Transponder->fecRateHigh = DvbtoFecRate(value);
+		dvbT2Transponder->fecRateHigh = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_CODE_RATE_LP, &value);
-		dvbT2Transponder->fecRateLow = DvbtoFecRate(value);
+			dvbT2Transponder->fecRateLow = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_GUARD_INTERVAL, &value);
-		dvbT2Transponder->guardInterval = DvbT2toGuardInterval(value);
+		dvbT2Transponder->guardInterval = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, &value);
-		dvbT2Transponder->transmissionMode = DvbT2toTransmissionMode(value);
+		dvbT2Transponder->transmissionMode = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_HIERARCHY, &value);
-		dvbT2Transponder->hierarchy = DvbT2toHierarchy(value);
+		dvbT2Transponder->hierarchy = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_STREAM_ID, &value);
 		dvbT2Transponder->streamId = (int)value;
 		break;
@@ -1391,8 +848,7 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_FREQUENCY, &value);
 		atscTransponder->frequency = (int)value;
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_MODULATION, &value);
-		atscTransponder->modulation = AtsctoModulation(value);
+		atscTransponder->modulation = retrieveModulation(dvbv5_parms, DTV_MODULATION);
 		break;
 	    }
 	case DvbTransponderBase::IsdbT: {
@@ -1401,16 +857,16 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_FREQUENCY, &value);
 		isdbTTransponder->frequency = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_BANDWIDTH_HZ, &value);
-		isdbTTransponder->bandwidth = IsdbTtoBandwidth(value);
+		isdbTTransponder->bandwidthHz = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_GUARD_INTERVAL, &value);
-		isdbTTransponder->guardInterval = IsdbTtoGuardInterval(value);
+		isdbTTransponder->guardInterval = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_TRANSMISSION_MODE, &value);
-		isdbTTransponder->transmissionMode = IsdbTtoTransmissionMode(value);
+		isdbTTransponder->transmissionMode = value;
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_PARTIAL_RECEPTION, &value);
-		isdbTTransponder->partialReception = IsdbTtoPartialReception(value);
+		isdbTTransponder->partialReception = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_SOUND_BROADCASTING, &value);
-		isdbTTransponder->soundBroadcasting = IsdbTtoSoundBroadcasting(value);
+		isdbTTransponder->soundBroadcasting = value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_SB_SUBCHANNEL_ID, &value);
 		isdbTTransponder->subChannelId = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_SB_SEGMENT_IDX, &value);
@@ -1421,31 +877,28 @@ bool DvbLinuxDevice::getProps(DvbTransponder &transponder)
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYER_ENABLED, &value);
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERA_FEC, &value);
-		isdbTTransponder->fecRate[0] = DvbtoFecRate(value);
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERA_MODULATION, &value);
-		isdbTTransponder->modulation[0] = IsdbTtoModulation(value);
+		isdbTTransponder->fecRate[0] = value;
+		isdbTTransponder->modulation[0] = retrieveModulation(dvbv5_parms, DTV_ISDBT_LAYERA_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERA_SEGMENT_COUNT, &value);
 		isdbTTransponder->segmentCount[0] = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERA_TIME_INTERLEAVING, &value);
-		isdbTTransponder->interleaving[0] = IsdbTtoInterleaving(value);
+		isdbTTransponder->interleaving[0] = value;
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERB_FEC, &value);
-		isdbTTransponder->fecRate[1] = DvbtoFecRate(value);
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERB_MODULATION, &value);
-		isdbTTransponder->modulation[1] = IsdbTtoModulation(value);
+		isdbTTransponder->fecRate[1] = value;
+		isdbTTransponder->modulation[1] = retrieveModulation(dvbv5_parms, DTV_ISDBT_LAYERB_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERB_SEGMENT_COUNT, &value);
 		isdbTTransponder->segmentCount[1] = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERB_TIME_INTERLEAVING, &value);
-		isdbTTransponder->interleaving[1] = IsdbTtoInterleaving(value);
+		isdbTTransponder->interleaving[1] = value;
 
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERC_FEC, &value);
-		isdbTTransponder->fecRate[2] = DvbtoFecRate(value);
-		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERC_MODULATION, &value);
-		isdbTTransponder->modulation[2] = IsdbTtoModulation(value);
+		isdbTTransponder->fecRate[2] = value;
+		isdbTTransponder->modulation[2] = retrieveModulation(dvbv5_parms, DTV_ISDBT_LAYERC_MODULATION);
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERC_SEGMENT_COUNT, &value);
 		isdbTTransponder->segmentCount[2] = (int)value;
 		dvb_fe_retrieve_parm(dvbv5_parms, DTV_ISDBT_LAYERC_TIME_INTERLEAVING, &value);
-		isdbTTransponder->interleaving[2] = IsdbTtoInterleaving(value);
+		isdbTTransponder->interleaving[2] = value;
 
 		break;
 	    }

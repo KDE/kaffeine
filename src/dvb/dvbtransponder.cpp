@@ -18,321 +18,100 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  */
 
-#include <QDataStream>
+#include "../log.h"
+
 #include <QTextStream>
 #include <QString>
+
+#include <libdvbv5/dvb-fe.h>
 
 #include <stdint.h>
 
 #include "dvbtransponder.h"
 
-static const char *enumToLinuxtv(DvbTransponderBase::FecRate fecRate)
-{
-	switch (fecRate) {
-	case DvbTransponderBase::FecNone: return "NONE";
-	case DvbTransponderBase::Fec1_2: return "1/2";
-	case DvbTransponderBase::Fec1_3: return "1/3";
-	case DvbTransponderBase::Fec1_4: return "1/4";
-	case DvbTransponderBase::Fec2_3: return "2/3";
-	case DvbTransponderBase::Fec2_5: return "2/5";
-	case DvbTransponderBase::Fec3_4: return "3/4";
-	case DvbTransponderBase::Fec3_5: return "3/5";
-	case DvbTransponderBase::Fec4_5: return "4/5";
-	case DvbTransponderBase::Fec5_6: return "5/6";
-	case DvbTransponderBase::Fec6_7: return "6/7";
-	case DvbTransponderBase::Fec7_8: return "7/8";
-	case DvbTransponderBase::Fec8_9: return "8/9";
-	case DvbTransponderBase::Fec9_10: return "9/10";
-	case DvbTransponderBase::FecAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbCTransponder::Modulation modulation)
+// Maps native fe_modulation values to scan-file tokens.
+static const char *modulationToLinuxtv(uint32_t modulation)
 {
 	switch (modulation) {
-	case DvbCTransponder::Qam16: return "QAM16";
-	case DvbCTransponder::Qam32: return "QAM32";
-	case DvbCTransponder::Qam64: return "QAM64";
-	case DvbCTransponder::Qam128: return "QAM128";
-	case DvbCTransponder::Qam256: return "QAM256";
-	case DvbCTransponder::ModulationAuto: return "AUTO";
+	case QPSK: return "QPSK";
+	case QAM_16: return "QAM16";
+	case QAM_32: return "QAM32";
+	case QAM_64: return "QAM64";
+	case QAM_128: return "QAM128";
+	case QAM_256: return "QAM256";
+	case QAM_AUTO: return "AUTO";
+	case VSB_8: return "8VSB";
+	case VSB_16: return "16VSB";
+	case PSK_8: return "8PSK";
+	case APSK_16: return "16APSK";
+	case APSK_32: return "32APSK";
 	}
 
 	return NULL;
 }
 
-static const char *enumToLinuxtv(DvbSTransponder::Polarization polarization)
+// Maps native fe_transmit_mode values to scan-file tokens.
+static const char *transmissionModeToToken(uint32_t transmissionMode)
+{
+	switch (transmissionMode) {
+	case TRANSMISSION_MODE_2K: return "2k";
+	case TRANSMISSION_MODE_8K: return "8k";
+	case TRANSMISSION_MODE_AUTO: return "AUTO";
+	case TRANSMISSION_MODE_4K: return "4k";
+	case TRANSMISSION_MODE_1K: return "1k";
+	case TRANSMISSION_MODE_16K: return "16k";
+	case TRANSMISSION_MODE_32K: return "32k";
+	case TRANSMISSION_MODE_C1: return "C1";
+	case TRANSMISSION_MODE_C3780: return "C3780";
+	}
+
+	return NULL;
+}
+
+// Maps native polarization values to scan-file tokens.
+static const char *polarizationToToken(uint32_t polarization)
 {
 	switch (polarization) {
-	case DvbSTransponder::Horizontal: return "H";
-	case DvbSTransponder::Vertical: return "V";
-	case DvbSTransponder::CircularLeft: return "L";
-	case DvbSTransponder::CircularRight: return "R";
-	case DvbSTransponder::Off: return "-";
+	case POLARIZATION_OFF: return "-";
+	case POLARIZATION_H: return "H";
+	case POLARIZATION_V: return "V";
+	case POLARIZATION_L: return "L";
+	case POLARIZATION_R: return "R";
 	}
 
 	return NULL;
 }
 
-static const char *enumToLinuxtv(DvbS2Transponder::Modulation modulation)
-{
-	switch (modulation) {
-	case DvbS2Transponder::Qpsk: return "QPSK";
-	case DvbS2Transponder::Psk8: return "8PSK";
-	case DvbS2Transponder::Apsk16: return "16APSK";
-	case DvbS2Transponder::Apsk32: return "32APSK";
-	case DvbS2Transponder::ModulationAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbS2Transponder::RollOff rollOff)
-{
-	switch (rollOff) {
-	case DvbS2Transponder::RollOff20: return "20";
-	case DvbS2Transponder::RollOff25: return "25";
-	case DvbS2Transponder::RollOff35: return "35";
-	case DvbS2Transponder::RollOffAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbTTransponder::Bandwidth bandwidth)
-{
-	switch (bandwidth) {
-	case DvbTTransponder::Bandwidth5MHz: return "5MHz";
-	case DvbTTransponder::Bandwidth6MHz: return "6MHz";
-	case DvbTTransponder::Bandwidth7MHz: return "7MHz";
-	case DvbTTransponder::Bandwidth8MHz: return "8MHz";
-	case DvbTTransponder::BandwidthAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbTTransponder::Modulation modulation)
-{
-	switch (modulation) {
-	case DvbTTransponder::Qpsk: return "QPSK";
-	case DvbTTransponder::Qam16: return "QAM16";
-	case DvbTTransponder::Qam64: return "QAM64";
-	case DvbTTransponder::ModulationAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbTTransponder::TransmissionMode transmissionMode)
-{
-	switch (transmissionMode) {
-	case DvbTTransponder::TransmissionMode2k: return "2k";
-	case DvbTTransponder::TransmissionMode4k: return "4k";
-	case DvbTTransponder::TransmissionMode8k: return "8k";
-	case DvbTTransponder::TransmissionModeAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbTTransponder::GuardInterval guardInterval)
-{
-	switch (guardInterval) {
-	case DvbTTransponder::GuardInterval1_4: return "1/4";
-	case DvbTTransponder::GuardInterval1_8: return "1/8";
-	case DvbTTransponder::GuardInterval1_16: return "1/16";
-	case DvbTTransponder::GuardInterval1_32: return "1/32";
-	case DvbTTransponder::GuardIntervalAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbTTransponder::Hierarchy hierarchy)
-{
-	switch (hierarchy) {
-	case DvbTTransponder::HierarchyNone: return "NONE";
-	case DvbTTransponder::Hierarchy1: return "1";
-	case DvbTTransponder::Hierarchy2: return "2";
-	case DvbTTransponder::Hierarchy4: return "4";
-	case DvbTTransponder::HierarchyAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbT2Transponder::Bandwidth bandwidth)
-{
-	switch (bandwidth) {
-	case DvbT2Transponder::Bandwidth1_7MHz: return "1.7MHz";
-	case DvbT2Transponder::Bandwidth5MHz: return "5MHz";
-	case DvbT2Transponder::Bandwidth6MHz: return "6MHz";
-	case DvbT2Transponder::Bandwidth7MHz: return "7MHz";
-	case DvbT2Transponder::Bandwidth8MHz: return "8MHz";
-	case DvbT2Transponder::Bandwidth10MHz: return "10MHz";
-	case DvbT2Transponder::BandwidthAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbT2Transponder::Modulation modulation)
-{
-	switch (modulation) {
-	case DvbT2Transponder::Qpsk: return "QPSK";
-	case DvbT2Transponder::Qam16: return "QAM16";
-	case DvbT2Transponder::Qam64: return "QAM64";
-	case DvbT2Transponder::Qam256: return "QAM256";
-	case DvbT2Transponder::ModulationAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbT2Transponder::TransmissionMode transmissionMode)
-{
-	switch (transmissionMode) {
-	case DvbT2Transponder::TransmissionMode1k: return "1k";
-	case DvbT2Transponder::TransmissionMode2k: return "2k";
-	case DvbT2Transponder::TransmissionMode4k: return "4k";
-	case DvbT2Transponder::TransmissionMode8k: return "8k";
-	case DvbT2Transponder::TransmissionMode16k: return "16k";
-	case DvbT2Transponder::TransmissionMode32k: return "32k";
-	case DvbT2Transponder::TransmissionModeAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbT2Transponder::GuardInterval guardInterval)
-{
-	switch (guardInterval) {
-	case DvbT2Transponder::GuardInterval1_4:	return "1/4";
-	case DvbT2Transponder::GuardInterval19_128:	return "19/128";
-	case DvbT2Transponder::GuardInterval1_8:	return "1/8";
-	case DvbT2Transponder::GuardInterval19_256:	return "19/256";
-	case DvbT2Transponder::GuardInterval1_16:	return "1/16";
-	case DvbT2Transponder::GuardInterval1_32:	return "1/32";
-	case DvbT2Transponder::GuardInterval1_128:	return "1/128";
-	case DvbT2Transponder::GuardIntervalAuto:	return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(DvbT2Transponder::Hierarchy hierarchy)
-{
-	switch (hierarchy) {
-	case DvbT2Transponder::HierarchyNone: return "NONE";
-	case DvbT2Transponder::Hierarchy1: return "1";
-	case DvbT2Transponder::Hierarchy2: return "2";
-	case DvbT2Transponder::Hierarchy4: return "4";
-	case DvbT2Transponder::HierarchyAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(IsdbTTransponder::Bandwidth bandwidth)
-{
-	switch (bandwidth) {
-	case IsdbTTransponder::Bandwidth6MHz: return "6MHz";
-	case IsdbTTransponder::Bandwidth7MHz: return "7MHz";
-	case IsdbTTransponder::Bandwidth8MHz: return "8MHz";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(IsdbTTransponder::Modulation modulation)
-{
-	switch (modulation) {
-	case IsdbTTransponder::Qpsk: return "QPSK";
-	case IsdbTTransponder::Dqpsk: return "DQPSK";
-	case IsdbTTransponder::Qam16: return "QAM16";
-	case IsdbTTransponder::Qam64: return "QAM64";
-	case IsdbTTransponder::ModulationAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(IsdbTTransponder::TransmissionMode transmissionMode)
-{
-	switch (transmissionMode) {
-	case IsdbTTransponder::TransmissionMode2k: return "2k";
-	case IsdbTTransponder::TransmissionMode4k: return "4k";
-	case IsdbTTransponder::TransmissionMode8k: return "8k";
-	case IsdbTTransponder::TransmissionModeAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(IsdbTTransponder::GuardInterval guardInterval)
-{
-	switch (guardInterval) {
-	case IsdbTTransponder::GuardInterval1_4: return "1/4";
-	case IsdbTTransponder::GuardInterval1_8: return "1/8";
-	case IsdbTTransponder::GuardInterval1_16: return "1/16";
-	case IsdbTTransponder::GuardInterval1_32: return "1/32";
-	case IsdbTTransponder::GuardIntervalAuto: return "AUTO";
-	}
-
-	return NULL;
-}
-
-static const char *enumToLinuxtv(IsdbTTransponder::Interleaving interleaving)
+// Maps ISDB-T time interleaving wire values to scan-file tokens.
+static const char *isdbTInterleavingToToken(uint32_t interleaving)
 {
 	switch (interleaving) {
-	case IsdbTTransponder::I_0: return "0";
-	case IsdbTTransponder::I_1: return "1";
-	case IsdbTTransponder::I_2: return "2";
-	case IsdbTTransponder::I_4: return "4";
-	case IsdbTTransponder::I_8: return "8";
-	case IsdbTTransponder::I_16: return "16";
-	case IsdbTTransponder::I_AUTO: return "AUTO";
+	case 0: return "0";
+	case 1: return "1";
+	case 2: return "2";
+	case 4: return "4";
+	case 8: return "8";
+	case 16: return "16";
 	}
 
 	return NULL;
 }
 
-static const char *enumToLinuxtv(IsdbTTransponder::PartialReception partialReception)
+QString DvbTransponderBase::bandwidthToString(uint32_t bandwidthHz)
 {
-	switch (partialReception) {
-	case IsdbTTransponder::PR_disabled: return "0";
-	case IsdbTTransponder::PR_enabled: return "1";
-	case IsdbTTransponder::PR_AUTO: return "AUTO";
+	if (bandwidthHz == AUTO_BANDWIDTH) {
+		return QString::fromLatin1("AUTO");
 	}
 
-	return NULL;
-}
+	const uint32_t mhz = bandwidthHz / 1000000;
 
-static const char *enumToLinuxtv(IsdbTTransponder::SoundBroadcasting soundBroadcasting)
-{
-	switch (soundBroadcasting) {
-	case IsdbTTransponder::SB_disabled: return "0";
-	case IsdbTTransponder::SB_enabled: return "1";
-	case IsdbTTransponder::SB_AUTO: return "AUTO";
+	if (mhz >= 2) {
+		return QString::number(mhz) + QLatin1String("MHz");
 	}
 
-	return NULL;
-}
+	const uint32_t fraction = (bandwidthHz % 1000000) / 100000;
 
-static const char *enumToLinuxtv(AtscTransponder::Modulation modulation)
-{
-	switch (modulation) {
-	case AtscTransponder::Qam64: return "QAM64";
-	case AtscTransponder::Qam256: return "QAM256";
-	case AtscTransponder::Vsb8: return "8VSB";
-	case AtscTransponder::Vsb16: return "16VSB";
-	case AtscTransponder::ModulationAuto: return "AUTO";
-	}
-
-	return NULL;
+	return QString::number(mhz) + '.' + QString::number(fraction) + QLatin1String("MHz");
 }
 
 class DvbChannelStringReader
@@ -356,31 +135,176 @@ public:
 		stream >> value;
 	}
 
-	template<class T> T readEnum()
+	/*
+	 * Looks the token up in a NULL-terminated table indexed by the
+	 * kernel constants and returns its index.
+	 */
+	uint32_t readEnum(const char *const *names, Qt::CaseSensitivity caseSensitivity = Qt::CaseSensitive)
 	{
 		QString token;
 		stream >> token;
 
-		for (int i = 0;; ++i) {
-			T value = static_cast<T>(i);
-
-			if (value != i) {
-				break;
-			}
-
-			const char *entry = enumToLinuxtv(value);
-
-			if (entry == NULL) {
-				break;
-			}
-
-			if (token == QLatin1String(entry)) {
-				return value;
+		for (unsigned int i = 0; names[i] != NULL; ++i) {
+			if (token.compare(QLatin1String(names[i]), caseSensitivity) == 0) {
+				return i;
 			}
 		}
 
 		stream.setStatus(QTextStream::ReadCorruptData);
-		return T();
+		return 0;
+	}
+
+	uint32_t readTransmissionMode()
+	{
+		QString token;
+		stream >> token;
+
+		const unsigned int count = sizeof(fe_transmission_mode_name) / sizeof(*fe_transmission_mode_name);
+
+		for (uint32_t i = 0; i < count; i++) {
+			const char *entry = transmissionModeToToken(i);
+
+			if ((entry != NULL) && (token.compare(QLatin1String(entry), Qt::CaseInsensitive) == 0)) {
+				return i;
+			}
+		}
+
+		// Values without a scan-file token are recognized by the names
+		// exported by libdvbv5.
+		for (uint32_t i = 0; i < count; i++) {
+			const char *name = fe_transmission_mode_name[i];
+
+			if ((name != NULL) && (token.compare(QLatin1String(name), Qt::CaseInsensitive) == 0)) {
+				return i;
+			}
+		}
+
+		stream.setStatus(QTextStream::ReadCorruptData);
+		return 0;
+	}
+
+	uint32_t readPolarization()
+	{
+		QString token;
+		stream >> token;
+
+		const unsigned int count = sizeof(dvb_sat_pol_name) / sizeof(*dvb_sat_pol_name);
+
+		for (uint32_t i = 0; i < count; i++) {
+			const char *entry = polarizationToToken(i);
+
+			if ((entry != NULL) && (token == QLatin1String(entry))) {
+				return i;
+			}
+		}
+
+		// Values without a scan-file token are recognized by the names
+		// exported by libdvbv5.
+		for (uint32_t i = 0; i < count; i++) {
+			const char *name = dvb_sat_pol_name[i];
+
+			if ((name != NULL) && (token == QLatin1String(name))) {
+				return i;
+			}
+		}
+
+		stream.setStatus(QTextStream::ReadCorruptData);
+		return 0;
+	}
+
+	uint32_t readIsdbTInterleaving()
+	{
+		QString token;
+		stream >> token;
+
+		if (token == QLatin1String("AUTO")) {
+			return (uint32_t)-1;
+		}
+
+		bool ok;
+		const uint32_t value = token.toUInt(&ok, 10);
+		const char *entry = isdbTInterleavingToToken(value);
+
+		if (!ok || (entry == NULL) || (token != QLatin1String(entry))) {
+			stream.setStatus(QTextStream::ReadCorruptData);
+			return 0;
+		}
+
+		return value;
+	}
+
+	uint32_t readIsdbTFlag()
+	{
+		QString token;
+		stream >> token;
+
+		if (token == QLatin1String("AUTO")) {
+			return (uint32_t)-1;
+		}
+
+		if (token == QLatin1String("0")) {
+			return 0;
+		}
+
+		if (token == QLatin1String("1")) {
+			return 1;
+		}
+
+		stream.setStatus(QTextStream::ReadCorruptData);
+		return 0;
+	}
+
+	uint32_t readModulation()
+	{
+		QString token;
+		stream >> token;
+
+		const unsigned int count = sizeof(fe_modulation_name) / sizeof(*fe_modulation_name);
+
+		for (uint32_t i = 0; i < count; i++) {
+			const char *entry = modulationToLinuxtv(i);
+
+			if ((entry != NULL) && (token == QLatin1String(entry))) {
+				return i;
+			}
+		}
+
+		// Values without a scan-file token are recognized by the names
+		// exported by libdvbv5.
+		for (uint32_t i = 0; i < count; i++) {
+			if ((fe_modulation_name[i] != NULL) && (token == QLatin1String(fe_modulation_name[i]))) {
+				return i;
+			}
+		}
+
+		stream.setStatus(QTextStream::ReadCorruptData);
+		return QAM_AUTO;
+	}
+
+	/* Bandwidth tokens carry the value in Hz ("6MHz", "1.7MHz"). */
+	uint32_t readBandwidth()
+	{
+		QString token;
+		stream >> token;
+
+		if (token == QLatin1String("AUTO")) {
+			return AUTO_BANDWIDTH;
+		}
+
+		if (!token.endsWith(QLatin1String("MHz"))) {
+			stream.setStatus(QTextStream::ReadCorruptData);
+			return 0;
+		}
+
+		bool ok;
+		const double mhz = token.left(token.length() - 3).toDouble(&ok);
+
+		if (!ok || (mhz <= 0.0)) {
+			stream.setStatus(QTextStream::ReadCorruptData);
+			return 0;
+		}
+
+		return (uint32_t)(mhz * 1000000.0 + 0.5);
 	}
 
 	void checkChar(const QChar &value)
@@ -429,9 +353,108 @@ public:
 		stream << value << ' ';
 	}
 
-	template<class T> void writeEnum(T value)
+	/*
+	 * Writes the token of a table indexed by the kernel constants;
+	 * values without a token fall back to AUTO.
+	 */
+	void writeEnum(uint32_t value, const char *const *names, size_t count, const char *propertyName)
 	{
-		stream << enumToLinuxtv(value) << ' ';
+		const char *entry = (value < count) ? names[value] : NULL;
+
+		if (entry == NULL) {
+			qCWarning(logDvb, "Unrecognized %s: %u", propertyName, value);
+
+			entry = "AUTO";
+		}
+
+		stream << entry << ' ';
+	}
+
+	template<size_t N> void writeEnum(uint32_t value, const char *const (&names)[N], const char *propertyName)
+	{
+		writeEnum(value, names, N, propertyName);
+	}
+
+	void writeTransmissionMode(uint32_t transmissionMode)
+	{
+		const char *token = transmissionModeToToken(transmissionMode);
+
+		if (token == NULL) {
+			qCWarning(logDvb, "Unrecognized transmission mode: %u", transmissionMode);
+
+			token = "AUTO";
+		}
+
+		stream << token << ' ';
+	}
+
+	void writePolarization(uint32_t polarization)
+	{
+		const char *token = polarizationToToken(polarization);
+
+		if (token == NULL) {
+			qCWarning(logDvb, "Unrecognized polarization type: %u", polarization);
+
+			token = "AUTO";
+		}
+
+		stream << token << ' ';
+	}
+
+	void writeIsdbTInterleaving(uint32_t interleaving)
+	{
+		const char *token;
+
+		if (interleaving == (uint32_t)-1) {
+			token = "AUTO";
+		} else {
+			token = isdbTInterleavingToToken(interleaving);
+
+			if (token == NULL) {
+				qCWarning(logDvb, "Unrecognized interleaving: %u", interleaving);
+
+				token = "AUTO";
+			}
+		}
+
+		stream << token << ' ';
+	}
+
+	void writeIsdbTFlag(uint32_t value, const char *propertyName)
+	{
+		const char *token;
+
+		if (value == (uint32_t)-1) {
+			token = "AUTO";
+		} else if (value == 0) {
+			token = "0";
+		} else if (value == 1) {
+			token = "1";
+		} else {
+			qCWarning(logDvb, "Unrecognized %s: %u", propertyName, value);
+
+			token = "AUTO";
+		}
+
+		stream << token << ' ';
+	}
+
+	void writeModulation(uint32_t modulation)
+	{
+		const char *token = modulationToLinuxtv(modulation);
+
+		if (token == NULL) {
+			qCWarning(logDvb, "Unrecognized modulation type: %u", modulation);
+
+			token = "AUTO";
+		}
+
+		stream << token << ' ';
+	}
+
+	void writeBandwidth(uint32_t bandwidthHz)
+	{
+		stream << DvbTransponderBase::bandwidthToString(bandwidthHz) << ' ';
 	}
 
 	void writeChar(const QChar &value)
@@ -455,8 +478,8 @@ bool DvbCTransponder::fromString(const QString &string)
 	reader.checkChar(QLatin1Char('C'));
 	reader.readInt(frequency);
 	reader.readInt(symbolRate);
-	fecRate = reader.readEnum<FecRate>();
-	modulation = reader.readEnum<Modulation>();
+	fecRate = reader.readEnum(fe_code_rate_name);
+	modulation = reader.readModulation();
 	return reader.isValid();
 }
 
@@ -466,8 +489,8 @@ QString DvbCTransponder::toString() const
 	writer.writeChar(QLatin1Char('C'));
 	writer.writeInt(frequency);
 	writer.writeInt(symbolRate);
-	writer.writeEnum(fecRate);
-	writer.writeEnum(modulation);
+	writer.writeEnum(fecRate, fe_code_rate_name, "FEC rate");
+	writer.writeModulation(modulation);
 	return writer.getString();
 }
 
@@ -484,9 +507,9 @@ bool DvbSTransponder::fromString(const QString &string)
 	DvbChannelStringReader reader(string);
 	reader.checkChar(QLatin1Char('S'));
 	reader.readInt(frequency);
-	polarization = reader.readEnum<Polarization>();
+	polarization = reader.readPolarization();
 	reader.readInt(symbolRate);
-	fecRate = reader.readEnum<FecRate>();
+	fecRate = reader.readEnum(fe_code_rate_name);
 	return reader.isValid();
 }
 
@@ -495,9 +518,9 @@ QString DvbSTransponder::toString() const
 	DvbChannelStringWriter writer;
 	writer.writeChar(QLatin1Char('S'));
 	writer.writeInt(frequency);
-	writer.writeEnum(polarization);
+	writer.writePolarization(polarization);
 	writer.writeInt(symbolRate);
-	writer.writeEnum(fecRate);
+	writer.writeEnum(fecRate, fe_code_rate_name, "FEC rate");
 	return writer.getString();
 }
 
@@ -515,11 +538,11 @@ bool DvbS2Transponder::fromString(const QString &string)
 	DvbChannelStringReader reader(string);
 	reader.checkString(QLatin1String("S2"));
 	reader.readInt(frequency);
-	polarization = reader.readEnum<Polarization>();
+	polarization = reader.readPolarization();
 	reader.readInt(symbolRate);
-	fecRate = reader.readEnum<FecRate>();
-	rollOff = reader.readEnum<RollOff>();
-	modulation = reader.readEnum<Modulation>();
+	fecRate = reader.readEnum(fe_code_rate_name);
+	rollOff = reader.readEnum(fe_rolloff_name);
+	modulation = reader.readModulation();
 	return reader.isValid();
 }
 
@@ -528,11 +551,11 @@ QString DvbS2Transponder::toString() const
 	DvbChannelStringWriter writer;
 	writer.writeString(QLatin1String("S2"));
 	writer.writeInt(frequency);
-	writer.writeEnum(polarization);
+	writer.writePolarization(polarization);
 	writer.writeInt(symbolRate);
-	writer.writeEnum(fecRate);
-	writer.writeEnum(rollOff);
-	writer.writeEnum(modulation);
+	writer.writeEnum(fecRate, fe_code_rate_name, "FEC rate");
+	writer.writeEnum(rollOff, fe_rolloff_name, "roll off factor");
+	writer.writeModulation(modulation);
 	return writer.getString();
 }
 
@@ -550,13 +573,13 @@ bool DvbTTransponder::fromString(const QString &string)
 	DvbChannelStringReader reader(string);
 	reader.checkChar(QLatin1Char('T'));
 	reader.readInt(frequency);
-	bandwidth = reader.readEnum<Bandwidth>();
-	fecRateHigh = reader.readEnum<FecRate>();
-	fecRateLow = reader.readEnum<FecRate>();
-	modulation = reader.readEnum<Modulation>();
-	transmissionMode = reader.readEnum<TransmissionMode>();
-	guardInterval = reader.readEnum<GuardInterval>();
-	hierarchy = reader.readEnum<Hierarchy>();
+	bandwidthHz = reader.readBandwidth();
+	fecRateHigh = reader.readEnum(fe_code_rate_name);
+	fecRateLow = reader.readEnum(fe_code_rate_name);
+	modulation = reader.readModulation();
+	transmissionMode = reader.readTransmissionMode();
+	guardInterval = reader.readEnum(fe_guard_interval_name);
+	hierarchy = reader.readEnum(fe_hierarchy_name);
 	return reader.isValid();
 }
 
@@ -565,13 +588,13 @@ QString DvbTTransponder::toString() const
 	DvbChannelStringWriter writer;
 	writer.writeChar(QLatin1Char('T'));
 	writer.writeInt(frequency);
-	writer.writeEnum(bandwidth);
-	writer.writeEnum(fecRateHigh);
-	writer.writeEnum(fecRateLow);
-	writer.writeEnum(modulation);
-	writer.writeEnum(transmissionMode);
-	writer.writeEnum(guardInterval);
-	writer.writeEnum(hierarchy);
+	writer.writeBandwidth(bandwidthHz);
+	writer.writeEnum(fecRateHigh, fe_code_rate_name, "FEC rate");
+	writer.writeEnum(fecRateLow, fe_code_rate_name, "FEC rate");
+	writer.writeModulation(modulation);
+	writer.writeTransmissionMode(transmissionMode);
+	writer.writeEnum(guardInterval, fe_guard_interval_name, "guard interval");
+	writer.writeEnum(hierarchy, fe_hierarchy_name, "hierarchy");
 	return writer.getString();
 }
 
@@ -588,13 +611,13 @@ bool DvbT2Transponder::fromString(const QString &string)
 	DvbChannelStringReader reader(string);
 	reader.checkString(QLatin1String("T2"));
 	reader.readInt(frequency);
-	bandwidth = reader.readEnum<Bandwidth>();
-	fecRateHigh = reader.readEnum<FecRate>();
-	fecRateLow = reader.readEnum<FecRate>();
-	modulation = reader.readEnum<Modulation>();
-	transmissionMode = reader.readEnum<TransmissionMode>();
-	guardInterval = reader.readEnum<GuardInterval>();
-	hierarchy = reader.readEnum<Hierarchy>();
+	bandwidthHz = reader.readBandwidth();
+	fecRateHigh = reader.readEnum(fe_code_rate_name);
+	fecRateLow = reader.readEnum(fe_code_rate_name);
+	modulation = reader.readModulation();
+	transmissionMode = reader.readTransmissionMode();
+	guardInterval = reader.readEnum(fe_guard_interval_name);
+	hierarchy = reader.readEnum(fe_hierarchy_name);
 	reader.readInt(streamId);
 	return reader.isValid();
 }
@@ -604,13 +627,13 @@ QString DvbT2Transponder::toString() const
 	DvbChannelStringWriter writer;
 	writer.writeString(QLatin1String("T2"));
 	writer.writeInt(frequency);
-	writer.writeEnum(bandwidth);
-	writer.writeEnum(fecRateHigh);
-	writer.writeEnum(fecRateLow);
-	writer.writeEnum(modulation);
-	writer.writeEnum(transmissionMode);
-	writer.writeEnum(guardInterval);
-	writer.writeEnum(hierarchy);
+	writer.writeBandwidth(bandwidthHz);
+	writer.writeEnum(fecRateHigh, fe_code_rate_name, "FEC rate");
+	writer.writeEnum(fecRateLow, fe_code_rate_name, "FEC rate");
+	writer.writeModulation(modulation);
+	writer.writeTransmissionMode(transmissionMode);
+	writer.writeEnum(guardInterval, fe_guard_interval_name, "guard interval");
+	writer.writeEnum(hierarchy, fe_hierarchy_name, "hierarchy");
 	writer.writeInt(streamId);
 	return writer.getString();
 }
@@ -629,7 +652,7 @@ bool AtscTransponder::fromString(const QString &string)
 	DvbChannelStringReader reader(string);
 	reader.checkChar(QLatin1Char('A'));
 	reader.readInt(frequency);
-	modulation = reader.readEnum<Modulation>();
+	modulation = reader.readModulation();
 	return reader.isValid();
 }
 
@@ -638,7 +661,7 @@ QString AtscTransponder::toString() const
 	DvbChannelStringWriter writer;
 	writer.writeChar(QLatin1Char('A'));
 	writer.writeInt(frequency);
-	writer.writeEnum(modulation);
+	writer.writeModulation(modulation);
 	return writer.getString();
 }
 
@@ -656,11 +679,11 @@ bool IsdbTTransponder::fromString(const QString &string)
 	DvbChannelStringReader reader(string);
 	reader.checkChar(QLatin1Char('I'));
 	reader.readInt(frequency);
-	bandwidth = reader.readEnum<Bandwidth>();
-	transmissionMode = reader.readEnum<TransmissionMode>();
-	guardInterval = reader.readEnum<GuardInterval>();
-	partialReception = reader.readEnum<PartialReception>();
-	soundBroadcasting = reader.readEnum<SoundBroadcasting>();
+	bandwidthHz = reader.readBandwidth();
+	transmissionMode = reader.readTransmissionMode();
+	guardInterval = reader.readEnum(fe_guard_interval_name);
+	partialReception = reader.readIsdbTFlag();
+	soundBroadcasting = reader.readIsdbTFlag();
 	reader.readInt(subChannelId);
 	reader.readInt(sbSegmentCount);
 	reader.readInt(subChannelId);
@@ -672,10 +695,10 @@ bool IsdbTTransponder::fromString(const QString &string)
 		else
 			layerEnabled[i] = false;
 
-		modulation[i] = reader.readEnum<Modulation>();
-		fecRate[i] = reader.readEnum<FecRate>();
+		modulation[i] = reader.readModulation();
+		fecRate[i] = reader.readEnum(fe_code_rate_name);
 		reader.readInt(segmentCount[i]);
-		interleaving[i] = reader.readEnum<Interleaving>();
+		interleaving[i] = reader.readIsdbTInterleaving();
 	}
 
 	// Sanity check: if no labels are enabled, enable them all
@@ -683,9 +706,9 @@ bool IsdbTTransponder::fromString(const QString &string)
 		layers = 7;
 		for (int i = 0; i < 3; i ++) {
 			layerEnabled[i] = true;
-			modulation[i] = IsdbTTransponder::ModulationAuto;
-			fecRate[i] = IsdbTTransponder::FecAuto;
-			interleaving[i] = IsdbTTransponder::I_AUTO;
+			modulation[i] = QAM_AUTO;
+			fecRate[i] = FEC_AUTO;
+			interleaving[i] = AUTO_INTERLEAVE;
 			segmentCount[i] = 15;
 		}
 	}
@@ -699,11 +722,11 @@ QString IsdbTTransponder::toString() const
 	DvbChannelStringWriter writer;
 	writer.writeChar(QLatin1Char('I'));
 	writer.writeInt(frequency);
-	writer.writeEnum(bandwidth);
-	writer.writeEnum(transmissionMode);
-	writer.writeEnum(guardInterval);
-	writer.writeEnum(partialReception);
-	writer.writeEnum(soundBroadcasting);
+	writer.writeBandwidth(bandwidthHz);
+	writer.writeTransmissionMode(transmissionMode);
+	writer.writeEnum(guardInterval, fe_guard_interval_name, "guard interval");
+	writer.writeIsdbTFlag(partialReception, "partial reception");
+	writer.writeIsdbTFlag(soundBroadcasting, "sound broadcasting");
 	writer.writeInt(subChannelId);
 	writer.writeInt(sbSegmentCount);
 	writer.writeInt(subChannelId);
@@ -715,10 +738,10 @@ QString IsdbTTransponder::toString() const
 	writer.writeInt(layers);
 
 	for (int i = 0; i < 3; i ++) {
-		writer.writeEnum(modulation[i]);
-		writer.writeEnum(fecRate[i]);
+		writer.writeModulation(modulation[i]);
+		writer.writeEnum(fecRate[i], fe_code_rate_name, "FEC rate");
 		writer.writeInt(segmentCount[i]);
-		writer.writeEnum(interleaving[i]);
+		writer.writeIsdbTInterleaving(interleaving[i]);
 	}
 
 	return writer.getString();

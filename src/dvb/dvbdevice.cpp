@@ -423,19 +423,19 @@ void DvbDevice::autoTune(const DvbTransponder &transponder)
 		// we have to iterate over unsupported AUTO values
 
 		if ((capabilities & DvbTFecAuto) == 0) {
-			autoTTransponder->fecRateHigh = DvbTTransponder::Fec2_3;
+			autoTTransponder->fecRateHigh = FEC_2_3;
 		}
 
 		if ((capabilities & DvbTGuardIntervalAuto) == 0) {
-			autoTTransponder->guardInterval = DvbTTransponder::GuardInterval1_8;
+			autoTTransponder->guardInterval = GUARD_INTERVAL_1_8;
 		}
 
 		if ((capabilities & DvbTModulationAuto) == 0) {
-			autoTTransponder->modulation = DvbTTransponder::Qam64;
+			autoTTransponder->modulation = QAM_64;
 		}
 
 		if ((capabilities & DvbTTransmissionModeAuto) == 0) {
-			autoTTransponder->transmissionMode = DvbTTransponder::TransmissionMode8k;
+			autoTTransponder->transmissionMode = TRANSMISSION_MODE_8K;
 		}
 		isAuto = true;
 		tune(autoTransponder);
@@ -740,88 +740,88 @@ void DvbDevice::frontendEvent()
 
 			if (carry && ((capabilities & DvbTFecAuto) == 0)) {
 				switch (autoTTransponder->fecRateHigh) {
-				case DvbTTransponder::Fec2_3:
-					autoTTransponder->fecRateHigh = DvbTTransponder::Fec3_4;
+				case FEC_2_3:
+					autoTTransponder->fecRateHigh = FEC_3_4;
 					carry = false;
 					break;
-				case DvbTTransponder::Fec3_4:
-					autoTTransponder->fecRateHigh = DvbTTransponder::Fec1_2;
+				case FEC_3_4:
+					autoTTransponder->fecRateHigh = FEC_1_2;
 					carry = false;
 					break;
-				case DvbTTransponder::Fec1_2:
-					autoTTransponder->fecRateHigh = DvbTTransponder::Fec5_6;
+				case FEC_1_2:
+					autoTTransponder->fecRateHigh = FEC_5_6;
 					carry = false;
 					break;
-				case DvbTTransponder::Fec5_6:
-					autoTTransponder->fecRateHigh = DvbTTransponder::Fec7_8;
+				case FEC_5_6:
+					autoTTransponder->fecRateHigh = FEC_7_8;
 					carry = false;
 					break;
 				default:
-					autoTTransponder->fecRateHigh = DvbTTransponder::Fec2_3;
+					autoTTransponder->fecRateHigh = FEC_2_3;
 					break;
 				}
 			}
 
 			if (carry && ((capabilities & DvbTGuardIntervalAuto) == 0)) {
 				switch (autoTTransponder->guardInterval) {
-				case DvbTTransponder::GuardInterval1_8:
+				case GUARD_INTERVAL_1_8:
 					autoTTransponder->guardInterval =
-						DvbTTransponder::GuardInterval1_32;
+						GUARD_INTERVAL_1_32;
 					carry = false;
 					break;
-				case DvbTTransponder::GuardInterval1_32:
+				case GUARD_INTERVAL_1_32:
 					autoTTransponder->guardInterval =
-						DvbTTransponder::GuardInterval1_4;
+						GUARD_INTERVAL_1_4;
 					carry = false;
 					break;
-				case DvbTTransponder::GuardInterval1_4:
+				case GUARD_INTERVAL_1_4:
 					autoTTransponder->guardInterval =
-						DvbTTransponder::GuardInterval1_16;
+						GUARD_INTERVAL_1_16;
 					carry = false;
 					break;
-				case DvbTTransponder::GuardInterval1_16:
-				case DvbTTransponder::GuardIntervalAuto:
+				case GUARD_INTERVAL_1_16:
+				case GUARD_INTERVAL_AUTO:
 					autoTTransponder->guardInterval =
-						DvbTTransponder::GuardInterval1_8;
+						GUARD_INTERVAL_1_8;
 					break;
 				}
 			}
 
 			if (carry && ((capabilities & DvbTModulationAuto) == 0)) {
 				switch (autoTTransponder->modulation) {
-				case DvbTTransponder::Qam64:
-					autoTTransponder->modulation = DvbTTransponder::Qam16;
+				case QAM_64:
+					autoTTransponder->modulation = QAM_16;
 					carry = false;
 					break;
-				case DvbTTransponder::Qam16:
-					autoTTransponder->modulation = DvbTTransponder::Qpsk;
+				case QAM_16:
+					autoTTransponder->modulation = QPSK;
 					carry = false;
 					break;
-				case DvbTTransponder::Qpsk:
-				case DvbTTransponder::ModulationAuto:
-					autoTTransponder->modulation = DvbTTransponder::Qam64;
+				case QPSK:
+				case QAM_AUTO:
+					autoTTransponder->modulation = QAM_64;
 					break;
 				}
 			}
 
 			if (carry && ((capabilities & DvbTTransmissionModeAuto) == 0)) {
 				switch (autoTTransponder->transmissionMode) {
-				case DvbTTransponder::TransmissionMode8k:
+				case TRANSMISSION_MODE_8K:
 					autoTTransponder->transmissionMode =
-						DvbTTransponder::TransmissionMode2k;
+						TRANSMISSION_MODE_2K;
 					carry = false;
 					break;
-				case DvbTTransponder::TransmissionMode2k:
+				case TRANSMISSION_MODE_2K:
 	/* outcommented so that clearly no compatibility problem arises
 					autoTTransponder->transmissionMode =
-						DvbTTransponder::TransmissionMode4k;
+						TRANSMISSION_MODE_4K;
 					carry = false;
 					break;
 	*/
-				case DvbTTransponder::TransmissionMode4k:
-				case DvbTTransponder::TransmissionModeAuto:
+				case TRANSMISSION_MODE_4K:
+				case TRANSMISSION_MODE_AUTO:
 					autoTTransponder->transmissionMode =
-						DvbTTransponder::TransmissionMode8k;
+						TRANSMISSION_MODE_8K;
 					break;
 				}
 			}
