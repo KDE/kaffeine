@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:01+0000\n"
+"POT-Creation-Date: 2026-12-26 01:08+0000\n"
 "PO-Revision-Date: 2024-04-23 19:30\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -209,7 +209,7 @@ msgstr "dmesg"
 
 #: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
 #: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
-#: dvb/dvbscandialog.cpp:235
+#: dvb/dvbscandialog.cpp:237
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Channel"
@@ -227,7 +227,7 @@ msgctxt "@action"
 msgid "Edit"
 msgstr "编辑"
 
-#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:739
+#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:744
 #: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
@@ -461,93 +461,93 @@ msgstr "转送流 ID："
 msgid "Service ID:"
 msgstr "服务 ID："
 
-#: dvb/dvbchanneldialog.cpp:937
+#: dvb/dvbchanneldialog.cpp:938
 #, kde-format
 msgid "Audio channel:"
 msgstr "声道："
 
-#: dvb/dvbchanneldialog.cpp:974
+#: dvb/dvbchanneldialog.cpp:976
 #, kde-format
 msgid "Scrambled:"
 msgstr "扰频："
 
-#: dvb/dvbchanneldialog.cpp:981
+#: dvb/dvbchanneldialog.cpp:983
 #, kde-format
 msgid "PMT PID:"
 msgstr "PMT PID："
 
-#: dvb/dvbchanneldialog.cpp:985
+#: dvb/dvbchanneldialog.cpp:987
 #, kde-format
 msgid "Video PID:"
 msgstr "视频 PID："
 
-#: dvb/dvbchanneldialog.cpp:990
+#: dvb/dvbchanneldialog.cpp:992
 #, kde-format
 msgid "Subtitle PID:"
 msgstr "字幕 PID："
 
-#: dvb/dvbchanneldialog.cpp:1006
+#: dvb/dvbchanneldialog.cpp:1008
 #, kde-format
 msgid "Teletext PID:"
 msgstr "电视电报 PID："
 
-#: dvb/dvbconfigdialog.cpp:59
+#: dvb/dvbconfigdialog.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Television"
 msgstr "配置电视"
 
-#: dvb/dvbconfigdialog.cpp:77
+#: dvb/dvbconfigdialog.cpp:82
 #, kde-format
 msgid "Recording folder:"
 msgstr "录制文件夹："
 
-#: dvb/dvbconfigdialog.cpp:85 dvb/dvbconfigdialog.cpp:97
+#: dvb/dvbconfigdialog.cpp:90 dvb/dvbconfigdialog.cpp:102
 #, kde-format
 msgid "Select Folder"
 msgstr "选择文件夹"
 
-#: dvb/dvbconfigdialog.cpp:89
+#: dvb/dvbconfigdialog.cpp:94
 #, kde-format
 msgid "Time shift folder:"
 msgstr "时间偏移文件夹："
 
-#: dvb/dvbconfigdialog.cpp:101
+#: dvb/dvbconfigdialog.cpp:106
 #, kde-format
 msgid "xmltv file name (optional):"
 msgstr "xmltv 文件名(可选)："
 
-#: dvb/dvbconfigdialog.cpp:109
+#: dvb/dvbconfigdialog.cpp:114
 #, kde-format
 msgid "Add optional file to allow reading EPG data from xmltv files"
 msgstr "添加可选文件，允许从 xmltv 文件读取 EPG 数据"
 
-#: dvb/dvbconfigdialog.cpp:113
+#: dvb/dvbconfigdialog.cpp:118
 #, kde-format
 msgid "Disable parsing EPG data from MPEG-TS tables:"
 msgstr "禁用从 MPEG-TS 表解析 EPG 数据："
 
-#: dvb/dvbconfigdialog.cpp:115
+#: dvb/dvbconfigdialog.cpp:120
 #, kde-format
 msgid "Use this if your TV provider doesn't broadcast reliable EPG data"
 msgstr "如果您的电视提供商不广播可靠的 EPG 数据，请使用它"
 
-#: dvb/dvbconfigdialog.cpp:123
+#: dvb/dvbconfigdialog.cpp:128
 #, kde-format
 msgid "Begin margin (minutes):"
 msgstr "开头预留(分钟)："
 
-#: dvb/dvbconfigdialog.cpp:130
+#: dvb/dvbconfigdialog.cpp:135
 #, kde-format
 msgid "End margin (minutes):"
 msgstr "结尾预留(分钟)："
 
-#: dvb/dvbconfigdialog.cpp:137
+#: dvb/dvbconfigdialog.cpp:142
 #, kde-format
 msgid "Naming style for recordings:"
 msgstr "记录的命名风格："
 
-#: dvb/dvbconfigdialog.cpp:141
+#: dvb/dvbconfigdialog.cpp:146
 #, kde-format
 msgid ""
 "The following substitutions work: \"%year\" for year (YYYY) and the "
@@ -556,101 +556,101 @@ msgstr ""
 "下列字符串替代可用：“%year”替换为年份（YYYY），另有 "
 "%month、%day、%hour、%min、%sec、%channel 和 %title"
 
-#: dvb/dvbconfigdialog.cpp:153
+#: dvb/dvbconfigdialog.cpp:158
 #, kde-format
 msgid "Action after recording finishes:"
 msgstr "录制完成后的操作："
 
-#: dvb/dvbconfigdialog.cpp:157
+#: dvb/dvbconfigdialog.cpp:162
 #, kde-format
 msgid "Leave empty for no command."
 msgstr "留空则无命令。"
 
-#: dvb/dvbconfigdialog.cpp:163
+#: dvb/dvbconfigdialog.cpp:168
 #, kde-format
 msgid "Use ISO 8859-1 charset instead of ISO 6937:"
 msgstr "使用 ISO 8859-1 字符集而不是 ISO 6937："
 
-#: dvb/dvbconfigdialog.cpp:170
+#: dvb/dvbconfigdialog.cpp:175
 #, kde-format
 msgid "Create info files to accompany EPG recordings:"
 msgstr "为随附的 EPG 记录创建信息文件："
 
-#: dvb/dvbconfigdialog.cpp:179
+#: dvb/dvbconfigdialog.cpp:184
 #, kde-format
 msgid "Scan channels when idle to fetch fresh EPG data:"
 msgstr "当空闲且可获取新的 EPG 数据时扫描频道："
 
-#: dvb/dvbconfigdialog.cpp:190 dvb/dvbscandialog.cpp:315
+#: dvb/dvbconfigdialog.cpp:195 dvb/dvbscandialog.cpp:319
 #, kde-format
 msgid "Scan data last updated on %1"
 msgstr "扫描数据上次更新于 %1"
 
-#: dvb/dvbconfigdialog.cpp:193
+#: dvb/dvbconfigdialog.cpp:198
 #, kde-format
 msgid "Update Scan Data over Internet"
 msgstr "通过 Internet 更新扫描数据"
 
-#: dvb/dvbconfigdialog.cpp:197
+#: dvb/dvbconfigdialog.cpp:202
 #, kde-format
 msgid "Edit Scanfile"
 msgstr "编辑扫描文件"
 
-#: dvb/dvbconfigdialog.cpp:200
+#: dvb/dvbconfigdialog.cpp:205
 #, kde-format
 msgid "You can add channels manually to this file before scanning for them."
 msgstr "您可在扫描前手动添加频道至此文件中。"
 
-#: dvb/dvbconfigdialog.cpp:217
+#: dvb/dvbconfigdialog.cpp:222
 #, kde-format
 msgid "General Options"
 msgstr "常规选项"
 
-#: dvb/dvbconfigdialog.cpp:251 dvb/dvbconfigdialog.cpp:456
+#: dvb/dvbconfigdialog.cpp:256 dvb/dvbconfigdialog.cpp:461
 #, kde-format
 msgid "Automatic Recording"
 msgstr "自动录制"
 
-#: dvb/dvbconfigdialog.cpp:264 dvb/dvbconfigdialog.cpp:511
-#: dvb/dvbconfigdialog.cpp:512 dvb/dvbconfigdialog.cpp:542
-#: dvb/dvbconfigdialog.cpp:543 dvb/dvbconfigdialog.cpp:567
+#: dvb/dvbconfigdialog.cpp:269 dvb/dvbconfigdialog.cpp:516
+#: dvb/dvbconfigdialog.cpp:517 dvb/dvbconfigdialog.cpp:547
+#: dvb/dvbconfigdialog.cpp:548 dvb/dvbconfigdialog.cpp:572
 #, kde-format
 msgid "Device %1"
 msgstr "设备 %1"
 
-#: dvb/dvbconfigdialog.cpp:387
+#: dvb/dvbconfigdialog.cpp:392
 #, kde-format
 msgctxt "@action"
 msgid "Add new Regex"
 msgstr "添加新的正则表达式"
 
-#: dvb/dvbconfigdialog.cpp:394
+#: dvb/dvbconfigdialog.cpp:399
 #, kde-format
 msgid "Add another regular expression."
 msgstr "添加一条新的正则表达式。"
 
-#: dvb/dvbconfigdialog.cpp:398
+#: dvb/dvbconfigdialog.cpp:403
 #, kde-format
 msgctxt "@action"
 msgid "Remove Regex"
 msgstr "删除正则表达式"
 
-#: dvb/dvbconfigdialog.cpp:404
+#: dvb/dvbconfigdialog.cpp:409
 #, kde-format
 msgid "Remove checked regular expressions."
 msgstr "移除选中的正则表达式。"
 
-#: dvb/dvbconfigdialog.cpp:618
+#: dvb/dvbconfigdialog.cpp:623
 #, kde-format
 msgid "Update Scan Data"
 msgstr "更新扫描数据"
 
-#: dvb/dvbconfigdialog.cpp:637
+#: dvb/dvbconfigdialog.cpp:642
 #, kde-format
 msgid "Downloading scan data"
 msgstr "正在下载扫描数据"
 
-#: dvb/dvbconfigdialog.cpp:678
+#: dvb/dvbconfigdialog.cpp:683
 #, kde-format
 msgid ""
 "Scan file is becoming bigger than %1 KB.\n"
@@ -659,7 +659,7 @@ msgstr ""
 "扫描文件大于 %1 KB。\n"
 "扫描已终止，因为扫描可能运行出错...\n"
 
-#: dvb/dvbconfigdialog.cpp:704
+#: dvb/dvbconfigdialog.cpp:709
 #, kde-format
 msgid ""
 "Scan data successfully updated. %1 KB received.\n"
@@ -669,154 +669,170 @@ msgstr ""
 "扫描数据已成功更新，接收了 %1 KB 数据。\n"
 "关闭配置对话框以使更改生效。"
 
-#: dvb/dvbconfigdialog.cpp:710
+#: dvb/dvbconfigdialog.cpp:715
 #, kde-format
 msgid "Failed to uncompress the scan data file."
 msgstr ""
 
-#: dvb/dvbconfigdialog.cpp:713
+#: dvb/dvbconfigdialog.cpp:718
 #, kde-format
 msgid "The scan data file has an invalid format."
 msgstr ""
 
-#: dvb/dvbconfigdialog.cpp:716
+#: dvb/dvbconfigdialog.cpp:721
 #, fuzzy, kde-format
 #| msgctxt "message box"
 #| msgid "Cannot open the SQLite database."
 msgid "Cannot open the scan data file for writing."
 msgstr "无法打开 SQLite 数据库。"
 
-#: dvb/dvbconfigdialog.cpp:726
+#: dvb/dvbconfigdialog.cpp:731
 #, kde-format
 msgid "Name: %1"
 msgstr "名称：%1"
 
-#: dvb/dvbconfigdialog.cpp:729
+#: dvb/dvbconfigdialog.cpp:734
 #, kde-format
 msgid "Move Left"
 msgstr "左移"
 
-#: dvb/dvbconfigdialog.cpp:734
+#: dvb/dvbconfigdialog.cpp:739
 #, kde-format
 msgid "Reset"
 msgstr "重置"
 
-#: dvb/dvbconfigdialog.cpp:744
+#: dvb/dvbconfigdialog.cpp:749
 #, kde-format
 msgid "Move Right"
 msgstr "右移"
 
-#: dvb/dvbconfigdialog.cpp:750
+#: dvb/dvbconfigdialog.cpp:755
 #, kde-format
 msgid "Device not connected."
 msgstr "设备未连接。"
 
-#: dvb/dvbconfigdialog.cpp:786
+#: dvb/dvbconfigdialog.cpp:791
 #, kde-format
 msgid "DVB-C"
 msgstr "DVB-C"
 
-#: dvb/dvbconfigdialog.cpp:802
+#: dvb/dvbconfigdialog.cpp:807
 #, kde-format
 msgid "DVB-S2"
 msgstr "DVB-S2"
 
-#: dvb/dvbconfigdialog.cpp:804
+#: dvb/dvbconfigdialog.cpp:809
 #, kde-format
 msgid "DVB-S"
 msgstr "DVB-S"
 
-#: dvb/dvbconfigdialog.cpp:814
+#: dvb/dvbconfigdialog.cpp:819
 #, kde-format
 msgid "DVB-T2"
 msgstr "DVB-T2"
 
-#: dvb/dvbconfigdialog.cpp:816
+#: dvb/dvbconfigdialog.cpp:821
 #, kde-format
 msgid "DVB-T"
 msgstr "DVB-T"
 
-#: dvb/dvbconfigdialog.cpp:830
+#: dvb/dvbconfigdialog.cpp:835
 #, kde-format
 msgid "ATSC"
 msgstr "ATSC"
 
-#: dvb/dvbconfigdialog.cpp:843 dvb/dvbconfigdialog.cpp:966
+#: dvb/dvbconfigdialog.cpp:848 dvb/dvbconfigdialog.cpp:1060
 #, kde-format
 msgid "ISDB-T"
 msgstr "ISDB-T"
 
-#: dvb/dvbconfigdialog.cpp:928
+#: dvb/dvbconfigdialog.cpp:925
+#, fuzzy, kde-format
+#| msgid "Scan Results"
+msgid "Scan timeout"
+msgstr "扫描结果"
+
+#: dvb/dvbconfigdialog.cpp:939
+#, kde-format
+msgid "Double-click to reset to the default scan timeout"
+msgstr ""
+
+#: dvb/dvbconfigdialog.cpp:1022
 #, kde-format
 msgid "Cable"
 msgstr "有线"
 
-#: dvb/dvbconfigdialog.cpp:937
+#: dvb/dvbconfigdialog.cpp:1031
 #, kde-format
 msgid "Terrestrial (T2)"
 msgstr "地面 (T2)"
 
-#: dvb/dvbconfigdialog.cpp:945
+#: dvb/dvbconfigdialog.cpp:1039
 #, kde-format
 msgid "Terrestrial"
 msgstr "地面"
 
-#: dvb/dvbconfigdialog.cpp:954 dvb/dvbconfigdialog.cpp:968
+#: dvb/dvbconfigdialog.cpp:1048 dvb/dvbconfigdialog.cpp:1062
 #, kde-format
 msgid "Autoscan"
 msgstr "自动扫描"
 
-#: dvb/dvbconfigdialog.cpp:955
+#: dvb/dvbconfigdialog.cpp:1049
 #, kde-format
 msgid "Autoscan with 167 kHz Offsets"
 msgstr "以偏移 167 kHz 自动扫描"
 
-#: dvb/dvbconfigdialog.cpp:956
+#: dvb/dvbconfigdialog.cpp:1050
 #, kde-format
 msgid "Autoscan Australia"
 msgstr "自动扫描澳大利亚"
 
-#: dvb/dvbconfigdialog.cpp:957
+#: dvb/dvbconfigdialog.cpp:1051
 #, kde-format
 msgid "Autoscan Italy"
 msgstr "自动扫描意大利"
 
-#: dvb/dvbconfigdialog.cpp:958
+#: dvb/dvbconfigdialog.cpp:1052
 #, kde-format
 msgid "Autoscan Taiwan"
 msgstr "自动扫描台湾"
 
-#: dvb/dvbconfigdialog.cpp:961
+#: dvb/dvbconfigdialog.cpp:1055
 #, kde-format
 msgid "Atsc"
 msgstr "Atsc"
 
-#: dvb/dvbconfigdialog.cpp:977 dvb/dvbconfigdialog.cpp:1106
+#: dvb/dvbconfigdialog.cpp:1083 dvb/dvbconfigdialog.cpp:1222
 #, kde-format
-msgid "Tuner timeout (ms):"
-msgstr "调谐延迟(ms)："
+msgid "Default"
+msgstr ""
 
-#: dvb/dvbconfigdialog.cpp:986 dvb/dvbscandialog.cpp:301
+#: dvb/dvbconfigdialog.cpp:1084 dvb/dvbconfigdialog.cpp:1223
+#, kde-format
+msgid "Reset the scan timeout to its default"
+msgstr ""
+
+#: dvb/dvbconfigdialog.cpp:1091 dvb/dvbscandialog.cpp:305
 #, kde-format
 msgid "Source:"
 msgstr "来源："
 
-#: dvb/dvbconfigdialog.cpp:989 dvb/dvbconfigdialog.cpp:1163
+#: dvb/dvbconfigdialog.cpp:1094 dvb/dvbconfigdialog.cpp:1283
 #, kde-format
 msgid "No Source"
 msgstr "没有来源"
 
-#: dvb/dvbconfigdialog.cpp:995
+#: dvb/dvbconfigdialog.cpp:1100
 #, kde-format
 msgid "Name:"
 msgstr "名称："
 
-#: dvb/dvbconfigdialog.cpp:1114
+#: dvb/dvbconfigdialog.cpp:1234
 #, kde-format
 msgid "Use Higher LNBf voltage:"
 msgstr "使用更高的 LNBf 电压："
 
-#: dvb/dvbconfigdialog.cpp:1120
+#: dvb/dvbconfigdialog.cpp:1240
 #, kde-format
 msgid ""
 "On some DVB devices, there's an extra control that allows to increase the \n"
@@ -834,112 +850,112 @@ msgstr ""
 "- 高电压模式 (选中)；\n"
 "- 第三状态 (不额外控制)。"
 
-#: dvb/dvbconfigdialog.cpp:1128
+#: dvb/dvbconfigdialog.cpp:1248
 #, kde-format
 msgid "Configuration:"
 msgstr "配置："
 
-#: dvb/dvbconfigdialog.cpp:1131
+#: dvb/dvbconfigdialog.cpp:1251
 #, kde-format
 msgid "DiSEqC Switch"
 msgstr "DiSEqC 切换"
 
-#: dvb/dvbconfigdialog.cpp:1132
+#: dvb/dvbconfigdialog.cpp:1252
 #, kde-format
 msgid "USALS Rotor"
 msgstr "USALS 旋钮"
 
-#: dvb/dvbconfigdialog.cpp:1133
+#: dvb/dvbconfigdialog.cpp:1253
 #, kde-format
 msgid "Positions Rotor"
 msgstr "位置旋钮"
 
-#: dvb/dvbconfigdialog.cpp:1134
+#: dvb/dvbconfigdialog.cpp:1254
 #, kde-format
 msgid "Disable DiSEqC"
 msgstr "禁用 DiSEqC"
 
-#: dvb/dvbconfigdialog.cpp:1152
+#: dvb/dvbconfigdialog.cpp:1272
 #, kde-format
 msgid "LNB %1 Settings"
 msgstr "LNB %1 设置"
 
-#: dvb/dvbconfigdialog.cpp:1181 dvb/dvbconfigdialog.cpp:1589
+#: dvb/dvbconfigdialog.cpp:1301 dvb/dvbconfigdialog.cpp:1709
 #, kde-format
 msgid "LNB Settings"
 msgstr "LNB 设置"
 
-#: dvb/dvbconfigdialog.cpp:1199 dvb/dvbconfigdialog.cpp:1213
+#: dvb/dvbconfigdialog.cpp:1319 dvb/dvbconfigdialog.cpp:1333
 #, kde-format
 msgid "Add Satellite"
 msgstr "添加卫星"
 
-#: dvb/dvbconfigdialog.cpp:1222
+#: dvb/dvbconfigdialog.cpp:1342
 #, kde-format
 msgid "Satellite"
 msgstr "卫星"
 
-#: dvb/dvbconfigdialog.cpp:1222
+#: dvb/dvbconfigdialog.cpp:1342
 #, kde-format
 msgid "Position"
 msgstr "位置"
 
-#: dvb/dvbconfigdialog.cpp:1239
+#: dvb/dvbconfigdialog.cpp:1359
 #, kde-format
 msgid "Remove Satellite"
 msgstr "删除卫星"
 
-#: dvb/dvbconfigdialog.cpp:1252
+#: dvb/dvbconfigdialog.cpp:1372
 #, kde-format
 msgid "Your position:"
 msgstr "您的当前位置："
 
-#: dvb/dvbconfigdialog.cpp:1257
+#: dvb/dvbconfigdialog.cpp:1377
 #, kde-format
 msgid "Latitude:"
 msgstr "纬度："
 
-#: dvb/dvbconfigdialog.cpp:1262
+#: dvb/dvbconfigdialog.cpp:1382
 #, kde-format
 msgid "[S -90 ... 90 N]"
 msgstr "[S -90 ... 90 N]"
 
-#: dvb/dvbconfigdialog.cpp:1280
+#: dvb/dvbconfigdialog.cpp:1400
 #, kde-format
 msgid "Longitude:"
 msgstr "经度："
 
-#: dvb/dvbconfigdialog.cpp:1285
+#: dvb/dvbconfigdialog.cpp:1405
 #, kde-format
 msgid "[W -180 ... 180 E]"
 msgstr "[W -180 ... 180 E]"
 
-#: dvb/dvbconfigdialog.cpp:1634
+#: dvb/dvbconfigdialog.cpp:1754
 #, kde-format
 msgid "Low frequency (KHz)"
 msgstr "低频率 (KHz)"
 
-#: dvb/dvbconfigdialog.cpp:1642
+#: dvb/dvbconfigdialog.cpp:1762
 #, kde-format
 msgid "High frequency (MHz)"
 msgstr "高频率 (MHz)"
 
-#: dvb/dvbconfigdialog.cpp:1650
+#: dvb/dvbconfigdialog.cpp:1770
 #, kde-format
 msgid "Switch frequency (MHz)"
 msgstr "通信频率(MHz)"
 
-#: dvb/dvbconfigdialog.cpp:1658 dvb/dvbconfigdialog.cpp:1705
+#: dvb/dvbconfigdialog.cpp:1778 dvb/dvbconfigdialog.cpp:1825
 #, kde-format
 msgid "Low range: %1 MHz to %2 MHz"
 msgstr "低范围：%1 MHz 到 %2 MHz"
 
-#: dvb/dvbconfigdialog.cpp:1711
+#: dvb/dvbconfigdialog.cpp:1831
 #, kde-format
 msgid "Bandstacked"
 msgstr "波段堆叠"
 
-#: dvb/dvbconfigdialog.cpp:1715
+#: dvb/dvbconfigdialog.cpp:1835
 #, kde-format
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "高范围：%1 MHz 到 %2 MHz"
@@ -1523,7 +1539,7 @@ msgstr ""
 "\n"
 "请检查配置电视窗口。"
 
-#: dvb/dvbliveview.cpp:378 dvb/dvbscandialog.cpp:468
+#: dvb/dvbliveview.cpp:378 dvb/dvbscandialog.cpp:488
 #, kde-format
 msgctxt "message box"
 msgid "No available device found."
@@ -1628,38 +1644,43 @@ msgstr "每天"
 msgid "%1"
 msgstr "%1|/|$[~stripAccel %1]"
 
-#: dvb/dvbscandialog.cpp:237
+#: dvb/dvbscandialog.cpp:239
+#, kde-format
+msgid "VCN"
+msgstr ""
+
+#: dvb/dvbscandialog.cpp:241
 #, kde-format
 msgid "Provider"
 msgstr "提供者"
 
-#: dvb/dvbscandialog.cpp:239
+#: dvb/dvbscandialog.cpp:243
 #, kde-format
 msgid "SNR"
 msgstr "SNR"
 
-#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:92
+#: dvb/dvbscandialog.cpp:252 dvb/dvbscandialog.cpp:261 dvb/dvbtab.cpp:92
 #, kde-format
 msgid "Channels"
 msgstr "频道"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:429
+#: dvb/dvbscandialog.cpp:292 playlist/playlisttab.cpp:429
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
 msgstr "清除"
 
-#: dvb/dvbscandialog.cpp:298
+#: dvb/dvbscandialog.cpp:302
 #, kde-format
 msgid "Channel Scan"
 msgstr "频道扫描"
 
-#: dvb/dvbscandialog.cpp:306
+#: dvb/dvbscandialog.cpp:310
 #, kde-format
 msgid "Search transponders for other Networks"
 msgstr "搜索其他的网络转发器"
 
-#: dvb/dvbscandialog.cpp:307
+#: dvb/dvbscandialog.cpp:311
 #, kde-format
 msgid ""
 "On certain networks, it is possible that some transponders are encoded on "
@@ -1672,72 +1693,72 @@ msgstr ""
 "DVB-C 系统上十分常见。点击此图标会改变扫描算法，并将其他 NIT 数据也纳入考量。"
 "请注意，启用此选项会使扫描变慢很多。"
 
-#: dvb/dvbscandialog.cpp:310 dvb/dvbscandialog.cpp:427
+#: dvb/dvbscandialog.cpp:314 dvb/dvbscandialog.cpp:447
 #, kde-format
 msgid "Start Scan"
 msgstr "开始扫描"
 
-#: dvb/dvbscandialog.cpp:322
+#: dvb/dvbscandialog.cpp:326
 #, kde-format
 msgid "Signal:"
 msgstr "信号："
 
-#: dvb/dvbscandialog.cpp:327
+#: dvb/dvbscandialog.cpp:331
 #, kde-format
 msgid "SNR:"
 msgstr "信噪比："
 
-#: dvb/dvbscandialog.cpp:332
+#: dvb/dvbscandialog.cpp:336
 #, kde-format
 msgid "Tuned:"
 msgstr "调谐："
 
-#: dvb/dvbscandialog.cpp:345
+#: dvb/dvbscandialog.cpp:349
 #, kde-format
 msgid "Filter"
 msgstr "过滤器"
 
-#: dvb/dvbscandialog.cpp:348
+#: dvb/dvbscandialog.cpp:352
 #, kde-format
 msgid "Free to air"
 msgstr "发送广播"
 
-#: dvb/dvbscandialog.cpp:351
+#: dvb/dvbscandialog.cpp:355
 #, kde-format
 msgid "Radio"
 msgstr "广播"
 
-#: dvb/dvbscandialog.cpp:354
+#: dvb/dvbscandialog.cpp:358
 #, kde-format
 msgid "TV"
 msgstr "电视"
 
-#: dvb/dvbscandialog.cpp:357
+#: dvb/dvbscandialog.cpp:361
 #, kde-format
 msgid "Provider:"
 msgstr "提供者："
 
-#: dvb/dvbscandialog.cpp:365
+#: dvb/dvbscandialog.cpp:369
 #, kde-format
 msgid "Add Filtered"
 msgstr "添加所过滤的"
 
-#: dvb/dvbscandialog.cpp:369
+#: dvb/dvbscandialog.cpp:373
 #, kde-format
 msgid "Add Selected"
 msgstr "添加所选择的"
 
-#: dvb/dvbscandialog.cpp:375
+#: dvb/dvbscandialog.cpp:379
 #, kde-format
 msgid "Scan Results"
 msgstr "扫描结果"
 
-#: dvb/dvbscandialog.cpp:391
+#: dvb/dvbscandialog.cpp:406
 #, kde-format
 msgid "Current Transponder"
 msgstr "当前应答器"
 
-#: dvb/dvbscandialog.cpp:473
+#: dvb/dvbscandialog.cpp:493
 #, kde-format
 msgid "Stop Scan"
 msgstr "停止扫描"
@@ -1924,38 +1945,38 @@ msgstr "原始语言：%1"
 msgid "Country: %1"
 msgstr "国家：%1"
 
-#: main.cpp:138 mainwindow.cpp:357 mainwindow.cpp:389
+#: main.cpp:144 mainwindow.cpp:357 mainwindow.cpp:389
 #, kde-format
 msgid "Kaffeine"
 msgstr "Kaffeine"
 
-#: main.cpp:142
+#: main.cpp:148
 #, kde-format
 msgid "A media player by KDE with digital TV support."
 msgstr "一款带有数字电视支持的 KDE 媒体播放器。"
 
-#: main.cpp:146
+#: main.cpp:152
 #, kde-format
 msgid "(C) 2007-2019 The Kaffeine Authors."
 msgstr "(C) 2007-2019 The Kaffeine Authors."
 
-#: main.cpp:164
+#: main.cpp:170
 #, kde-format
 msgid "Maintainer"
 msgstr "维护者"
 
-#: main.cpp:169
+#: main.cpp:175
 #, kde-format
 msgid "Previous maintainer (for versions 1.x)"
 msgstr "以前的维护者（版本 1.x）"
 
-#: main.cpp:173
+#: main.cpp:179
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "Ni Hui"
 
-#: main.cpp:174
+#: main.cpp:180
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
@@ -2796,6 +2817,9 @@ msgstr "请安装 Qt SQLite 插件。"
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "无法打开 SQLite 数据库。"
+
+#~ msgid "Tuner timeout (ms):"
+#~ msgstr "调谐延迟(ms)："
 
 #~ msgctxt "Video size"
 #~ msgid "Automatic"

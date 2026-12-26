@@ -8,15 +8,15 @@
 <title
 >Підручник користувача Kaffeine</title>
 <author
-><personname
-> <firstname
+><firstname
 >Burkhard</firstname
 > <surname
 >Lück</surname
-> </personname
+> <contrib
+>Автор сторінки man</contrib
 > <email
 >lueck@hube-lueck.de</email
-></author>
+> </author>
 
 <date
 >1 травня 2018 року</date>
@@ -143,7 +143,11 @@
 >Kaffeine — мультимедійний програвач. Від інших програвачів його відрізняє чудова підтримка цифрового телебачення (DVB). У Kaffeine передбачено зручний для користувачів інтерфейс: насолодитися фільмами у ньому зможуть навіть початківці. Можна переглянути будь-що: від DVD (з використанням меню DVD, субтитрів, частин тощо) до VCD або окремого файла.</para>
 
 <para
->Для відтворення звуку та відео Kaffeine використовує libVLC.</para>
+>Kaffeine використовує LibVLC як стандартний рушій для відтворення відео та звуку. Також доступний експериментальний рушій на основі FFmpeg; див. перемикач <emphasis
+>Рушій мультимедіа</emphasis
+> у вікні налаштовування Kaffeine або змінну середовища <envar
+>KAFFEINE_BACKEND</envar
+>, описану нижче.</para>
 
 </refsect1>
 
@@ -272,7 +276,7 @@
 ></term>
 <listitem
 ><para
->для журналу libVlc</para
+>для журналу libVLC</para
 ></listitem>
 </varlistentry>
 </variablelist>
@@ -441,6 +445,28 @@
 </listitem>
 </varlistentry>
 
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Змінні середовища</title>
+
+<variablelist>
+<varlistentry>
+<term
+><envar
+>KAFFEINE_BACKEND</envar
+></term>
+<listitem
+><para
+>Перевизначає рушій обробки мультимедійних даних, вибраний у діалоговому вікні налаштовування Kaffeine. Допустимі значення: <option
+>vlc</option
+> (типовий варіант) і <option
+>ffmpeg</option
+> (експериментальний рушій на основі FFmpeg). Ця змінна має пріоритет над збереженим значенням параметра; її значення зчитується одноразово — під час запуску програми. </para
+></listitem>
+</varlistentry>
 </variablelist>
 </refsect1>
 

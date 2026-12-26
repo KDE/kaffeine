@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:01+0000\n"
+"POT-Creation-Date: 2026-12-26 01:08+0000\n"
 "PO-Revision-Date: 2026-12-24 09:07+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -208,7 +208,7 @@ msgstr "dmesg"
 
 #: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
 #: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
-#: dvb/dvbscandialog.cpp:235
+#: dvb/dvbscandialog.cpp:237
 #, kde-format
 msgctxt "@title:column tv show"
 msgid "Channel"
@@ -226,7 +226,7 @@ msgctxt "@action"
 msgid "Edit"
 msgstr "עריכה"
 
-#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:739
+#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:744
 #: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
@@ -460,96 +460,96 @@ msgstr "מזהה תזרים תעבורה:"
 msgid "Service ID:"
 msgstr "מזהה שירות:"
 
-#: dvb/dvbchanneldialog.cpp:937
+#: dvb/dvbchanneldialog.cpp:938
 #, kde-format
 msgid "Audio channel:"
 msgstr "ערוץ שמע:"
 
-#: dvb/dvbchanneldialog.cpp:974
+#: dvb/dvbchanneldialog.cpp:976
 #, kde-format
 msgid "Scrambled:"
 msgstr "מעורבל:"
 
-#: dvb/dvbchanneldialog.cpp:981
+#: dvb/dvbchanneldialog.cpp:983
 #, kde-format
 msgid "PMT PID:"
 msgstr "מזהה מנות טבלת מיפוי תוכניות (PMT PID):"
 
-#: dvb/dvbchanneldialog.cpp:985
+#: dvb/dvbchanneldialog.cpp:987
 #, kde-format
 msgid "Video PID:"
 msgstr "מזהה מנות (PID) וידאו:"
 
-#: dvb/dvbchanneldialog.cpp:990
+#: dvb/dvbchanneldialog.cpp:992
 #, kde-format
 msgid "Subtitle PID:"
 msgstr "מזהה מנות (PID) כתוביות:"
 
-#: dvb/dvbchanneldialog.cpp:1006
+#: dvb/dvbchanneldialog.cpp:1008
 #, kde-format
 msgid "Teletext PID:"
 msgstr "מזהה מנות (PID) טלטקסט:"
 
-#: dvb/dvbconfigdialog.cpp:59
+#: dvb/dvbconfigdialog.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Television"
 msgstr "הגדרת טלוויזיה"
 
-#: dvb/dvbconfigdialog.cpp:77
+#: dvb/dvbconfigdialog.cpp:82
 #, kde-format
 msgid "Recording folder:"
 msgstr "תיקיית הקלטה:"
 
-#: dvb/dvbconfigdialog.cpp:85 dvb/dvbconfigdialog.cpp:97
+#: dvb/dvbconfigdialog.cpp:90 dvb/dvbconfigdialog.cpp:102
 #, kde-format
 msgid "Select Folder"
 msgstr "בחירת תיקייה"
 
-#: dvb/dvbconfigdialog.cpp:89
+#: dvb/dvbconfigdialog.cpp:94
 #, kde-format
 msgid "Time shift folder:"
 msgstr "תיקיית הזחת זמן:"
 
-#: dvb/dvbconfigdialog.cpp:101
+#: dvb/dvbconfigdialog.cpp:106
 #, kde-format
 msgid "xmltv file name (optional):"
 msgstr "שם קובץ xmltv (רשות):"
 
-#: dvb/dvbconfigdialog.cpp:109
+#: dvb/dvbconfigdialog.cpp:114
 #, kde-format
 msgid "Add optional file to allow reading EPG data from xmltv files"
 msgstr ""
 "הוספת קובץ רשות כדי לאפשר קריאת נתוני לוח שידורים אלקטרוני מקובצי xmltv"
 
-#: dvb/dvbconfigdialog.cpp:113
+#: dvb/dvbconfigdialog.cpp:118
 #, kde-format
 msgid "Disable parsing EPG data from MPEG-TS tables:"
 msgstr "השבתת פיענוח נתוני לוח שידורים אלקטרוני מטבלאות MPEG-TS:"
 
-#: dvb/dvbconfigdialog.cpp:115
+#: dvb/dvbconfigdialog.cpp:120
 #, kde-format
 msgid "Use this if your TV provider doesn't broadcast reliable EPG data"
 msgstr ""
 "כדאי להשתמש בזה אם ספק הטלוויזיה שלך לא משדר נתוני לוח שידורים אלקטרוני "
 "אמינים"
 
-#: dvb/dvbconfigdialog.cpp:123
+#: dvb/dvbconfigdialog.cpp:128
 #, kde-format
 msgid "Begin margin (minutes):"
 msgstr "שול התחלה (דקות):"
 
-#: dvb/dvbconfigdialog.cpp:130
+#: dvb/dvbconfigdialog.cpp:135
 #, kde-format
 msgid "End margin (minutes):"
 msgstr "שול סוף (דקות):"
 
-#: dvb/dvbconfigdialog.cpp:137
+#: dvb/dvbconfigdialog.cpp:142
 #, kde-format
 msgid "Naming style for recordings:"
 msgstr "תבנית מתן שם להקלטות:"
 
-#: dvb/dvbconfigdialog.cpp:141
+#: dvb/dvbconfigdialog.cpp:146
 #, kde-format
 msgid ""
 "The following substitutions work: \"%year\" for year (YYYY) and the "
@@ -558,102 +558,102 @@ msgstr ""
 "אלו ההחלפות שעובדות: „‎%year” לשנה (YYYY) וגם הבאות: ‎%month,‏ ‎%day,‏ ‎%hour,‏"
 " ‎%min,‏ ‎%sec,‏ ‎%channel ו־‎%title"
 
-#: dvb/dvbconfigdialog.cpp:153
+#: dvb/dvbconfigdialog.cpp:158
 #, kde-format
 msgid "Action after recording finishes:"
 msgstr "פעולה לאחר סיום ההקלטה:"
 
-#: dvb/dvbconfigdialog.cpp:157
+#: dvb/dvbconfigdialog.cpp:162
 #, kde-format
 msgid "Leave empty for no command."
 msgstr "להשאיר ריק כדי לא להריץ אף פקודה."
 
-#: dvb/dvbconfigdialog.cpp:163
+#: dvb/dvbconfigdialog.cpp:168
 #, kde-format
 msgid "Use ISO 8859-1 charset instead of ISO 6937:"
 msgstr "להשתמש בערכת התווים ISO 8859-1 במקום ב־ISO 6937:"
 
-#: dvb/dvbconfigdialog.cpp:170
+#: dvb/dvbconfigdialog.cpp:175
 #, kde-format
 msgid "Create info files to accompany EPG recordings:"
 msgstr "יצירת קובצי מידע כדי ללוות את ההקלטות מלוח השידורים האלקטרוני:"
 
-#: dvb/dvbconfigdialog.cpp:179
+#: dvb/dvbconfigdialog.cpp:184
 #, kde-format
 msgid "Scan channels when idle to fetch fresh EPG data:"
 msgstr ""
 "לסרוק את הערוצים בזמן המתנה כדי למשוך נתוני לוח שידורים אלקטרוני חדשים:"
 
-#: dvb/dvbconfigdialog.cpp:190 dvb/dvbscandialog.cpp:315
+#: dvb/dvbconfigdialog.cpp:195 dvb/dvbscandialog.cpp:319
 #, kde-format
 msgid "Scan data last updated on %1"
 msgstr "נתוני הסריקה עודכנו לאחרונה ב־%1"
 
-#: dvb/dvbconfigdialog.cpp:193
+#: dvb/dvbconfigdialog.cpp:198
 #, kde-format
 msgid "Update Scan Data over Internet"
 msgstr "לעדכן את נתוני הסריקה דרך האינטרנט"
 
-#: dvb/dvbconfigdialog.cpp:197
+#: dvb/dvbconfigdialog.cpp:202
 #, kde-format
 msgid "Edit Scanfile"
 msgstr "עריכת קובץ סריקה"
 
-#: dvb/dvbconfigdialog.cpp:200
+#: dvb/dvbconfigdialog.cpp:205
 #, kde-format
 msgid "You can add channels manually to this file before scanning for them."
 msgstr "אפשר להוסיף ערוצים ידנית לקובץ הזה בטרם סריקתם."
 
-#: dvb/dvbconfigdialog.cpp:217
+#: dvb/dvbconfigdialog.cpp:222
 #, kde-format
 msgid "General Options"
 msgstr "אפשרויות כלליות"
 
-#: dvb/dvbconfigdialog.cpp:251 dvb/dvbconfigdialog.cpp:456
+#: dvb/dvbconfigdialog.cpp:256 dvb/dvbconfigdialog.cpp:461
 #, kde-format
 msgid "Automatic Recording"
 msgstr "הקלטה אוטומטית"
 
-#: dvb/dvbconfigdialog.cpp:264 dvb/dvbconfigdialog.cpp:511
-#: dvb/dvbconfigdialog.cpp:512 dvb/dvbconfigdialog.cpp:542
-#: dvb/dvbconfigdialog.cpp:543 dvb/dvbconfigdialog.cpp:567
+#: dvb/dvbconfigdialog.cpp:269 dvb/dvbconfigdialog.cpp:516
+#: dvb/dvbconfigdialog.cpp:517 dvb/dvbconfigdialog.cpp:547
+#: dvb/dvbconfigdialog.cpp:548 dvb/dvbconfigdialog.cpp:572
 #, kde-format
 msgid "Device %1"
 msgstr "התקן %1"
 
-#: dvb/dvbconfigdialog.cpp:387
+#: dvb/dvbconfigdialog.cpp:392
 #, kde-format
 msgctxt "@action"
 msgid "Add new Regex"
 msgstr "הוספת ביטוי רגולרי חדש"
 
-#: dvb/dvbconfigdialog.cpp:394
+#: dvb/dvbconfigdialog.cpp:399
 #, kde-format
 msgid "Add another regular expression."
 msgstr "הוספת ביטוי רגולרי נוסף."
 
-#: dvb/dvbconfigdialog.cpp:398
+#: dvb/dvbconfigdialog.cpp:403
 #, kde-format
 msgctxt "@action"
 msgid "Remove Regex"
 msgstr "הסרת ביטוי רגולרי"
 
-#: dvb/dvbconfigdialog.cpp:404
+#: dvb/dvbconfigdialog.cpp:409
 #, kde-format
 msgid "Remove checked regular expressions."
 msgstr "הסרת הביטויים הרגולריים המסומנים."
 
-#: dvb/dvbconfigdialog.cpp:618
+#: dvb/dvbconfigdialog.cpp:623
 #, kde-format
 msgid "Update Scan Data"
 msgstr "עדכון נתוני הסריקה"
 
-#: dvb/dvbconfigdialog.cpp:637
+#: dvb/dvbconfigdialog.cpp:642
 #, kde-format
 msgid "Downloading scan data"
 msgstr "נתוני הסריקה יורדים"
 
-#: dvb/dvbconfigdialog.cpp:678
+#: dvb/dvbconfigdialog.cpp:683
 #, kde-format
 msgid ""
 "Scan file is becoming bigger than %1 KB.\n"
@@ -662,7 +662,7 @@ msgstr ""
 "קובץ הסריקה גדול מ־%1 ק״ב.\n"
 "הפעולה מבוטלת, כנראה שמשהו אחר שגוי…\n"
 
-#: dvb/dvbconfigdialog.cpp:704
+#: dvb/dvbconfigdialog.cpp:709
 #, kde-format
 msgid ""
 "Scan data successfully updated. %1 KB received.\n"
@@ -672,152 +672,168 @@ msgstr ""
 "נתוני הסריקה עודכנו בהצלחה. %1 ק״ב התקבלו.\n"
 "השינויים יחולו לאחר סגירת חלונית ההגדרות."
 
-#: dvb/dvbconfigdialog.cpp:710
+#: dvb/dvbconfigdialog.cpp:715
 #, kde-format
 msgid "Failed to uncompress the scan data file."
 msgstr "פריסת קובץ נתוני הסריקה נכשלה."
 
-#: dvb/dvbconfigdialog.cpp:713
+#: dvb/dvbconfigdialog.cpp:718
 #, kde-format
 msgid "The scan data file has an invalid format."
 msgstr "המבנה של קובץ נתוני הסריקה שגוי."
 
-#: dvb/dvbconfigdialog.cpp:716
+#: dvb/dvbconfigdialog.cpp:721
 #, kde-format
 msgid "Cannot open the scan data file for writing."
 msgstr "לא ניתן לפתוח את קובץ נתוני הסריקה לכתיבה."
 
-#: dvb/dvbconfigdialog.cpp:726
+#: dvb/dvbconfigdialog.cpp:731
 #, kde-format
 msgid "Name: %1"
 msgstr "שם: %1"
 
-#: dvb/dvbconfigdialog.cpp:729
+#: dvb/dvbconfigdialog.cpp:734
 #, kde-format
 msgid "Move Left"
 msgstr "העברה שמאלה"
 
-#: dvb/dvbconfigdialog.cpp:734
+#: dvb/dvbconfigdialog.cpp:739
 #, kde-format
 msgid "Reset"
 msgstr "איפוס"
 
-#: dvb/dvbconfigdialog.cpp:744
+#: dvb/dvbconfigdialog.cpp:749
 #, kde-format
 msgid "Move Right"
 msgstr "העברה ימינה"
 
-#: dvb/dvbconfigdialog.cpp:750
+#: dvb/dvbconfigdialog.cpp:755
 #, kde-format
 msgid "Device not connected."
 msgstr "ההתקן לא מחובר."
 
-#: dvb/dvbconfigdialog.cpp:786
+#: dvb/dvbconfigdialog.cpp:791
 #, kde-format
 msgid "DVB-C"
 msgstr "DVB-C"
 
-#: dvb/dvbconfigdialog.cpp:802
+#: dvb/dvbconfigdialog.cpp:807
 #, kde-format
 msgid "DVB-S2"
 msgstr "DVB-S2"
 
-#: dvb/dvbconfigdialog.cpp:804
+#: dvb/dvbconfigdialog.cpp:809
 #, kde-format
 msgid "DVB-S"
 msgstr "DVB-S"
 
-#: dvb/dvbconfigdialog.cpp:814
+#: dvb/dvbconfigdialog.cpp:819
 #, kde-format
 msgid "DVB-T2"
 msgstr "DVB-T2"
 
-#: dvb/dvbconfigdialog.cpp:816
+#: dvb/dvbconfigdialog.cpp:821
 #, kde-format
 msgid "DVB-T"
 msgstr "DVB-T"
 
-#: dvb/dvbconfigdialog.cpp:830
+#: dvb/dvbconfigdialog.cpp:835
 #, kde-format
 msgid "ATSC"
 msgstr "ATSC"
 
-#: dvb/dvbconfigdialog.cpp:843 dvb/dvbconfigdialog.cpp:966
+#: dvb/dvbconfigdialog.cpp:848 dvb/dvbconfigdialog.cpp:1060
 #, kde-format
 msgid "ISDB-T"
 msgstr "ISDB-T"
 
-#: dvb/dvbconfigdialog.cpp:928
+#: dvb/dvbconfigdialog.cpp:925
+#, fuzzy, kde-format
+#| msgid "Scan Results"
+msgid "Scan timeout"
+msgstr "תוצאות חיפוש"
+
+#: dvb/dvbconfigdialog.cpp:939
+#, kde-format
+msgid "Double-click to reset to the default scan timeout"
+msgstr ""
+
+#: dvb/dvbconfigdialog.cpp:1022
 #, kde-format
 msgid "Cable"
 msgstr "כבלים"
 
-#: dvb/dvbconfigdialog.cpp:937
+#: dvb/dvbconfigdialog.cpp:1031
 #, kde-format
 msgid "Terrestrial (T2)"
 msgstr "יבשתי (T2)"
 
-#: dvb/dvbconfigdialog.cpp:945
+#: dvb/dvbconfigdialog.cpp:1039
 #, kde-format
 msgid "Terrestrial"
 msgstr "יבשתי"
 
-#: dvb/dvbconfigdialog.cpp:954 dvb/dvbconfigdialog.cpp:968
+#: dvb/dvbconfigdialog.cpp:1048 dvb/dvbconfigdialog.cpp:1062
 #, kde-format
 msgid "Autoscan"
 msgstr "סריקה אוטומטית"
 
-#: dvb/dvbconfigdialog.cpp:955
+#: dvb/dvbconfigdialog.cpp:1049
 #, kde-format
 msgid "Autoscan with 167 kHz Offsets"
 msgstr "סריקה אוטומטית עם מרווחים של 167 קה״צ"
 
-#: dvb/dvbconfigdialog.cpp:956
+#: dvb/dvbconfigdialog.cpp:1050
 #, kde-format
 msgid "Autoscan Australia"
 msgstr "סריקה אוטומטית אוסטרליה"
 
-#: dvb/dvbconfigdialog.cpp:957
+#: dvb/dvbconfigdialog.cpp:1051
 #, kde-format
 msgid "Autoscan Italy"
 msgstr "סריקה אוטומטית איטליה"
 
-#: dvb/dvbconfigdialog.cpp:958
+#: dvb/dvbconfigdialog.cpp:1052
 #, kde-format
 msgid "Autoscan Taiwan"
 msgstr "סריקה אוטומטית טאיוואן"
 
-#: dvb/dvbconfigdialog.cpp:961
+#: dvb/dvbconfigdialog.cpp:1055
 #, kde-format
 msgid "Atsc"
 msgstr "Atsc"
 
-#: dvb/dvbconfigdialog.cpp:977 dvb/dvbconfigdialog.cpp:1106
+#: dvb/dvbconfigdialog.cpp:1083 dvb/dvbconfigdialog.cpp:1222
 #, kde-format
-msgid "Tuner timeout (ms):"
-msgstr "זמן המתנה לטיונר/כוונן (מ״ש):"
+msgid "Default"
+msgstr ""
 
-#: dvb/dvbconfigdialog.cpp:986 dvb/dvbscandialog.cpp:301
+#: dvb/dvbconfigdialog.cpp:1084 dvb/dvbconfigdialog.cpp:1223
+#, kde-format
+msgid "Reset the scan timeout to its default"
+msgstr ""
+
+#: dvb/dvbconfigdialog.cpp:1091 dvb/dvbscandialog.cpp:305
 #, kde-format
 msgid "Source:"
 msgstr "מקור:"
 
-#: dvb/dvbconfigdialog.cpp:989 dvb/dvbconfigdialog.cpp:1163
+#: dvb/dvbconfigdialog.cpp:1094 dvb/dvbconfigdialog.cpp:1283
 #, kde-format
 msgid "No Source"
 msgstr "אין מקור"
 
-#: dvb/dvbconfigdialog.cpp:995
+#: dvb/dvbconfigdialog.cpp:1100
 #, kde-format
 msgid "Name:"
 msgstr "שם:"
 
-#: dvb/dvbconfigdialog.cpp:1114
+#: dvb/dvbconfigdialog.cpp:1234
 #, kde-format
 msgid "Use Higher LNBf voltage:"
 msgstr "להשתמש במתח LNBf גבוה יותר:"
 
-#: dvb/dvbconfigdialog.cpp:1120
+#: dvb/dvbconfigdialog.cpp:1240
 #, kde-format
 msgid ""
 "On some DVB devices, there's an extra control that allows to increase the \n"
@@ -836,112 +852,112 @@ msgstr ""
 "- מצב מתח גבוה (מסומן);\n"
 "- תלת־מצבי (לא לשלוח את הפקד)."
 
-#: dvb/dvbconfigdialog.cpp:1128
+#: dvb/dvbconfigdialog.cpp:1248
 #, kde-format
 msgid "Configuration:"
 msgstr "הגדרות:"
 
-#: dvb/dvbconfigdialog.cpp:1131
+#: dvb/dvbconfigdialog.cpp:1251
 #, kde-format
 msgid "DiSEqC Switch"
 msgstr "מתג DiSEqC"
 
-#: dvb/dvbconfigdialog.cpp:1132
+#: dvb/dvbconfigdialog.cpp:1252
 #, kde-format
 msgid "USALS Rotor"
 msgstr "מנוע USALS"
 
-#: dvb/dvbconfigdialog.cpp:1133
+#: dvb/dvbconfigdialog.cpp:1253
 #, kde-format
 msgid "Positions Rotor"
 msgstr "מנוע מקומות"
 
-#: dvb/dvbconfigdialog.cpp:1134
+#: dvb/dvbconfigdialog.cpp:1254
 #, kde-format
 msgid "Disable DiSEqC"
 msgstr "כיבוי DiSEqC"
 
-#: dvb/dvbconfigdialog.cpp:1152
+#: dvb/dvbconfigdialog.cpp:1272
 #, kde-format
 msgid "LNB %1 Settings"
 msgstr "הגדרות LNB %1"
 
-#: dvb/dvbconfigdialog.cpp:1181 dvb/dvbconfigdialog.cpp:1589
+#: dvb/dvbconfigdialog.cpp:1301 dvb/dvbconfigdialog.cpp:1709
 #, kde-format
 msgid "LNB Settings"
 msgstr "הגדרות LNB"
 
-#: dvb/dvbconfigdialog.cpp:1199 dvb/dvbconfigdialog.cpp:1213
+#: dvb/dvbconfigdialog.cpp:1319 dvb/dvbconfigdialog.cpp:1333
 #, kde-format
 msgid "Add Satellite"
 msgstr "הוספת לוויין"
 
-#: dvb/dvbconfigdialog.cpp:1222
+#: dvb/dvbconfigdialog.cpp:1342
 #, kde-format
 msgid "Satellite"
 msgstr "לוויין"
 
-#: dvb/dvbconfigdialog.cpp:1222
+#: dvb/dvbconfigdialog.cpp:1342
 #, kde-format
 msgid "Position"
 msgstr "מקום"
 
-#: dvb/dvbconfigdialog.cpp:1239
+#: dvb/dvbconfigdialog.cpp:1359
 #, kde-format
 msgid "Remove Satellite"
 msgstr "הסרת לוויין"
 
-#: dvb/dvbconfigdialog.cpp:1252
+#: dvb/dvbconfigdialog.cpp:1372
 #, kde-format
 msgid "Your position:"
 msgstr "המקום שלך:"
 
-#: dvb/dvbconfigdialog.cpp:1257
+#: dvb/dvbconfigdialog.cpp:1377
 #, kde-format
 msgid "Latitude:"
 msgstr "קו רוחב:"
 
-#: dvb/dvbconfigdialog.cpp:1262
+#: dvb/dvbconfigdialog.cpp:1382
 #, kde-format
 msgid "[S -90 ... 90 N]"
 msgstr "[דר׳ ‎-90 ‏… 90 צפ׳]"
 
-#: dvb/dvbconfigdialog.cpp:1280
+#: dvb/dvbconfigdialog.cpp:1400
 #, kde-format
 msgid "Longitude:"
 msgstr "קו אורך:"
 
-#: dvb/dvbconfigdialog.cpp:1285
+#: dvb/dvbconfigdialog.cpp:1405
 #, kde-format
 msgid "[W -180 ... 180 E]"
 msgstr "[מע׳ ‎-180 ‏… 180 מז׳]"
 
-#: dvb/dvbconfigdialog.cpp:1634
+#: dvb/dvbconfigdialog.cpp:1754
 #, kde-format
 msgid "Low frequency (KHz)"
 msgstr "תדירות נמוכה (קה״צ)"
 
-#: dvb/dvbconfigdialog.cpp:1642
+#: dvb/dvbconfigdialog.cpp:1762
 #, kde-format
 msgid "High frequency (MHz)"
 msgstr "תדירות גבוהה (מה״צ)"
 
-#: dvb/dvbconfigdialog.cpp:1650
+#: dvb/dvbconfigdialog.cpp:1770
 #, kde-format
 msgid "Switch frequency (MHz)"
 msgstr "החלפת תדירות (מה״צ)"
 
-#: dvb/dvbconfigdialog.cpp:1658 dvb/dvbconfigdialog.cpp:1705
+#: dvb/dvbconfigdialog.cpp:1778 dvb/dvbconfigdialog.cpp:1825
 #, kde-format
 msgid "Low range: %1 MHz to %2 MHz"
 msgstr "טווח נמוך: %1 מה״צ עד %2 מה״צ"
 
-#: dvb/dvbconfigdialog.cpp:1711
+#: dvb/dvbconfigdialog.cpp:1831
 #, kde-format
 msgid "Bandstacked"
 msgstr "רב־ערוצי (Bacndstacked)"
 
-#: dvb/dvbconfigdialog.cpp:1715
+#: dvb/dvbconfigdialog.cpp:1835
 #, kde-format
 msgid "High range: %1 MHz to %2 MHz"
 msgstr "טווח גבוה: %1 מה״צ עד %2 מה״צ"
@@ -1525,7 +1541,7 @@ msgstr ""
 "\n"
 "נא לעיין בחלון הגדרת הטלוויזיה."
 
-#: dvb/dvbliveview.cpp:378 dvb/dvbscandialog.cpp:468
+#: dvb/dvbliveview.cpp:378 dvb/dvbscandialog.cpp:488
 #, kde-format
 msgctxt "message box"
 msgid "No available device found."
@@ -1630,38 +1646,43 @@ msgstr "יומית"
 msgid "%1"
 msgstr "%1"
 
-#: dvb/dvbscandialog.cpp:237
+#: dvb/dvbscandialog.cpp:239
+#, kde-format
+msgid "VCN"
+msgstr ""
+
+#: dvb/dvbscandialog.cpp:241
 #, kde-format
 msgid "Provider"
 msgstr "ספק"
 
-#: dvb/dvbscandialog.cpp:239
+#: dvb/dvbscandialog.cpp:243
 #, kde-format
 msgid "SNR"
 msgstr "SNR (יחס אות לרעש)"
 
-#: dvb/dvbscandialog.cpp:248 dvb/dvbscandialog.cpp:257 dvb/dvbtab.cpp:92
+#: dvb/dvbscandialog.cpp:252 dvb/dvbscandialog.cpp:261 dvb/dvbtab.cpp:92
 #, kde-format
 msgid "Channels"
 msgstr "ערוצים"
 
-#: dvb/dvbscandialog.cpp:288 playlist/playlisttab.cpp:429
+#: dvb/dvbscandialog.cpp:292 playlist/playlisttab.cpp:429
 #, kde-format
 msgctxt "remove all items from a list"
 msgid "Clear"
 msgstr "פינוי"
 
-#: dvb/dvbscandialog.cpp:298
+#: dvb/dvbscandialog.cpp:302
 #, kde-format
 msgid "Channel Scan"
 msgstr "סריקת ערוצים"
 
-#: dvb/dvbscandialog.cpp:306
+#: dvb/dvbscandialog.cpp:310
 #, kde-format
 msgid "Search transponders for other Networks"
 msgstr "חיפוש טרנספונדרים לרשתות אחרות"
 
-#: dvb/dvbscandialog.cpp:307
+#: dvb/dvbscandialog.cpp:311
 #, kde-format
 msgid ""
 "On certain networks, it is possible that some transponders are encoded on "
@@ -1675,72 +1696,72 @@ msgstr ""
 "הסריקה כדי שייקח את נתוני ה־NIT האלה בחשבון. נא לשים לב שהסריקה תהיה איטית "
 "בהרבה אם האפשרות פעילה."
 
-#: dvb/dvbscandialog.cpp:310 dvb/dvbscandialog.cpp:427
+#: dvb/dvbscandialog.cpp:314 dvb/dvbscandialog.cpp:447
 #, kde-format
 msgid "Start Scan"
 msgstr "התחלת סריקה"
 
-#: dvb/dvbscandialog.cpp:322
+#: dvb/dvbscandialog.cpp:326
 #, kde-format
 msgid "Signal:"
 msgstr "אות:"
 
-#: dvb/dvbscandialog.cpp:327
+#: dvb/dvbscandialog.cpp:331
 #, kde-format
 msgid "SNR:"
 msgstr "SNR (יחס אות לרעש):"
 
-#: dvb/dvbscandialog.cpp:332
+#: dvb/dvbscandialog.cpp:336
 #, kde-format
 msgid "Tuned:"
 msgstr "מכוונן:"
 
-#: dvb/dvbscandialog.cpp:345
+#: dvb/dvbscandialog.cpp:349
 #, kde-format
 msgid "Filter"
 msgstr "סינון"
 
-#: dvb/dvbscandialog.cpp:348
+#: dvb/dvbscandialog.cpp:352
 #, kde-format
 msgid "Free to air"
 msgstr "ערוץ לקליטה חופשית"
 
-#: dvb/dvbscandialog.cpp:351
+#: dvb/dvbscandialog.cpp:355
 #, kde-format
 msgid "Radio"
 msgstr "תחנת רדיו"
 
-#: dvb/dvbscandialog.cpp:354
+#: dvb/dvbscandialog.cpp:358
 #, kde-format
 msgid "TV"
 msgstr "טלוויזיה"
 
-#: dvb/dvbscandialog.cpp:357
+#: dvb/dvbscandialog.cpp:361
 #, kde-format
 msgid "Provider:"
 msgstr "ספק:"
 
-#: dvb/dvbscandialog.cpp:365
+#: dvb/dvbscandialog.cpp:369
 #, kde-format
 msgid "Add Filtered"
 msgstr "הוספת מסוננים"
 
-#: dvb/dvbscandialog.cpp:369
+#: dvb/dvbscandialog.cpp:373
 #, kde-format
 msgid "Add Selected"
 msgstr "הוספת הנבחרים"
 
-#: dvb/dvbscandialog.cpp:375
+#: dvb/dvbscandialog.cpp:379
 #, kde-format
 msgid "Scan Results"
 msgstr "תוצאות חיפוש"
 
-#: dvb/dvbscandialog.cpp:391
+#: dvb/dvbscandialog.cpp:406
 #, kde-format
 msgid "Current Transponder"
 msgstr "טרנספונדר נוכחי"
 
-#: dvb/dvbscandialog.cpp:473
+#: dvb/dvbscandialog.cpp:493
 #, kde-format
 msgid "Stop Scan"
 msgstr "עצירת סריקה"
@@ -1927,38 +1948,38 @@ msgstr "שפת המקור: %1"
 msgid "Country: %1"
 msgstr "מדינה: %1"
 
-#: main.cpp:138 mainwindow.cpp:357 mainwindow.cpp:389
+#: main.cpp:144 mainwindow.cpp:357 mainwindow.cpp:389
 #, kde-format
 msgid "Kaffeine"
 msgstr "קפאין"
 
-#: main.cpp:142
+#: main.cpp:148
 #, kde-format
 msgid "A media player by KDE with digital TV support."
 msgstr "נגון מדיה מבית KDE עם תמיכה בטלוויזיה דיגיטלית."
 
-#: main.cpp:146
+#: main.cpp:152
 #, kde-format
 msgid "(C) 2007-2019 The Kaffeine Authors."
 msgstr "(C) 2007-‏2019 יוצרי קפאין."
 
-#: main.cpp:164
+#: main.cpp:170
 #, kde-format
 msgid "Maintainer"
 msgstr "מתחזק"
 
-#: main.cpp:169
+#: main.cpp:175
 #, kde-format
 msgid "Previous maintainer (for versions 1.x)"
 msgstr "מתחזק לשעבר (לגרסאות ‎1.x‎)"
 
-#: main.cpp:173
+#: main.cpp:179
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
 msgid "Your names"
 msgstr "צוות התרגום של KDE ישראל"
 
-#: main.cpp:174
+#: main.cpp:180
 #, kde-format
 msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
@@ -2802,6 +2823,9 @@ msgstr "נא להתקין את תוסף ה־SQLite ל־Qt."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "לא ניתן לפתוח את מסד הנתונים מסוג SQLite."
+
+#~ msgid "Tuner timeout (ms):"
+#~ msgstr "זמן המתנה לטיונר/כוונן (מ״ש):"
 
 #~ msgctxt "Video size"
 #~ msgid "Automatic"
