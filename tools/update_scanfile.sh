@@ -18,4 +18,4 @@ make convertscanfiles
 
 (cd $SCAN_DIR; git remote update; git rebase origin/master)
 
-tools/convertscanfiles /devel/v4l/dtv-scan-tables ../kaffeine/src/scanfile.dvb
+./bin/convertscanfiles $SCAN_DIR scantable.dvb

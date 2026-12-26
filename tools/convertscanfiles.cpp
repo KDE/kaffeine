@@ -26,9 +26,13 @@
 #include <QCoreApplication>
 #include <QDate>
 #include <QDir>
+#include <QHash>
+#include <QLoggingCategory>
 #include <QRegularExpression>
 
 #include "../src/dvb/dvbtransponder.h"
+
+Q_LOGGING_CATEGORY(logDvb, "kaffeine.dvb")
 
 // Mark fallthoughs to shut up gcc 7 warnings
 #ifndef __GNUC__
@@ -40,6 +44,46 @@
 	#define FALLTHROUGH __attribute__ ((fallthrough));
 #  endif
 #endif
+
+static QString kaffeineModulation(const QString &modulation)
+{
+	static const QHash<QString, QString> tokens = {
+		{ "QPSK", "QPSK" },
+		{ "DQPSK", "DQPSK" },
+		{ "QAM/16", "QAM16" },
+		{ "QAM/32", "QAM32" },
+		{ "QAM/64", "QAM64" },
+		{ "QAM/128", "QAM128" },
+		{ "QAM/256", "QAM256" },
+		{ "QAM/1024", "QAM1024" },
+		{ "QAM/4096", "QAM4096" },
+		{ "QAM/4_NR", "QAM4_NR" },
+		{ "QAM/AUTO", "AUTO" },
+		{ "VSB/8", "8VSB" },
+		{ "VSB/16", "16VSB" },
+		{ "PSK/8", "8PSK" },
+		{ "APSK/16", "16APSK" },
+		{ "APSK/32", "32APSK" },
+		{ "APSK/8_L", "8APSK_L" },
+		{ "APSK/16_L", "16APSK_L" },
+		{ "APSK/32_L", "32APSK_L" },
+		{ "APSK/64", "64APSK" },
+		{ "APSK/64_L", "64APSK_L" }
+	};
+
+	return tokens.value(modulation, modulation);
+}
+
+static QString fecToken(const QString &value)
+{
+	// The scan tables use "None" and "Auto" for unspecified FEC rates;
+	// the reader only knows the upper-case tokens.
+	if ((value == QLatin1String("None")) || (value == QLatin1String("Auto"))) {
+		return QLatin1String("AUTO");
+	}
+
+	return value;
+}
 
 class NumericalLessThan
 {
@@ -246,7 +290,7 @@ bool parseDvbv5::parseInputLine(QString line)
 		return false;
 	}
 	if (line.contains("INNER_FEC")) {
-		fec = line.split(" = ")[1];
+		fec = fecToken(line.split(" = ")[1]);
 		return false;
 	}
 	if (line.contains("SYMBOL_RATE")) {
@@ -282,7 +326,14 @@ bool parseDvbv5::parseInputLine(QString line)
 		return false;
 	}
 	if (line.contains("BANDWIDTH_HZ")) {
-		bandwidth = line.split(" = ")[1];
+		QString value = line.split(" = ")[1];
+
+		// A bandwidth of 0 is not a real value; leave it unset so the
+		// output uses AUTO.
+		if (value != QLatin1String("0")) {
+			bandwidth = value;
+		}
+
 		return false;
 	}
 	if (line.contains("TRANSMISSION_MODE")) {
@@ -290,11 +341,11 @@ bool parseDvbv5::parseInputLine(QString line)
 		return false;
 	}
 	if (line.contains("CODE_RATE_HP")) {
-		fec_hi = line.split(" = ")[1];
+		fec_hi = fecToken(line.split(" = ")[1]);
 		return false;
 	}
 	if (line.contains("CODE_RATE_LP")) {
-		fec_lo = line.split(" = ")[1];
+		fec_lo = fecToken(line.split(" = ")[1]);
 		return false;
 	}
 	if (line.contains("HIERARCHY")) {
@@ -392,6 +443,12 @@ bool parseDvbv5::parseInputLine(QString line)
 		isdbtLayers |= 4;
 		return false;
 	}
+	if (line.contains("SERVICE_ID") || line.contains("VIDEO_PID")
+	    || line.contains("AUDIO_PID") || line.contains("PID_")) {
+		// Service metadata has no scantable representation; skip it
+		// silently instead of warning about every line.
+		return false;
+	}
 	qWarning() << "Can't parse line" << lineno << ":" << line << " for " << name;
 	return false;
 };
@@ -425,7 +482,7 @@ QString parseDvbv5::outputLine()
 					<< lineno << " file" << name;
 			return line;
 		}
-		line = "C " + frq + ' ' + symbolRate + ' ' + fec + ' ' + modulation.remove('/');
+		line = "C " + frq + ' ' + symbolRate + ' ' + fec + ' ' + kaffeineModulation(modulation);
 		return line;
 	}
 	case DvbTransponderBase::DvbS: {
@@ -444,13 +501,9 @@ QString parseDvbv5::outputLine()
 
 		if (modulation.isEmpty()) {
 			modulation = "AUTO";
-		} if (modulation.contains("/")) {
-			QString temp1 = modulation.split('/')[0];
-			QString temp2 = modulation.split('/')[1];
-			modulation = temp2 + temp1;
 		}
 
-		line = "S2 " + frq + ' ' + polar[0] + ' ' + symbolRate + ' ' + fec + ' ' + rollOff + ' ' + modulation;
+		line = "S2 " + frq + ' ' + polar[0] + ' ' + symbolRate + ' ' + fec + ' ' + rollOff + ' ' + kaffeineModulation(modulation);
 
 		return line;
 	}
@@ -460,6 +513,8 @@ QString parseDvbv5::outputLine()
 			int number = bandwidth.toInt();
 			number = number / 1000000;
 			line += ' ' + QString::number(number) + "MHz";
+		} else {
+			line += " AUTO";
 		}
 		if (!fec_hi.isEmpty()) {
 			line += ' ' + fec_hi;
@@ -472,7 +527,7 @@ QString parseDvbv5::outputLine()
 			line += " AUTO";
 		}
 		if (!modulation.isEmpty()) {
-			line += ' ' + modulation.remove('/').replace("QAMAUTO", "AUTO");
+			line += ' ' + kaffeineModulation(modulation);
 		} else {
 			line += " AUTO";
 		}
@@ -511,7 +566,7 @@ QString parseDvbv5::outputLine()
 			line += " AUTO";
 		}
 		if (!modulation.isEmpty()) {
-			line += ' ' + modulation.remove('/').replace("QAMAUTO", "AUTO");
+			line += ' ' + kaffeineModulation(modulation);
 		} else {
 			line += " AUTO";
 		}
@@ -536,13 +591,7 @@ QString parseDvbv5::outputLine()
 	case DvbTransponderBase::Atsc: {
 		line = "A " + frq;
 		if (!modulation.isEmpty()) {
-			QString temp1 = modulation.split('/')[0];
-			QString temp2 = modulation.split('/')[1];
-			if (!(temp1 == "QAM")) {
-				line += ' ' + temp2 + temp1;
-			} else {
-				line += ' ' + temp1 + temp2;
-			}
+			line += ' ' + kaffeineModulation(modulation);
 		} else {
 			line += " AUTO";
 		}
@@ -597,7 +646,7 @@ QString parseDvbv5::outputLine()
 
 		// Layer A
 		if (!isdbtLayerAModulation.isEmpty()) {
-			line += ' ' + isdbtLayerAModulation.remove('/').replace("QAMAUTO", "AUTO");
+			line += ' ' + kaffeineModulation(isdbtLayerAModulation);
 		} else {
 			line += " AUTO";
 		}
@@ -618,7 +667,7 @@ QString parseDvbv5::outputLine()
 		}
 		// Layer B
 		if (!isdbtLayerBModulation.isEmpty()) {
-			line += ' ' + isdbtLayerBModulation.remove('/').replace("QAMAUTO", "AUTO");
+			line += ' ' + kaffeineModulation(isdbtLayerBModulation);
 		} else {
 			line += " AUTO";
 		}
@@ -639,7 +688,7 @@ QString parseDvbv5::outputLine()
 		}
 		// Layer C
 		if (!isdbtLayerCModulation.isEmpty()) {
-			line += ' ' + isdbtLayerCModulation.remove('/').replace("QAMAUTO", "AUTO");
+			line += ' ' + kaffeineModulation(isdbtLayerCModulation);
 		} else {
 			line += " AUTO";
 		}
@@ -676,11 +725,11 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 		if (!transponder.fromString(line)) {
 			break;
 		}
-		if (transponder.modulation == DvbCTransponder::ModulationAuto) {
+		if (transponder.modulation == QAM_AUTO) {
 			qWarning() << "Warning: modulation == AUTO in file" << fileName;
 		}
 
-		if (transponder.fecRate != DvbCTransponder::FecNone) {
+		if (transponder.fecRate != FEC_NONE) {
 			qWarning() << "Warning: fec rate != NONE in file" << fileName;
 		}
 		return transponder.toString();
@@ -691,7 +740,7 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 		if (!transponder.fromString(line)) {
 			break;
 		}
-		if (transponder.fecRate == DvbSTransponder::FecNone) {
+		if (transponder.fecRate == FEC_NONE) {
 			qWarning() << "Warning: fec rate == NONE in file" << fileName;
 		}
 		// fecRate == AUTO is ok
@@ -704,7 +753,7 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 		if (!transponder.fromString(line)) {
 			break;
 		}
-		if (transponder.fecRate == DvbSTransponder::FecNone) {
+		if (transponder.fecRate == FEC_NONE) {
 			qWarning() << "Warning: fec rate == NONE in file" << fileName;
 		}
 		// fecRate == AUTO is ok
@@ -725,33 +774,33 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 		if (!transponder.fromString(line)) {
 			break;
 		}
-		if (transponder.bandwidth == DvbTTransponder::BandwidthAuto) {
+		if (transponder.bandwidthHz == AUTO_BANDWIDTH) {
 			qWarning() << "Warning: bandwidth == AUTO in file" << fileName;
 		}
 
-		if ((transponder.modulation == DvbTTransponder::ModulationAuto) && !fileName.startsWith(QLatin1String("auto-"))) {
+		if ((transponder.modulation == QAM_AUTO) && !fileName.startsWith(QLatin1String("auto-"))) {
 			qWarning() << "Warning: modulation == AUTO in file" << fileName;
 		}
 
-		if (transponder.fecRateHigh == DvbTTransponder::FecNone) {
+		if (transponder.fecRateHigh == FEC_NONE) {
 			qWarning() << "Warning: fec rate high == NONE in file" << fileName;
 		}
 
 		// fecRateHigh == AUTO is ok
 
-		if (transponder.fecRateLow != DvbTTransponder::FecNone) {
+		if (transponder.fecRateLow != FEC_NONE) {
 			qWarning() << "Warning: fec rate low != NONE in file" << fileName;
 		}
 
-		if ((transponder.transmissionMode == DvbTTransponder::TransmissionModeAuto) && !fileName.startsWith(QLatin1String("auto-"))) {
+		if ((transponder.transmissionMode == TRANSMISSION_MODE_AUTO) && !fileName.startsWith(QLatin1String("auto-"))) {
 			qWarning() << "Warning: transmission mode == AUTO in file" << fileName;
 		}
 
-		if ((transponder.guardInterval == DvbTTransponder::GuardIntervalAuto) && !fileName.startsWith(QLatin1String("auto-"))) {
+		if ((transponder.guardInterval == GUARD_INTERVAL_AUTO) && !fileName.startsWith(QLatin1String("auto-"))) {
 			qWarning() << "Warning: guard interval == AUTO in file" << fileName;
 		}
 
-		if (transponder.hierarchy != DvbTTransponder::HierarchyNone) {
+		if (transponder.hierarchy != HIERARCHY_NONE) {
 			qWarning() << "Warning: hierarchy != NONE in file" << fileName;
 		}
 		return transponder.toString();
@@ -762,7 +811,7 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 		if (!transponder.fromString(line)) {
 			break;
 		}
-		if (transponder.modulation == AtscTransponder::ModulationAuto) {
+		if (transponder.modulation == QAM_AUTO) {
 			qWarning() << "Warning: modulation == AUTO in file" << fileName;
 		}
 		return transponder.toString();
