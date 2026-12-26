@@ -45,6 +45,15 @@ static const char *modulationToLinuxtv(uint32_t modulation)
 	case PSK_8: return "8PSK";
 	case APSK_16: return "16APSK";
 	case APSK_32: return "32APSK";
+	case DQPSK: return "DQPSK";
+	case QAM_4_NR: return "QAM4_NR";
+	case QAM_1024: return "QAM1024";
+	case QAM_4096: return "QAM4096";
+	case APSK_8_L: return "8APSK_L";
+	case APSK_16_L: return "16APSK_L";
+	case APSK_32_L: return "32APSK_L";
+	case APSK_64: return "64APSK";
+	case APSK_64_L: return "64APSK_L";
 	}
 
 	return NULL;
@@ -443,13 +452,11 @@ public:
 	{
 		const char *token = modulationToLinuxtv(modulation);
 
-		if (token == NULL) {
-			qCWarning(logDvb, "Unrecognized modulation type: %u", modulation);
-
-			token = "AUTO";
+		if (token != NULL) {
+			stream << token << ' ';
+		} else {
+			stream << (uint)modulation << ' ';
 		}
-
-		stream << token << ' ';
 	}
 
 	void writeBandwidth(uint32_t bandwidthHz)

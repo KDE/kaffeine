@@ -394,6 +394,7 @@ static QString enumToStringModulation(uint32_t modulation)
 	case PSK_8: text = "8-PSK"; break;
 	case APSK_16: text = "16-APSK"; break;
 	case APSK_32: text = "32-APSK"; break;
+	case DQPSK: text = "DQPSK"; break;
 	case VSB_8: text = "8-VSB"; break;
 	case VSB_16: text = "16-VSB"; break;
 	case QAM_AUTO: text = "AUTO"; break;
