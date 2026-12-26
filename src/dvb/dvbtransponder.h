@@ -75,7 +75,6 @@ public:
 		ModulationAuto = 5
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
@@ -97,7 +96,6 @@ public:
 		Off = 4,
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
@@ -126,7 +124,6 @@ public:
 		RollOffAuto = 3
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
@@ -177,7 +174,6 @@ public:
 		HierarchyAuto = 4
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
@@ -242,7 +238,6 @@ public:
 		HierarchyAuto = 4
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
@@ -269,7 +264,6 @@ public:
 		ModulationAuto = 4
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;
@@ -332,7 +326,6 @@ public:
 		SB_AUTO = 2
 	};
 
-	void readTransponder(QDataStream &stream);
 	bool fromString(const QString &string);
 	QString toString() const;
 	bool corresponds(const DvbTransponder &transponder) const;

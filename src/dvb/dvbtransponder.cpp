@@ -335,19 +335,6 @@ static const char *enumToLinuxtv(AtscTransponder::Modulation modulation)
 	return NULL;
 }
 
-template<class T> static T readEnum(QDataStream &stream)
-{
-	int intValue;
-	stream >> intValue;
-	T value = static_cast<T>(intValue);
-
-	if ((value != intValue) || (enumToLinuxtv(value) == NULL)) {
-		stream.setStatus(QDataStream::ReadCorruptData);
-	}
-
-	return value;
-}
-
 class DvbChannelStringReader
 {
 public:
@@ -462,14 +449,6 @@ private:
 	QTextStream stream;
 };
 
-void DvbCTransponder::readTransponder(QDataStream &stream)
-{
-	stream >> frequency;
-	stream >> symbolRate;
-	modulation = readEnum<Modulation>(stream);
-	fecRate = readEnum<FecRate>(stream);
-}
-
 bool DvbCTransponder::fromString(const QString &string)
 {
 	DvbChannelStringReader reader(string);
@@ -498,14 +477,6 @@ bool DvbCTransponder::corresponds(const DvbTransponder &transponder) const
 
 	return ((dvbCTransponder != NULL) &&
 		(qAbs(dvbCTransponder->frequency - frequency) <= 2000000));
-}
-
-void DvbSTransponder::readTransponder(QDataStream &stream)
-{
-	polarization = readEnum<Polarization>(stream);
-	stream >> frequency;
-	stream >> symbolRate;
-	fecRate = readEnum<FecRate>(stream);
 }
 
 bool DvbSTransponder::fromString(const QString &string)
@@ -537,16 +508,6 @@ bool DvbSTransponder::corresponds(const DvbTransponder &transponder) const
 	return ((dvbSTransponder != NULL) &&
 		(dvbSTransponder->polarization == polarization) &&
 		(qAbs(dvbSTransponder->frequency - frequency) <= 2000));
-}
-
-void DvbS2Transponder::readTransponder(QDataStream &stream)
-{
-	polarization = readEnum<Polarization>(stream);
-	stream >> frequency;
-	stream >> symbolRate;
-	fecRate = readEnum<FecRate>(stream);
-	modulation = readEnum<Modulation>(stream);
-	rollOff = readEnum<RollOff>(stream);
 }
 
 bool DvbS2Transponder::fromString(const QString &string)
@@ -582,18 +543,6 @@ bool DvbS2Transponder::corresponds(const DvbTransponder &transponder) const
 	return ((dvbS2Transponder != NULL) &&
 		(dvbS2Transponder->polarization == polarization) &&
 		(qAbs(dvbS2Transponder->frequency - frequency) <= 2000));
-}
-
-void DvbTTransponder::readTransponder(QDataStream &stream)
-{
-	stream >> frequency;
-	bandwidth = readEnum<Bandwidth>(stream);
-	modulation = readEnum<Modulation>(stream);
-	fecRateHigh = readEnum<FecRate>(stream);
-	fecRateLow = readEnum<FecRate>(stream);
-	transmissionMode = readEnum<TransmissionMode>(stream);
-	guardInterval = readEnum<GuardInterval>(stream);
-	hierarchy = readEnum<Hierarchy>(stream);
 }
 
 bool DvbTTransponder::fromString(const QString &string)
@@ -632,19 +581,6 @@ bool DvbTTransponder::corresponds(const DvbTransponder &transponder) const
 
 	return ((dvbTTransponder != NULL) &&
 		(qAbs(dvbTTransponder->frequency - frequency) <= 2000000));
-}
-
-void DvbT2Transponder::readTransponder(QDataStream &stream)
-{
-	stream >> frequency;
-	bandwidth = readEnum<Bandwidth>(stream);
-	modulation = readEnum<Modulation>(stream);
-	fecRateHigh = readEnum<FecRate>(stream);
-	fecRateLow = readEnum<FecRate>(stream);
-	transmissionMode = readEnum<TransmissionMode>(stream);
-	guardInterval = readEnum<GuardInterval>(stream);
-	hierarchy = readEnum<Hierarchy>(stream);
-	stream >> streamId;
 }
 
 bool DvbT2Transponder::fromString(const QString &string)
@@ -688,12 +624,6 @@ bool DvbT2Transponder::corresponds(const DvbTransponder &transponder) const
 		(dvbT2Transponder->streamId == streamId));
 }
 
-void AtscTransponder::readTransponder(QDataStream &stream)
-{
-	stream >> frequency;
-	modulation = readEnum<Modulation>(stream);
-}
-
 bool AtscTransponder::fromString(const QString &string)
 {
 	DvbChannelStringReader reader(string);
@@ -718,45 +648,6 @@ bool AtscTransponder::corresponds(const DvbTransponder &transponder) const
 
 	return ((atscTransponder != NULL) &&
 		(qAbs(atscTransponder->frequency - frequency) <= 2000000));
-}
-
-void IsdbTTransponder::readTransponder(QDataStream &stream)
-{
-	int layers;
-	stream >> frequency;
-	bandwidth = readEnum<Bandwidth>(stream);
-	transmissionMode = readEnum<TransmissionMode>(stream);
-	guardInterval = readEnum<GuardInterval>(stream);
-	partialReception = readEnum<PartialReception>(stream);
-	soundBroadcasting = readEnum<SoundBroadcasting>(stream);
-	stream >> subChannelId;
-	stream >> sbSegmentCount;
-	stream >> subChannelId;
-
-	stream >> layers;
-	for (int i = 0; i < 3; i ++) {
-		if ((1 << i) & layers)
-			layerEnabled[i] = true;
-		else
-			layerEnabled[i] = false;
-
-		modulation[i] = readEnum<Modulation>(stream);
-		fecRate[i] = readEnum<FecRate>(stream);
-		stream >> segmentCount[i];
-		interleaving[i] = readEnum<Interleaving>(stream);
-	}
-
-	// Sanity check: if no labels are enabled, enable them all
-	if (!(layers & 7)) {
-		layers = 7;
-		for (int i = 0; i < 3; i ++) {
-			layerEnabled[i] = true;
-			modulation[i] = IsdbTTransponder::ModulationAuto;
-			fecRate[i] = IsdbTTransponder::FecAuto;
-			interleaving[i] = IsdbTTransponder::I_AUTO;
-			segmentCount[i] = 15;
-		}
-	}
 }
 
 bool IsdbTTransponder::fromString(const QString &string)

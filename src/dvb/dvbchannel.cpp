@@ -20,10 +20,7 @@
 
 #include "../log.h"
 
-#include <QDataStream>
-#include <QFile>
 #include <QRegularExpression>
-#include <QStandardPaths>
 #include <QVariant>
 
 #include "../ensurenopendingoperation.h"
@@ -137,95 +134,6 @@ DvbChannelModel *DvbChannelModel::createSqlModel(QObject *parent)
 		QLatin1String("Transponder") << QLatin1String("NetworkId") << QLatin1String("TransportStreamId") <<
 		QLatin1String("PmtPid") << QLatin1String("PmtSection") << QLatin1String("AudioPid") <<
 		QLatin1String("Flags"));
-
-	// compatibility code
-
-	QFile file(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + QLatin1String("/channels.dtv"));
-
-	if (!file.exists()) {
-		return channelModel;
-	}
-
-	if (!file.open(QIODevice::ReadOnly)) {
-		qCWarning(logDvb, "Cannot open %s", qPrintable(file.fileName()));
-		return channelModel;
-	}
-
-	QDataStream stream(&file);
-	stream.setVersion(QDataStream::Qt_4_4);
-
-	while (!stream.atEnd()) {
-		DvbChannel channel;
-		int type;
-		stream >> type;
-		stream >> channel.name;
-		stream >> channel.number;
-		stream >> channel.source;
-
-		switch (type) {
-		case DvbTransponderBase::DvbC:
-			channel.transponder = DvbTransponder(DvbTransponderBase::DvbC);
-			channel.transponder.as<DvbCTransponder>()->readTransponder(stream);
-			break;
-		case DvbTransponderBase::DvbS:
-			channel.transponder = DvbTransponder(DvbTransponderBase::DvbS);
-			channel.transponder.as<DvbSTransponder>()->readTransponder(stream);
-			break;
-		case DvbTransponderBase::DvbS2:
-			channel.transponder = DvbTransponder(DvbTransponderBase::DvbS2);
-			channel.transponder.as<DvbS2Transponder>()->readTransponder(stream);
-			break;
-		case DvbTransponderBase::DvbT:
-			channel.transponder = DvbTransponder(DvbTransponderBase::DvbT);
-			channel.transponder.as<DvbTTransponder>()->readTransponder(stream);
-			break;
-		case DvbTransponderBase::DvbT2:
-			channel.transponder = DvbTransponder(DvbTransponderBase::DvbT2);
-			channel.transponder.as<DvbT2Transponder>()->readTransponder(stream);
-			break;
-		case DvbTransponderBase::Atsc:
-			channel.transponder = DvbTransponder(DvbTransponderBase::Atsc);
-			channel.transponder.as<AtscTransponder>()->readTransponder(stream);
-			break;
-		case DvbTransponderBase::IsdbT:
-			channel.transponder = DvbTransponder(DvbTransponderBase::IsdbT);
-			channel.transponder.as<IsdbTTransponder>()->readTransponder(stream);
-			break;
-		default:
-			stream.setStatus(QDataStream::ReadCorruptData);
-			break;
-		}
-
-		stream >> channel.networkId;
-		stream >> channel.transportStreamId;
-		int serviceId;
-		stream >> serviceId;
-		stream >> channel.pmtPid;
-
-		stream >> channel.pmtSectionData;
-		int videoPid;
-		stream >> videoPid;
-		stream >> channel.audioPid;
-
-		int flags;
-		stream >> flags;
-		channel.hasVideo = (videoPid >= 0);
-		channel.isScrambled = (flags & 0x1) != 0;
-
-		if (stream.status() != QDataStream::Ok) {
-			qCWarning(logDvb, "Invalid channels in file %s", qPrintable(file.fileName()));
-			break;
-		}
-
-		channelModel->addChannel(channel);
-	}
-
-	// As we'll remove the old channel file, flush the DB content
-	channelModel->channelFlush();
-
-	if (!file.remove()) {
-		qCWarning(logDvb, "Cannot remove '%s' from DB", qPrintable(file.fileName()));
-	}
 
 	return channelModel;
 }
