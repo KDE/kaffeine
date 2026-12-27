@@ -31,6 +31,7 @@
 #include "dvbsi.h"
 #include "dvbdevice_linux.h"
 
+#include <frontend.h>
 #include <libdvbv5/desc_service.h>
 #include <libdvbv5/dvb-file.h>
 #include <libdvbv5/dvb-scan.h>

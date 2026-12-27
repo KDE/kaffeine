@@ -23,6 +23,7 @@
 #include <QTextStream>
 #include <QString>
 
+#include <frontend.h>
 #include <libdvbv5/dvb-fe.h>
 
 #include <stdint.h>
