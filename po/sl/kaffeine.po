@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:08+0000\n"
-"PO-Revision-Date: 2026-12-25 08:22+0100\n"
+"PO-Revision-Date: 2026-12-26 08:47+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -755,15 +755,14 @@ msgid "ISDB-T"
 msgstr "ISDB-T"
 
 #: dvb/dvbconfigdialog.cpp:925
-#, fuzzy, kde-format
-#| msgid "Scan Results"
+#, kde-format
 msgid "Scan timeout"
-msgstr "Rezultati preiskovanja"
+msgstr "Časovna omejitev skeniranja"
 
 #: dvb/dvbconfigdialog.cpp:939
 #, kde-format
 msgid "Double-click to reset to the default scan timeout"
-msgstr ""
+msgstr "Dvokliknite za ponastavitev na privzeto časovno omejitev skeniranja"
 
 #: dvb/dvbconfigdialog.cpp:1022
 #, kde-format
@@ -813,12 +812,12 @@ msgstr "Atsc"
 #: dvb/dvbconfigdialog.cpp:1083 dvb/dvbconfigdialog.cpp:1222
 #, kde-format
 msgid "Default"
-msgstr ""
+msgstr "Privzeto"
 
 #: dvb/dvbconfigdialog.cpp:1084 dvb/dvbconfigdialog.cpp:1223
 #, kde-format
 msgid "Reset the scan timeout to its default"
-msgstr ""
+msgstr "Ponastavi časovno omejitev skeniranja na privzeto vrednost"
 
 #: dvb/dvbconfigdialog.cpp:1091 dvb/dvbscandialog.cpp:305
 #, kde-format
@@ -1656,7 +1655,7 @@ msgstr "%1"
 #: dvb/dvbscandialog.cpp:239
 #, kde-format
 msgid "VCN"
-msgstr ""
+msgstr "VCN"
 
 #: dvb/dvbscandialog.cpp:241
 #, kde-format

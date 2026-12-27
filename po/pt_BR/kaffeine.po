@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:08+0000\n"
-"PO-Revision-Date: 2026-12-25 05:06-0300\n"
+"PO-Revision-Date: 2026-12-26 05:51-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -603,17 +603,17 @@ msgstr ""
 #: dvb/dvbconfigdialog.cpp:195 dvb/dvbscandialog.cpp:319
 #, kde-format
 msgid "Scan data last updated on %1"
-msgstr "Última atualização do arquivo de busca em %1"
+msgstr "Última atualização do arquivo de varredura em %1"
 
 #: dvb/dvbconfigdialog.cpp:198
 #, kde-format
 msgid "Update Scan Data over Internet"
-msgstr "Atualizar arquivo de busca pela Internet"
+msgstr "Atualizar arquivo de varredura pela Internet"
 
 #: dvb/dvbconfigdialog.cpp:202
 #, kde-format
 msgid "Edit Scanfile"
-msgstr "Editar arquivo de busca"
+msgstr "Editar arquivo de varredura"
 
 #: dvb/dvbconfigdialog.cpp:205
 #, kde-format
@@ -664,12 +664,12 @@ msgstr "Remove as expressões regulares marcadas."
 #: dvb/dvbconfigdialog.cpp:623
 #, kde-format
 msgid "Update Scan Data"
-msgstr "Atualizar o arquivo de busca"
+msgstr "Atualizar o arquivo de varredura"
 
 #: dvb/dvbconfigdialog.cpp:642
 #, kde-format
 msgid "Downloading scan data"
-msgstr "Baixando o arquivo de busca"
+msgstr "Baixando o arquivo de varredura"
 
 #: dvb/dvbconfigdialog.cpp:683
 #, kde-format
@@ -677,7 +677,7 @@ msgid ""
 "Scan file is becoming bigger than %1 KB.\n"
 "Aborting, as something might be wrong...\n"
 msgstr ""
-"O arquivo de busca está ficando maior que %1 KB.\n"
+"O arquivo de varredura está ficando maior que %1 KB.\n"
 "Cancelando, já que algo pode estar errado...\n"
 
 #: dvb/dvbconfigdialog.cpp:709
@@ -687,24 +687,24 @@ msgid ""
 "Changes take effect after you have closed\n"
 "the configuration dialog."
 msgstr ""
-"O arquivo de busca foi atualizado com sucesso.\n"
+"O arquivo de varredura foi atualizado com sucesso.\n"
 "%1 KB recebidos. As alterações terão efeito após você\n"
 "fechar o diálogo de configuração."
 
 #: dvb/dvbconfigdialog.cpp:715
 #, kde-format
 msgid "Failed to uncompress the scan data file."
-msgstr "Falha ao descompactar o arquivo de dados de busca."
+msgstr "Falha ao descompactar o arquivo de dados de varredura."
 
 #: dvb/dvbconfigdialog.cpp:718
 #, kde-format
 msgid "The scan data file has an invalid format."
-msgstr "O arquivo de dados de busca tem um formato inválido."
+msgstr "O arquivo de dados de varredura tem um formato inválido."
 
 #: dvb/dvbconfigdialog.cpp:721
 #, kde-format
 msgid "Cannot open the scan data file for writing."
-msgstr "Não foi possível abrir o arquivo de dados de busca para escrita."
+msgstr "Não foi possível abrir o arquivo de dados de varredura para escrita."
 
 #: dvb/dvbconfigdialog.cpp:731
 #, kde-format
@@ -767,15 +767,15 @@ msgid "ISDB-T"
 msgstr "SBTVD (ISDB-T)"
 
 #: dvb/dvbconfigdialog.cpp:925
-#, fuzzy, kde-format
-#| msgid "Scan Results"
+#, kde-format
 msgid "Scan timeout"
-msgstr "Resultados da busca"
+msgstr "Tempo limite da varredura"
 
 #: dvb/dvbconfigdialog.cpp:939
 #, kde-format
 msgid "Double-click to reset to the default scan timeout"
 msgstr ""
+"Clique duas vezes para redefinir para o tempo limite de varredura padrão"
 
 #: dvb/dvbconfigdialog.cpp:1022
 #, kde-format
@@ -795,27 +795,27 @@ msgstr "Terrestre"
 #: dvb/dvbconfigdialog.cpp:1048 dvb/dvbconfigdialog.cpp:1062
 #, kde-format
 msgid "Autoscan"
-msgstr "Busca automática"
+msgstr "Varredura automática"
 
 #: dvb/dvbconfigdialog.cpp:1049
 #, kde-format
 msgid "Autoscan with 167 kHz Offsets"
-msgstr "Busca automática com descolamento de 167 kHz"
+msgstr "Varredura automática com descolamento de 167 kHz"
 
 #: dvb/dvbconfigdialog.cpp:1050
 #, kde-format
 msgid "Autoscan Australia"
-msgstr "Busca automática na Austrália"
+msgstr "Varredura automática na Austrália"
 
 #: dvb/dvbconfigdialog.cpp:1051
 #, kde-format
 msgid "Autoscan Italy"
-msgstr "Busca automática na Itália"
+msgstr "Varredura automática na Itália"
 
 #: dvb/dvbconfigdialog.cpp:1052
 #, kde-format
 msgid "Autoscan Taiwan"
-msgstr "Busca automática em Taiwan"
+msgstr "Varredura automática em Taiwan"
 
 #: dvb/dvbconfigdialog.cpp:1055
 #, kde-format
@@ -825,12 +825,12 @@ msgstr "ATSC"
 #: dvb/dvbconfigdialog.cpp:1083 dvb/dvbconfigdialog.cpp:1222
 #, kde-format
 msgid "Default"
-msgstr ""
+msgstr "Padrão"
 
 #: dvb/dvbconfigdialog.cpp:1084 dvb/dvbconfigdialog.cpp:1223
 #, kde-format
 msgid "Reset the scan timeout to its default"
-msgstr ""
+msgstr "Redefinir o tempo limite de varredura para o padrão"
 
 #: dvb/dvbconfigdialog.cpp:1091 dvb/dvbscandialog.cpp:305
 #, kde-format
@@ -1669,7 +1669,7 @@ msgstr "%1"
 #: dvb/dvbscandialog.cpp:239
 #, kde-format
 msgid "VCN"
-msgstr ""
+msgstr "VCN"
 
 #: dvb/dvbscandialog.cpp:241
 #, kde-format

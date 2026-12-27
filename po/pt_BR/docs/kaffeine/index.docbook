@@ -89,9 +89,9 @@
 >&FDLNotice;</legalnotice>
 
 <date
->01/05/2019</date>
+>23/12/2026</date>
 <releaseinfo
->&kaffeine; 2.0.17</releaseinfo>
+>&kaffeine; 2.2</releaseinfo>
 
 <!-- Abstract about this handbook -->
 
@@ -147,7 +147,8 @@
 >Assim como outros reprodutores multimídia, o &kaffeine; suporta uma grande gama de formatos de audio e vídeo, bem como a reprodução de áudio e video de mídias DVD e &CD;. Adicionalmente, suporta reprodução ao vivo de sinal de TV digital, se o seu computador possuir um dispositivo de TV digital conectado a ele. </para>
 <para
 >Quando o &kaffeine; é iniciado, é apresentada uma tela contendo as principais funções no meio, sendo possível navegar para outras funções seja pela barra de menu ou pelo menu lateral: </para>
-
+<para
+>O &kaffeine; memoriza a forma como você organizou a sua janela: as barras de ferramentas e os painéis laterais são salvos ao fechar o programa e restaurados ao abri-lo novamente. </para>
 <screenshot>
 <screeninfo
 >A janela inicial</screeninfo>
@@ -168,13 +169,27 @@
 <title
 >Reproduzir um arquivo</title>
 <para
->A reprodução de um arquivo de vídeo ou áudio é tão simples quanto pressionar o botão <guibutton
+>Reproduzir um arquivo de vídeo ou áudio é tão simples quanto clicar no botão <guibutton
 >Reproduzir arquivo</guibutton
->. Será solicitado o arquivo que, uma vez selecionado, será reproduzido. Como o &kaffeine; utiliza a biblioteca LibVLC internamente, todos os <ulink url="https://www.videolan.org/vlc/features.html"
->formatos de arquivo </ulink
-> suportados pelo VLC são suportados. Também é suportado abrir uma lista de arquivos para criar e gerenciar <ulink url="https://wiki.videolan.org/Playlist/"
+>. O sistema solicitará que você selecione o arquivo a ser reproduzido e, em seguida, iniciará a reprodução. </para>
+<para
+>Como o &kaffeine; utiliza o LibVLC como backend padrão, ele oferece suporte aos mesmos <ulink url="https://www.videolan.org/vlc/features.html"
+>formatos de arquivo</ulink
+> que o VLC. Ele também permite abrir uma lista de arquivos para criar e gerenciar <ulink url="https://wiki.videolan.org/Playlist/"
 >listas de reprodução</ulink
 >. </para>
+<para
+>O novo backend FFmpeg é, no momento, experimental e pode apresentar algumas lacunas quando comparado ao backend estável LibVLC.</para>
+<note>
+<title
+>Backend experimental do FFmpeg</title>
+<para
+>A partir da versão 2.2 do &kaffeine;, também está disponível um backend de reprodução experimental baseado no <application
+>FFmpeg</application
+>, que pode ser selecionado na janela <guimenu
+>Configurar &kaffeine;...</guimenu
+>. Consulte o capítulo intitulado “O backend FFmpeg (Experimental)” para obter mais detalhes. </para>
+</note>
 
 <screenshot>
 <screeninfo
@@ -196,10 +211,12 @@
 <title
 >A janela de listas de reprodução</title>
 <para
->&kaffeine; suporta múltiplas listas de reprodução. Escolha a lista ativa através do seletor <guilabel
+>O &kaffeine; suporta múltiplas listas de reprodução. Escolha a lista ativa por meio do seletor <guilabel
 >Lista de reprodução</guilabel
-> na barra lateral esquerda. Você pode facilmente arrastar alguns arquivos ou diretórios do navegador de arquivos e soltar na lista de reprodução para adicionar ou removê-los na janela do reprodutor, de forma a criar uma nova lista de reprodução. Para alterar o nome da lista de reprodução, edite-o e confirme com a tecla <keycap
->Enter</keycap
+> na barra lateral esquerda. Você pode facilmente arrastar arquivos ou pastas do gerenciador de arquivos e soltá-los na lista de reprodução para adicioná-los à fila, ou soltá-los na janela do reprodutor para criar uma nova lista de reprodução. Ao adicionar uma pasta, as subpastas também são verificadas, de modo que todos os arquivos de mídia contidos nelas sejam incluídos na lista de reprodução. Em vez de arrastar, você também pode selecionar um arquivo no gerenciador de arquivos e pressionar a tecla <keycap
+>Return</keycap
+> para adicioná-lo à lista de reprodução e iniciar a sua execução. Se você soltar um arquivo com extensão de legenda na janela do reprodutor, ele será carregado como uma legenda para o conteúdo que está sendo reproduzido, em vez de criar uma nova lista de reprodução. Para alterar o nome de uma lista de reprodução, edite-o e confirme pressionando a tecla <keycap
+>Return</keycap
 >. </para>
 <screenshot>
 <screeninfo
@@ -219,6 +236,189 @@
 >Você pode encontrar todas as funções relacionadas a listas de reprodução no item<guimenu
 >Lista de reprodução</guimenu
 > da barra de menu de contexto (pressionando a lista de reprodução com o botão direito). </para>
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-ffmpeg-backend">
+<title
+>O backend FFmpeg (Experimental)</title>
+
+<para
+>Por padrão, o &kaffeine; utiliza a LibVLC para decodificar e reproduzir vídeo e áudio. A partir da versão 2.2, o &kaffeine; passou a contar com um backend de reprodução alternativo, baseado nas bibliotecas do <application
+>FFmpeg</application
+>. Este backend é <emphasis
+>experimental</emphasis
+>: ele não vem habilitado por padrão, e alguns recursos e comportamentos ainda podem sofrer alterações ou estar incompletos.</para>
+<para
+>Uma das vantagens do plugin FFmpeg é que ele não utiliza a sobreposição do LibVLC; portanto, funciona da mesma maneira tanto no X11 quanto no Wayland (e em outros backends do Qt6). </para>
+
+<sect1 id="ffmpeg-backend-config">
+<title
+>Configurando o backend FFmpeg</title>
+
+<para
+>O backend de mídia é selecionado na janela <guimenu
+>Configurar o &kaffeine;...</guimenu
+>, na página <guilabel
+>Geral</guilabel
+>, por meio da opção <guilabel
+>Backend de mídia</guilabel
+>. Escolha <guilabel
+>ffmpeg (EXPERIMENTAL)</guilabel
+> para utilizar o backend FFmpeg em vez do <guilabel
+>vlc</guilabel
+>, que é o padrão. </para>
+
+<para
+><emphasis
+>Observe que a nova configuração do backend de mídia só é aplicada após você reiniciar o &kaffeine;.</emphasis
+> O motivo é que a LibVLC exige um ajuste específico para funcionar com o Wayland, forçando a plataforma Qt a utilizar o backend <emphasis
+>xcb</emphasis
+>, o que, por sua vez, impõe o uso de um gerenciador X11. </para>
+
+<para
+>O backend também pode ser definido no momento da inicialização por meio da variável de ambiente <envar
+>KAFFEINE_BACKEND</envar
+>, a qual tem precedência sobre a configuração armazenada; por exemplo: </para>
+
+<programlisting
+>KAFFEINE_BACKEND=ffmpeg kaffeine
+</programlisting>
+
+<para
+>Forçaria o uso do backend FFmpeg.</para>
+
+<para
+>Quando o backend FFmpeg está ativo, a janela de configuração exibe uma página adicional <guilabel
+>FFmpeg</guilabel
+> com as seguintes opções: </para>
+
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>Aceleração de GPU</guilabel
+></term>
+<listitem
+><para
+>Seleciona o dispositivo de saída de vídeo utilizado para a decodificação por hardware. A opção padrão, <guilabel
+>Automática (todos os dispositivos de vídeo)</guilabel
+>, é a utilizada. O modo automático analisa todos os nós de renderização disponíveis, optando por usar aquele ao qual um monitor está conectado, caso exista; a opção <guilabel
+>Desativada</guilabel
+> força a decodificação por software; as opções <guilabel
+>GPU0, GPU1, ...</guilabel
+> permitem selecionar qual GPU realizará a decodificação. Isso é útil em sistemas que possuem múltiplas GPUs. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>Tempo máximo de exibição da legenda</guilabel
+></term>
+<listitem
+><para
+>Uma página de legenda sai da tela após esse período, mesmo que nenhuma página mais recente a substitua. Defina como <guilabel
+>0</guilabel
+> para fazer com que a última legenda permaneça na tela indefinidamente (até que a próxima apareça). </para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="ffmpeg-teletext">
+<title
+>Teletexto</title>
+
+<para
+>Quando o fluxo de transmissão contém teletexto, o backend do FFmpeg pode exibi-lo no lugar do vídeo. O visualizador é de natureza interativa bem básica: números de página, links coloridos <acronym
+>FLOF</acronym
+> e <acronym
+>TOP</acronym
+>, bem como subpáginas, <emphasis
+>não</emphasis
+> são suportados no momento. </para>
+
+<para
+>O visualizador de teletexto pode ser aberto de duas maneiras:</para>
+
+<itemizedlist>
+<listitem
+><para
+>Pressione a tecla <keycap
+>T</keycap
+> enquanto o vídeo é exibido (isso só funciona quando a transmissão atual realmente disponibiliza teletexto). </para
+></listitem>
+<listitem
+><para
+>Selecione, no seletor de legendas, uma faixa de legendas cujo nome comece com <quote
+>Teletext</quote
+>; isso alterna a exibição para o visualizador de teletexto. </para
+></listitem>
+</itemizedlist>
+
+<para
+>Enquanto o visualizador estiver aberto, a página de teletexto é exibida no lugar do vídeo, e os seguintes controles ficam disponíveis:</para>
+
+<informaltable>
+<tgroup cols="2">
+<thead>
+<row>
+<entry
+>Entrada</entry>
+<entry
+>Ação</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry
+>Seta para <keycap
+>Cima</keycap
+></entry>
+<entry
+>Mostra uma versão mais antiga da página em cache</entry>
+</row>
+<row>
+<entry
+>Seta para <keycap
+>Baixo</keycap
+></entry>
+<entry
+>Mostra uma página em cache mais recente</entry>
+</row>
+<row>
+<entry
+>Botão esquerdo do mouse</entry>
+<entry
+>Mostra uma página em cache mais recente</entry>
+</row>
+<row>
+<entry
+>Botão direito do mouse</entry>
+<entry
+>Mostra uma versão mais antiga da página em cache</entry>
+</row>
+<row>
+<entry
+><keycap
+>Esc</keycap
+></entry>
+<entry
+>Fecha o visualizador e retorna à exibição de vídeo normal</entry>
+</row>
+</tbody>
+</tgroup>
+</informaltable>
+
+<para
+>Essas teclas podem ser reatribuídas na categoria <emphasis
+>Teletexto</emphasis
+> da janela de configuração de atalhos de teclado; as entradas só existem quando o backend FFmpeg está habilitado. </para>
+
+<para
+>O visualizador percorre as páginas que foram recebidas e armazenadas em cache até o momento; ele não solicita números de página específicos ao transmissor. Selecionar qualquer faixa de legendas que não seja do tipo teletexto, ou pressionar para fechar o teletexto (<keycap
+>Esc</keycap
+> por padrão), faz com que o sistema retorne à exibição de vídeo normal. </para>
 </sect1>
 </chapter>
 
@@ -473,9 +673,9 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 </screenshot>
 
 <para
->A opção <guilabel
->Tempo de espera do sintonizador</guilabel
-> especifica a quantidade de tempo que a busca de canais irá esperar para obter sintonia. Usualmente, o padrão é suficiente para a maior parte dos dispositivos, mas se o dispositivo levar muito tempo para travar no canal, este valor pode ser aumentado. </para>
+>O <guilabel
+>Tempo limite da varredura</guilabel
+> é expresso como uma porcentagem do tempo de espera padrão para a estabilização do sinal, utilizado pela libdvbv5. Por padrão, a biblioteca aguarda até 1000 ms para que a tabela PAT/PMT seja decodificada. Como a frequência de outras tabelas dentro do fluxo MPEG-TS é menor do que a das tabelas PAT/PMT, a libdvbv5 define tempos limite diferentes para cada uma delas. O valor padrão no Kaffeine é 150%. Aumente esse valor caso o dispositivo ou a rede apresentem lentidão para estabilizar o sinal e fornecer as tabelas. Se você tiver um bom sinal, também pode tentar reduzi-lo — até o limite de 100% — para tornar a varredura mais rápida. </para>
 
 <para
 >O <guilabel
@@ -639,14 +839,14 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 
 <screenshot>
 <screeninfo
->Iniciar busca</screeninfo>
+>Buscando canais</screeninfo>
 <mediaobject>
 <imageobject>
 <imagedata fileref="kaffeine_scan_finished_channels_added.png" format="PNG"/>
 </imageobject>
 <textobject>
 <phrase
->Iniciar busca</phrase>
+>Buscando canais</phrase>
 </textobject>
 </mediaobject>
 </screenshot>
@@ -1747,7 +1947,7 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > Uma caixa de verificação para permitir <action
 >repetir indefinidamente a reprodução de arquivo(s)</action
-> que estão em uma lista de reprodução. </para
+> que estão em uma lista de reprodução. O modo é lembrado entre as sessões. </para
 ></listitem>
 </varlistentry>
 
@@ -1768,7 +1968,7 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ></inlinemediaobject
 > Uma caixa de verificação para <action
 >reproduzir arquivos de uma lista de reprodução em ordem aleatória</action
-> até que todos os arquivos sejam reproduzidos. </para
+> até que todos os arquivos sejam reproduzidos. O modo é lembrado entre as sessões. </para
 ></listitem>
 </varlistentry>
 
@@ -1878,7 +2078,15 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 ><imagedata fileref="document-save.png" format="PNG"/></imageobject
 ></inlinemediaobject
 > <action
->Armazena a lista de reprodução corrente</action
+>Salvar a lista de reprodução atual</action
+>. A lista de reprodução é armazenada no formato definido pela extensão do arquivo (<filename
+>.m3u</filename
+>, <filename
+>.pls</filename
+> ou <filename
+>.xspf</filename
+>); quando nenhuma extensão conhecida é especificada, a lista de reprodução é salva como <filename
+>.xspf</filename
 >. </para
 ></listitem>
 </varlistentry>
@@ -2148,6 +2356,58 @@ mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
 >Menu Ajuda</ulink
 > dos Fundamentos do &kde;. </para>
 </sect1>
+</chapter>
+
+<chapter id="keyboard-shortcuts">
+<title
+>Atalhos de teclado</title>
+
+<para
+>As seguintes combinações de teclas funcionam na janela principal do &kaffeine;, independentemente de qual menu esteja em foco. </para>
+
+<variablelist>
+  <varlistentry>
+    <term>
+      <keycombo action="simul"
+><keycap
+>Ctrl</keycap
+> <keycap
+>M</keycap
+> </keycombo>
+    </term>
+    <listitem>
+      <para
+>Alterna a visibilidade da barra de menus. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>F</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Alterna o modo de tela cheia. Esta tecla também está listada no <xref linkend="playback-menu"/>. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>Esc</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Sai do modo de tela cheia. Esta opção só fica habilitada enquanto o modo de tela cheia estiver ativo. Quando o visualizador de teletexto estiver aberto e esta opção compartilhar a mesma tecla com <emphasis
+>Fechar teletexto</emphasis
+>, o primeiro acionamento fecha o teletexto, e um segundo acionamento sai do modo de tela cheia. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
 </chapter>
 
 <chapter id="credits">

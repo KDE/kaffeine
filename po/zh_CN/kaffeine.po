@@ -130,11 +130,10 @@ msgid "libVLC"
 msgstr "libVLC"
 
 #: configurationdialog.cpp:175
-#, fuzzy, kde-format
-#| msgid "Polarization:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "GPU acceleration:"
-msgstr "偏振："
+msgstr ""
 
 #: configurationdialog.cpp:177
 #, kde-format
@@ -143,19 +142,16 @@ msgid "Auto (all video devices)"
 msgstr ""
 
 #: configurationdialog.cpp:178
-#, fuzzy, kde-format
-#| msgid "Disabled"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Disabled"
-msgstr "禁止"
+msgstr ""
 
 #: configurationdialog.cpp:181
-#, fuzzy, kde-format
-#| msgctxt "%1 is a role (actor, director, etc); %2 is one or more people"
-#| msgid "%1: %2\n"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "GPU %1: %2"
-msgstr "%1：%2\n"
+msgstr ""
 
 #: configurationdialog.cpp:183
 #, kde-format
@@ -680,11 +676,9 @@ msgid "The scan data file has an invalid format."
 msgstr ""
 
 #: dvb/dvbconfigdialog.cpp:721
-#, fuzzy, kde-format
-#| msgctxt "message box"
-#| msgid "Cannot open the SQLite database."
+#, kde-format
 msgid "Cannot open the scan data file for writing."
-msgstr "无法打开 SQLite 数据库。"
+msgstr ""
 
 #: dvb/dvbconfigdialog.cpp:731
 #, kde-format
@@ -747,10 +741,9 @@ msgid "ISDB-T"
 msgstr "ISDB-T"
 
 #: dvb/dvbconfigdialog.cpp:925
-#, fuzzy, kde-format
-#| msgid "Scan Results"
+#, kde-format
 msgid "Scan timeout"
-msgstr "扫描结果"
+msgstr ""
 
 #: dvb/dvbconfigdialog.cpp:939
 #, kde-format
@@ -2264,10 +2257,9 @@ msgid "Exit Full Screen Mode"
 msgstr "退出全屏模式"
 
 #: mediawidget.cpp:187
-#, fuzzy, kde-format
-#| msgid "Teletext PID:"
+#, kde-format
 msgid "Open Teletext"
-msgstr "电视电报 PID："
+msgstr ""
 
 #: mediawidget.cpp:193
 #, kde-format
@@ -2280,10 +2272,9 @@ msgid "Teletext Previous Page"
 msgstr ""
 
 #: mediawidget.cpp:226
-#, fuzzy, kde-format
-#| msgid "Teletext PID:"
+#, kde-format
 msgid "Teletext Next Page"
-msgstr "电视电报 PID："
+msgstr ""
 
 #: mediawidget.cpp:240
 #, kde-format
@@ -2755,12 +2746,10 @@ msgid "Add Subtitle"
 msgstr "添加字幕"
 
 #: playlist/playlisttab.cpp:425
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Remove"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Track"
-msgstr "删除"
+msgstr ""
 
 #: playlist/playlisttab.cpp:435
 #, kde-format
@@ -2775,12 +2764,10 @@ msgid "Rename"
 msgstr "重命名"
 
 #: playlist/playlisttab.cpp:445
-#, fuzzy, kde-format
-#| msgctxt "playlist browser"
-#| msgid "Temporary Playlist"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Playlist"
-msgstr "临时播放列表"
+msgstr ""
 
 #: playlist/playlisttab.cpp:703
 #, kde-format
@@ -2817,16 +2804,3 @@ msgstr "请安装 Qt SQLite 插件。"
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "无法打开 SQLite 数据库。"
-
-#~ msgid "Tuner timeout (ms):"
-#~ msgstr "调谐延迟(ms)："
-
-#~ msgctxt "Video size"
-#~ msgid "Automatic"
-#~ msgstr "自动"
-
-#~ msgid "Cannot start mplayer process."
-#~ msgstr "无法启动 mplayer 进程。"
-
-#~ msgid "Scan data update failed."
-#~ msgstr "更新扫描数据失败。"

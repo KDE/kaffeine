@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:08+0000\n"
-"PO-Revision-Date: 2026-12-25 13:52+0200\n"
+"PO-Revision-Date: 2026-12-26 11:58+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -757,15 +757,15 @@ msgid "ISDB-T"
 msgstr "ISDB-T"
 
 #: dvb/dvbconfigdialog.cpp:925
-#, fuzzy, kde-format
-#| msgid "Scan Results"
+#, kde-format
 msgid "Scan timeout"
-msgstr "Результат сканування"
+msgstr "Час очікування сканування"
 
 #: dvb/dvbconfigdialog.cpp:939
 #, kde-format
 msgid "Double-click to reset to the default scan timeout"
 msgstr ""
+"Двічі клацніть, щоб відновити типове значення часу очікування сканування"
 
 #: dvb/dvbconfigdialog.cpp:1022
 #, kde-format
@@ -815,12 +815,12 @@ msgstr "Atsc"
 #: dvb/dvbconfigdialog.cpp:1083 dvb/dvbconfigdialog.cpp:1222
 #, kde-format
 msgid "Default"
-msgstr ""
+msgstr "Типовий"
 
 #: dvb/dvbconfigdialog.cpp:1084 dvb/dvbconfigdialog.cpp:1223
 #, kde-format
 msgid "Reset the scan timeout to its default"
-msgstr ""
+msgstr "Відновити типове значення часу очікування сканування"
 
 #: dvb/dvbconfigdialog.cpp:1091 dvb/dvbscandialog.cpp:305
 #, kde-format
@@ -1659,7 +1659,7 @@ msgstr "%1"
 #: dvb/dvbscandialog.cpp:239
 #, kde-format
 msgid "VCN"
-msgstr ""
+msgstr "VCN"
 
 #: dvb/dvbscandialog.cpp:241
 #, kde-format
