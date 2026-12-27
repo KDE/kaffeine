@@ -23,6 +23,7 @@
 # define qInfo qDebug
 #endif
 
+#include <QCommandLineParser>
 #include <QCoreApplication>
 #include <QDate>
 #include <QDir>
@@ -33,6 +34,20 @@
 #include "../src/dvb/dvbtransponder.h"
 
 Q_LOGGING_CATEGORY(logDvb, "kaffeine.dvb")
+
+static bool debugNotices = false;
+static int issueCount = 0;
+static int suppressedNoticeCount = 0;
+static int transponderCount = 0;
+
+static void autoNotice(const char *what, const QString &fileName)
+{
+	if (debugNotices) {
+		qWarning() << "Warning:" << QLatin1String(what) << "== AUTO in file" << fileName;
+	} else {
+		++suppressedNoticeCount;
+	}
+}
 
 // Mark fallthoughs to shut up gcc 7 warnings
 #ifndef __GNUC__
@@ -449,6 +464,7 @@ bool parseDvbv5::parseInputLine(QString line)
 		// silently instead of warning about every line.
 		return false;
 	}
+	++issueCount;
 	qWarning() << "Can't parse line" << lineno << ":" << line << " for " << name;
 	return false;
 };
@@ -459,6 +475,7 @@ QString parseDvbv5::outputLine()
 	QString line = "";
 
 	if (frq.isEmpty()) {
+		++issueCount;
 		qWarning() << "frequency is empty  in pos "
 				<< lineno << " file" << name;
 		return line;
@@ -468,16 +485,19 @@ QString parseDvbv5::outputLine()
 	case DvbTransponderBase::Invalid:
 		if (!hasTransponder)
 			return "";
+		++issueCount;
 		qWarning() << "Invalid transponder type in pos "
 				<< lineno << " file" << name;
 		return line;
 	case DvbTransponderBase::DvbC: {
 		if (symbolRate.isEmpty()) {
+			++issueCount;
 			qWarning() << "No symbol rate in pos "
 					<< lineno << " file" << name;
 			return line;
 		}
 		if (modulation.isEmpty()) {
+			++issueCount;
 			qWarning() << "No symbol rate in pos "
 					<< lineno << " file" << name;
 			return line;
@@ -726,10 +746,12 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 			break;
 		}
 		if (transponder.modulation == QAM_AUTO) {
-			qWarning() << "Warning: modulation == AUTO in file" << fileName;
+			autoNotice("modulation", fileName);
 		}
 
-		if (transponder.fecRate != FEC_NONE) {
+		// An explicit FEC rate is legacy; NONE/AUTO are both fine.
+		if (transponder.fecRate != FEC_NONE && transponder.fecRate != FEC_AUTO) {
+			++issueCount;
 			qWarning() << "Warning: fec rate != NONE in file" << fileName;
 		}
 		return transponder.toString();
@@ -741,6 +763,7 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 			break;
 		}
 		if (transponder.fecRate == FEC_NONE) {
+			++issueCount;
 			qWarning() << "Warning: fec rate == NONE in file" << fileName;
 		}
 		// fecRate == AUTO is ok
@@ -754,6 +777,7 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 			break;
 		}
 		if (transponder.fecRate == FEC_NONE) {
+			++issueCount;
 			qWarning() << "Warning: fec rate == NONE in file" << fileName;
 		}
 		// fecRate == AUTO is ok
@@ -775,32 +799,35 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 			break;
 		}
 		if (transponder.bandwidthHz == AUTO_BANDWIDTH) {
-			qWarning() << "Warning: bandwidth == AUTO in file" << fileName;
+			autoNotice("bandwidth", fileName);
 		}
 
 		if ((transponder.modulation == QAM_AUTO) && !fileName.startsWith(QLatin1String("auto-"))) {
-			qWarning() << "Warning: modulation == AUTO in file" << fileName;
+			autoNotice("modulation", fileName);
 		}
 
 		if (transponder.fecRateHigh == FEC_NONE) {
+			++issueCount;
 			qWarning() << "Warning: fec rate high == NONE in file" << fileName;
 		}
 
 		// fecRateHigh == AUTO is ok
 
-		if (transponder.fecRateLow != FEC_NONE) {
+		if (transponder.fecRateLow != FEC_NONE && transponder.fecRateLow != FEC_AUTO) {
+			++issueCount;
 			qWarning() << "Warning: fec rate low != NONE in file" << fileName;
 		}
 
 		if ((transponder.transmissionMode == TRANSMISSION_MODE_AUTO) && !fileName.startsWith(QLatin1String("auto-"))) {
-			qWarning() << "Warning: transmission mode == AUTO in file" << fileName;
+			autoNotice("transmission mode", fileName);
 		}
 
 		if ((transponder.guardInterval == GUARD_INTERVAL_AUTO) && !fileName.startsWith(QLatin1String("auto-"))) {
-			qWarning() << "Warning: guard interval == AUTO in file" << fileName;
+			autoNotice("guard interval", fileName);
 		}
 
-		if (transponder.hierarchy != HIERARCHY_NONE) {
+		if (transponder.hierarchy != HIERARCHY_NONE && transponder.hierarchy != HIERARCHY_AUTO) {
+			++issueCount;
 			qWarning() << "Warning: hierarchy != NONE in file" << fileName;
 		}
 		return transponder.toString();
@@ -812,7 +839,7 @@ static QString parseLine(DvbTransponderBase::TransmissionType type, const QStrin
 			break;
 		}
 		if (transponder.modulation == QAM_AUTO) {
-			qWarning() << "Warning: modulation == AUTO in file" << fileName;
+			autoNotice("modulation", fileName);
 		}
 		return transponder.toString();
 	    }
@@ -844,6 +871,7 @@ static void readScanDirectory(QTextStream &out, const QString &path)
 		QFile file(dir.filePath(fileName));
 
 		if (!file.open(QIODevice::ReadOnly)) {
+			++issueCount;
 			qCritical() << "Error: can't open file" << file.fileName();
 			return;
 		}
@@ -869,6 +897,7 @@ static void readScanDirectory(QTextStream &out, const QString &path)
 			QString string = parseLine(parser.type, parsedLine, fileName);
 
 			if (string.isEmpty()) {
+				++issueCount;
 				qCritical() << "Error: can't parse Transponder pos " << parser.getPos() << "line" << parsedLine << "in file" << name;
 				continue;
 			}
@@ -890,15 +919,18 @@ static void readScanDirectory(QTextStream &out, const QString &path)
 			}
 
 			if (parsedLine != string) {
+				++issueCount;
 				qWarning() << "Warning: suboptimal representation:";
 				qWarning() << parsedLine << "<-->";
 				qWarning() << string << "in file" << name;
 			}
 
+			++transponderCount;
 			transponders.append(string);
 		}
 
 		if (transponders.isEmpty()) {
+			++issueCount;
 			qWarning() << "Warning: no transponder found in file" << name;
 			continue;
 		}
@@ -922,6 +954,7 @@ static void readScanDirectory(QTextStream &out, const QString &path)
 			}
 
 			if (!ok) {
+				++issueCount;
 				qWarning() << "Warning: invalid orbital position for file" << name;
 			}
 		}
@@ -941,10 +974,20 @@ int main(int argc, char *argv[])
 	// QCoreApplication is needed for proper file name handling
 	QCoreApplication app(argc, argv);
 
-	if (argc != 3) {
-		qCritical() << "Syntax: convertscanfiles <scan file dir> <output file>";
+	QCommandLineParser parser;
+	parser.setApplicationDescription("Convert linuxtv.org scan tables to a Kaffeine scantable.dvb");
+	parser.addHelpOption();
+	parser.addOption({{QChar('d'), "debug"}, "show per-entry AUTO notices (suppressed by default)"});
+	parser.addPositionalArgument("scan-dir", "dtv-scan-tables tree directory");
+	parser.addPositionalArgument("output-file", "scantable output file");
+	parser.process(app);
+
+	if (parser.positionalArguments().size() != 2) {
+		qCritical() << "Syntax: convertscanfiles [-d] <scan file dir> <output file>";
 		return 1;
 	}
+
+	debugNotices = parser.isSet(QStringLiteral("debug"));
 
 	QByteArray data;
 	QTextStream out(&data);
@@ -953,7 +996,7 @@ int main(int argc, char *argv[])
 	out << "[date]\n";
 	out << QDate::currentDate().toString(Qt::ISODate) << '\n';
 
-	QString path(argv[1]);
+	QString path = parser.positionalArguments().at(0);
 
 	readScanDirectory(out, path + "/dvb-c");
 	readScanDirectory(out, path + "/dvb-s");
@@ -963,7 +1006,7 @@ int main(int argc, char *argv[])
 
 	out.flush();
 
-	QFile file(argv[2]);
+	QFile file(parser.positionalArguments().at(1));
 
 	if (!file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
 		qCritical() << "Error: can't open file" << file.fileName();
@@ -972,7 +1015,7 @@ int main(int argc, char *argv[])
 
 	file.write(data);
 
-	QFile compressedFile(QString(argv[2]) + ".qz");
+	QFile compressedFile(parser.positionalArguments().at(1) + ".qz");
 
 	if (!compressedFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
 		qCritical() << "Error: can't open file" << compressedFile.fileName();
@@ -980,6 +1023,12 @@ int main(int argc, char *argv[])
 	}
 
 	compressedFile.write(qCompress(data, 9));
+
+	QTextStream(stdout) << "summary: transponders=" << transponderCount
+			    << " issues=" << issueCount
+			    << " suppressed-notices=" << suppressedNoticeCount
+			    << (debugNotices ? QString() : QStringLiteral(" (use -d to see them)"))
+			    << Qt::endl;
 
 	return 0;
 }
