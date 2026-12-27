@@ -27,6 +27,8 @@
 #include "dvbcam_linux.h"
 
 extern "C" {
+  #include <frontend.h>
+  #include <dmx.h>
   #include <libdvbv5/dvb-file.h>
   #include <libdvbv5/dvb-demux.h>
   #include <libdvbv5/dvb-v5-std.h>

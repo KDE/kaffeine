@@ -34,6 +34,7 @@
 #include <QMimeData>
 #include <QSpinBox>
 
+#include <frontend.h>
 #include <libdvbv5/dvb-fe.h>
 
 #include "dvbchanneldialog.h"
