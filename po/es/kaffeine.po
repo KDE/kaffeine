@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:08+0000\n"
-"PO-Revision-Date: 2026-12-19 14:40+0100\n"
+"POT-Creation-Date: 2026-12-28 01:03+0000\n"
+"PO-Revision-Date: 2026-12-27 19:29+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -82,13 +82,13 @@ msgstr "Alargar duración del salto:"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "ffmpeg (EXPERIMENTAL)"
-msgstr ""
+msgstr "ffmpeg (EXPERIMENTAL)"
 
 #: configurationdialog.cpp:100
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Media backend:"
-msgstr ""
+msgstr "Motor multimedia:"
 
 #: configurationdialog.cpp:122
 #, kde-format
@@ -134,50 +134,46 @@ msgid "libVLC"
 msgstr "libVLC"
 
 #: configurationdialog.cpp:175
-#, fuzzy, kde-format
-#| msgid "Polarization:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "GPU acceleration:"
-msgstr "Polarización:"
+msgstr "Aceleración de la GPU:"
 
 #: configurationdialog.cpp:177
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Auto (all video devices)"
-msgstr ""
+msgstr "Automática (todos los dispositivos de vídeo)"
 
 #: configurationdialog.cpp:178
-#, fuzzy, kde-format
-#| msgid "Disabled"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Disabled"
-msgstr "Desactivado"
+msgstr "Desactivada"
 
 #: configurationdialog.cpp:181
-#, fuzzy, kde-format
-#| msgctxt "%1 is a role (actor, director, etc); %2 is one or more people"
-#| msgid "%1: %2\n"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "GPU %1: %2"
-msgstr "%1: %2\n"
+msgstr "GPU %1: %2"
 
 #: configurationdialog.cpp:183
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid " (display connected)"
-msgstr ""
+msgstr " (pantalla conectada)"
 
 #: configurationdialog.cpp:194
 #, kde-format
 msgctxt "@label:spinbox"
 msgid "Maximum subtitle display time:"
-msgstr ""
+msgstr "Tiempo máximo de visualización de subtítulos:"
 
 #: configurationdialog.cpp:198
 #, kde-format
 msgctxt "@item:units"
 msgid " s"
-msgstr ""
+msgstr " s"
 
 #: configurationdialog.cpp:200
 #, kde-format
@@ -186,24 +182,27 @@ msgid ""
 "A subtitle page leaves the screen after this time even when no newer page "
 "replaces it. 0 disables the cap."
 msgstr ""
+"Una página de subtítulos deja la pantalla tras este tiempo, incluso si no la "
+"sustituye una nueva página. 0 desactiva el límite."
 
 #: configurationdialog.cpp:208
 #, kde-format
 msgctxt "@title:group"
 msgid "FFmpeg"
-msgstr ""
+msgstr "FFmpeg"
 
 #: configurationdialog.cpp:238
 #, kde-format
 msgid ""
 "The new media backend setting will be applied after you restart Kaffeine."
 msgstr ""
+"El nuevo ajuste del motor multimedia se aplicará cuando reinicie Kaffeine."
 
 #: configurationdialog.cpp:239
 #, kde-format
 msgctxt "@title:window"
 msgid "Media backend"
-msgstr ""
+msgstr "Motor multimedia"
 
 #: configurationdialog.cpp:267
 #, kde-format
@@ -211,7 +210,7 @@ msgctxt "@title:window"
 msgid "dmesg"
 msgstr "dmesg"
 
-#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
+#: dvb/dvbchanneldialog.cpp:111 dvb/dvbepgdialog.cpp:399
 #: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
 #: dvb/dvbscandialog.cpp:237
 #, kde-format
@@ -219,26 +218,26 @@ msgctxt "@title:column tv show"
 msgid "Channel"
 msgstr "Canal"
 
-#: dvb/dvbchanneldialog.cpp:110
+#: dvb/dvbchanneldialog.cpp:113
 #, kde-format
 msgctxt "@title:column tv channel"
 msgid "Number"
 msgstr "Número"
 
-#: dvb/dvbchanneldialog.cpp:292 dvb/dvbrecordingdialog.cpp:77
+#: dvb/dvbchanneldialog.cpp:295 dvb/dvbrecordingdialog.cpp:77
 #, kde-format
 msgctxt "@action"
 msgid "Edit"
 msgstr "Editar"
 
-#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:744
+#: dvb/dvbchanneldialog.cpp:303 dvb/dvbconfigdialog.cpp:744
 #: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
 msgstr "Eliminar"
 
-#: dvb/dvbchanneldialog.cpp:317
+#: dvb/dvbchanneldialog.cpp:320
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -248,249 +247,249 @@ msgstr ""
 "Los canales se ordenarán por número para permitir arrastrar y soltar.\n"
 "¿Quiere usted continuar?"
 
-#: dvb/dvbchanneldialog.cpp:415
+#: dvb/dvbchanneldialog.cpp:418
 #, kde-format
 msgid "Horizontal"
 msgstr "Horizontal"
 
-#: dvb/dvbchanneldialog.cpp:416
+#: dvb/dvbchanneldialog.cpp:419
 #, kde-format
 msgid "Vertical"
 msgstr "Vertical"
 
-#: dvb/dvbchanneldialog.cpp:417
+#: dvb/dvbchanneldialog.cpp:420
 #, kde-format
 msgid "Circular left"
 msgstr "Circular izquierda"
 
-#: dvb/dvbchanneldialog.cpp:418
+#: dvb/dvbchanneldialog.cpp:421
 #, kde-format
 msgid "Circular right"
 msgstr "Circular derecha"
 
-#: dvb/dvbchanneldialog.cpp:419
+#: dvb/dvbchanneldialog.cpp:422
 #, kde-format
 msgid "Off"
 msgstr "Desactivada"
 
-#: dvb/dvbchanneldialog.cpp:709
+#: dvb/dvbchanneldialog.cpp:511
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Channel"
 msgstr "Editar canal"
 
-#: dvb/dvbchanneldialog.cpp:721
+#: dvb/dvbchanneldialog.cpp:523
 #, kde-format
 msgctxt "@label tv channel"
 msgid "Name:"
 msgstr "Nombre:"
 
-#: dvb/dvbchanneldialog.cpp:730
+#: dvb/dvbchanneldialog.cpp:532
 #, kde-format
 msgctxt "@label tv channel"
 msgid "Number:"
 msgstr "Número:"
 
-#: dvb/dvbchanneldialog.cpp:739
+#: dvb/dvbchanneldialog.cpp:541
 #, kde-format
 msgctxt "@label tv channel"
 msgid "Source:"
 msgstr "Origen:"
 
-#: dvb/dvbchanneldialog.cpp:749 dvb/dvbchanneldialog.cpp:771
-#: dvb/dvbchanneldialog.cpp:789 dvb/dvbchanneldialog.cpp:810
-#: dvb/dvbchanneldialog.cpp:835 dvb/dvbchanneldialog.cpp:894
+#: dvb/dvbchanneldialog.cpp:551 dvb/dvbchanneldialog.cpp:573
+#: dvb/dvbchanneldialog.cpp:591 dvb/dvbchanneldialog.cpp:612
+#: dvb/dvbchanneldialog.cpp:637 dvb/dvbchanneldialog.cpp:696
 #, kde-format
 msgid "Frequency (MHz):"
 msgstr "Frecuencia (MHz):"
 
-#: dvb/dvbchanneldialog.cpp:752 dvb/dvbchanneldialog.cpp:773
+#: dvb/dvbchanneldialog.cpp:554 dvb/dvbchanneldialog.cpp:575
 #, kde-format
 msgid "Symbol rate (kS/s):"
 msgstr "Tasa de símbolos (kS/s):"
 
-#: dvb/dvbchanneldialog.cpp:754 dvb/dvbchanneldialog.cpp:779
-#: dvb/dvbchanneldialog.cpp:794 dvb/dvbchanneldialog.cpp:815
-#: dvb/dvbchanneldialog.cpp:897
+#: dvb/dvbchanneldialog.cpp:556 dvb/dvbchanneldialog.cpp:581
+#: dvb/dvbchanneldialog.cpp:596 dvb/dvbchanneldialog.cpp:617
+#: dvb/dvbchanneldialog.cpp:699
 #, kde-format
 msgid "Modulation:"
 msgstr "Modulación:"
 
-#: dvb/dvbchanneldialog.cpp:756 dvb/dvbchanneldialog.cpp:775
-#: dvb/dvbchanneldialog.cpp:796 dvb/dvbchanneldialog.cpp:817
+#: dvb/dvbchanneldialog.cpp:558 dvb/dvbchanneldialog.cpp:577
+#: dvb/dvbchanneldialog.cpp:598 dvb/dvbchanneldialog.cpp:619
 #, kde-format
 msgid "FEC rate:"
 msgstr "Tasa FEC:"
 
-#: dvb/dvbchanneldialog.cpp:769
+#: dvb/dvbchanneldialog.cpp:571
 #, kde-format
 msgid "Polarization:"
 msgstr "Polarización:"
 
-#: dvb/dvbchanneldialog.cpp:781
+#: dvb/dvbchanneldialog.cpp:583
 #, kde-format
 msgid "Roll-off:"
 msgstr "Atenuación:"
 
-#: dvb/dvbchanneldialog.cpp:792 dvb/dvbchanneldialog.cpp:813
-#: dvb/dvbchanneldialog.cpp:838
+#: dvb/dvbchanneldialog.cpp:594 dvb/dvbchanneldialog.cpp:615
+#: dvb/dvbchanneldialog.cpp:640
 #, kde-format
 msgid "Bandwidth:"
 msgstr "Ancho de banda:"
 
-#: dvb/dvbchanneldialog.cpp:798 dvb/dvbchanneldialog.cpp:819
+#: dvb/dvbchanneldialog.cpp:600 dvb/dvbchanneldialog.cpp:621
 #, kde-format
 msgid "FEC rate LP:"
 msgstr "Tasa FEC LP:"
 
-#: dvb/dvbchanneldialog.cpp:800 dvb/dvbchanneldialog.cpp:821
-#: dvb/dvbchanneldialog.cpp:840
+#: dvb/dvbchanneldialog.cpp:602 dvb/dvbchanneldialog.cpp:623
+#: dvb/dvbchanneldialog.cpp:642
 #, kde-format
 msgid "Transmission mode:"
 msgstr "Modo de transmisión:"
 
-#: dvb/dvbchanneldialog.cpp:802 dvb/dvbchanneldialog.cpp:823
-#: dvb/dvbchanneldialog.cpp:842
+#: dvb/dvbchanneldialog.cpp:604 dvb/dvbchanneldialog.cpp:625
+#: dvb/dvbchanneldialog.cpp:644
 #, kde-format
 msgid "Guard interval:"
 msgstr "Intervalo de guardia:"
 
-#: dvb/dvbchanneldialog.cpp:804 dvb/dvbchanneldialog.cpp:825
+#: dvb/dvbchanneldialog.cpp:606 dvb/dvbchanneldialog.cpp:627
 #, kde-format
 msgid "Hierarchy:"
 msgstr "Jerarquía:"
 
-#: dvb/dvbchanneldialog.cpp:827
+#: dvb/dvbchanneldialog.cpp:629
 #, kde-format
 msgid "PLP (stream ID):"
 msgstr "PLP (id. de la transmisión):"
 
-#: dvb/dvbchanneldialog.cpp:845
+#: dvb/dvbchanneldialog.cpp:647
 #, kde-format
 msgid "Partial reception:"
 msgstr "Recepción parcial:"
 
-#: dvb/dvbchanneldialog.cpp:847
+#: dvb/dvbchanneldialog.cpp:649
 #, kde-format
 msgid "Sound broadcasting:"
 msgstr "Transmisión del sonido:"
 
-#: dvb/dvbchanneldialog.cpp:851
+#: dvb/dvbchanneldialog.cpp:653
 #, kde-format
 msgid "SB channel ID:"
 msgstr "Id. de canal SB:"
 
-#: dvb/dvbchanneldialog.cpp:853
+#: dvb/dvbchanneldialog.cpp:655
 #, kde-format
 msgid "SB index:"
 msgstr "Índice SB:"
 
-#: dvb/dvbchanneldialog.cpp:855
+#: dvb/dvbchanneldialog.cpp:657
 #, kde-format
 msgid "SB count:"
 msgstr "Contador SB:"
 
-#: dvb/dvbchanneldialog.cpp:860
+#: dvb/dvbchanneldialog.cpp:662
 #, kde-format
 msgid "Layer A Modulation:"
 msgstr "Modulación de la capa A:"
 
-#: dvb/dvbchanneldialog.cpp:862
+#: dvb/dvbchanneldialog.cpp:664
 #, kde-format
 msgid "Layer A FEC rate:"
 msgstr "Tasa FEC de la capa A:"
 
-#: dvb/dvbchanneldialog.cpp:864
+#: dvb/dvbchanneldialog.cpp:666
 #, kde-format
 msgid "Layer A segments:"
 msgstr "Segmentos de la capa A:"
 
-#: dvb/dvbchanneldialog.cpp:866
+#: dvb/dvbchanneldialog.cpp:668
 #, kde-format
 msgid "Layer A interleaving:"
 msgstr "Intercalación de la capa A:"
 
-#: dvb/dvbchanneldialog.cpp:870
+#: dvb/dvbchanneldialog.cpp:672
 #, kde-format
 msgid "Layer B Modulation:"
 msgstr "Modulación de la capa B:"
 
-#: dvb/dvbchanneldialog.cpp:872
+#: dvb/dvbchanneldialog.cpp:674
 #, kde-format
 msgid "Layer B FEC rate:"
 msgstr "Tasa FEC de la capa B:"
 
-#: dvb/dvbchanneldialog.cpp:874
+#: dvb/dvbchanneldialog.cpp:676
 #, kde-format
 msgid "Layer B segments:"
 msgstr "Segmentos de la capa B:"
 
-#: dvb/dvbchanneldialog.cpp:876
+#: dvb/dvbchanneldialog.cpp:678
 #, kde-format
 msgid "Layer B interleaving:"
 msgstr "Intercalación de la capa B:"
 
-#: dvb/dvbchanneldialog.cpp:880
+#: dvb/dvbchanneldialog.cpp:682
 #, kde-format
 msgid "Layer C Modulation:"
 msgstr "Modulación de la capa C:"
 
-#: dvb/dvbchanneldialog.cpp:882
+#: dvb/dvbchanneldialog.cpp:684
 #, kde-format
 msgid "Layer C FEC rate:"
 msgstr "Tasa FEC de la capa C:"
 
-#: dvb/dvbchanneldialog.cpp:884
+#: dvb/dvbchanneldialog.cpp:686
 #, kde-format
 msgid "Layer C segments:"
 msgstr "Segmentos de la capa C:"
 
-#: dvb/dvbchanneldialog.cpp:886
+#: dvb/dvbchanneldialog.cpp:688
 #, kde-format
 msgid "Layer C interleaving:"
 msgstr "Intercalación de la capa C:"
 
-#: dvb/dvbchanneldialog.cpp:911
+#: dvb/dvbchanneldialog.cpp:713
 #, kde-format
 msgid "Network ID:"
 msgstr "Id. de red:"
 
-#: dvb/dvbchanneldialog.cpp:920
+#: dvb/dvbchanneldialog.cpp:722
 #, kde-format
 msgid "Transport stream ID:"
 msgstr "Id. de la transmisión de transporte:"
 
-#: dvb/dvbchanneldialog.cpp:927
+#: dvb/dvbchanneldialog.cpp:729
 #, kde-format
 msgid "Service ID:"
 msgstr "Id. de servicio:"
 
-#: dvb/dvbchanneldialog.cpp:938
+#: dvb/dvbchanneldialog.cpp:740
 #, kde-format
 msgid "Audio channel:"
 msgstr "Canal de audio:"
 
-#: dvb/dvbchanneldialog.cpp:976
+#: dvb/dvbchanneldialog.cpp:778
 #, kde-format
 msgid "Scrambled:"
 msgstr "Mezclado:"
 
-#: dvb/dvbchanneldialog.cpp:983
+#: dvb/dvbchanneldialog.cpp:785
 #, kde-format
 msgid "PMT PID:"
 msgstr "PMT PID:"
 
-#: dvb/dvbchanneldialog.cpp:987
+#: dvb/dvbchanneldialog.cpp:789
 #, kde-format
 msgid "Video PID:"
 msgstr "PID de vídeo:"
 
-#: dvb/dvbchanneldialog.cpp:992
+#: dvb/dvbchanneldialog.cpp:794
 #, kde-format
 msgid "Subtitle PID:"
 msgstr "PID de subtítulos:"
 
-#: dvb/dvbchanneldialog.cpp:1008
+#: dvb/dvbchanneldialog.cpp:810
 #, kde-format
 msgid "Teletext PID:"
 msgstr "PID de teletexto:"
@@ -753,15 +752,15 @@ msgid "ISDB-T"
 msgstr "ISDB-T"
 
 #: dvb/dvbconfigdialog.cpp:925
-#, fuzzy, kde-format
-#| msgid "Scan Results"
+#, kde-format
 msgid "Scan timeout"
-msgstr "Resultados de la exploración"
+msgstr "Tiempo de espera de exploración"
 
 #: dvb/dvbconfigdialog.cpp:939
 #, kde-format
 msgid "Double-click to reset to the default scan timeout"
 msgstr ""
+"Doble clic para reiniciar al tiempo de espera de exploración predeterminado."
 
 #: dvb/dvbconfigdialog.cpp:1022
 #, kde-format
@@ -811,12 +810,12 @@ msgstr "Atsc"
 #: dvb/dvbconfigdialog.cpp:1083 dvb/dvbconfigdialog.cpp:1222
 #, kde-format
 msgid "Default"
-msgstr ""
+msgstr "Predeterminado"
 
 #: dvb/dvbconfigdialog.cpp:1084 dvb/dvbconfigdialog.cpp:1223
 #, kde-format
 msgid "Reset the scan timeout to its default"
-msgstr ""
+msgstr "Reiniciar el tiempo de espera de exploración a su valor predeterminado"
 
 #: dvb/dvbconfigdialog.cpp:1091 dvb/dvbscandialog.cpp:305
 #, kde-format
@@ -1654,7 +1653,7 @@ msgstr "%1"
 #: dvb/dvbscandialog.cpp:239
 #, kde-format
 msgid "VCN"
-msgstr ""
+msgstr "VCN"
 
 #: dvb/dvbscandialog.cpp:241
 #, kde-format
@@ -2103,7 +2102,7 @@ msgstr "&Preferencias"
 #: mainwindow.cpp:269
 #, kde-format
 msgid "Toggle Menu Bar"
-msgstr ""
+msgstr "Conmutar la barra de menú"
 
 #: mainwindow.cpp:290
 #, kde-format
@@ -2279,26 +2278,24 @@ msgid "Exit Full Screen Mode"
 msgstr "Salir del modo de pantalla completa"
 
 #: mediawidget.cpp:187
-#, fuzzy, kde-format
-#| msgid "Teletext PID:"
+#, kde-format
 msgid "Open Teletext"
-msgstr "PID de teletexto:"
+msgstr "Abrir teletexto:"
 
 #: mediawidget.cpp:193
 #, kde-format
 msgid "Close Teletext"
-msgstr ""
+msgstr "Cerrar teletexto"
 
 #: mediawidget.cpp:220
 #, kde-format
 msgid "Teletext Previous Page"
-msgstr ""
+msgstr "Página de teletexto anterior"
 
 #: mediawidget.cpp:226
-#, fuzzy, kde-format
-#| msgid "Teletext PID:"
+#, kde-format
 msgid "Teletext Next Page"
-msgstr "PID de teletexto:"
+msgstr "Página de teletexto siguiente"
 
 #: mediawidget.cpp:240
 #, kde-format
@@ -2501,7 +2498,7 @@ msgstr "Tamaño del vídeo"
 #, kde-format
 msgctxt "Video size"
 msgid "None"
-msgstr ""
+msgstr "Ninguno"
 
 #: mediawidget.cpp:463
 #, kde-format
@@ -2771,12 +2768,10 @@ msgid "Add Subtitle"
 msgstr "Añadir subtítulos"
 
 #: playlist/playlisttab.cpp:425
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Remove"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Track"
-msgstr "Eliminar"
+msgstr "Eliminar pista"
 
 #: playlist/playlisttab.cpp:435
 #, kde-format
@@ -2791,12 +2786,10 @@ msgid "Rename"
 msgstr "Cambiar nombre"
 
 #: playlist/playlisttab.cpp:445
-#, fuzzy, kde-format
-#| msgctxt "playlist browser"
-#| msgid "Temporary Playlist"
+#, kde-format
 msgctxt "@action"
 msgid "Remove Playlist"
-msgstr "Lista de reproducción temporal"
+msgstr "Eliminar lista de reproducción"
 
 #: playlist/playlisttab.cpp:703
 #, kde-format
@@ -2833,13 +2826,3 @@ msgstr "Por favor instale el complemento de SQLite para Qt."
 msgctxt "message box"
 msgid "Cannot open the SQLite database."
 msgstr "No se puede abrir la base de datos SQLite."
-
-#~ msgid "Tuner timeout (ms):"
-#~ msgstr "Tiempo de espera del sintonizador (ms):"
-
-#~ msgctxt "Video size"
-#~ msgid "Automatic"
-#~ msgstr "Automático"
-
-#~ msgid "Cannot start mplayer process."
-#~ msgstr "No se puede iniciar el proceso mplayer."

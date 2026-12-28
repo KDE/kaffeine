@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kaffeine\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:08+0000\n"
+"POT-Creation-Date: 2026-12-28 01:03+0000\n"
 "PO-Revision-Date: 2012-06-11 10:20+0700\n"
 "Last-Translator: Khoem Sokhem <khoemsokhem@khmeros.info>\n"
 "Language-Team: Khmer\n"
@@ -208,7 +208,7 @@ msgctxt "@title:window"
 msgid "dmesg"
 msgstr "dmesg"
 
-#: dvb/dvbchanneldialog.cpp:108 dvb/dvbepgdialog.cpp:399
+#: dvb/dvbchanneldialog.cpp:111 dvb/dvbepgdialog.cpp:399
 #: dvb/dvbepgdialog.cpp:513 dvb/dvbrecordingdialog.cpp:256
 #: dvb/dvbscandialog.cpp:237
 #, kde-format
@@ -216,26 +216,26 @@ msgctxt "@title:column tv show"
 msgid "Channel"
 msgstr "ប៉ុស្តិ៍"
 
-#: dvb/dvbchanneldialog.cpp:110
+#: dvb/dvbchanneldialog.cpp:113
 #, kde-format
 msgctxt "@title:column tv channel"
 msgid "Number"
 msgstr "លេខ​"
 
-#: dvb/dvbchanneldialog.cpp:292 dvb/dvbrecordingdialog.cpp:77
+#: dvb/dvbchanneldialog.cpp:295 dvb/dvbrecordingdialog.cpp:77
 #, kde-format
 msgctxt "@action"
 msgid "Edit"
 msgstr "កែសម្រួល​"
 
-#: dvb/dvbchanneldialog.cpp:300 dvb/dvbconfigdialog.cpp:744
+#: dvb/dvbchanneldialog.cpp:303 dvb/dvbconfigdialog.cpp:744
 #: dvb/dvbrecordingdialog.cpp:84
 #, kde-format
 msgctxt "@action"
 msgid "Remove"
 msgstr "យកចេញ​"
 
-#: dvb/dvbchanneldialog.cpp:317
+#: dvb/dvbchanneldialog.cpp:320
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -245,260 +245,260 @@ msgstr ""
 "ប៉ុស្តិ៍​​នឹង​ត្រូវ​បាន​​តម្រៀប​តាម​លេខ ដើម្បី​អនុញ្ញាត​ឲ្យ​អូស និង​ទម្លាក់​បាន​ ។\n"
 "​តើ​អ្នក​ចង់​បន្ត​ឬ​ទេ​ ?"
 
-#: dvb/dvbchanneldialog.cpp:415
+#: dvb/dvbchanneldialog.cpp:418
 #, kde-format
 msgid "Horizontal"
 msgstr "ផ្ដេក"
 
-#: dvb/dvbchanneldialog.cpp:416
+#: dvb/dvbchanneldialog.cpp:419
 #, kde-format
 msgid "Vertical"
 msgstr "បញ្ឈរ"
 
-#: dvb/dvbchanneldialog.cpp:417
+#: dvb/dvbchanneldialog.cpp:420
 #, kde-format
 msgid "Circular left"
 msgstr "រង្វង់​ឆ្វេង"
 
-#: dvb/dvbchanneldialog.cpp:418
+#: dvb/dvbchanneldialog.cpp:421
 #, kde-format
 msgid "Circular right"
 msgstr "រង្វង់​ស្ដាំ"
 
-#: dvb/dvbchanneldialog.cpp:419
+#: dvb/dvbchanneldialog.cpp:422
 #, fuzzy, kde-format
 #| msgctxt "automatic resize"
 #| msgid "Off"
 msgid "Off"
 msgstr "បិទ"
 
-#: dvb/dvbchanneldialog.cpp:709
+#: dvb/dvbchanneldialog.cpp:511
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Channel"
 msgstr "កែសម្រួល​ប៉ុស្តិ៍​​"
 
-#: dvb/dvbchanneldialog.cpp:721
+#: dvb/dvbchanneldialog.cpp:523
 #, kde-format
 msgctxt "@label tv channel"
 msgid "Name:"
 msgstr "ឈ្មោះ ៖​"
 
-#: dvb/dvbchanneldialog.cpp:730
+#: dvb/dvbchanneldialog.cpp:532
 #, kde-format
 msgctxt "@label tv channel"
 msgid "Number:"
 msgstr "លេខ ៖​"
 
-#: dvb/dvbchanneldialog.cpp:739
+#: dvb/dvbchanneldialog.cpp:541
 #, kde-format
 msgctxt "@label tv channel"
 msgid "Source:"
 msgstr "ប្រភព ៖​"
 
-#: dvb/dvbchanneldialog.cpp:749 dvb/dvbchanneldialog.cpp:771
-#: dvb/dvbchanneldialog.cpp:789 dvb/dvbchanneldialog.cpp:810
-#: dvb/dvbchanneldialog.cpp:835 dvb/dvbchanneldialog.cpp:894
+#: dvb/dvbchanneldialog.cpp:551 dvb/dvbchanneldialog.cpp:573
+#: dvb/dvbchanneldialog.cpp:591 dvb/dvbchanneldialog.cpp:612
+#: dvb/dvbchanneldialog.cpp:637 dvb/dvbchanneldialog.cpp:696
 #, kde-format
 msgid "Frequency (MHz):"
 msgstr "​ប្រេកង់ (MHz) ៖"
 
-#: dvb/dvbchanneldialog.cpp:752 dvb/dvbchanneldialog.cpp:773
+#: dvb/dvbchanneldialog.cpp:554 dvb/dvbchanneldialog.cpp:575
 #, kde-format
 msgid "Symbol rate (kS/s):"
 msgstr "អត្រា​និមិត្ត​សញ្ញា (kS/s) ៖"
 
-#: dvb/dvbchanneldialog.cpp:754 dvb/dvbchanneldialog.cpp:779
-#: dvb/dvbchanneldialog.cpp:794 dvb/dvbchanneldialog.cpp:815
-#: dvb/dvbchanneldialog.cpp:897
+#: dvb/dvbchanneldialog.cpp:556 dvb/dvbchanneldialog.cpp:581
+#: dvb/dvbchanneldialog.cpp:596 dvb/dvbchanneldialog.cpp:617
+#: dvb/dvbchanneldialog.cpp:699
 #, kde-format
 msgid "Modulation:"
 msgstr "លំនាំ​ឡើង​ចុះ ៖"
 
-#: dvb/dvbchanneldialog.cpp:756 dvb/dvbchanneldialog.cpp:775
-#: dvb/dvbchanneldialog.cpp:796 dvb/dvbchanneldialog.cpp:817
+#: dvb/dvbchanneldialog.cpp:558 dvb/dvbchanneldialog.cpp:577
+#: dvb/dvbchanneldialog.cpp:598 dvb/dvbchanneldialog.cpp:619
 #, kde-format
 msgid "FEC rate:"
 msgstr "អត្រា FEC ៖"
 
-#: dvb/dvbchanneldialog.cpp:769
+#: dvb/dvbchanneldialog.cpp:571
 #, kde-format
 msgid "Polarization:"
 msgstr "ការ​ធ្វើ​ឲ្យ​បែក ៖"
 
-#: dvb/dvbchanneldialog.cpp:781
+#: dvb/dvbchanneldialog.cpp:583
 #, kde-format
 msgid "Roll-off:"
 msgstr "Roll-off ៖"
 
-#: dvb/dvbchanneldialog.cpp:792 dvb/dvbchanneldialog.cpp:813
-#: dvb/dvbchanneldialog.cpp:838
+#: dvb/dvbchanneldialog.cpp:594 dvb/dvbchanneldialog.cpp:615
+#: dvb/dvbchanneldialog.cpp:640
 #, kde-format
 msgid "Bandwidth:"
 msgstr "កម្រិត​បញ្ជូន ៖"
 
-#: dvb/dvbchanneldialog.cpp:798 dvb/dvbchanneldialog.cpp:819
+#: dvb/dvbchanneldialog.cpp:600 dvb/dvbchanneldialog.cpp:621
 #, kde-format
 msgid "FEC rate LP:"
 msgstr "LP អត្រា​ FEC ៖"
 
-#: dvb/dvbchanneldialog.cpp:800 dvb/dvbchanneldialog.cpp:821
-#: dvb/dvbchanneldialog.cpp:840
+#: dvb/dvbchanneldialog.cpp:602 dvb/dvbchanneldialog.cpp:623
+#: dvb/dvbchanneldialog.cpp:642
 #, kde-format
 msgid "Transmission mode:"
 msgstr "របៀប​បញ្ជូន ៖"
 
-#: dvb/dvbchanneldialog.cpp:802 dvb/dvbchanneldialog.cpp:823
-#: dvb/dvbchanneldialog.cpp:842
+#: dvb/dvbchanneldialog.cpp:604 dvb/dvbchanneldialog.cpp:625
+#: dvb/dvbchanneldialog.cpp:644
 #, kde-format
 msgid "Guard interval:"
 msgstr "ចន្លោះ​ពេល​ការពារ ៖"
 
-#: dvb/dvbchanneldialog.cpp:804 dvb/dvbchanneldialog.cpp:825
+#: dvb/dvbchanneldialog.cpp:606 dvb/dvbchanneldialog.cpp:627
 #, kde-format
 msgid "Hierarchy:"
 msgstr "តាម​ឋានានុក្រម ៖"
 
-#: dvb/dvbchanneldialog.cpp:827
+#: dvb/dvbchanneldialog.cpp:629
 #, fuzzy, kde-format
 #| msgid "Transport stream ID:"
 msgid "PLP (stream ID):"
 msgstr "លេខ​សម្គាល់​ស្ទ្រីម​បញ្ជូន ៖"
 
-#: dvb/dvbchanneldialog.cpp:845
+#: dvb/dvbchanneldialog.cpp:647
 #, fuzzy, kde-format
 #| msgid "Polarization:"
 msgid "Partial reception:"
 msgstr "ការ​ធ្វើ​ឲ្យ​បែក ៖"
 
-#: dvb/dvbchanneldialog.cpp:847
+#: dvb/dvbchanneldialog.cpp:649
 #, kde-format
 msgid "Sound broadcasting:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:851
+#: dvb/dvbchanneldialog.cpp:653
 #, fuzzy, kde-format
 #| msgid "Audio channel:"
 msgid "SB channel ID:"
 msgstr "ឆានែល​អូឌីយ៉ូ ៖"
 
-#: dvb/dvbchanneldialog.cpp:853
+#: dvb/dvbchanneldialog.cpp:655
 #, kde-format
 msgid "SB index:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:855
+#: dvb/dvbchanneldialog.cpp:657
 #, kde-format
 msgid "SB count:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:860
+#: dvb/dvbchanneldialog.cpp:662
 #, fuzzy, kde-format
 #| msgid "Modulation:"
 msgid "Layer A Modulation:"
 msgstr "លំនាំ​ឡើង​ចុះ ៖"
 
-#: dvb/dvbchanneldialog.cpp:862
+#: dvb/dvbchanneldialog.cpp:664
 #, fuzzy, kde-format
 #| msgid "FEC rate:"
 msgid "Layer A FEC rate:"
 msgstr "អត្រា FEC ៖"
 
-#: dvb/dvbchanneldialog.cpp:864
+#: dvb/dvbchanneldialog.cpp:666
 #, kde-format
 msgid "Layer A segments:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:866
+#: dvb/dvbchanneldialog.cpp:668
 #, kde-format
 msgid "Layer A interleaving:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:870
+#: dvb/dvbchanneldialog.cpp:672
 #, fuzzy, kde-format
 #| msgid "Modulation:"
 msgid "Layer B Modulation:"
 msgstr "លំនាំ​ឡើង​ចុះ ៖"
 
-#: dvb/dvbchanneldialog.cpp:872
+#: dvb/dvbchanneldialog.cpp:674
 #, fuzzy, kde-format
 #| msgid "FEC rate:"
 msgid "Layer B FEC rate:"
 msgstr "អត្រា FEC ៖"
 
-#: dvb/dvbchanneldialog.cpp:874
+#: dvb/dvbchanneldialog.cpp:676
 #, kde-format
 msgid "Layer B segments:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:876
+#: dvb/dvbchanneldialog.cpp:678
 #, kde-format
 msgid "Layer B interleaving:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:880
+#: dvb/dvbchanneldialog.cpp:682
 #, fuzzy, kde-format
 #| msgid "Modulation:"
 msgid "Layer C Modulation:"
 msgstr "លំនាំ​ឡើង​ចុះ ៖"
 
-#: dvb/dvbchanneldialog.cpp:882
+#: dvb/dvbchanneldialog.cpp:684
 #, fuzzy, kde-format
 #| msgid "FEC rate:"
 msgid "Layer C FEC rate:"
 msgstr "អត្រា FEC ៖"
 
-#: dvb/dvbchanneldialog.cpp:884
+#: dvb/dvbchanneldialog.cpp:686
 #, kde-format
 msgid "Layer C segments:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:886
+#: dvb/dvbchanneldialog.cpp:688
 #, kde-format
 msgid "Layer C interleaving:"
 msgstr ""
 
-#: dvb/dvbchanneldialog.cpp:911
+#: dvb/dvbchanneldialog.cpp:713
 #, kde-format
 msgid "Network ID:"
 msgstr "លេខ​សម្គាល់​បណ្ដាញ ៖"
 
-#: dvb/dvbchanneldialog.cpp:920
+#: dvb/dvbchanneldialog.cpp:722
 #, kde-format
 msgid "Transport stream ID:"
 msgstr "លេខ​សម្គាល់​ស្ទ្រីម​បញ្ជូន ៖"
 
-#: dvb/dvbchanneldialog.cpp:927
+#: dvb/dvbchanneldialog.cpp:729
 #, kde-format
 msgid "Service ID:"
 msgstr "លេខ​សម្គាល់​សេវា ៖"
 
-#: dvb/dvbchanneldialog.cpp:938
+#: dvb/dvbchanneldialog.cpp:740
 #, kde-format
 msgid "Audio channel:"
 msgstr "ឆានែល​អូឌីយ៉ូ ៖"
 
-#: dvb/dvbchanneldialog.cpp:976
+#: dvb/dvbchanneldialog.cpp:778
 #, kde-format
 msgid "Scrambled:"
 msgstr "បាន​ច្របល់ ៖"
 
-#: dvb/dvbchanneldialog.cpp:983
+#: dvb/dvbchanneldialog.cpp:785
 #, kde-format
 msgid "PMT PID:"
 msgstr "PMT PID ៖"
 
-#: dvb/dvbchanneldialog.cpp:987
+#: dvb/dvbchanneldialog.cpp:789
 #, kde-format
 msgid "Video PID:"
 msgstr "PID វីដេអូ ៖"
 
-#: dvb/dvbchanneldialog.cpp:992
+#: dvb/dvbchanneldialog.cpp:794
 #, kde-format
 msgid "Subtitle PID:"
 msgstr "PID ចំណង​ជើង​រង ៖"
 
-#: dvb/dvbchanneldialog.cpp:1008
+#: dvb/dvbchanneldialog.cpp:810
 #, kde-format
 msgid "Teletext PID:"
 msgstr "PID ប្រមូល​យក​ព័ត៌មាន​ទូរទស្សន៍ ៖"
