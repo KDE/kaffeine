@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extragear-multimedia-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:03+0000\n"
-"PO-Revision-Date: 2026-12-26 21:22+0300\n"
+"PO-Revision-Date: 2026-12-29 21:02+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -108,7 +108,7 @@ msgstr "Günlük iletileri:"
 #, kde-format
 msgctxt "@action:button"
 msgid "Show dmesg"
-msgstr "Göster: dmesg"
+msgstr "dmesg’i Göster"
 
 #: configurationdialog.cpp:146
 #, kde-format
@@ -198,7 +198,7 @@ msgstr "FFmpeg"
 msgid ""
 "The new media backend setting will be applied after you restart Kaffeine."
 msgstr ""
-"Yeni ortam arka ucu ayarı, Kaffeine’i yeniden başlattıktan sonra "
+"Yeni ortam arka ucu ayarı, Kafein’i yeniden başlattıktan sonra "
 "uygulanacaktır."
 
 #: configurationdialog.cpp:239
@@ -609,7 +609,7 @@ msgstr "Tarama Dosyasını Düzenle"
 #: dvb/dvbconfigdialog.cpp:205
 #, kde-format
 msgid "You can add channels manually to this file before scanning for them."
-msgstr "Tarama yapmadan bu kanala elle kanal ekleyebilirsiniz."
+msgstr "Kanalları taramadan önce bu dosyaya elle ekleyebilirsiniz."
 
 #: dvb/dvbconfigdialog.cpp:222
 #, kde-format
@@ -788,7 +788,7 @@ msgstr "Otomatik Tara"
 #: dvb/dvbconfigdialog.cpp:1049
 #, kde-format
 msgid "Autoscan with 167 kHz Offsets"
-msgstr "167 kHz’lik ofsetlerle kendiliğinden tara"
+msgstr "167 kHz’lik Ofsetlerle Otomatik Tara"
 
 #: dvb/dvbconfigdialog.cpp:1050
 #, kde-format
@@ -951,7 +951,7 @@ msgstr "Yüksek frekans (MHz)"
 #: dvb/dvbconfigdialog.cpp:1770
 #, kde-format
 msgid "Switch frequency (MHz)"
-msgstr "Frekans değiştir (MHz)"
+msgstr "Geçiş frekansı (MHz)"
 
 #: dvb/dvbconfigdialog.cpp:1778 dvb/dvbconfigdialog.cpp:1825
 #, kde-format
@@ -1076,7 +1076,7 @@ msgstr "Binicilik"
 
 #: dvb/dvbepg.cpp:732
 msgid "Martial"
-msgstr "Askeri"
+msgstr "Dövüş Sporları"
 
 #: dvb/dvbepg.cpp:738
 msgid "Preschool"
@@ -1461,12 +1461,12 @@ msgstr "şiddet / "
 #: dvb/dvbepg.cpp:991
 #, kde-format
 msgid "sex / "
-msgstr "cinsiyet / "
+msgstr "cinsellik / "
 
 #: dvb/dvbepg.cpp:993
 #, kde-format
 msgid "drugs / "
-msgstr "ilaçlar / "
+msgstr "uyuşturucu / "
 
 #: dvb/dvbepg.cpp:1001
 #, no-c-format, kde-format
@@ -1533,7 +1533,7 @@ msgstr "Başlık"
 #, kde-format
 msgctxt "@info"
 msgid "All devices are used for recordings."
-msgstr "Kayıt için kullanılan tüm aygıtlar."
+msgstr "Tüm aygıtlar kayıt için kullanılıyor."
 
 #: dvb/dvbliveview.cpp:201
 #, kde-format
@@ -1686,7 +1686,7 @@ msgstr "Kanal Tarama"
 #: dvb/dvbscandialog.cpp:310
 #, kde-format
 msgid "Search transponders for other Networks"
-msgstr "Diğer ağlar için vericileri seçin"
+msgstr "Diğer ağların vericilerini ara"
 
 #: dvb/dvbscandialog.cpp:311
 #, kde-format
@@ -1776,7 +1776,7 @@ msgstr "Taramayı Durdur"
 #: dvb/dvbtab.cpp:97
 #, kde-format
 msgid "Program Guide"
-msgstr "Program Rehberi"
+msgstr "Program Kılavuzu"
 
 #: dvb/dvbtab.cpp:102
 #, kde-format
@@ -1818,8 +1818,8 @@ msgid ""
 "Kaffeine is currently recording programs.\n"
 "Do you really want to close the application?"
 msgstr ""
-"Kaffenine şu anda program kaydediyor.\n"
-"Gerçekten uygulamayı kapatmak istiyor musunuz?"
+"Kafein şu anda program kaydediyor.\n"
+"Uygulamayı kapatmak istediğinizden emin misiniz?"
 
 #: dvb/dvbtab.cpp:402
 #, kde-format
@@ -1828,8 +1828,8 @@ msgid ""
 "Kaffeine has scheduled recordings.\n"
 "Do you really want to close the application?"
 msgstr ""
-"Kaffeine için zamanlanmış kayıtlar var.\n"
-"Gerçekten uygulamayı kapatmak istiyor musunuz?"
+"Kafein için zamanlanmış kayıtlar var.\n"
+"Uygulamayı kapatmak istediğinizden emin misiniz?"
 
 #: dvb/dvbtab.cpp:471
 #, kde-format
@@ -2068,7 +2068,7 @@ msgstr "Video CD Oynat"
 #: mainwindow.cpp:234 mainwindow.cpp:503
 #, kde-format
 msgid "Play DVD"
-msgstr "DVD Video Oynat"
+msgstr "DVD Oynat"
 
 #: mainwindow.cpp:238
 #, kde-format
@@ -2079,13 +2079,13 @@ msgstr "DVD Klasörü Oynat"
 #: mainwindow.cpp:248
 #, kde-format
 msgid "&Playback"
-msgstr "&Oynat"
+msgstr "&Oynatma"
 
 #: mainwindow.cpp:251
 #, kde-format
 msgctxt "menu bar"
 msgid "Play&list"
-msgstr "Parça &Listesi"
+msgstr "Oynatma &Listesi"
 
 #: mainwindow.cpp:255
 #, kde-format
@@ -2110,7 +2110,7 @@ msgstr "Başlat"
 #: mainwindow.cpp:291
 #, kde-format
 msgid "Playback"
-msgstr "Oynat"
+msgstr "Oynatma"
 
 #: mainwindow.cpp:292
 #, kde-format
@@ -2231,7 +2231,7 @@ msgstr "URL Aç"
 #: mainwindow.cpp:747
 #, kde-format
 msgid "Enter a URL:"
-msgstr "Bir URL gir:"
+msgstr "Bir URL girin:"
 
 #: mediawidget.cpp:125
 #, kde-format
