@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extragear-multimedia-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-28 01:03+0000\n"
-"PO-Revision-Date: 2026-12-29 21:02+0300\n"
+"PO-Revision-Date: 2026-12-30 13:56+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -36,7 +36,7 @@ msgstr "CD parçası %1"
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure Kaffeine"
-msgstr "Kafein’i Yapılandır"
+msgstr "Kaffeine’yi Yapılandır"
 
 #: configurationdialog.cpp:58
 #, kde-format
@@ -127,7 +127,7 @@ msgstr "LibVLC argümanları:"
 msgctxt "@label:textbox"
 msgid "NOTE: Kaffeine should be restarted for the new arguments to take effect"
 msgstr ""
-"NOT: Kafein yeni argümanların etkin olması için yeniden başlatılmalıdır"
+"NOT: Kaffeine, yeni argümanların etkin olması için yeniden başlatılmalıdır"
 
 #: configurationdialog.cpp:166
 #, kde-format
@@ -198,7 +198,7 @@ msgstr "FFmpeg"
 msgid ""
 "The new media backend setting will be applied after you restart Kaffeine."
 msgstr ""
-"Yeni ortam arka ucu ayarı, Kafein’i yeniden başlattıktan sonra "
+"Yeni ortam arka ucu ayarı, Kaffeine’yi yeniden başlattıktan sonra "
 "uygulanacaktır."
 
 #: configurationdialog.cpp:239
@@ -1818,7 +1818,7 @@ msgid ""
 "Kaffeine is currently recording programs.\n"
 "Do you really want to close the application?"
 msgstr ""
-"Kafein şu anda program kaydediyor.\n"
+"Kaffeine şu anda program kaydediyor.\n"
 "Uygulamayı kapatmak istediğinizden emin misiniz?"
 
 #: dvb/dvbtab.cpp:402
@@ -1828,7 +1828,7 @@ msgid ""
 "Kaffeine has scheduled recordings.\n"
 "Do you really want to close the application?"
 msgstr ""
-"Kafein için zamanlanmış kayıtlar var.\n"
+"Kaffeine için zamanlanmış kayıtlar var.\n"
 "Uygulamayı kapatmak istediğinizden emin misiniz?"
 
 #: dvb/dvbtab.cpp:471
@@ -1958,7 +1958,7 @@ msgstr "Ülke: %1"
 #: main.cpp:144 mainwindow.cpp:357 mainwindow.cpp:389
 #, kde-format
 msgid "Kaffeine"
-msgstr "Kafein"
+msgstr "Kaffeine"
 
 #: main.cpp:148
 #, kde-format
@@ -1968,7 +1968,7 @@ msgstr "Sayısal TV destekli, KDE tarafından yapılmış bir ortam oynatıcıs�
 #: main.cpp:152
 #, kde-format
 msgid "(C) 2007-2019 The Kaffeine Authors."
-msgstr "© 2007–2019 Kafein Yazarları."
+msgstr "© 2007–2019 Kaffeine Yazarları."
 
 #: main.cpp:170
 #, kde-format
@@ -2160,11 +2160,11 @@ msgid ""
 "QT_LOGGING_RULES=kaffeine.category.debug=true\n"
 "where 'category' can be:\n"
 msgstr ""
-"Tüm hata ayıklama iletilerini etkinleştir. Kafein’in hata ayıklama "
+"Tüm hata ayıklama iletilerini etkinleştir. Kaffeine’nin hata ayıklama "
 "iletilerini şu çevre değişkenini kullanarak kategoriye göre de "
 "etkinleştirilebildiğini unutmayın:\n"
 "QT_LOGGING_RULES=kaffeine.category.debug=true\n"
-"“kategori” şunlardan biri olabilir:\n"
+"“kategori”, şunlardan biri olabilir:\n"
 
 #: mainwindow.cpp:497
 #, kde-format

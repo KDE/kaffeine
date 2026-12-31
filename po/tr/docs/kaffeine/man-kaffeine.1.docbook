@@ -1,0 +1,534 @@
+<?xml version="1.0" ?>
+<!DOCTYPE refentry PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+<!ENTITY % Turkish "INCLUDE">
+]>
+
+<refentry lang="&language;">
+<refentryinfo>
+<title
+>Kaffeine Kullanıcı Kılavuzu</title>
+<author
+><firstname
+>Burkhard</firstname
+> <surname
+>Lück</surname
+> <contrib
+>Kılavuz sayfası yazarı</contrib
+> <email
+>lueck@hube-lueck.de</email
+> </author>
+
+<date
+>2018‒05‒01</date>
+<releaseinfo
+>Kaffeine 2.0.15</releaseinfo>
+
+</refentryinfo>
+
+<refmeta>
+<refentrytitle
+><command
+>Kaffeine</command
+></refentrytitle>
+<manvolnum
+>1</manvolnum>
+</refmeta>
+
+<refnamediv>
+<refname
+><command
+>kaffeine</command
+></refname>
+<refpurpose
+>Sayısal TV destekli, KDE tarafından yapılmış bir ortam oynatıcısı</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv>
+<cmdsynopsis
+><command
+>kaffeine</command
+> <arg choice="opt"
+><option
+>-d, --debug</option
+></arg
+> <arg choice="opt"
+><option
+>--tempfile</option
+></arg
+> <arg choice="opt"
+><option
+>-f, --fullscreen</option
+></arg
+> <arg choice="opt"
+><option
+>-m, --minimal</option
+></arg
+> <arg choice="opt"
+><option
+>-t, --alwaysontop</option
+></arg
+> <arg choice="opt"
+><option
+>--audiocd</option
+></arg
+> <arg choice="opt"
+><option
+>--videocd</option
+></arg
+> <arg choice="opt"
+><option
+>--aspectratio <replaceable
+>aspect_ratio</replaceable
+></option
+></arg
+> <arg choice="opt"
+><option
+>--dvd</option
+></arg
+> <arg choice="opt"
+><option
+>--dumpdvb</option
+></arg
+> <arg choice="opt"
+><option
+>--channel <replaceable
+>ad</replaceable
+> / <replaceable
+>sayı</replaceable
+></option
+></arg
+> <arg choice="opt"
+><option
+>--tv <replaceable
+>kanal</replaceable
+></option
+></arg
+> <arg choice="opt"
+><option
+>--lastchannel</option
+></arg
+> <arg choice="opt"
+><option
+><replaceable
+>dosyalar</replaceable
+></option
+></arg
+> </cmdsynopsis>
+
+<para
+>Lütfen <option
+>--channel</option
+>, <option
+>--tv</option
+>, <option
+>--lastchannel</option
+>, <option
+>--audiocd</option
+>, <option
+>--videocd</option
+>, <option
+>--dvd</option
+> ve <option
+><replaceable
+>dosyalar</replaceable
+></option
+> seçeneklerinin birbirini dışladığını unutmayın.</para>
+</refsynopsisdiv>
+
+
+<refsect1>
+<title
+>Açıklama</title>
+<para
+>Kaffeine, bir ortam oynatıcısıdır. Onu diğerlerinden ayıran, sayısal TV (DVB) için sunduğu mükemmel destektir. Kaffeine’nin kullanıcı dostu bir arayüzü vardır; böylece ilk kez kullananlar bile filmlerini hemen oynatmaya başlayabilir: DVD’den (DVD menüleri, başlıkları, bölümleri vb. ile birlikte), VCD’den veya bir dosyadan.</para>
+
+<para
+>Kaffeine, varsayılan video/ses oynatma arka ucu olarak LibVLC kullanır. FFmpeg tabanlı deneysel bir arka uç da vardır; Kafein Uygulamasını Yapılandır iletişim kutusundaki <emphasis
+>Ortam arka ucu</emphasis
+> seçicisine veya aşağıda açıklanan <envar
+>KAFFEINE_BACKEND</envar
+> ortam değişkenine bakın.</para>
+
+</refsect1>
+
+<refsect1>
+<title
+>Seçenekler</title>
+
+<variablelist>
+
+<varlistentry>
+<term
+><option
+>-d</option
+> <option
+>--debug</option
+></term>
+<listitem
+><para
+>Tüm hata ayıklama iletilerini etkinleştir. Kaffeine’nin, şu ortam değişkeniyle iletileri kategori kategori etkinleştirerek hata ayıklama iletilerine ince ayar yapmaya da izin verdiğini unutmayın:</para>
+<para
+><emphasis role="bold"
+>QT_LOGGING_RULES=kaffeine.<emphasis
+>kategori</emphasis
+>.debug=true </emphasis
+></para>
+<para
+>burada <emphasis
+>kategori</emphasis
+> şunlar olabilir:</para>
+
+<variablelist>
+<varlistentry>
+<term
+><option
+>cam</option
+></term>
+<listitem
+><para
+>dvb CAM günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>dev</option
+></term>
+<listitem
+><para
+>dvb aygıtı ve libdvbv5 günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>dvbsi</option
+></term>
+<listitem
+><para
+>dvb MPEG-TS SI ayrıştırma günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>epg</option
+></term>
+<listitem
+><para
+>dvb EPG günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>dvb</option
+></term>
+<listitem
+><para
+>diğer dvb günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>yapılandır</option
+></term>
+<listitem
+><para
+>yapılandırma günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>mediawidget</option
+></term>
+<listitem
+><para
+>ortam araç takımı günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>playlist</option
+></term>
+<listitem
+><para
+>oynatma listesi günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>sql</option
+></term>
+<listitem
+><para
+>SQL lite günlükleri için</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><option
+>vlc</option
+></term>
+<listitem
+><para
+>LibVLC günlükleri için</para
+></listitem>
+</varlistentry>
+</variablelist>
+
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--tempfile</option
+></term>
+<listitem
+><para
+>Uygulama tarafından açılan dosyalar/URL’ler kullanımdan sonra silinecek</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>-f</option
+> <option
+>--fullscreen</option
+></term>
+<listitem
+><para
+>Tam ekran kipinde başlat. Tam ekran kipindeyken tüm menüler varsayılan olarak gizlidir. Menüleri göstermek için fareyi menü konumlarına, örneğin ekranın üstüne, altına veya soluna taşıyın.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>-m</option
+> <option
+>--minimal</option
+></term>
+<listitem
+><para
+>En küçük kipte başlat. En küçük kipte, başlık çubuğunu içeren pencere dekorasyonu gösterilir. Diğer tüm menüler varsayılan olarak gizlidir. Menüleri göstermek için fareyi menü konumlarına, örneğin &kaffeine; penceresinin üstüne, altına veya soluna taşıyın.</para>
+<para
+>En küçük kipte başlatır</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>-t</option
+> <option
+>--alwaysontop</option
+></term>
+<listitem
+><para
+>Pencere yöneticisine, &kaffeine; ana penceresini her zaman diğer pencerelerin üzerinde başlatmasını söyler. Bu seçenek sonradan pencere yöneticisinden, genellikle başlık çubuğuna sağ fare düğmesiyle tıklayıp her zaman üstte kutusunun seçimi kaldırılarak devre dışı bırakılabilir.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--aspectratio</option
+> <replaceable
+>en_boy_oranı</replaceable
+></term>
+<listitem
+><para
+>&kaffeine; uygulamasını, otomatik kipi devre dışı bırakarak belirli bir en-boy oranıyla başlamaya zorlar. Bu; kullanıcının videoyu her zaman olabilecek en yüksek çözünürlükte, tam ekran kipinde görmek istediği geniş ve ultra geniş monitörlerde kullanışlı olabilir. Geçerli değerler şunlardır: 1:1, 4:3, 5:4, 16:9, 16:10, 2.21:1, 2.35:1 ve 2.39:1. Geçersiz bir değer verilirse veya bu seçenek kullanılmazsa otomatik kip geçerli olur.</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--audiocd</option
+></term>
+<listitem
+><para
+>Ses CD’si Çal</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--videocd</option
+></term>
+<listitem
+><para
+>Video CD’si Oynat</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--dvd</option
+></term>
+<listitem
+><para
+>DVD Oynat</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--dumpdvb</option
+></term>
+<listitem
+><para
+>dvb verisini bas (hata ayıklama seçeneği)</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--channel</option
+> <replaceable
+>ad</replaceable
+> / <replaceable
+>sayı</replaceable
+></term>
+<listitem
+><para
+>TV kanalını oynat</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--tv</option
+> <replaceable
+>kanal</replaceable
+></term>
+<listitem
+><para
+>(eskimiş seçenek)</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+>--lastchannel</option
+> </term>
+<listitem
+><para
+>Son ayarlanan TV kanalını oynat</para>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><option
+><replaceable
+>dosyalar</replaceable
+></option
+></term>
+<listitem
+><para
+>Oynatılacak dosyalar veya URL’ler</para>
+</listitem>
+</varlistentry>
+
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Ortam Değişkenleri</title>
+
+<variablelist>
+<varlistentry>
+<term
+><envar
+>KAFFEINE_BACKEND</envar
+></term>
+<listitem
+><para
+>Kaffeine Uygulamasını Yapılandır iletişim kutusunda seçilen ortam arka ucunu geçersiz kılar. Geçerli değerler <option
+>vlc</option
+> (varsayılan) ve <option
+>ffmpeg</option
+> (FFmpeg tabanlı deneysel arka uç) değerleridir. Bu değişken, depolanan ayardan önceliklidir ve başlangıçta bir kez okunur. </para
+></listitem>
+</varlistentry>
+</variablelist>
+</refsect1>
+
+<refsect1>
+<title
+>Dosyalar</title>
+<para
+>Kaffeine, her yöre ve (DVB-S için) her uydu için bilinen kanalların listesini içeren <filename
+>scanfile.dvb</filename
+> dosyasını kullanır.</para>
+<para
+>Bir kente yeni kanallar veya Kaffeine’de olmayan yeni uydu hüzmeleri eklendiğinde yeni bir dosya üretmek için dvbv5-scan veya w_scan kullanın (ikinci durumda dosya, dvb-format-convert ile uygun biçime dönüştürülmelidir) ve dosyayı <quote
+>[PATCH] dtv-scan-tables: <replaceable
+>bir açıklama</replaceable
+></quote
+> konusuyla <email
+>linux-media@vger.kernel.org</email
+> adresine gönderin. Yeni yama <filename
+>scanfile.dvb</filename
+> dosyasına eklenir ve güncellenen dosya, Kaffeine uygulamasında İnternet’ten güncellenebilir duruma gelir. </para>
+</refsect1>
+
+<refsect1>
+<title
+>Ayrıca Bakınız</title>
+<simplelist>
+<member
+>Daha ayrıntılı kullanıcı belgelendirmesine <ulink url="help:/kaffeine"
+>help:/kaffeine</ulink
+> adresinden erişilebilir (bu &URL;’yi &konqueror; içine girin veya <userinput
+><command
+>khelpcenter</command
+> <parameter
+>help:/kaffeine</parameter
+></userinput
+> komutunu çalıştırın).</member>
+<member
+>kf5options(7)</member>
+<member
+>qt5options(7)</member>
+<member
+>dvbv5-scan(1)</member>
+<member
+>w-scan(1)</member>
+<member
+><ulink url="https://apps.kde.org/kaffeine"
+>Kaffeine sayfasında</ulink
+> ek bilgiler de bulabilirsiniz</member>
+</simplelist>
+</refsect1>
+
+<refsect1>
+<title
+>Yazarlar</title>
+<para
+>Kaffeine’nin yazarlarını listelemek için bir uçbirimde <userinput
+><command
+>kaffeine</command
+> <option
+>--author</option
+></userinput
+> komutunu kullanın.</para>
+</refsect1>
+
+</refentry>

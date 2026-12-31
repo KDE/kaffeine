@@ -1,0 +1,2423 @@
+<?xml version="1.0" ?>
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+<!ENTITY kaffeine "<application
+>Kaffeine</application
+>"
+><!--FIXME add entry to kdoctools-->
+  <!ENTITY % addindex "IGNORE">
+  <!ENTITY % Turkish "INCLUDE">
+]>
+
+<book id="kaffeine" lang="&language;">
+
+<bookinfo>
+<title
+>&kaffeine; El Kitabı</title>
+
+<authorgroup>
+<author
+><firstname
+>Jürgen</firstname
+> <othername
+></othername
+> <surname
+>Kofler</surname
+> <affiliation
+> <address
+><email
+>kaffeine@gmx.net</email
+></address>
+</affiliation>
+</author>
+<author
+><firstname
+>Christophe</firstname
+> <othername
+></othername
+> <surname
+>Thommeret</surname
+> <affiliation
+> <address
+><email
+>hftom@free.fr</email
+></address>
+</affiliation>
+</author>
+<author
+><firstname
+>Mauro</firstname
+> <othername
+>Carvalho</othername
+> <surname
+>Chehab</surname
+> <affiliation
+> <address
+><email
+>mchehab+kde@kernel.org</email
+></address>
+</affiliation>
+</author>
+</authorgroup>
+
+<othercredit role="translator"
+><firstname
+>Emir</firstname
+><surname
+>SARI</surname
+><affiliation
+><address
+><email
+>emir_sari@icloud.com</email
+></address
+></affiliation
+><contrib
+>Çeviri</contrib
+></othercredit
+> 
+
+<copyright>
+<year
+>2004</year>
+<year
+>2016-2019</year>
+<holder
+>&kaffeine; Yazarları.</holder>
+</copyright>
+<legalnotice
+>&FDLNotice;</legalnotice>
+
+<date
+>2026‒12‒23</date>
+<releaseinfo
+>&kaffeine; 2.2</releaseinfo>
+
+<!-- Abstract about this handbook -->
+
+<abstract>
+<para
+><ulink url="https://www.kde.org/applications/multimedia/kaffeine/"
+>Kaffeine</ulink
+>, &kde; tarafından geliştirilen bir ortam oynatıcısıdır. </para>
+</abstract>
+
+<keywordset>
+<keyword
+>Kaffeine</keyword>
+<keyword
+>vlc</keyword>
+<keyword
+>video</keyword>
+<keyword
+>ses</keyword>
+<keyword
+>mp3</keyword>
+<keyword
+>dvd</keyword>
+<keyword
+>ATSC</keyword>
+<keyword
+>DVB-T</keyword>
+<keyword
+>DVB-C</keyword>
+<keyword
+>DVB-S</keyword>
+<keyword
+>DVB-T2</keyword>
+<keyword
+>DVB-S2</keyword>
+<keyword
+>ISDB-T</keyword>
+<keyword
+>tv</keyword>
+</keywordset>
+
+</bookinfo>
+
+<chapter id="kaffeine-player">
+<title
+>&kaffeine; Oynatıcısı</title>
+
+<sect1 id="startwindow">
+<title
+>Başlangıç Penceresi</title>
+
+<para
+>Diğer birçok ortam oynatıcısı gibi &kaffeine; da DVD ve &CD;’den ses ve video oynatmanın yanı sıra çok çeşitli video ve ses biçimlerini destekler. Ayrıca makinenize takılı bir Sayısal Video Yayını (DVB) aygıtı varsa canlı sayısal TV oynatımını da destekler. </para>
+<para
+>&kaffeine; başladığında ortasında ana işlevlerin bulunduğu bir ekran sunar; diğer işlevlere menü çubuğundan veya sol kenar çubuğundan geçilebilir: </para>
+<para
+>&kaffeine;, penceresini nasıl düzenlediğinizi anımsar: araç çubukları ve yan paneller, uygulamayı kapattığınızda kaydedilir ve yeniden başlattığınızda geri yüklenir. </para>
+<screenshot>
+<screeninfo
+>Başlangıç Penceresi</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_initial.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Başlangıç Penceresi</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+</sect1>
+
+<sect1 id="playfile">
+<title
+>Dosya Oynatma</title>
+<para
+>Bir video veya ses dosyasını oynatmak, <guibutton
+>Dosya Oynat</guibutton
+> düğmesine tıklamak kadar basittir. Oynatılacak dosyayı seçmenizi ister ve oynatmaya başlar. </para>
+<para
+>&kaffeine; uygulamasının varsayılan arka ucu LibVLC olduğundan VLC ile aynı <ulink url="https://www.videolan.org/vlc/features.html"
+>dosya biçimlerinin</ulink
+> tümünü destekler. <ulink url="https://wiki.videolan.org/Playlist/"
+>Oynatma listeleri</ulink
+> oluşturmak ve yönetmek için bir dosya listesi açmayı da destekler. </para>
+<para
+>Yeni FFmpeg arka ucu şu anda deneyseldir ve kararlı LibVLC arka ucuyla karşılaştırıldığında bazı eksikleri olabilir</para>
+<note>
+<title
+>Deneysel FFmpeg Arka Ucu</title>
+<para
+>&kaffeine; 2.2 sürümünden bu yana, <guimenu
+>&kaffeine; Uygulamasını Yapılandır…</guimenu
+> iletişim kutusunda seçilebilen <application
+>FFmpeg</application
+> tabanlı deneysel bir oynatma arka ucu da kullanılabilir. Ayrıntılar için “FFmpeg Arka Ucu (Deneysel)” bölümüne bakın. </para>
+</note>
+
+<screenshot>
+<screeninfo
+>Dosya Oynatma</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_play_file.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Dosya Oynatma</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+</sect1>
+
+<sect1 id="playlistwindow">
+<title
+>Oynatma Listesi Penceresi</title>
+<para
+>&kaffeine; birden çok oynatma listesini destekler. Etkin olanı sol kenar çubuğundaki <guilabel
+>Oynatma Listesi</guilabel
+> seçicisiyle seçin. Dosya tarayıcıdan bazı dosya veya klasörleri kolayca sürükleyip sıraya eklemek için oynatma listesine, yeni bir oynatma listesi oluşturmak için oynatıcı penceresine bırakabilirsiniz. Bir klasör eklendiğinde alt klasörleri de taranır; böylece içindeki tüm ortam dosyaları oynatma listesine eklenir. Sürüklemek yerine dosya tarayıcıda bir dosya seçip onu oynatma listesine eklemek ve oynatmaya başlamak için <keycap
+>Dönüş</keycap
+> düğmesine de basabilirsiniz. Alt yazı uzantılı bir dosyayı oynatıcı penceresine bırakmak, yeni bir oynatma listesi oluşturmak yerine onu geçerli oynatmanın alt yazısı olarak yükler. Bir oynatma listesinin adını değiştirmek için adı düzenleyin ve <keycap
+>Dönüş</keycap
+> ile onaylayın. </para>
+<screenshot>
+<screeninfo
+>Oynatma Listesi Penceresi</screeninfo>
+ <mediaobject>
+   <imageobject>
+     <imagedata fileref="playlistwindow.png" format="PNG"/>
+    </imageobject>
+    <textobject>
+     <phrase
+>Oynatma Listesi Penceresi</phrase>
+   </textobject>
+  </mediaobject>
+</screenshot>
+
+<para
+>Oynatma listesiyle ilgili tüm işlevleri menü çubuğundaki <guimenu
+>Oynatma Listesi</guimenu
+> ögesinde ve bağlam menüsünde (oynatma listesine sağ tıklayın) bulabilirsiniz. </para>
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-ffmpeg-backend">
+<title
+>FFmpeg Arka Ucu (Deneysel)</title>
+
+<para
+>&kaffeine;, varsayılan olarak video ve sesin kodunu çözmek ve oynatmak için LibVLC kullanır. &kaffeine; 2.2 sürümünden bu yana <application
+>FFmpeg</application
+> kitaplıklarına dayanan başka bir oynatma arka ucu vardır. Bu arka uç <emphasis
+>deneyseldir</emphasis
+>: varsayılan olarak etkin değildir ve bazı özellikler ile davranışlar değişebilir veya eksik olabilir.</para>
+<para
+>FFmpeg eklentisinin üstünlüklerinden biri, LibVLC bindirmesini kullanmaması, dolayısıyla X11 ve Wayland üzerinde (ve diğer Qt6 arka uçlarında) aynı biçimde çalışmasıdır. </para>
+
+<sect1 id="ffmpeg-backend-config">
+<title
+>FFmpeg Arka Ucunu Yapılandırma</title>
+
+<para
+>Ortam arka ucu, <guimenu
+>&kaffeine; Uygulamasını Yapılandır…</guimenu
+> iletişim kutusunun <guilabel
+>Genel</guilabel
+> sayfasında <guilabel
+>Ortam arka ucu</guilabel
+> seçicisi kullanılarak seçilir. Varsayılan <guilabel
+>VLC</guilabel
+> yerine FFmpeg arka ucunu kullanmak için <guilabel
+>FFmpeg (Deneysel)</guilabel
+> ögesini seçin. </para>
+
+<para
+><emphasis
+>Yeni ortam arka ucu ayarının yalnızca &kaffeine; uygulamasını yeniden başlattıktan sonra uygulandığını unutmayın.</emphasis
+> &kaffeine;. Bunun nedeni, LibVLC’nin Wayland ile çalışabilmesi için Qt platformunu <emphasis
+>xcb</emphasis
+> arka ucunu kullanmaya zorlayan ve böylece bir X11 işleyicisini zorunlu kılan bir geçici çözüm gerektirmesidir. </para>
+
+<para
+>Arka uç, başlangıçta saklanan ayara göre önceliği olan <envar
+>KAFFEINE_BACKEND</envar
+> ortam değişkeniyle de geçersiz kılınabilir; örneğin: </para>
+
+<programlisting
+>KAFFEINE_BACKEND=ffmpeg kaffeine
+</programlisting>
+
+<para
+>FFmpeg arka ucunu zorunlu kılar.</para>
+
+<para
+>FFmpeg arka ucu etkinken yapılandırma iletişim kutusunda şu seçenekleri içeren ek bir <guilabel
+>FFmpeg</guilabel
+> sayfası bulunur: </para>
+
+<variablelist>
+<varlistentry>
+<term
+><guilabel
+>GPU ivmelendirmesi</guilabel
+></term>
+<listitem
+><para
+>Donanımla kod çözme için kullanılan video çıkış aygıtını seçer. Varsayılan olarak <guilabel
+>Otomatik (Tüm ortam aygıtları)</guilabel
+> kullanılır. Otomatik, kullanılabilir her işleme düğümünü yoklar ve varsa ekranın bağlı olduğu düğümü seçer; <guilabel
+>Devre dışı</guilabel
+> yazılımla kod çözmeyi zorunlu kılar; <guilabel
+>GPU0, GPU1, …</guilabel
+> ise kod çözmeyi hangi GPU’nun yapacağını seçmenizi sağlar. Bu, birden çok GPU’su olan sistemlerde ilgi çekicidir. </para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guilabel
+>En çok alt yazı görüntüleme zamanı</guilabel
+></term>
+<listitem
+><para
+>Bir alt yazı sayfası, yerini daha yeni bir sayfa almasa bile bu süreden sonra ekrandan kalkar. Son alt yazının sonsuza kadar (bir sonraki görünene kadar) kalması için <guilabel
+>0</guilabel
+> olarak ayarlayın. </para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="ffmpeg-teletext">
+<title
+>Teleteks</title>
+
+<para
+>Yayın akışı teleteks taşıyorsa FFmpeg arka ucu onu videonun yerinde görüntüleyebilir. Görüntüleyici çok temel, etkileşimli bir görüntüleyicidir: sayfa numaraları, <acronym
+>FLOF</acronym
+> ve <acronym
+>TOP</acronym
+> renkli bağlantıları ve alt sayfalar şu anda <emphasis
+>desteklenmez</emphasis
+>. </para>
+
+<para
+>Teleteks görüntüleyicisi iki yolla açılır:</para>
+
+<itemizedlist>
+<listitem
+><para
+>Video gösterilirken <keycap
+>T</keycap
+> düğmesine basın (bu yalnızca geçerli akış gerçekten teleteks sağlıyorsa çalışır). </para
+></listitem>
+<listitem
+><para
+>Alt yazı seçicisinden adı <quote
+>Teletext</quote
+> ile başlayan bir alt yazı parçasını seçin; bu, görüntüyü teleteks görüntüleyicisine geçirir. </para
+></listitem>
+</itemizedlist>
+
+<para
+>Görüntüleyici açıkken teleteks sayfası videonun yerine çizilir ve şu denetimler kullanılabilir:</para>
+
+<informaltable>
+<tgroup cols="2">
+<thead>
+<row>
+<entry
+>Girdi</entry>
+<entry
+>Eylem</entry>
+</row>
+</thead>
+<tbody>
+<row>
+<entry
+><keycap
+>Yukarı</keycap
+> ok</entry>
+<entry
+>Ön bellekteki daha eski bir sayfayı göster</entry>
+</row>
+<row>
+<entry
+><keycap
+>Aşağı</keycap
+> ok</entry>
+<entry
+>Ön bellekteki daha yeni bir sayfayı göster</entry>
+</row>
+<row>
+<entry
+>Sol fare düğmesi</entry>
+<entry
+>Ön bellekteki daha yeni bir sayfayı göster</entry>
+</row>
+<row>
+<entry
+>Sağ fare düğmesi</entry>
+<entry
+>Ön bellekteki daha eski bir sayfayı göster</entry>
+</row>
+<row>
+<entry
+><keycap
+>Vazgeç</keycap
+></entry>
+<entry
+>Görüntüleyiciyi kapat ve olağan video görüntüsüne dön</entry>
+</row>
+</tbody>
+</tgroup>
+</informaltable>
+
+<para
+>Bu düğmeler, Klavye Kısayollarını Yapılandır iletişim kutusunun <emphasis
+>Teleteks</emphasis
+> kategorisinde yeniden atanabilir; girdiler yalnızca FFmpeg arka ucu etkinken vardır. </para>
+
+<para
+>Görüntüleyici, o ana dek alınan ve ön belleğe konan sayfalar arasında gezer; vericiden belirli sayfa numaralarını istemez. Teleteks olmayan herhangi bir alt yazı parçasını seçmek veya teleteks kapatma düğmesine (varsayılan olarak <keycap
+>Vazgeç</keycap
+>) basmak olağan video görüntüsüne döndürür. </para>
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-digital-tv">
+<title
+>Sayısal TV Oynatıcısı</title>
+<!-- https://blogs.s-osg.org/watching-digital-tv-via-kaffeine/-->
+
+<sect1 id="digital-tv">
+<title
+>Sayısal TV Yapılandırması</title>
+
+<para
+>Temel işlevler, basit ama güçlü bir ortam oynatıcısı isteyen biri için yeterince yararlı olsa da &kaffeine; uygulamasının en iyi özelliği, sayısal TV izlemek ve kaydetmek için bir &GUI; ön yüzü olarak kullanılmasıdır. </para>
+
+<para
+>&kaffeine; 2.0 sürümünden bu yana sayısal TV desteği libdvbv5 kullanır ve DVB-T2 ve ISDB-T gibi yeni standartları destekleyecek biçimde genişletilmiştir. Desteğini daha yeni sayısal TV standartlarına genişletmek artık daha kolaydır. Ayrıca &Linux; DVB sürüm 5 API’sini kullandığından birden çok sayısal TV standardını gerçekleyebilen ön uçları destekler. </para>
+
+<para
+>&kaffeine; uygulamasında TV yapılandırmasını ayarlamak, menü çubuğundan <guimenu
+>Televizyon</guimenu
+> ögesini açıp <guimenuitem
+>Televizyonu Yapılandır…</guimenuitem
+> seçeneğini seçmek kadar basittir. Kullanılacak parametreleri ayarlamanızı sağlayan bir pencere açılır: </para>
+
+<screenshot>
+<screeninfo
+>TV Yapılandırması — Genel Seçenekler</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_configure_tv_general_opts.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>TV Yapılandırması — Genel Seçenekler</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<sect2 id="dtv-general-opts">
+<title
+>Genel Sayısal TV Ayarları</title>
+
+<para
+><guimenu
+>Genel Seçenekler</guimenu
+> menüsü, aygıttan bağımsız ayarların yapılmasını sağlar. </para>
+
+<para
+><guilabel
+>Kayıt klasörü</guilabel
+>, tüm TV programı kayıtlarının depolanacağı konumu ayarlar. </para>
+
+<para
+><guilabel
+>xmltv dosya adı (isteğe bağlı)</guilabel
+>, dış bir yakalayıcıyla alınan EPG verisini içeren bir dosyanın adını belirtir. Bu seçenek kullanıldığında büyük olasılıkla <guilabel
+>MPEG-TS tablolarından Elektronik Program Kılavuzu (EPG) verisini ayrıştırmayı devre dışı bırak</guilabel
+> seçeneğini de ayarlarsınız </para>
+
+<para
+><guilabel
+>MPEG-TS tablosundan EPG verisini ayrıştırmayı devre dışı bırak</guilabel
+>, yayın sinyalinden alınan Elektronik Program Kılavuzu (EPG) verisini devre dışı bırakır. Yayıncınız güvenilir EPG verisi göndermiyorsa işlemci süresinden tasarruf etmek için bunu kullanın. </para>
+
+<para
+><guilabel
+>Zaman kaydırma klasörü</guilabel
+>, ortam oynatıcısı ekranının duraklat düğmesiyle (<inlinemediaobject
+><imageobject
+><imagedata fileref="media-playback-pause-circular.png" format="PNG"/></imageobject
+></inlinemediaobject
+>) birlikte kullanılır. Düğmeye basıldığında, bu menü seçeneğinin gösterdiği konumda bir zaman kaydırma dosyası depolanır. </para>
+
+<para
+><guilabel
+>Başlangıç boşluğu</guilabel
+> ve <guilabel
+>Bitiş boşluğu</guilabel
+> seçenekleri, program kılavuzundaki zaman damgaları kesin olmayabileceğinden bir programın başını ve sonunu kaçırmamak için bir tür <quote
+>güvenlik payı</quote
+> ayarlamakta kullanılır. Böylece kayıt, <guimenu
+>Program Kılavuzu</guimenu
+> içinde tanımlanan <guilabel
+>Başlangıç</guilabel
+> zamanından birkaç dakika önce başlar. Ne kadar önce başlayacağı <guilabel
+>Başlangıç boşluğu</guilabel
+> ile tanımlanır. &kaffeine;, programın bitiminden sonra kaydı <guilabel
+>Bitiş boşluğu</guilabel
+> ile tanımlanan süre kadar uzatır. </para>
+
+<para
+><guilabel
+>Kayıtlar için adlandırma biçimi</guilabel
+> seçeneği, &kaffeine; uygulamasının bir programı nasıl adlandıracağını ayarlamak için kullanılır. Kaydın adını devingen olarak değiştirmek için çeşitli makrolar kullanılabilir: </para>
+<itemizedlist mark='opencircle'>
+<listitem>
+<para
+><parameter
+>%title</parameter
+>: Programın <guimenu
+>Program Kılavuzu</guimenu
+> ve <guimenu
+>Kayıt Zamanlaması</guimenu
+> menülerinde görüldüğü biçimiyle başlığı; </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>%day, %month, %year, %hour, %min, %sec</parameter
+>: &kaffeine; uygulamasının bir programı kaydetmeye başladığı zamanı gösteren zaman damgasının alanları; </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>%channel</parameter
+>: Programı yayınlayan kanalın adı. </para>
+</listitem>
+</itemizedlist>
+
+<para
+><guilabel
+>Kayıt bittikten sonra yapılacak eylem</guilabel
+> seçeneği, &kaffeine; bir programı kaydetmeyi durdurduğunda yürütülecek isteğe bağlı bir komut ayarlamak için kullanılır. </para>
+
+<para
+><guilabel
+>Tarama Verisini İnternet’ten Güncelle</guilabel
+> seçeneğine tıklamak, &kaffeine; uygulamasının <ulink url="https://autoconfig.kde.org/kaffeine/"
+>KDE sitesinde</ulink
+> yeni bir kanal tarama tanım dosyası olup olmadığını denetlemesini sağlar. </para>
+<para
+>&kaffeine;, ülke ve şehre göre bilinen sayısal TV kanallarının bir listesini saklamak için scanfile.dvb adlı bir dosya kullanır. Bu dosya, <ulink url="https://linuxtv.org"
+>LinuxTV</ulink
+> topluluğunun bakımını yaptığı <ulink url="https://git.linuxtv.org/dtv-scan-tables.git"
+>dtv-scan-tables ağacının</ulink
+> içeriğiyle eşzamanlı tutulur. Daha çok ayrıntı için <ulink url="https://linuxtv.org/wiki/index.php/Dtv-scan-tables"
+>dtv-scan-tables viki sayfasına</ulink
+> bakın. </para>
+<para
+>Düğmeye tıklandığında &kaffeine;, kanal tanımlarının en son sürümünü indirir ve öncekinin içeriğinin üzerine yazarak kullanıcıya özgü yerel bir veri dosyasında depolar. </para>
+<para
+>En yeni tanımları kullanmak için TV yapılandırma iletişim kutusunu kapatıp yeniden açmanın gerektiğini unutmayın.</para>
+
+<para
+><guilabel
+>Tarama Dosyasını Düzenle</guilabel
+> seçeneği dosyanın düzenlenmesini sağlar; bu, asıl dosya güncellenmemişken yeni bir kanal kümesi eklemek için yararlı olabilir. Bunu kullanmanız gerekirse başkalarının da yeni kanal tanımlarından yararlanabilmesi için lütfen <ulink url="https://git.linuxtv.org/dtv-scan-tables.git/"
+>dtv-scan-tables</ulink
+> projesine bir güncelleme göndermeyi düşünün. </para>
+
+<para
+><guilabel
+>ISO 6937 yerine ISO 8859-1 karakter kodlamasını kullan</guilabel
+> seçeneği, açıkça bir karakter kümesi belirtmeyen MPEG-TS iletilerinde kullanılacak varsayılanı seçmenizi sağlar. Ayarlanmamışsa varsayılan olarak ISO-6937 kodlaması kullanılır. Ayarlanmışsa varsayılan ISO 8859-1 olur. </para>
+
+<para
+><guilabel
+>EPG kayıtlarına eşlik edecek bilgi dosyalarını oluştur</guilabel
+> seçeneği, <guimenu
+>Program Kılavuzu</guimenu
+> aracılığıyla yapılan zamanlanmış kayıtlar için program kılavuzunun içeriğini taşıyan yardımcı dosyaların oluşturulmasını etkinleştirir. </para>
+
+<sect3 id="EPG-data">
+<title
+>Elektronik Program Kılavuzu (EPG) Verisini Alma</title>
+
+<para
+>Çoğu sayısal TV yayıncısı, program bilgisini yayın bilgisi üzerinden, bir MPEG-TS akışına kodlanmış olarak gönderir. Ancak bazıları bu veriler için standart dışı kodlamalar kullanır. Örneğin Birleşik Krallık’ta HD programların EPG verisi genellikle özel mülk bir biçimde depolanır. Diğer sağlayıcılar ise EPG verisini hiç doldurmaz veya oradaki bilgi güvenilir değildir. </para>
+
+<para
+>&kaffeine; 2.0.17’den bu yana, EPG verisini almak için dış bir program kullanarak yayınlanan kanallardan gelen EPG verisinin ayrıştırılmasını devre dışı bırakmak olanaklıdır. Devre dışı bırakmak için <guilabel
+>MPEG-TS tablolarından Elektronik Program Kılavuzu (EPG) verisini ayrıştırmayı devre dışı bırak</guilabel
+> kutusunu işaretlemeniz yeterlidir. Artık EPG verisi içeren bir dosya üretmesi için dış bir ayrıştırıcı ayarlayabilir ve üretilen dosyanın adını belirtmek için <guilabel
+>xmltv dosya adı (isteğe bağlı)</guilabel
+> seçeneğini kullanabilirsiniz. Üretilen dosya, DTD’sinde tanımlandığı gibi XMLTV biçimini kullanmalıdır. Daha çok bilgi için <ulink url="http://wiki.xmltv.org/index.php/XMLTVFormat"
+>XMLTV Dosya Biçimi</ulink
+> sayfasına bakın. </para>
+
+<para
+>&kaffeine; bir XMLTV dosyası kullanmaya ayarlandığında bu dosyadaki tüm değişiklikleri kendiliğinden algılar. Bir değişiklik olduğunda dosyayı açar, içeriğini ayrıştırır ve EPG verisini buna göre günceller. </para>
+
+<para
+>XMLTV dosyasında, kanallar için kendi iç gösterimini sayısal TV yayın verisinde beklenen kanal adıyla ilişkilendiren bir tablo olduğuna dikkat edilmelidir. &kaffeine;, EPG verisini yalnızca oradaki kanallar &kaffeine; kanal listesindekilerle eşleşirse alır. Bu nedenle oradaki kanalların &kaffeine; uygulamasının beklediğiyle eşleştiğinden emin olmanız gerekir. Eşleşmiyorsa eksik kanal bilgisini eklemek için komut satırından çalışan bir &XML; düzenleyici programı kullanabilirsiniz. </para>
+
+<para
+>Örneğin <emphasis
+>original_xmltv_file.xmltv</emphasis
+> adlı dosyayı alan bir xmltv yakalayıcı programınız varsa eksik ilişkilendirmeleri eklemek için <emphasis
+>xmlstarlet</emphasis
+> programını kullanabilirsiniz. Yani <emphasis
+>channel.foo.uk</emphasis
+> adlı XMLTV kanalını &kaffeine; adı <emphasis
+>FOO</emphasis
+> olan bir kanalla ilişkilendirmek istiyorsanız şu küçük betiği çalıştırabilirsiniz: </para>
+<para
+><programlisting
+>channel="xmltv.channel.pt"
+name="DVB_CHANNEL"
+xmlstarlet ed \
+        -s "tv/channel[@id='$channel']" -t elem -n display-name \
+        -v "$name" original_xmltv_file.xmltv &gt; new_xmltv_file.xmltv
+mv new_xmltv_file.xmltv /tmp/new_xmltv_file.xmltv
+</programlisting>
+</para>
+<para
+>Ardından &kaffeine; uygulamasını yeni <emphasis
+>/tmp/new_xmltv_file.xmltv</emphasis
+> dosyasını kullanacak biçimde ayarlayın. </para>
+
+</sect3>
+</sect2>
+<sect2 id="dtv-source-settings">
+<title
+>Sayısal TV Kaynaklarını Yapılandırma</title>
+
+<screenshot>
+<screeninfo
+>TV Aygıt Yapılandırması</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_configure_tv_isdb_device.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>TV Yapılandırması</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+><guimenu
+>Aygıt</guimenu
+> sekmeleri, aygıt başına kurulumu içerir. Uydu dışındaki yapılandırmalar için <guilabel
+>Kaynak</guilabel
+> birleşik kutusunda ülkeyi ve şehri seçmek (veya otomatik tarama kaynaklarından birini kullanmak) genellikle yeterlidir. Birden çok TV standardını destekleyen aygıtlar için de aynısı geçerlidir. Bu aygıtlarda her TV standardı için <guilabel
+>Kaynak</guilabel
+> ayarını yapmanız gerekir: </para>
+
+<screenshot>
+<screeninfo
+>Kanal Yapılandırması</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_configure_tv_dvbc_dvbt2_device.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Kanal Yapılandırması</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+><guilabel
+>Tarama zaman aşımı</guilabel
+>, libdvbv5 tarafından kullanılan varsayılan sinyal kilidi bekleme süresinin yüzdesi olarak ifade edilir. Orada varsayılan, PAT/PMT tablosunun çözülmesi için en çok 1000 ms beklemektir. MPEG-TS akışı içindeki diğer tabloların sıklığı PAT/PMT’ninkinden düşük olduğundan libdvbv5 her tablo için farklı zaman aşımları ayarlar. Kaffeine’nin varsayılanı %​150’dir. Aygıt veya ağ, kilitlenmede ve tabloları iletmede yavaşsa bu değeri artırın. İyi bir sinyaliniz varsa taramayı hızlandırmak için %​100’e kadar azaltmayı da deneyebilirsiniz. </para>
+
+<para
+><guilabel
+>Ad</guilabel
+>, menü çubuğundan <guimenu
+>Televizyon</guimenu
+> ögesi ve ayarlar paneli için <guimenuitem
+>Kanallar</guimenuitem
+> seçeneği seçildiğinde görünecek olan, kaynakla ilişkili adı belirtir. </para>
+
+<sect3 id="dtv-source-settings-satellite">
+<title
+>Uydu Aygıtları</title>
+
+<para
+>Farklı uydu sistemi düzenlemeleri olanaklı olduğundan uydu aygıtlarının (DVB-S, DVB-S2) yapılandırması daha karmaşıktır. Ayrıca uydu sistemlerinde, çanak antende bulunan ve LNBf denilen bir yükselticiyi doğru akım gerilimiyle beslemek genellikle aygıtın görevidir. </para>
+<para
+>Ayrıca uydu sistemleri geniş bir bant genişliği kullandığından ve farklı polarizasyonlardaki sinyalleri kabul ettiğinden, alınacak kanal aralığını seçmek için DiSEqC denilen bir protokol kullanmak yaygındır. </para>
+<para
+>İlk adım, <guimenu
+>Yapılandırma</guimenu
+> birleşik kutusuyla &kaffeine; uygulamasına uydu yapılandırmasını öğretmektir: </para>
+
+<screenshot>
+<screeninfo
+>Uydu Aygıtı Tanımları</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_configure_tv_dvbs2_device.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Uydu Aygıtı Tanımları</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+>Şu değerler olanaklıdır: </para>
+<itemizedlist mark='opencircle'>
+<listitem>
+<para
+><parameter
+>DiSEqC Switch</parameter
+>: Anten kablosu bir DiSEqC anahtarına bağlıdır veya LNBf, bir kanal aralığı seçmek için DiSEqC komutları gerektirir. Bu en yaygın ayardır. Her birinin kendi çanağı olmak üzere aynı anda en çok 4 uydunun bağlı olmasını sağlar. Her uydu için, ona yönelmiş çanaktaki LNBf’nin yapılandırmasını ayarlamanız gerekir. </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>USALS Rotor</parameter
+>: Anten kablosu, DiSEqC ile denetlenen USALS döndürücülü tek bir çanağa bağlıdır. Farklı bir uydu seçildiğinde döndürücü çanağın konumunu değiştireceğinden birden çok uydu yapılandırılabilir. Çanağın konumunu (enlem, boylam) belirtmeniz gerekir. </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>Positions Rotor</parameter
+>: Anten kablosu, DiSEqC ile denetlenen, bir dizi sabit konumu olan döndürücülü tek bir çanağa bağlıdır. Farklı bir uydu seçildiğinde döndürücü çanağın konumunu değiştireceğinden birden çok uydu yapılandırılabilir. </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>Disable DiSEqC</parameter
+>: Anten kablosu, DiSEqC destekleyen herhangi bir ögesi olmayan bir çanağa bağlıdır. Bu kurulum genellikle, tüm kanalların anten kablosunda aynı anda bulunduğu çok noktalı bant yığınlı LNBf ile kullanılır. </para>
+</listitem>
+</itemizedlist>
+
+<para
+>Tipik bir uydu sisteminde LNBf, dikey veya dairesel sağ polarizasyon için daha düşük bir gerilim (13V) ile yatay veya dairesel sol polarizasyon için daha yüksek bir gerilim (18V) arasında seçim yapmak üzere besleme gerilimini kullanır. Ancak kablo kaybı nedeniyle LNBf bazen yüksek gerilimi anlamaz ve birkaç kanal ayarlanamaz veya yanlış ayarlanır. Bu nedenle birkaç aygıt, gerilimi daha yüksek bir ayara (14V veya 19V) yükseltme seçeneği sunar. Bu, üç durumlu <guilabel
+>Daha yüksek LNBf gerilimi kullan</guilabel
+> seçeneğiyle etkinleştirilir. Üç değer olanaklıdır: </para>
+
+<itemizedlist mark='opencircle'>
+<listitem>
+<para
+><parameter
+>tri-state</parameter
+>: Gerilim düzeyini ayarlamak için aygıta komut gönderme. Varsayılan budur. </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>unselected</parameter
+>: Doğru akım gerilimi için olağan değerleri (13V/18V) kullan. Yalnızca aygıt düzeyin ayarlanmasını destekliyorsa seçin. </para>
+</listitem>
+<listitem>
+<para
+><parameter
+>selected</parameter
+>: Doğru akım gerilimi için daha yüksek değerleri (14V/19V) kullan. Yalnızca aygıt düzeyin ayarlanmasını destekliyorsa seçin. </para>
+</listitem>
+</itemizedlist>
+
+</sect3>
+
+<sect3 id="dtv-source-settings-non-rotor">
+<title
+>Döndürücüsüz Yapılandırmalar</title>
+
+<para
+><parameter
+>DiSEqC Switch</parameter
+> veya <parameter
+>Disable DiSEqC </parameter
+> seçeneği kullanıldığında ilk adım, sinyal kaynağı olarak kullanılacak uyduyu sağdaki birleşik kutudan ayarlamaktır. Bir DiSEqC anahtarıyla, her biri kendi LNBf’si olan en çok 4 kaynak seçilebilir. Kaynakları ayarladıktan sonra her kaynak için, kaynağa karşılık gelen çanağın içindeki LNBf türünü seçeceğiniz bir pencere açmak üzere ilgili <guilabel
+>LNBf Ayarları</guilabel
+> düğmesine tıklayın: </para>
+
+<screenshot>
+<screeninfo
+>LNBf Tanımları</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_configure_tv_lnbf.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>LNBf Tanımları</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+</sect3>
+
+<sect3 id="dtv-source-settings-rotor">
+<title
+>Döndürücülü Yapılandırmalar</title>
+
+<para
+>Bir döndürücü kullanıldığında birden çok uyduyla paylaşılan tek bir LNBf vardır. Bu nedenle sonraki adım, <guilabel
+>LNB Ayarları</guilabel
+> iletişim kutusundan LNBf türünü seçmektir. </para>
+<para
+>USALS döndürücüsünde konumlandırma, uydu konumuyla (enlem, boylam) yapılır. Bu nedenle kullanılacak uyduları bir birleşik kutudan seçip <guilabel
+>Uydu Ekle</guilabel
+> düğmesine tıklamanız yeterlidir. </para>
+<para
+>Konum döndürücüsünde konumlandırma, önceden yapılandırılmış bir konum numarasıyla yapılır. Bu nedenle soldaki sayı kutusundan uydu konumunu, sağdaki birleşik kutudan uyduyu seçip <guilabel
+>Uydu Ekle</guilabel
+> düğmesine tıklamanız yeterlidir. </para>
+<para
+>Bir uydu yanlışlıkla eklendiyse uyduyu seçebilir ve kaldırmak için <guilabel
+>Uyduyu Kaldır</guilabel
+> düğmesine tıklayabilirsiniz. </para>
+
+</sect3>
+
+</sect2>
+<sect2 id="dtv-channel-setup">
+<title
+>Sayısal TV Kanal Kurulumu</title>
+
+<para
+><guibutton
+>Tamam</guibutton
+> düğmesine tıkladıktan sonraki adım, menü çubuğundan <guimenu
+>Televizyon</guimenu
+> ögesini kullanıp ayarlar paneli için <guimenuitem
+>Kanallar</guimenuitem
+> seçeneğini seçerek sayısal kanalları taramaktır: </para>
+
+
+<screenshot>
+<screeninfo
+>Kanalları Tarama</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_scan_finished_channels_added.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Kanalları Tarama</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+>Birden çok standart destekleniyorsa <guilabel
+>Kaynak</guilabel
+> birleşik kutusu, taramada kullanılacak olanı seçmenizi sağlar. Aygıtın anten kablosunu, kullanılacak standarda uygun biçimde bağlamayı unutmayın. </para>
+
+<para
+>&kaffeine; bir kanalı tanımladığında, aynı yayıncının farklı ayar parametreleri kullanarak ilettiği kanallar hakkında bilgi içeren, Ağ Bilgisi Tablosu (<acronym
+>NIT</acronym
+>) denilen bir <acronym
+>MPEG-TS</acronym
+> tablosunu okur. Belirli ağlarda bazı ayar parametrelerinin birkaç <acronym
+>NIT</acronym
+> tablosunda (<quote
+>diğer NIT’ler</quote
+> denir) depolanması olanaklıdır. Bu, bazı kablo ve uydu sistemlerinde daha yaygındır. <guilabel
+>Diğer ağların vericilerini ara</guilabel
+> seçildiğinde &kaffeine; uygulamasına diğer tüm <acronym
+>NITs</acronym
+> için beklemesi ve onları ayrıştırması bildirilir; bu, kanal tarama işleminin çok daha uzun sürmesi pahasına daha çok kanal bulmasını sağlayabilir. </para>
+
+<para
+>Kanal tarama işlemi <guibutton
+>Taramayı Başlat</guibutton
+> ögesine tıklanarak başlatılır. Bittiğinde bulunan kanallar sağda görünür. Bu kanallar <guibutton
+>Süzüleni Ekle</guibutton
+> ögesine tıklanarak sol yana kopyalanabilir. <guibutton
+>Düzenle</guibutton
+> düğmesine tıklanarak soldaki kanalın ayar parametreleri denetlenebilir. Açılan pencerede bazı parametreler ayarlanabilir. </para>
+
+<screenshot>
+<screeninfo
+>Kanal Ayarlarını Düzenle</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_scan_channel_edit.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Kanal Ayarlarını Düzenle</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+>Kanallar kaydedildikten sonra TV izlemek, ana penceredeki <guibutton
+>Sayısal TV</guibutton
+> düğmesine tıklamak kadar basittir: </para>
+
+</sect2>
+</sect1>
+<sect1 id="dtv-watching">
+<title
+>TV İzleme</title>
+
+<screenshot>
+<screeninfo
+>TV İzleme</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_live_tv.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>TV İzleme</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+<para
+>&kaffeine;, duraklatmak için <inlinemediaobject
+><imageobject
+><imagedata fileref="media-playback-pause-circular.png" format="PNG"/></imageobject
+></inlinemediaobject
+> düğmesine tıklamanızı da sağlar. Bu eylemle &kaffeine; programı kaydeder ve <inlinemediaobject
+><imageobject
+><imagedata fileref="media-playback-start-circular.png" format="PNG"/></imageobject
+></inlinemediaobject
+> düğmesine basıldığında programı duraklatıldığı noktadan başlatır; buna zaman kaydırma denir. Ayrıca programı tez kaydedip diske yazmanızı sağlayan bir <inlinemediaobject
+><imageobject
+><imagedata fileref="document-save.png" format="PNG"/></imageobject
+></inlinemediaobject
+> düğmesi vardır. </para>
+
+</sect1>
+<sect1 id="program-guide">
+<title
+>Program Kılavuzu</title>
+
+<para
+>Sayısal TV kanalları genellikle geçerli ve gelecek programların bir listesini iletir. Buna Elektronik Program Kılavuzu, <acronym
+>EPG</acronym
+> denir. EPG verisi, bir kanalın içeriği oynatılırken yakalanır. <acronym
+>EPG</acronym
+> verisini görmek için menü çubuğundan <guimenu
+>Televizyon</guimenu
+> ögesini açın ve <guimenuitem
+>Program Kılavuzu</guimenuitem
+> seçeneğini seçin: </para>
+
+<screenshot>
+<screeninfo
+>Program Kılavuzu</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_program_guide.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Program Kılavuzu</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+>Bazı ülkelerde EPG birden çok dilde sunulabilir. &kaffeine;, varsayılan olarak EPG’deki tüm dilleri gösterir. Bir EPG girdisi için birden çok dil varsa ve açıkça bir dil içeriği seçilmemişse başlık, alt başlık ve açıklama verisinin önüne ISO 639-2 belirtiminde tanımlanan 3 harfli bir dil kodu ekler. </para>
+
+<para
+><guilabel
+>EPG dili</guilabel
+> seçeneği yalnızca bir dilin süzülmesini sağlar. Etkinleştirilirse süzgeç, Ekran Üzeri Görüntü’ye (<acronym
+>OSD</acronym
+>) ve tüm yeni zamanlanmış kayıtlara da uygulanır. Önceden var olan zamanlanmış kayıtları etkilemez. </para>
+
+<para
+>&kaffeine;, canlı görünüm açıkken kaydet düğmesine <inlinemediaobject
+><imageobject
+><imagedata fileref="document-save.png" format="PNG"/></imageobject
+></inlinemediaobject
+> tıklamanın yanı sıra, <guimenuitem
+>Program Kılavuzu</guimenuitem
+> penceresinde <inlinemediaobject
+><imageobject
+><imagedata fileref="media-record.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <guibutton
+>Programı Kaydet</guibutton
+> ögesine tıklayarak bir programı program kılavuzu üzerinden kaydetmenizi de sağlar. </para>
+
+</sect1>
+<sect1 id="recording-schedule">
+<title
+>Kayıt Zamanlaması</title>
+
+<para
+>Kaydedilmek üzere zamanlanmış programları görmek için menü çubuğundan <guimenu
+>Televizyon</guimenu
+> ögesini açın ve <guimenuitem
+>Kayıt Zamanlaması</guimenuitem
+> seçeneğini seçin: </para>
+
+<screenshot>
+<screeninfo
+>Kayıt Zamanlaması</screeninfo>
+<mediaobject>
+<imageobject>
+<imagedata fileref="kaffeine_recording_schedule_enabled.png" format="PNG"/>
+</imageobject>
+<textobject>
+<phrase
+>Kayıt Zamanlaması</phrase>
+</textobject>
+</mediaobject>
+</screenshot>
+
+<para
+><guibutton
+>Yeni</guibutton
+> düğmesine tıklayarak kaydedilecek program için doğrudan bir zaman ve süre tanımlanabilir. Bu durumda EPG tanımları kullanılmaz. </para>
+<para
+>Var olan bir programı seçip <guibutton
+>Düzenle</guibutton
+> düğmesine tıklayarak başlangıç zamanını ve kayıt süresini değiştirebilirsiniz. Haftalık veya günlük kaydedilecek biçimde de programlayabilirsiniz. </para>
+<para
+>Var olan bir programı seçip <guibutton
+>Kaldır</guibutton
+> düğmesine tıklamak, programı kayıt zamanlamasından kaldırır. </para>
+
+</sect1>
+</chapter>
+
+<chapter id="kaffeine-menubar">
+<title
+>&kaffeine; Menü Çubuğu</title>
+
+<sect1 id="file-menu">
+<title
+>Dosya Menüsü</title>
+
+<variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>O</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Aç…</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="document-open-folder.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Dosya iletişim kutusunu açar</action
+> ve oynatılacak yerel bir dosya seçmenizi sağlar. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>U</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>URL Aç…</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="text-html.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Desteklenen bir dış ortam akışının &URL;’sini girebilmeniz için <action
+>bir metin girişi iletişim kutusu açar</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Son Kullanılanı Aç</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="document-open-recent.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Son kullanılan yerel bir kaynağı açmak için bir açılır liste sunar</action
+>. Bu listeyi temizlemek için bir <guimenuitem
+>Listeyi Temizle</guimenuitem
+> seçeneği vardır. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Ses &CD;’si Çal</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-optical-audio.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Okuyucu sürücüde zaten takılı olması gereken <action
+>bir Ses &CD;’sinin çalınmasını seçer</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Video &CD; Oynat</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-optical-video.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Okuyucu sürücüde zaten takılı olması gereken <action
+>bir Video &CD;’nin oynatılmasını seçer</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+> <guimenuitem
+>&DVD; Oynat</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-optical.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Okuyucu sürücüde zaten takılı olması gereken <action
+>bir &DVD;’nin oynatılmasını seçer</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Dosya</guimenu
+> <guimenuitem
+>&DVD; Klasörü Oynat</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-optical.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Dosya iletişim kutusunu açar</action
+> ve oynatılacak bir &DVD; klasörü seçmenizi sağlar. Bu klasör, &DVD;’de bulunan ham veriyi içerir. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>Q</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Dosya</guimenu
+> <guimenuitem
+>Çık</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="gtk-quit.png" format="PNG"/></imageobject
+></inlinemediaobject
+> &kaffeine; oyunundan <action
+>çıkar</action
+>. </para
+></listitem>
+</varlistentry>
+
+</variablelist>
+</sect1>
+
+<sect1 id="playback-menu">
+<title
+>Oynatma Menüsü</title>
+
+<variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&PgUp;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Önceki</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-skip-backward.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Bir oturumda iki veya daha çok akış oynatıyorsanız <action
+>öncekini seçer</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Space;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Oynat/Duraklat</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-playback-start.png" format="PNG"/></imageobject
+></inlinemediaobject
+> ve <inlinemediaobject
+><imageobject
+><imagedata fileref="media-playback-pause.png" format="PNG"/></imageobject
+></inlinemediaobject
+> simgeleri. İzlediğiniz <action
+>bir akışı oynatmak veya duraklatmak için onay kutusu içerir</action
+>. Bir televizyon akışında akışı kaydetmeye başlar; bu, <ulink url="https://en.wikipedia.org/wiki/Time_shifting"
+>zaman kaydırma</ulink
+> olarak bilinir. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Backspace;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Durdur</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-playback-stop.png" format="PNG"/></imageobject
+></inlinemediaobject
+> İzlediğiniz <action
+>akışı durdurur</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&PgDn;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Sonraki</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-skip-forward.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Bir oturumda iki veya daha çok akış oynatıyor ve öncekini izliyorsanız <action
+>sonrakini seçer</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+><keycap
+>F</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Tam Ekran Kipi/Tam Ekran Kipinden Çık</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="view-fullscreen.png" format="PNG"/></imageobject
+></inlinemediaobject
+> ve <inlinemediaobject
+><imageobject
+><imagedata fileref="view-restore.png" format="PNG"/></imageobject
+></inlinemediaobject
+> simgeleri. <action
+>Tam ekran kipini değiştirir</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+><keycap
+>.</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Yalın Kip/Yalın Kipten Çık</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="view-restore.png" format="PNG"/></imageobject
+></inlinemediaobject
+> ve <inlinemediaobject
+><imageobject
+><imagedata fileref="view-fullscreen.png" format="PNG"/></imageobject
+></inlinemediaobject
+> simgeleri. <action
+>Yalın kipi değiştirir</action
+>. Yalnızca bağlam menüsünün ve klavye kısayollarının bulunduğu, pencere içinde bir &GUI; kipidir. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Alt Yazı</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Alt yazı akışlarıyla ilgili seçenekleri</action
+> içeren bir açılır liste sunar. </para>
+
+  <variablelist>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Alt Yazı</guisubmenu
+> <guimenuitem
+>kapalı/<replaceable
+>Alt-yazının-adı</replaceable
+></guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para
+>Bu açılır listeden <action
+>kullanılabilir alt yazıyı seçin</action
+>. Bu alt yazı kanalları, kaynak akışın içeriğine bağlı olarak değişir. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Alt Yazı</guisubmenu
+> <guimenuitem
+>Alt Yazı Dosyası Ekle</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="application-x-subrip.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Bu seçenek, bir dosya iletişim kutusu aracılığıyla <action
+>yerel bir alt yazı dosyası eklemek</action
+> içindir. </para
+></listitem>
+  </varlistentry>
+
+</variablelist>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Ses</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Ses akışlarıyla ilgili seçenekleri</action
+> içeren bir açılır liste sunar. </para>
+
+  <variablelist>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Ses</guisubmenu
+> <guimenuitem
+>Ses Aygıtı</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para
+><action
+>Kullanılabilir ses aygıtlarını</action
+> gösteren bir açılır liste sunar. Yalnızca Kaffeine başlatıldığında birden çok ses aygıtı algılandıysa kullanılabilir. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Ses</guisubmenu
+> <guimenuitem
+>Ses Düzeyini Artır</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="audio-volume-high.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Ses düzeyini artırır. Ses düzeyi, fareyi ortam oynatıcısı bölgesinin üzerine getirip fare tekerleğini yukarı kaydırarak da artırılabilir. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Ses</guisubmenu
+> <guimenuitem
+>Sesi Azalt</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="audio-volume-low.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Ses düzeyini azaltır. Ses düzeyi, fareyi ortam oynatıcısı bölgesinin üzerine getirip fare tekerleğini aşağı kaydırarak da azaltılabilir. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Ses</guisubmenu
+> <guimenuitem
+>Sesi Kapat</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="audio-volume-medium.png" format="PNG"/></imageobject
+></inlinemediaobject
+> ve <inlinemediaobject
+><imageobject
+><imagedata fileref="audio-volume-muted.png" format="PNG"/></imageobject
+></inlinemediaobject
+> simgeleri. Sesi kapatır ve yeniden açar. </para
+></listitem>
+  </varlistentry>
+
+</variablelist>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Video</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Video akışlarıyla ilgili seçenekleri</action
+> içeren bir açılır liste sunar. </para>
+
+  <variablelist>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Video</guisubmenu
+> <guimenuitem
+>Görüntüyü Ayrıştır</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="format-justify-center.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Kullanılabilir geçişim giderme algoritmalarını içeren bir açılır liste sunar. Bu, yaygın örneksel televizyon sinyalleri gibi <action
+>geçişimli videoyu dönüştürme işlemidir</action
+>. Daha çok ayrıntı için <ulink url="https://en.wikipedia.org/wiki/Deinterlacing"
+>Vikipedi</ulink
+> maddesine bakın. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Video</guisubmenu
+> <guimenuitem
+>Görüntü Oranı</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para
+><guimenuitem
+>Otomatik</guimenuitem
+> seçeneğinin yanı sıra <action
+>kullanılabilir en-boy oranlarını içeren bir açılır liste sunar</action
+>. <ulink url="https://en.wikipedia.org/wiki/Aspect_ratio_(image)"
+>Bir görselin en-boy oranı</ulink
+>, genişliği ile yüksekliği arasındaki orantısal ilişkiyi tanımlar. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Video</guisubmenu
+> <guimenuitem
+>Video Boyutu</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para
+><action
+>Kullanılabilir video boyutlarını içeren bir açılır liste sunar</action
+>. Görüntünün boyutunu bir yüzdeyle değiştirir; ayrıca <guimenuitem
+>Otomatik</guimenuitem
+> ve <guimenuitem
+>Özgün Boyut</guimenuitem
+> seçenekleri vardır. </para
+></listitem>
+  </varlistentry>
+
+</variablelist>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>J</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Konuma Atla</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="go-jump.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Saat, dakika ve saniye olarak <action
+>gitmek istediğiniz zaman noktasını ayarlamak için bir değer kutusu sunar</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Atla</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Önceden tanımlı dört atlama süresi içeren bir açılır liste sunar</action
+>. Şu seçenekler vardır: </para>
+
+  <variablelist>
+
+  <varlistentry>
+  <term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Shift;&Left;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Atla</guisubmenu
+> <guimenuitem
+>60 sn Geri Atla</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="media-skip-backward.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>60 saniye geri gider</action
+>. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Left;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Atla</guisubmenu
+> <guimenuitem
+>15 sn Geri Atla</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="media-skip-backward.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>15 saniye geri gider</action
+>. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Right;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Atla</guisubmenu
+> <guimenuitem
+>15 sn İleri Atla</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="media-skip-forward.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>15 saniye ileri gider</action
+>. </para
+></listitem>
+  </varlistentry>
+
+  <varlistentry>
+  <term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Shift;&Right;</keycombo
+> </shortcut
+> <guimenu
+>Oynatma</guimenu
+> <guisubmenu
+>Atla</guisubmenu
+> <guimenuitem
+>60 sn İleri Atla</guimenuitem
+> </menuchoice
+></term>
+  <listitem
+><para>
+  <inlinemediaobject
+><imageobject
+><imagedata fileref="media-skip-forward.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>60 saniye ileri gider</action
+>. </para
+></listitem>
+  </varlistentry>
+
+</variablelist>
+</listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>DVD Menüsü</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-optical-video.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Özgün &DVD; grafik menüsüyle başlatır</action
+>. Bu menüde imleç düğmeleri ve fareyle gezilir. Daha çok ayrıntı için <ulink url="https://en.wikipedia.org/wiki/DVD-Video"
+>Vikipedi</ulink
+> maddesine bakın. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Başlık</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&DVD; içeriği, kolay dolaşım için başlıklara bölünmüştür</action
+>. Buradan doğrudan gidebilirsiniz. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Fasıl</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>&DVD; içeriği, kolay dolaşım için fasıllara bölünmüştür</action
+>. Buradan doğrudan gidebilirsiniz. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma</guimenu
+> <guimenuitem
+>Açı</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action
+>Fasılların bir çeşididir: belirli sahnelerin birkaç sürümünün</action
+> (<quote
+>açı</quote
+> denir) eklenmiş olması olanaklıdır. Buradan doğrudan gidebilirsiniz. </para
+></listitem>
+</varlistentry>
+
+</variablelist>
+</sect1>
+
+<sect1 id="playlist-menu">
+<title
+>Oynatma Listesi Menüsü</title>
+
+<variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Yinele</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-playlist-repeat.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Oynatma listesindeki <action
+>dosyaları döngüde yeniden oynatmak</action
+> için bir onay kutusu. Kip, oturumlar arasında anımsanır. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Rastgele</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="media-playlist-shuffle.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Oynatma listesindeki <action
+>dosyaları, tümü oynatılana kadar rastgele oynatmak</action
+> için bir onay kutusu. Kip, oturumlar arasında anımsanır. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Temizle</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="edit-clear-list.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Oynatma listesindeki tüm girdileri siler</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Yeni</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="list-add.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Yeni bir oynatma listesi oluşturur</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Yeniden Adlandır</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="edit-rename.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Geçerli oynatma listesini yeniden adlandırır</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Kaldır</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="edit-delete.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Geçerli oynatma listesini kaldırır</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;<keycap
+>S</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Kaydet</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="document-save.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Geçerli oynatma listesini kaydeder</action
+>. Oynatma listesi, dosya uzantısının (<filename
+>.m3u</filename
+>, <filename
+>.pls</filename
+> veya <filename
+>.xspf</filename
+>) belirlediği biçimde saklanır; bilinen bir uzantı verilmezse <filename
+>.xspf</filename
+> olarak kaydedilir. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+>&Ctrl;&Shift;<keycap
+>S</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Oynatma Listesi</guimenu
+> <guimenuitem
+>Farklı Kaydet…</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="document-save-as.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Geçerli oynatma listesini yeni bir adla kaydeder</action
+>. </para
+></listitem>
+</varlistentry>
+
+</variablelist>
+</sect1>
+
+<sect1 id="television-menu">
+<title
+>Televizyon Menüsü</title>
+
+<variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+><keycap
+>C</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Televizyon</guimenu
+> <guimenuitem
+>Kanallar</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para
+><action>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="video-television.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Bölgenize karşılık gelen <action
+>kanalları ayarlamak</action
+> için bir ayarlar paneli açılır. Daha çok ayrıntı için <link linkend="dtv-channel-setup"
+>Sayısal TV Kanal Kurulumu</link
+> bölümüne bakın. </action
+></para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+><keycap
+>G</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Televizyon</guimenu
+> <guimenuitem
+>Program Kılavuzu</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="view-list-details.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Program kılavuzunu yönetmek</action
+> için bir pencere açılır. Daha çok ayrıntı için <link linkend="program-guide"
+>Program Kılavuzu</link
+> bölümüne bakın. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+><keycap
+>O</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Televizyon</guimenu
+> <guimenuitem
+>Ekran Üzeri Görüntü</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="dialog-information.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Geçerli ve sonraki programla ilgili program kılavuzu bilgilerini içeren <action
+>ekran üzeri görüntü bilgi kutusunu oynatma penceresinde üç saniye boyunca gösterir</action
+>. Geçerli programla ilgili ayrıntılı bilgi görmek için ona çift tıklayın, ardından bu bilgi kutusunu kaldırmak için yeniden tıklayın. Daha çok ayrıntı için <ulink url="https://en.wikipedia.org/wiki/On-screen_display"
+>Vikipedi</ulink
+> maddesine bakın. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><shortcut
+> <keycombo action="simul"
+><keycap
+>R</keycap
+></keycombo
+> </shortcut
+> <guimenu
+>Televizyon</guimenu
+> <guimenuitem
+>Kayıt Zamanlaması</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="view-pim-calendar.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>Zamanlanmış kayıtları yönetmek</action
+> için bir pencere açılır. Daha çok ayrıntı için <link linkend="recording-schedule"
+>Kayıt Zamanlaması</link
+> bölümüne bakın. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Televizyon</guimenu
+> <guimenuitem
+>Anında Kayıt</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="document-save.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Seçiminizi doğrulamak için bir onay kutusu içerir. <action
+>Oynatılmakta olan akışı anında kaydetmeye başlar</action
+>. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Televizyon</guimenu
+> <guimenuitem
+>Televizyonu Yapılandır…</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="configure.png" format="PNG"/></imageobject
+></inlinemediaobject
+> <action
+>DVB aygıtlarını yöneten parametreleri ayarlamak</action
+> için bir pencere açılır. Daha çok ayrıntı için <link linkend="digital-tv"
+>Sayısal TV Yapılandırması</link
+> bölümüne bakın. </para
+></listitem>
+</varlistentry>
+
+</variablelist>
+</sect1>
+
+<sect1 id="settings-menu">
+<title
+>Ayarlar Menüsü</title
+> 
+
+<para
+>&kaffeine; uygulamasının kullanımını kolaylaştırmak için bu menü yalnızca iki öge içerir: </para>
+
+<variablelist>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>Kısayolları Yapılandır…</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="configure-shortcuts.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Klavye kısayollarını etkinleştirmenizi, devre dışı bırakmanızı ve değiştirmenizi sağlar. Daha çok bilgi için <quote
+>Kısayolları Kullanma ve Özelleştirme</quote
+> bölümüne bakın. </para
+></listitem>
+</varlistentry>
+
+<varlistentry>
+<term
+><menuchoice
+><guimenu
+>Ayarlar</guimenu
+> <guimenuitem
+>&kaffeine; Uygulamasını Yapılandır…</guimenuitem
+> </menuchoice
+></term>
+<listitem
+><para>
+<inlinemediaobject
+><imageobject
+><imagedata fileref="configure.png" format="PNG"/></imageobject
+></inlinemediaobject
+> Yapılandırma panelini açar. </para
+></listitem>
+</varlistentry>
+</variablelist>
+
+</sect1>
+
+<sect1 id="help-menu">
+<title
+>Yardım Menüsü</title
+> 
+<para
+>&kaffeine;, ortak &kde; <guimenu
+>Yardım</guimenu
+> menüsü ögelerini içerir; daha çok bilgi için &kde; Temelleri belgesinin <ulink url="help:/fundamentals/menus.html#menus-help"
+>Yardım Menüsü</ulink
+> ile ilgili bölümlerini okuyun. </para>
+</sect1>
+</chapter>
+
+<chapter id="keyboard-shortcuts">
+<title
+>Klavye Kısayolları</title>
+
+<para
+>Aşağıdaki düğme birleşimleri, hangi menü odakta olursa olsun &kaffeine; ana penceresinde çalışır. </para>
+
+<variablelist>
+  <varlistentry>
+    <term>
+      <keycombo action="simul"
+><keycap
+>Kontrol</keycap
+> <keycap
+>M</keycap
+> </keycombo>
+    </term>
+    <listitem>
+      <para
+>Menü çubuğunun görünürlüğünü açar/kapatır. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>F</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Tam ekran kipini açar/kapatır. Bu düğme <xref linkend="playback-menu"/> bölümünde de listelenmiştir. </para>
+    </listitem>
+  </varlistentry>
+  <varlistentry>
+    <term>
+      <keycombo action="simul">
+	<keycap
+>Vazgeç</keycap>
+      </keycombo>
+    </term>
+    <listitem>
+      <para
+>Tam ekran kipinden çıkar. Girdi yalnızca tam ekran kipi etkinken etkindir. Teleteks görüntüleyicisi açıksa ve bu girdi düğmesini <emphasis
+>Teleteksi Kapat</emphasis
+> ile paylaşıyorsa ilk basış teleteksi kapatır, ikinci basış ise tam ekran kipinden çıkar. </para>
+    </listitem>
+  </varlistentry>
+</variablelist>
+
+</chapter>
+
+<chapter id="credits">
+<title
+>Telif Hakkı ve Lisans</title>
+
+<para
+>Program telif hakkı 2007–2018, &kaffeine; Yazarları. </para>
+
+<para
+>Belgelendirme telif hakkı 2003–2005, Jürgen Kofler <email
+>kaffeine@gmx.net</email
+>, Christophe Thommeret <email
+>hftom@free.fr</email
+>, Mauro Carvalho Chehab <email
+>mchehab+kde@kernel.org</email
+> </para>
+<para
+>Çeviri: Emir SARI <email
+>emir_sari@icloud.com</email
+></para
+> &underFDL; &underGPL; </chapter>
+
+&documentation.index;
+</book>
+<!--
+Local Variables:
+mode: sgml
+sgml-minimize-attributes:nil
+sgml-general-insert-case:lower
+sgml-indent-step:0
+sgml-indent-data:nil
+End:
+-->
+
